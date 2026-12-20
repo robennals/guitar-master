@@ -53,5 +53,11 @@ test('tab players load from 127.0.0.1 and broken tab shows an error box', async 
   const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
   await player.scrollIntoViewIfNeeded();
   await expect(player.getByRole('button', { name: 'Play' })).toBeVisible({ timeout: 30_000 });
+  // While it plays, the cursor showing the current note must actually be visible.
+  await player.getByRole('button', { name: 'Play' }).click();
+  const cursor = player.locator('.at-cursor-beat');
+  await expect(cursor).toBeAttached();
+  expect(await cursor.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+  await player.getByRole('button', { name: 'Pause' }).click();
   await expect(page.getByText("This exercise couldn't be read")).toBeVisible();
 });
