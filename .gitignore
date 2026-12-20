@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+/public/alphatab
+/test-results
+/playwright-report
+.superpowers
+.vercel

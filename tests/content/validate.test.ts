@@ -1,0 +1,82 @@
+import { describe, expect, test } from 'vitest';
+import { validateContent } from '@/content/validate';
+import { checkTex } from '@/music/tex';
+import { makeContent } from '../helpers/content';
+
+describe('validateContent', () => {
+  test('valid content has no errors', () => {
+    expect(validateContent(makeContent({ a: [], b: ['a'] }))).toEqual([]);
+  });
+
+  test('reports missing prerequisite id', () => {
+    const errors = validateContent(makeContent({ a: ['nope'] }));
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/a.*nope/);
+  });
+
+  test('reports missing ids in songs', () => {
+    const c = makeContent({ a: [] }, [
+      {
+        id: 's',
+        unlocksAfter: ['other-song'],
+        arrangements: [{ id: 'basic', title: 'B', requires: ['missing-skill'] }],
+        depths: { understand: ['missing-depth-skill'], improvise: [], write: [], byEar: [] },
+      },
+    ]);
+    const errors = validateContent(c).join('\n');
+    expect(errors).toMatch(/other-song/);
+    expect(errors).toMatch(/missing-skill/);
+    expect(errors).toMatch(/missing-depth-skill/);
+  });
+
+  test('reports cycle', () => {
+    expect(validateContent(makeContent({ a: ['b'], b: ['a'] })).join('\n')).toMatch(/cycle/i);
+  });
+
+  test('reports outline skill with body', () => {
+    const c = makeContent({ a: [] }, [], { a: { outline: true, body: 'oops' } });
+    expect(validateContent(c).join('\n')).toMatch(/outline/i);
+  });
+
+  test('reports written skill without body', () => {
+    const c = makeContent({ a: [] }, [], { a: { body: '' } });
+    expect(validateContent(c).join('\n')).toMatch(/no lesson/i);
+  });
+
+  test('validateContent reports alphaTex parse errors', () => {
+    const c = makeContent({ a: [] }, [], { a: { body: 'Try this:\n\n<TabPlayer tex="this is not tex {{" />' } });
+    const errors = validateContent(c);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/a\.mdx/);
+  });
+
+  test('checks template-literal and fenced alphatex', () => {
+    const body = [
+      '<TabPlayer tex={`',
+      '\\\\tempo 80 .',
+      '0.6.4 2.5.4 |',
+      '`} />',
+      '',
+      '```alphatex',
+      '(0.6 2.5 {{',
+      '```',
+    ].join('\n');
+    const errors = validateContent(makeContent({ a: [] }, [], { a: { body } }));
+    expect(errors).toHaveLength(1);
+  });
+});
+
+test('rejects single backslashes inside template-literal tex', () => {
+  const body = '<TabPlayer tex={`\\tempo 80 . 0.6.4 |`} />';
+  const errors = validateContent(makeContent({ a: [] }, [], { a: { body } }));
+  expect(errors.join('\n')).toMatch(/backslash/i);
+});
+
+describe('checkTex', () => {
+  test('returns null for valid tex', () => {
+    expect(checkTex('\\tempo 80 . 0.6.4 2.5.4 2.4.4 0.6.4 |')).toBeNull();
+  });
+  test('returns a message for invalid tex', () => {
+    expect(checkTex('not tex {{')).toMatch(/not closed/i);
+  });
+});

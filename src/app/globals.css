@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* The skill graph isn't editable, so hide React Flow's connection handles. */
+.react-flow__handle { opacity: 0; pointer-events: none; }
+
+/* alphaTab draws its playback cursors as empty elements and leaves the look to the page. */
+.at-cursor-bar {
+  /* The bar being played. */
+  background: rgb(245 158 11 / 0.15);
+}
+.at-cursor-beat {
+  /* The note being played. */
+  background: rgb(217 119 6 / 0.85);
+  width: 3px;
+}
+.at-highlight * {
+  /* Notes as they sound. */
+  fill: #b45309;
+  stroke: #b45309;
+}

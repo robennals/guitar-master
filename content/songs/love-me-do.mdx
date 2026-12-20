@@ -1,0 +1,133 @@
+---
+id: love-me-do
+title: "Love Me Do"
+artist: "The Beatles"
+key: G major
+level: 2
+unlocksAfter: ["zombie"]
+outline: false
+arrangements:
+  - id: basic-strum
+    title: "I–IV–V with open chords"
+    requires: ["open-chord-g", "open-chord-c", "open-chord-d", "common-strum-pattern"]
+  - id: seventh-and-dynamics
+    title: "With the bluesy G7, accents and the held chord"
+    requires: ["open-chord-g", "open-chord-c", "open-chord-d", "open-seventh-chords", "accents-and-dynamics"]
+depths:
+  understand: ["progression-i-iv-v", "song-structure"]
+  improvise: ["major-pentatonic"]
+  write: ["writing-a-chord-progression"]
+  byEar: ["ear-i-iv-v"]
+links:
+  tabs:
+    - { label: "Ultimate Guitar — chords (rated 4.8, standard tuning, no capo)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/love-me-do-chords-17428" }
+  recording: { label: "Love Me Do (Remastered 2009), The Beatles on YouTube", url: "https://www.youtube.com/watch?v=0pGOFX1D_jg" }
+---
+
+## Overview
+
+The Beatles' first single (1962) is about as simple as a hit song gets: two chords for the verse, a third for the middle section, a harmonica hook and a relaxed, skiffle-flavoured strum. That simplicity is exactly why it's here. It's the cleanest example you'll find of a song built on **I and IV**, with **V** saved for contrast — and it shows how much character you can get from very little.
+
+What it teaches:
+
+- **I–IV–V in G**, and how holding V back for the middle section makes it feel like a new place.
+- **Song structure:** verses that carry the hook, plus a Beatles "middle eight".
+- **The seventh-chord sound:** the G7 that gives the song its bluesy edge.
+
+## Key and progression
+
+**Key:** G major. **Tuning:** standard. **Capo:** none. **Tempo:** about 148 bpm, four beats to the bar.
+
+| Section | Chords | Roman numerals |
+|---|---|---|
+| Intro | G, C, G, C… (one bar each) | I – IV |
+| Verse | G, C alternating one bar each, then C held for a few bars, then back to G – C | I – IV … IV … I – IV |
+| Middle eight | D (2 bars), C (1 bar), G (1 bar) — twice | V – IV – I |
+| Solo (harmonica) | the middle-eight chords, then G – C | V – IV – I, I – IV |
+| Ending | G – C repeated, fading on G | I – IV – I |
+
+The overall order is **Intro · Verse · Verse · Middle eight · Verse · Solo · Verse · Outro** — close to the AABA shape described in [song structure](/skills/song-structure).
+
+## Why it sounds like this
+
+- **Two chords that never quite settle.** The verse rocks I → IV → I → IV. Neither chord pulls hard toward the other, so the verse floats instead of driving. The record's G often has a 7th in it (G7, with an F natural), which adds a bluesy, unresolved edge — a **dominant seventh** on the I chord is a blues habit, not a pop one.
+- **The middle eight finally uses V.** After the whole verse on G and C, the arrival of D is a real lift. Then it walks back down: **V → IV → I**, a softer landing than going straight from V to I.
+- **The held chord.** Near the end of each verse the music stops alternating and hangs on C for a few bars, with the two voices in close harmony, before dropping back home to G. Holding a chord longer than the listener expects builds suspense — a cheap but powerful trick.
+- **Skiffle roots.** Two acoustic guitars strumming steadily, harmonica on top, no electric lead guitar: the sound of British skiffle that the Beatles grew up on.
+
+## Playing it: I–IV–V with open chords
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+Strum the [common pattern](/skills/common-strum-pattern), one bar per chord. The recording is brisk, so start slow:
+
+<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={100} />
+
+**Verse groove (G – C):**
+
+<TabPlayer title="Verse: G and C, one bar each" speed={60} loop tex="\tempo 148 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+
+**Middle eight (D – D – C – G):**
+
+<TabPlayer title="Middle eight: V – IV – I" speed={60} loop tex="\tempo 148 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
+
+**Where this simplifies the record:** it uses plain G throughout (the record leans on G7 in places), keeps the same strum where the record hangs on C, ignores the bass movement under the chords, and leaves out the harmonica hook.
+
+<ChangeTimer from="G" to="C" scoreKey="changes:love-me-do-g-c" />
+
+## Playing it: with G7, accents and the held chord
+
+Once the basic version is comfortable, add the three details that make it sound like the record:
+
+<ChordRow>
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+1. **Swap G for G7** in the verses and listen to the bluesy edge it adds. From G7 to C is an easy change: the first finger moves from the high e to the B string, and the other two shift across one string.
+2. **Accent beats 2 and 4** lightly, as in [accents and dynamics](/skills/accents-and-dynamics), and keep the up-strokes soft. The record feels relaxed, not pounding.
+3. **Play the held chord.** Where the verse hangs on C, drop the busy pattern and let single, ringing strums carry it — then restart the full pattern as the music returns to G. Listen to the recording to find the spot.
+
+<TabPlayer title="G7 – C with backbeat accents" speed={60} loop tex="\tempo 148 .
+(3.6 2.5 0.4 0.3 0.2 1.1).4{bd dy mp} (3.6 2.5 0.4 0.3 0.2 1.1).8{bd dy f} (0.4 0.3 0.2 1.1).4{bu dy p} (0.4 0.3 0.2 1.1).8{bu dy p} (3.6 2.5 0.4 0.3 0.2 1.1).8{bd dy f} (0.4 0.3 0.2 1.1).8{bu dy p} |
+(3.5 2.4 0.3 1.2 0.1).4{bd dy mp} (3.5 2.4 0.3 1.2 0.1).8{bd dy f} (2.4 0.3 1.2 0.1).4{bu dy p} (2.4 0.3 1.2 0.1).8{bu dy p} (3.5 2.4 0.3 1.2 0.1).8{bd dy f} (2.4 0.3 1.2 0.1).8{bu dy p} |" />
+
+A lesson from a well-known teacher, if you'd like to see it played:
+
+<YouTube id="8EFPi2Ihd8A" title="Andy Guitar — Love Me Do, easy 3-chord guitar tutorial" />
+
+## Improvise over it
+
+The whole song sits on G, C and D, so the **G major pentatonic** scale (G A B D E) fits everywhere — the same notes a harmonica in G naturally plays. You'll learn it in [major pentatonic](/skills/major-pentatonic). For now, try humming a short phrase over the verse loop and then finding it on the top two strings.
+
+## Write like it
+
+Write a verse on just **I and IV**, one bar each, and hold back **V** for a contrasting middle section that walks home **V – IV – I**. Add a held chord: hang on IV for a bar or two longer than expected before the last line. You've got the whole blueprint of an early Beatles song. Try it in C (C, F, G) using the [easy F](/skills/easy-f-chord). See [write your first progression](/skills/writing-a-chord-progression).
+
+## By ear
+
+This is the ideal first song to work out by ear with [hearing I, IV and V](/skills/ear-i-iv-v):
+
+1. Find home: hum the note the song keeps returning to (G).
+2. In the verse, there are only two chords. One is home; is the other IV or V? (IV — it's relaxed, not tense.)
+3. In the middle eight, the first chord is new. It sounds tense and lifted — V. Then listen for it stepping down through IV to I.
+
+<Callout kind="warning">
+**Check against the recording.**
+
+- **G or G7?** Sources disagree on where the 7th appears. The Ultimate Guitar chord sheet uses plain G with a single G7 near the end of each verse; other sheets and descriptions (including Wikipedia's) treat G7 as the verse's main chord. Play G7 where your ear tells you the bluesy note is.
+- **Two recordings.** The single was released with two different drummers (Ringo Starr and session drummer Andy White). The version linked above is the Andy White one (you can hear a tambourine). The chords are the same.
+- **Straight or shuffled?** The Ultimate Guitar strumming guide marks a slight shuffle feel; most lessons teach it with straight eighths, as here. Listen and lean into whichever you hear.
+- **The held C.** Chord sheets agree the end of each verse hangs on C, but they lay out the bar counts differently. Count it against the recording.
+- **Bass movement.** Detailed analyses (Hooktheory) show the bass moving under each chord (G/D, C/G); this arrangement ignores it.
+</Callout>
