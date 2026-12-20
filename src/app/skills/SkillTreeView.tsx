@@ -5,8 +5,7 @@ import { useMemo } from 'react';
 import { useCatalog } from '@/components/CatalogProvider';
 import { SkillGraph } from '@/components/SkillGraph';
 import { SkillRow } from '@/components/SkillBits';
-import { AREA_LABELS } from '@/content/types';
-import { AREAS, DEPTHS, DEPTH_LABELS, type Depth } from '@/content/types';
+import { AREA_LABELS, AREAS, DEPTH_LABELS, isDepth } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import type { SkillSummary } from '@/content/catalog';
 import { pathToTarget, skillStates, type SkillState, type SongPart } from '@/tree/state';
@@ -15,7 +14,7 @@ function parseTarget(target: string | null): { songId: string; part: SongPart; p
   if (!target) return null;
   const [songId, partKey] = target.split(':');
   if (!songId || !partKey) return null;
-  const part: SongPart = (DEPTHS as readonly string[]).includes(partKey) ? { depth: partKey as Depth } : { arrangement: partKey };
+  const part: SongPart = isDepth(partKey) ? { depth: partKey } : { arrangement: partKey };
   return { songId, part, partKey };
 }
 

@@ -9,6 +9,9 @@ export const AREA_LABELS: Record<Area, string> = {
 /** The ways of knowing a song beyond playing it (playing is covered by arrangements). */
 export const DEPTHS = ['understand', 'improvise', 'write', 'byEar'] as const;
 export type Depth = (typeof DEPTHS)[number];
+export function isDepth(value: string): value is Depth {
+  return DEPTHS.some((d) => d === value);
+}
 
 export const DEPTH_LABELS: Record<Depth, string> = {
   understand: 'Understand it',
