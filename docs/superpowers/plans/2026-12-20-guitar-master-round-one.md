@@ -4,6 +4,8 @@
 
 **Goal:** A working web app (skill tree, song tree, lessons with interactive widgets, emailed-PIN sign-in, saved progress) plus the whole tree outlined and full lessons for levels 0–3.
 
+**Architecture (updated for guest mode):** progress is a `ProgressSnapshot` held by a client `ProgressProvider`; guests persist it in localStorage, signed-in learners via server actions, merged on first sign-in. Pages compute tree state client-side from content metadata + the snapshot.
+
 **Architecture:** Next.js App Router app. Lessons and songs are MDX files under `content/`, loaded and validated at build time by a typed loader; pure functions compute tree state from the content plus the user's done set. Progress lives in Postgres via Drizzle (local Postgres in dev, Neon in production, PGlite in tests); Better Auth's email-OTP plugin handles sign-in, sending PINs with Resend (or logging them when no key is set). Widgets are client components registered in one MDX component map; alphaTab is the single sound engine.
 
 **Tech Stack:** pnpm, Next.js 16, React, TypeScript, Tailwind 4, next-mdx-remote 6 (`/rsc`), gray-matter, zod, @coderline/alphatab 1.9, @xyflow/react + @dagrejs/dagre, drizzle-orm + drizzle-kit, pg, @electric-sql/pglite (tests), better-auth 1.7 (emailOTP plugin), resend, vitest, Playwright.
@@ -21,7 +23,7 @@
 
 ## Review Focus
 
-1. **Marking done while signed out** — the button must send the learner to sign in and then back to the same lesson, never silently drop the click. Test: Task 8 Playwright step.
+1. **Guest progress** — marking done without signing in saves to local storage and survives a reload; signing in afterwards merges it into the account. Tests: Task 6 `importSnapshot merges guest progress into an account`, snapshot tests; Task 8 Playwright guest step.
 2. **Content ids that no longer exist** — progress rows for skills that were renamed or removed must be ignored, not crash the tree. Test: Task 3 `skillStates ignores unknown done ids`.
 3. **Un-marking a prerequisite** — skills already done stay done (no cascade); they show as done. Test: Task 3 `done skill with undone prerequisite stays done`.
 4. **Bad PIN / expired PIN / email case** — wrong code shows an error and lets them retry; `Rob@X.com` and `rob@x.com` are the same account. Test: Task 5 `normalizes email`, Task 8 Playwright wrong-PIN step.
@@ -231,12 +233,12 @@ e2e/smoke.spec.ts                 # Playwright
 - Consumes: everything above.
 - Behaviour:
   - Skill page: title, area/level badges, prerequisites as links with their state, lesson body, videos, "Mark as done"/"Done ✓ (undo)". If locked, a note "Prerequisites not done yet — you can still mark this done if you already know it." Outline skills show the summary and "Lesson coming soon".
-  - Mark done when signed out → navigate to `/sign-in?next=/skills/<id>` (Review Focus 1).
+  - Mark done works for guests (local storage, via `useProgress().apply`); a small "Guest — sign in to keep progress across devices" note sits in the nav (Review Focus 1).
   - Skill tree graph: nodes coloured done / available / locked, dashed border for outline; dagre top-to-bottom; click → skill page. List view: grouped by level then area.
   - Song page: key, level, "Arrangements" (easiest first) each with skill checklist `x/y skills done`, "I can play this" toggle and "Show path" (links to `/skills?target=<song>:<arrangement>`), then Understand / Improvise / Write / By ear the same way; body (analysis); tab + recording links.
   - Songs page: songs grouped by level, coloured by `songStates`, each with arrangement progress; locked songs say which songs come first.
   - Home: next available skills (up to 5, lowest level first, outline excluded), targets with progress, "continue" = most recently done skill's first available dependent.
-- [ ] **Step 1:** `e2e/smoke.spec.ts` (failing): open `/skills`, see "Holding the guitar"; open a skill, click Mark as done → lands on `/sign-in?next=...`; enter email, type wrong PIN `000000` → error text visible; fetch the real PIN from `/api/test/last-pin?email=` (a route that exists only when `E2E=1` and `NODE_ENV !== 'production'`, backed by `sendPin`'s logging mode remembering the last PIN per email); sign in → back on the skill page → click Mark as done → shows "Done ✓"; reload → still done.
+- [ ] **Step 1:** `e2e/smoke.spec.ts` (failing): open `/skills`, see "Holding the guitar"; open a skill as a guest, click Mark as done → "Done ✓", reload → still done; go to `/sign-in?next=<skill>`; enter email, type wrong PIN `000000` → error text visible; fetch the real PIN from `/api/test/last-pin?email=` (a route that exists only when `E2E=1` and `NODE_ENV !== 'production'`, backed by `sendPin`'s logging mode remembering the last PIN per email); sign in → back on the skill page → still "Done ✓" (guest progress merged); clear local storage and reload → still done (now from the account).
 - [ ] **Step 2:** `heavy run -- pnpm e2e` → FAIL. **Step 3:** Implement. **Step 4:** → PASS.
 - [ ] **Step 5:** Commit `feat: app pages`.
 

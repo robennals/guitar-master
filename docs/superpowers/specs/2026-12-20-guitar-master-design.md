@@ -33,9 +33,12 @@ Rob to give feedback on before going further.
 - **Each skill is a lesson:** text explanation, diagrams, exercises (mostly a
   scrolling tab with a moving cursor and sound), and optionally links to good
   YouTube explanations.
-- **Self-marked progress, saved to an account.** The learner marks a skill
+- **Self-marked progress, no sign-in required.** The learner marks a skill
   done when they feel they've mastered it. Done skills unlock the skills that
-  depend on them.
+  depend on them. **Guest mode** (Rob's call): without signing in, progress is
+  kept in the browser's local storage. Signing in is optional and keeps
+  progress across devices; on sign-in, guest progress is merged into the
+  account.
 - **A song tree.** A curated set of classic rock and pop songs. Each song
   lists the skills it needs, at several depths (see below). Finishing a song
   can unlock later songs.
@@ -238,8 +241,8 @@ synthesiser and soundfont where practical (one sound engine for the app).
 - **Song tree / song list** — songs with progress per depth level.
 - **Song page** — analysis, the depth levels with their skill checklists,
   external tab and recording links, "set as my target".
-- **Sign in** — email, then the emailed PIN. Browsing works without signing in;
-  marking done requires it.
+- **Sign in** — email, then the emailed PIN. Optional: everything works as a
+  guest, with progress in local storage, merged into the account on sign-in.
 
 ### Progress data
 
