@@ -24,3 +24,17 @@ Lessons and songs are MDX files under `content/`. See
 
 - `pnpm test` — unit tests and content validation (every lesson's links and tab snippets).
 - `pnpm e2e` — browser smoke test (needs the local database).
+
+## Deploying (Vercel + Neon + Resend)
+
+1. **Database:** create a Neon project and copy its connection string (pooled is fine).
+2. **Tables:** from your machine, `DATABASE_URL='<neon url>' pnpm db:migrate`. Re-run after any change in `drizzle/`.
+3. **Email:** in Resend, verify a sending domain and create an API key.
+4. **Vercel:** import the repo, then set these environment variables for Production:
+   - `DATABASE_URL` — the Neon connection string
+   - `BETTER_AUTH_SECRET` — `openssl rand -base64 32`
+   - `BETTER_AUTH_URL` — the site's public URL, e.g. `https://guitar-master.vercel.app`
+   - `RESEND_API_KEY` — the Resend key
+   - `EMAIL_FROM` — e.g. `Guitar Master <pin@your-verified-domain>`
+5. **Deploy.** Sign-in PINs are now emailed. Without a Resend key they'd only
+   appear in the function logs, so always set it in production.
