@@ -1,0 +1,172 @@
+# Writing lessons and songs
+
+**Summary:** every skill and song is one MDX file under `content/`: YAML
+frontmatter that places it in the tree, then a body of Markdown plus
+interactive widgets. Lessons teach one skill from scratch, always explain
+*why*, and always include something to play. Song pages analyse a song and
+teach its core ideas, but never reproduce its full tab or lyrics. Run
+`heavy run -- pnpm test` after every change: it checks every link between
+files and parses every tab snippet.
+
+## Who we're writing for
+
+- **Complete beginners up to intermediate players.** Someone may arrive
+  having never held a guitar, or having finished an app like Simply Guitar
+  and stalled. Never assume knowledge a lesson's prerequisites don't give.
+- **People who want to understand, not just copy.** Every lesson says why
+  the skill matters and how it connects to songs, improvising, writing and
+  playing by ear.
+- **Voice:** warm, plain English, short sentences, second person ("you").
+  Explain a term the first time it appears. No filler, no hype.
+
+## Skill files
+
+Path: `content/skills/<area>/<id>.mdx`. Areas: foundations, chords, rhythm,
+technique, lead, ear, theory, creativity.
+
+```yaml
+---
+id: open-chord-em            # lowercase-with-dashes, never change once used (progress is stored by id)
+title: "E minor"
+level: 1                     # 0 = absolute basics; higher = later
+area: chords
+summary: "Your first chord: two fingers, all six strings."
+requires: ["reading-chord-diagrams", "fretting-a-clean-note"]
+outline: false               # true = in the tree but no lesson yet (body must then be empty)
+videos:                      # optional: 0–2 genuinely good external lessons, URLs checked
+  - { title: "JustinGuitar — E minor chord", url: "https://www.youtube.com/watch?v=..." }
+---
+```
+
+### Lesson shape
+
+Keep lessons focused: one skill, roughly 400–900 words plus widgets.
+
+1. **Opening paragraph** — what you'll be able to do after this lesson.
+2. **`<Callout kind="why">`** — why this skill matters, naming real songs or
+   later skills it unlocks.
+3. **How to do it** — numbered steps with diagrams (`ChordDiagram`,
+   `Fretboard`, `TabPlayer`). Describe what the hands do and what it should
+   sound like.
+4. **Common problems** — buzzing, muted strings, losing the beat… and the fix
+   for each.
+5. **Exercises** — at least one interactive widget the learner plays along
+   with. Start slow and build up; say what tempo to aim for.
+6. **`<Callout kind="check">`** — "You're done when…": concrete, self-checkable
+   criteria, e.g. "you can switch Em → C 30 times in a minute with every string
+   ringing".
+
+Use `##` headings for sections. Don't repeat the title as a heading (the page
+shows it).
+
+## Song files
+
+Path: `content/songs/<id>.mdx`.
+
+```yaml
+---
+id: creep
+title: "Creep"
+artist: "Radiohead"
+key: G major
+level: 3                       # where it sits in the song tree
+unlocksAfter: ["let-it-be"]    # songs that should come first
+outline: false
+arrangements:                  # ways to play it, EASIEST FIRST
+  - id: simplified-strum
+    title: "Strummed with simpler chords"
+    requires: ["open-chord-g", "open-chord-c", "common-strum-pattern"]
+  - id: barre-strum
+    title: "Strummed with full barre chords"
+    requires: ["barre-a-shape", "common-strum-pattern"]
+depths:                        # going deeper; each lists skills from the tree
+  understand: ["borrowed-chords"]
+  improvise: ["minor-pentatonic-box-1"]
+  write: ["writing-a-chord-progression"]
+  byEar: ["ear-minor-iv"]
+links:
+  tabs:                        # specific pages where the learner can read the full tab
+    - { label: "Ultimate Guitar (official)", url: "https://tabs.ultimate-guitar.com/tab/..." }
+  recording: { label: "Official video", url: "https://www.youtube.com/watch?v=..." }
+---
+```
+
+Skills are **general**, never song-specific: a song points at shared skills
+("borrowed chords"), and what's special about the song goes in its body.
+
+### Song page shape
+
+1. **Overview** — what the song is and what it teaches.
+2. **Key and progression** — the chords of each section in Roman numerals and
+   chord names, with capo and tuning notes.
+3. **Why it sounds like this** — the harmony, rhythm and arrangement ideas
+   that give the song its character.
+4. **Playing it** — one `##` section per arrangement, easiest first: chord
+   diagrams, the strum or picking pattern (our own `StrumPattern` /
+   `TabPlayer`), and where the arrangement simplifies the record.
+5. **Improvise / Write like it / By ear** — short practical notes for each
+   depth the song lists.
+6. **`<Callout kind="warning">` "Check against the recording"** — anything
+   the sources disagreed on.
+
+### Copyright rules (strict)
+
+- **Allowed:** the song's chord progression and strumming rhythm; our own
+  simplified version of the song's core riff (a bar or two); our analysis.
+- **Not allowed:** lyrics (not even a line), full transcriptions of any part,
+  or copying text from tab sites. Refer to sections by name ("the chorus"),
+  never by lyric.
+- Always link to where the learner can read the full tab.
+
+### Accuracy
+
+Check each song against several sources (official/verified chord sheets,
+well-rated tabs, lesson videos from known teachers). Note capo and tuning
+(many recordings are tuned down a half step). Flag disagreements in the
+warning callout rather than guessing silently.
+
+## Widgets
+
+All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
+`options={["major", "minor"]}`. Strings go in quotes.
+
+| Widget | Props | Use for |
+|---|---|---|
+| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop` | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in. |
+| `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
+| `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
+| `<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />` | `scale` ("<root> <major \| minor \| minor pentatonic \| major pentatonic \| blues>") **or** `notes="6:3,5:2"` (string:fret, 6 = low E), `from`, `to`, `labels` ("intervals" \| "names" \| "none") | Scales, note locations, chord tones. |
+| `<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={80} />` | `pattern`: 8 slots (eighths) or 16 (sixteenths) of `D`, `U`, `-`; `frets` (chord shape, default Em); `tempo` | Strum patterns, with a looping "Hear it". |
+| `<EarQuiz kind="chord-quality" options={["major", "minor"]} rounds={10} scoreKey="ear:major-minor" />` | `kind`: "chord-quality" (options from: major, minor, dominant 7, major 7, minor 7), "interval" (minor 2nd … octave, e.g. "perfect 5th"), "chord-change" (I, ii, iii, IV, V, vi — plays I then the answer); `rounds`; `scoreKey` (unique, saved as the learner's best) | Ear training. |
+| `<ChangeTimer from="Em" to="C" scoreKey="changes:em-c" />` | `from`, `to`, `scoreKey`, `seconds` (default 60) | One-minute chord changes; best count saved. |
+| `<YouTube id="VIDEO_ID" title="..." />` | `id` (the `v=` part of the URL), `title` | Embedding one excellent external video. |
+| `<Callout kind="why">…</Callout>` | `kind`: "why" \| "tip" \| "warning" \| "check" | Why it matters / tips / warnings / "You're done when…". |
+
+## alphaTex (the tab format)
+
+Write `tex="..."` with double quotes (it may span several lines). Avoid
+`tex={`...`}`: inside a JavaScript template literal `\t` becomes a tab and
+silently breaks `\tempo` (the tests reject it).
+
+- **Start** with `\tempo 80 .` (the `.` ends the header). Time signature
+  `\ts 3 4` if not 4/4.
+- **A note** is `fret.string.duration`. Strings: **1 = high e, 6 = low E**.
+  Durations: 1 whole, 2 half, 4 quarter, 8 eighth, 16 sixteenth.
+  `3.6.4` = 3rd fret, low E, quarter note.
+- **A chord** is notes in brackets: `(0.6 2.5 2.4 0.3 0.2 0.1).4`.
+- **Strums:** add `{bd}` (down) or `{bu}` (up) to a chord: `(0.6 2.5 2.4).8{bd}`.
+- **Rest:** `r.4`. **Muted/dead note:** `x.6.8`. **Bar line:** `|`.
+- **Techniques** (in braces after the fret.string): hammer-on/pull-off to the
+  next note `{h}`, slide to the next note `{sl}`, bend `{b (0 4)}` (4 = a
+  whole step), vibrato `{v}`, palm mute `{pm}`, let ring `{lr}`.
+- **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
+
+Keep exercises short (1–4 bars, loopable) and give a sensible starting tempo.
+
+## Checking your work
+
+- `heavy run -- pnpm test` — must pass. It reports unknown skill ids,
+  cycles, outline/body mismatches and every alphaTex parse error with the
+  file name.
+- Look at the page in the browser (`/skills/<id>`, `/songs/<id>`) when you
+  can.
