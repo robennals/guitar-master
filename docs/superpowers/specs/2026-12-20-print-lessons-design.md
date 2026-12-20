@@ -1,6 +1,6 @@
 # Printable lessons — design
 
-**Summary:** every written lesson gets a **Print** button. It opens a print layout of the lesson, which the browser's own Print dialog turns into a PDF or a printout. The printout has two parts: an **explanation** to read sitting down, ending with what to do in the app, and a **practice sheet** to put on a music stand.
+**Summary:** every written lesson gets a **Print** button. It opens a print layout of the lesson, which the browser's own Print dialog turns into a PDF or a printout. The printout has two parts: an **explanation** to read sitting down, starting with what to do in the app, and a **practice sheet** to put on a music stand.
 
 ## Why
 
@@ -11,11 +11,13 @@ Learners want to practise away from the laptop. Reading the explanation and prac
 - **Explanation pages:**
   - the full lesson as on screen: text, chord diagrams, fretboard maps, strum patterns, callouts and tab
   - interactive parts replaced by print-friendly versions
-  - ends with a **"Use the app for"** box that lists each interactive part (listen and play along, ear quiz, chord-change timer, videos), with a QR code that opens the lesson on a phone
+  - starts with a **"Use the app for"** box that lists each interactive part (listen and play along, ear quiz, chord-change timer, videos), with a QR code that opens the lesson on a phone. *(My call during the build: at the end, it often landed alone on its own page; at the top, you also see before reading what you'll need the app for.)*
 - **Practice sheet:**
   - starts on a new page, made for a music stand: large, high-contrast, no explanation
-  - contains every tab exercise, chord shape, strum pattern and fretboard map from the lesson, each under the heading it sat under in the lesson
-  - ends with the lesson's "You're done when…" checklist
+  - starts with the lesson's "You're done when…" checklist, so the goal comes first
+  - then every tab exercise, chord shape, strum pattern and fretboard map from the lesson, each under the heading it sat under in the lesson, with the short instruction just before it (up to 280 characters)
+  - leaves out ear-training exercises marked `listenOnly`, whose tab would give the answer away
+  - usually runs to one or two pages; each exercise is kept whole on one page. *(My call: squeezing every sheet onto one page made the type too small, and a music stand holds two pages side by side.)*
 - **The browser's Print dialog** makes the PDF; there's no PDF generation on our side.
 
 ## Non-goals
@@ -49,9 +51,11 @@ Learners want to practise away from the laptop. Reading the explanation and prac
   - **ChordDiagram, StrumPattern and Fretboard:** the same drawings, without their "Hear it" buttons.
   - **EarQuiz, ChangeTimer and YouTube:** a short line pointing to the "Use the app for" box.
   - **PracticeSheet:** hidden in the explanation.
+  - **A `listenOnly` TabPlayer:** a line pointing to the app, in both parts.
+  - **Tab on paper:** no tuning line or loudness marks, and less blank margin.
 - **Picking the practice sheet:** a pure function reads the lesson's MDX source.
   - If there's a `<PracticeSheet>` block, it uses that block's contents.
-  - Otherwise it collects every `TabPlayer`, `ChordRow`, `ChordDiagram`, `StrumPattern` and `Fretboard`, and the `Callout kind="check"`. Each item is put under the nearest heading above it, in lesson order.
+  - Otherwise it collects every top-level `TabPlayer` (except `listenOnly` ones), `ChordRow`, `ChordDiagram`, `StrumPattern` and `Fretboard`, each under the nearest heading above it and with the short paragraph just before it, in lesson order, after the `Callout kind="check"`.
 - **The "Use the app for" list:** a pure function over the same source finds each interactive part, using its title or props for the wording.
 - **QR code:** an SVG made on the server (the `qrcode` package), pointing at the lesson's full web address. The address comes from the request's host.
 - **Ready to print:** the Print button is disabled until every tab on the page has finished drawing.
