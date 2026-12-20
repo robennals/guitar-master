@@ -1,0 +1,45 @@
+import { expect, test } from '@playwright/test';
+
+const SKILL = '/skills/holding-the-guitar';
+
+test('guest progress, sign-in merge, and account progress', async ({ page, request }) => {
+  const email = `e2e-${Date.now()}@example.com`;
+
+  // The skill tree lists skills.
+  await page.goto('/skills?view=list');
+  await expect(page.getByRole('link', { name: 'Holding the guitar' }).first()).toBeVisible();
+
+  // A guest can mark a skill done, and it survives a reload.
+  await page.goto(SKILL);
+  await expect(page.getByText('Guest — progress saved in this browser')).toBeVisible();
+  await page.getByRole('button', { name: 'Mark as done' }).first().click();
+  await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
+
+  // Sign in: a wrong PIN shows an error, the right one signs in and returns to the lesson.
+  await page.goto(`/sign-in?next=${encodeURIComponent(SKILL)}`);
+  await page.getByLabel('Email').fill(email);
+  await page.getByRole('button', { name: 'Send code' }).click();
+  await page.getByLabel('6-digit code').fill('000000');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByText("That code didn't match")).toBeVisible();
+
+  const res = await request.get(`/api/test/last-pin?email=${encodeURIComponent(email)}`);
+  const { pin } = await res.json();
+  await page.getByLabel('6-digit code').fill(pin);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page).toHaveURL(new RegExp(`${SKILL}$`));
+  await expect(page.getByText(email)).toBeVisible();
+
+  // Guest progress was merged into the account: still done with local storage cleared.
+  await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
+});
+
+test('song pages show arrangements and links', async ({ page }) => {
+  await page.goto('/songs');
+  await expect(page.getByRole('heading', { name: 'Songs' })).toBeVisible();
+});

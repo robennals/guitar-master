@@ -1,4 +1,10 @@
-import type { Content, Depth } from '@/content/types';
+import type { Arrangement, Depth } from '@/content/types';
+
+/** Just the parts of the content the tree rules need, so client pages can pass summaries. */
+export interface TreeContent {
+  skills: Map<string, { id: string; requires: string[] }>;
+  songs: Map<string, { id: string; unlocksAfter: string[]; arrangements: Arrangement[]; depths: Record<Depth, string[]> }>;
+}
 
 export type SkillState = 'done' | 'available' | 'locked';
 export type SongState = 'done' | 'available' | 'locked';
@@ -10,7 +16,7 @@ export type SongPart = { arrangement: string } | { depth: Depth };
  * a skill is available once all its prerequisites are done.
  * Done ids that no longer exist in the content are ignored.
  */
-export function skillStates(c: Content, done: Set<string>): Map<string, SkillState> {
+export function skillStates(c: TreeContent, done: Set<string>): Map<string, SkillState> {
   const states = new Map<string, SkillState>();
   for (const skill of c.skills.values()) {
     if (done.has(skill.id)) states.set(skill.id, 'done');
@@ -48,7 +54,7 @@ export function findCycle(edges: Map<string, string[]>): string[] | null {
 }
 
 /** The given skills plus all their prerequisites (transitively), prerequisites first. */
-export function topoOrder(c: Content, ids: string[]): string[] {
+export function topoOrder(c: TreeContent, ids: string[]): string[] {
   const order: string[] = [];
   const seen = new Set<string>();
   function visit(id: string) {
@@ -61,7 +67,7 @@ export function topoOrder(c: Content, ids: string[]): string[] {
   return order;
 }
 
-export function requiredForPart(c: Content, songId: string, part: SongPart): string[] {
+export function requiredForPart(c: TreeContent, songId: string, part: SongPart): string[] {
   const song = c.songs.get(songId);
   if (!song) return [];
   if ('arrangement' in part) return song.arrangements.find((a) => a.id === part.arrangement)?.requires ?? [];
@@ -69,7 +75,7 @@ export function requiredForPart(c: Content, songId: string, part: SongPart): str
 }
 
 /** Skills still to learn before a song part, in a sensible learning order. */
-export function pathToTarget(c: Content, done: Set<string>, songId: string, part: SongPart): string[] {
+export function pathToTarget(c: TreeContent, done: Set<string>, songId: string, part: SongPart): string[] {
   return topoOrder(c, requiredForPart(c, songId, part)).filter((id) => !done.has(id));
 }
 
@@ -82,7 +88,7 @@ export function songPartProgress(done: Set<string>, required: string[]): { done:
  * once every song listed in unlocksAfter is done.
  * songDone holds `${songId}:${part}` keys.
  */
-export function songStates(c: Content, songDone: Set<string>): Map<string, SongState> {
+export function songStates(c: TreeContent, songDone: Set<string>): Map<string, SongState> {
   const isDone = (id: string) => {
     const first = c.songs.get(id)?.arrangements[0];
     return first !== undefined && songDone.has(`${id}:${first.id}`);
