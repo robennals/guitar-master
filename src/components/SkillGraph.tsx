@@ -4,6 +4,7 @@ import { Background, Controls, ReactFlow, type Edge, type Node } from '@xyflow/r
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import type { SkillSummary } from '@/content/catalog';
+import { AREA_LABELS } from '@/components/SkillBits';
 import { layoutTree, NODE_HEIGHT, NODE_WIDTH } from '@/tree/layout';
 import type { SkillState } from '@/tree/state';
 
@@ -20,10 +21,26 @@ interface Props {
 /** The skill tree as a zoomable graph; click a skill to open its lesson. */
 export function SkillGraph({ skills, states, highlight }: Props) {
   const router = useRouter();
+  // With a goal, zoom to its path; otherwise open at the top-left (level 0) at a readable size.
+  const focus = useMemo(() => (highlight?.size ? [...highlight].map((id) => ({ id })) : null), [highlight]);
+
   const { nodes, edges } = useMemo(() => {
-    const pos = layoutTree(skills);
+    const { positions: pos, columns, levels } = layoutTree(skills);
     const ids = new Set(skills.map((s) => s.id));
-    const nodes: Node[] = skills.map((s) => {
+    const label = (id: string, text: string, x: number, y: number, width: number, align: 'center' | 'right'): Node => ({
+      id,
+      position: { x, y },
+      data: { label: text },
+      selectable: false,
+      draggable: false,
+      connectable: false,
+      style: { width, border: 'none', background: 'transparent', boxShadow: 'none', fontWeight: 600, fontSize: 15, color: '#57534e', textAlign: align, padding: 0 },
+    });
+    const headers: Node[] = [
+      ...columns.map((c) => label(`header:${c.area}`, AREA_LABELS[c.area] ?? c.area, c.x, 0, c.width, 'center')),
+      ...levels.map((l) => label(`level:${l.level}`, `Level ${l.level}`, -130, l.y + 14, 110, 'right')),
+    ];
+    const skillNodes: Node[] = skills.map((s) => {
       const state = states.get(s.id) ?? 'locked';
       const lit = highlight?.has(s.id);
       return {
@@ -46,6 +63,7 @@ export function SkillGraph({ skills, states, highlight }: Props) {
         draggable: false,
       };
     });
+    const nodes = [...headers, ...skillNodes];
     const edges: Edge[] = skills.flatMap((s) =>
       s.requires.filter((r) => ids.has(r)).map((r) => ({
         id: `${r}->${s.id}`,
@@ -57,15 +75,21 @@ export function SkillGraph({ skills, states, highlight }: Props) {
     return { nodes, edges };
   }, [skills, states, highlight]);
 
+  const ids = useMemo(() => new Set(skills.map((s) => s.id)), [skills]);
+
   return (
     <div className="h-[75vh] rounded-xl border border-stone-200 bg-white">
       <ReactFlow
         nodes={nodes}
         edges={edges}
-        fitView
+        fitView={!!focus}
+        fitViewOptions={focus ? { nodes: focus, minZoom: 0.4, maxZoom: 1, padding: 0.1 } : undefined}
+        defaultViewport={{ x: 150, y: 16, zoom: 0.8 }}
         minZoom={0.1}
         nodesConnectable={false}
-        onNodeClick={(_, n) => router.push(`/skills/${n.id}`)}
+        onNodeClick={(_, n) => {
+          if (ids.has(n.id)) router.push(`/skills/${n.id}`);
+        }}
         proOptions={{ hideAttribution: true }}
       >
         <Background />

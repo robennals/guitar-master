@@ -20,7 +20,11 @@ export function validateContent(c: Content): string[] {
   const hasSkill = (id: string) => c.skills.has(id);
 
   for (const s of c.skills.values()) {
-    for (const r of s.requires) if (!hasSkill(r)) errors.push(`Skill "${s.id}" requires unknown skill "${r}" (${s.filePath})`);
+    for (const r of s.requires) {
+      const req = c.skills.get(r);
+      if (!req) errors.push(`Skill "${s.id}" requires unknown skill "${r}" (${s.filePath})`);
+      else if (req.level > s.level) errors.push(`Skill "${s.id}" (level ${s.level}) requires "${r}" from a later level (${req.level}) (${s.filePath})`);
+    }
     if (s.outline && s.body) errors.push(`Skill "${s.id}" is marked outline but has a lesson body (${s.filePath})`);
     if (!s.outline && !s.body) errors.push(`Skill "${s.id}" has no lesson body; mark it outline: true (${s.filePath})`);
   }
