@@ -1,0 +1,66 @@
+export const AREAS = ['foundations', 'chords', 'rhythm', 'technique', 'lead', 'ear', 'theory', 'creativity'] as const;
+export type Area = (typeof AREAS)[number];
+
+/** The ways of knowing a song beyond playing it (playing is covered by arrangements). */
+export const DEPTHS = ['understand', 'improvise', 'write', 'byEar'] as const;
+export type Depth = (typeof DEPTHS)[number];
+
+export const DEPTH_LABELS: Record<Depth, string> = {
+  understand: 'Understand it',
+  improvise: 'Improvise over it',
+  write: 'Write like it',
+  byEar: 'Play it by ear',
+};
+
+export interface Link {
+  label: string;
+  url: string;
+}
+
+export interface Video {
+  title: string;
+  url: string;
+}
+
+export interface SkillMeta {
+  id: string;
+  title: string;
+  level: number;
+  area: Area;
+  summary: string;
+  requires: string[];
+  /** In the tree, but the lesson isn't written yet. */
+  outline: boolean;
+  videos: Video[];
+  filePath: string;
+  /** Raw MDX lesson body; '' for outline skills. */
+  body: string;
+}
+
+/** One way of playing a song, e.g. "strummed with simple chords". */
+export interface Arrangement {
+  id: string;
+  title: string;
+  requires: string[];
+}
+
+export interface SongMeta {
+  id: string;
+  title: string;
+  artist: string;
+  key: string;
+  level: number;
+  unlocksAfter: string[];
+  /** Easiest first; always at least one. */
+  arrangements: Arrangement[];
+  depths: Record<Depth, string[]>;
+  links: { tabs: Link[]; recording?: Link };
+  outline: boolean;
+  filePath: string;
+  body: string;
+}
+
+export interface Content {
+  skills: Map<string, SkillMeta>;
+  songs: Map<string, SongMeta>;
+}
