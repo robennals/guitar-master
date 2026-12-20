@@ -4,6 +4,10 @@ Teaches guitar from the very basics to understanding songs well enough to
 improvise over them, write in their style, and work them out by ear. See the
 [design](docs/superpowers/specs/2026-12-20-guitar-master-design.md).
 
+Every lesson can also be printed (or saved as a PDF from the browser's Print
+dialog) as an explanation plus a practice sheet for a music stand. See
+[printable lessons](docs/superpowers/specs/2026-12-20-print-lessons-design.md).
+
 ## Running locally
 
 1. **Install:** `pnpm install` (also copies alphaTab's font and soundfont into `public/alphatab`).

@@ -15,7 +15,7 @@ export function Nav() {
   const router = useRouter();
   const { mode, email, error } = useProgress();
   return (
-    <header className="border-b border-stone-200 bg-white">
+    <header className="border-b border-stone-200 bg-white print:hidden">
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-1 px-4 py-2">
         <Link href="/" className="mr-4 font-bold text-amber-700">Guitar Master</Link>
         {LINKS.map((l) => {

@@ -132,7 +132,7 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop` | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in. |
+| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: printouts send the learner to the app instead of showing it) | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
 | `<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />` | `scale` ("<root> <major \| minor \| minor pentatonic \| major pentatonic \| blues>") **or** `notes="6:3,5:2"` (string:fret, 6 = low E), `from`, `to`, `labels` ("intervals" \| "names" \| "none") | Scales, note locations, chord tones. |
@@ -141,6 +141,40 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 | `<ChangeTimer from="Em" to="C" scoreKey="changes:em-c" />` | `from`, `to`, `scoreKey`, `seconds` (default 60) | One-minute chord changes; best count saved. |
 | `<YouTube id="VIDEO_ID" title="..." />` | `id` (the `v=` part of the URL), `title` | Embedding one excellent external video. |
 | `<Callout kind="why">…</Callout>` | `kind`: "why" \| "tip" \| "warning" \| "check" | Why it matters / tips / warnings / "You're done when…". |
+| `<PracticeSheet>…</PracticeSheet>` | — | Overrides the printed practice sheet (see below). Shows nothing in the lesson. |
+
+## Printouts
+
+Every written lesson has a **Print / PDF** button. The printout has two parts:
+
+- **Explanation:** the whole lesson, with a "Use the app for" box at the top
+  listing every player, ear quiz, timer and video (including the lesson's
+  recommended `videos`), plus a QR code to the lesson. Quizzes, timers and videos become a one-line pointer to the app.
+- **Practice sheet:** a new page for the music stand. It's built
+  automatically from the lesson:
+  - first, the `Callout kind="check"` checklist
+  - then every top-level `TabPlayer`, `ChordRow`, `ChordDiagram`,
+    `StrumPattern` and `Fretboard`, in order, under the headings they sat
+    under
+  - with the paragraph just before each one, if it's short (an instruction,
+    up to 280 characters)
+
+  Widgets nested inside a callout are left off. So are `listenOnly` players.
+
+Write lessons so the automatic sheet reads well: put a one- or two-sentence
+instruction ("**2. Strum along.** Four down-strums per bar, start at 50%.")
+right before each exercise. If the automatic sheet is still wrong for a
+lesson, write the sheet yourself. The checklist is still added at the top:
+
+```mdx
+<PracticeSheet>
+
+## Warm-up
+
+<TabPlayer title="Open strings" tex="..." />
+
+</PracticeSheet>
+```
 
 ## alphaTex (the tab format)
 

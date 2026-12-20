@@ -3,6 +3,7 @@ import { ChangeTimer } from './ChangeTimer';
 import { ChordDiagram, ChordRow } from './ChordDiagram';
 import { EarQuiz } from './EarQuiz';
 import { Fretboard } from './Fretboard';
+import { PracticeSheet } from './PracticeSheet';
 import { StrumPattern } from './StrumPattern';
 import type { WidgetName } from './names';
 import { TabPlayer } from './TabPlayer';
@@ -15,6 +16,7 @@ export const mdxComponents = {
   ChordRow,
   EarQuiz,
   Fretboard,
+  PracticeSheet,
   StrumPattern,
   TabPlayer,
   YouTube,

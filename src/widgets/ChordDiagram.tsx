@@ -13,12 +13,13 @@ interface Props {
 }
 
 const W = 140;
-const H = 182;
 const LEFT = 22;
 const TOP = 46;
 const STRING_GAP = 20;
 const FRET_GAP = 26;
 const FRETS_SHOWN = 4;
+// Tall enough for the grid plus a little room; anything more is blank space.
+const H = TOP + FRETS_SHOWN * FRET_GAP + 8;
 
 /** A chord box: strings run top to bottom, low E on the left, like most chord charts. */
 export function ChordDiagram({ name, frets, fingers, barre }: Props) {

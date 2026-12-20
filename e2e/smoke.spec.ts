@@ -61,3 +61,23 @@ test('tab players load from 127.0.0.1 and broken tab shows an error box', async 
   await player.getByRole('button', { name: 'Pause' }).click();
   await expect(page.getByText("This exercise couldn't be read")).toBeVisible();
 });
+
+test('lesson prints as explanation plus practice sheet', async ({ page }) => {
+  await page.goto('/skills/holding-the-guitar');
+  await page.getByRole('link', { name: 'Print / PDF' }).click();
+  await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeEnabled({ timeout: 30_000 });
+
+  // Every tab exercise is drawn, including ones below the fold.
+  const tabs = page.locator('[data-print-tab]');
+  expect(await tabs.count()).toBeGreaterThan(1);
+  await expect(page.locator('[data-print-tab][data-rendered]')).toHaveCount(await tabs.count());
+  await expect(page.locator('[data-print-tab] svg').first()).toBeAttached();
+
+  await expect(page.getByRole('heading', { name: 'Practice sheet' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Use the app for' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play' })).toHaveCount(0);
+
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeHidden();
+});

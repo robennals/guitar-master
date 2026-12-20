@@ -19,3 +19,64 @@
   fill: #b45309;
   stroke: #b45309;
 }
+
+/* Printable lessons (/skills/<id>/print). */
+@page {
+  margin: 16mm 14mm;
+}
+.print-layout [data-interactive] {
+  display: none;
+}
+.print-layout .practice-sheet {
+  break-before: page;
+}
+.print-layout .app-box svg {
+  width: 100%;
+  height: 100%;
+}
+@media print {
+  body {
+    background: white;
+  }
+  .print-layout figure,
+  .print-layout aside {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .print-layout h2,
+  .print-layout h3 {
+    break-after: avoid;
+  }
+}
+/* The practice sheet is read from a music stand: compact spacing, larger type. */
+.print-layout .practice-body {
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.print-layout .practice-body ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.print-layout .practice-body > * {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.print-layout .practice-body h2 {
+  margin-top: 1rem;
+}
+.print-layout .practice-body figure,
+.print-layout .practice-body aside {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.print-layout .practice-body aside p,
+.print-layout .practice-body aside li {
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+}
+.print-layout .practice-body h2 {
+  font-size: 1.35rem;
+}
+.print-layout .practice-body h3 {
+  font-size: 1.15rem;
+}
