@@ -1,5 +1,6 @@
 import type { Heading, Root, RootContent } from 'mdast';
 import type { MdxJsxAttribute, MdxJsxFlowElement } from 'mdast-util-mdx-jsx';
+import remarkGfm from 'remark-gfm';
 import remarkMdx from 'remark-mdx';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
@@ -36,7 +37,8 @@ export function describeAppItem(widget: string, props: Record<string, unknown>):
 }
 
 function parse(body: string): Root {
-  return unified().use(remarkParse).use(remarkMdx).parse(body);
+  // Same syntax as the screen renderer (src/lib/mdx.tsx), so tables etc. are read the same way.
+  return unified().use(remarkParse).use(remarkMdx).use(remarkGfm).parse(body);
 }
 
 function isJsx(node: RootContent): node is MdxJsxFlowElement {
@@ -69,15 +71,17 @@ function sourceOf(body: string, node: RootContent): string {
  */
 export function practiceSheetSource(body: string): string {
   const root = parse(body);
+  const checklistNode = root.children.find((n) => isJsx(n) && n.name === 'Callout' && attr(n, 'kind') === 'check');
+  const checklist = checklistNode && sourceOf(body, checklistNode);
+  // The goal goes first: on a music stand you want to know what "done" looks like before you start.
+  const withChecklist = (parts: string[]) => (checklist ? [checklist, ...parts] : parts).join('\n\n');
+
   const custom = root.children.find((n) => isJsx(n) && n.name === 'PracticeSheet');
-  if (custom && isJsx(custom)) {
-    return custom.children.map((n) => sourceOf(body, n)).join('\n\n');
-  }
+  if (custom && isJsx(custom)) return withChecklist(custom.children.map((n) => sourceOf(body, n)));
 
   const parts: string[] = [];
   // Headings seen since the last collected item; only those leading to an item are kept.
   let pendingHeadings: Heading[] = [];
-  let checklist: string | undefined;
   root.children.forEach((node, i) => {
     const before = root.children[i - 1];
     if (node.type === 'heading') {
@@ -88,19 +92,22 @@ export function practiceSheetSource(body: string): string {
       if (instruction && instruction.length <= MAX_INSTRUCTION_LENGTH) parts.push(instruction);
       parts.push(sourceOf(body, node));
       pendingHeadings = [];
-    } else if (isJsx(node) && node.name === 'Callout' && attr(node, 'kind') === 'check') {
-      checklist = sourceOf(body, node);
     }
   });
-  // The goal goes first: on a music stand you want to know what "done" looks like before you start.
-  return (checklist ? [checklist, ...parts] : parts).join('\n\n');
+  return withChecklist(parts);
 }
 
-/** The parts of a lesson that only work in the app, for the printout's "Use the app for" box. */
-export function appOnlyItems(body: string): AppItem[] {
+/**
+ * The parts of a lesson that only work in the app, for the printout's "Use the
+ * app for" box: players, quizzes, timers and videos in the lesson, then the
+ * recommended videos from its frontmatter.
+ */
+export function appOnlyItems(body: string, videos: { title: string }[] = []): AppItem[] {
   const items: AppItem[] = [];
   const visit = (nodes: RootContent[]) => {
     for (const node of nodes) {
+      // A PracticeSheet block repeats widgets from the lesson; they're already listed.
+      if (isJsx(node) && node.name === 'PracticeSheet') continue;
       if (isJsx(node) && node.name) {
         const props = Object.fromEntries(['title', 'from', 'to'].map((k) => [k, attr(node, k)]));
         const item = describeAppItem(node.name, props);
@@ -110,5 +117,5 @@ export function appOnlyItems(body: string): AppItem[] {
     }
   };
   visit(parse(body).children);
-  return items;
+  return [...items, ...videos.map((v): AppItem => ({ kind: 'video', label: v.title }))];
 }

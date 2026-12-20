@@ -9,7 +9,7 @@ export function AppOnlyNote({ widget, props }: { widget: string; props: Record<s
   const item = describeAppItem(widget, props);
   return (
     <p className="app-only-note my-3 border-l-4 border-stone-400 pl-3 text-sm italic text-stone-600">
-      In the app: {item?.label ?? widget}. See “Use the app for” at the end.
+      In the app: {item?.label ?? widget}. See the “Use the app for” box at the top.
     </p>
   );
 }

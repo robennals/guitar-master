@@ -28,7 +28,7 @@ export default async function PrintableLesson({ params }: { params: Promise<{ id
 
   const h = await headers();
   const lessonUrl = `${h.get('x-forwarded-proto') ?? 'http'}://${h.get('host')}/skills/${id}`;
-  const appItems = appOnlyItems(skill.body);
+  const appItems = appOnlyItems(skill.body, skill.videos);
   const heading = `${AREA_LABELS[skill.area]} · Level ${skill.level}`;
 
   return (

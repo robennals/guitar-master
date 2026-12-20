@@ -148,8 +148,8 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 Every written lesson has a **Print / PDF** button. The printout has two parts:
 
 - **Explanation:** the whole lesson, with a "Use the app for" box at the top
-  listing every player, ear quiz, timer and video, plus a QR code to the
-  lesson. Quizzes, timers and videos become a one-line pointer to the app.
+  listing every player, ear quiz, timer and video (including the lesson's
+  recommended `videos`), plus a QR code to the lesson. Quizzes, timers and videos become a one-line pointer to the app.
 - **Practice sheet:** a new page for the music stand. It's built
   automatically from the lesson:
   - first, the `Callout kind="check"` checklist
@@ -164,7 +164,7 @@ Every written lesson has a **Print / PDF** button. The printout has two parts:
 Write lessons so the automatic sheet reads well: put a one- or two-sentence
 instruction ("**2. Strum along.** Four down-strums per bar, start at 50%.")
 right before each exercise. If the automatic sheet is still wrong for a
-lesson, write the sheet yourself:
+lesson, write the sheet yourself. The checklist is still added at the top:
 
 ```mdx
 <PracticeSheet>

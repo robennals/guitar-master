@@ -109,6 +109,26 @@ Words only.
     expect(practiceSheetSource(body)).toBe('## Exercises\n\n### One\n\n<TabPlayer tex="0.6.4" />');
   });
 
+  test('a PracticeSheet block still starts with the checklist', () => {
+    const body = lesson(`
+<PracticeSheet>
+
+<TabPlayer tex="3.6.4" />
+
+</PracticeSheet>
+
+<Callout kind="check">
+Done.
+</Callout>
+`);
+    expect(practiceSheetSource(body)).toBe('<Callout kind="check">\nDone.\n</Callout>\n\n<TabPlayer tex="3.6.4" />');
+  });
+
+  test('a table just before an exercise is not taken as its instruction', () => {
+    const body = '| Chord | Frets |\n|---|---|\n| Em | 022000 |\n\n<TabPlayer tex="0.6.4" />';
+    expect(practiceSheetSource(body)).toBe('<TabPlayer tex="0.6.4" />');
+  });
+
   test('uses a PracticeSheet block when present', () => {
     const body = lesson(`
 ## A
@@ -128,6 +148,18 @@ Words only.
 });
 
 describe('appOnlyItems', () => {
+  test("includes the lesson's recommended videos", () => {
+    expect(appOnlyItems('<TabPlayer tex="0.6.4" />', [{ title: 'Justin: first chords' }])).toEqual([
+      { kind: 'listen', label: 'Listen and play along' },
+      { kind: 'video', label: 'Justin: first chords' },
+    ]);
+  });
+
+  test('does not list a widget twice when it is also in a PracticeSheet block', () => {
+    const body = '<TabPlayer title="T" tex="0.6.4" />\n\n<PracticeSheet>\n\n<TabPlayer title="T" tex="0.6.4" />\n\n</PracticeSheet>';
+    expect(appOnlyItems(body)).toEqual([{ kind: 'listen', label: 'T' }]);
+  });
+
   test('lists players, ear quizzes, timers and videos', () => {
     const body = lesson(`
 <TabPlayer title="Open strings" tex="0.6.4" />
