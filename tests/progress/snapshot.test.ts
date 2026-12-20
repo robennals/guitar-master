@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { applyChange, emptySnapshot, loadLocal, mergeSnapshots, saveLocal, LOCAL_KEY } from '@/progress/snapshot';
+import { applyChange, applyLocalChange, emptySnapshot, loadLocal, mergeSnapshots, saveLocal, LOCAL_KEY } from '@/progress/snapshot';
 
 class MemoryStorage {
   data = new Map<string, string>();
@@ -51,5 +51,17 @@ test('mergeSnapshots unions everything and keeps best scores', () => {
   const b = { skills: ['a', 'b'], songParts: [], targets: [{ songId: 's', part: 'x' }], scores: { k: 9 } };
   expect(mergeSnapshots(a, b)).toEqual({
     skills: ['a', 'b'], songParts: ['s:x'], targets: [{ songId: 's', part: 'x' }], scores: { k: 9, j: 1 },
+  });
+});
+
+describe('applyLocalChange', () => {
+  test('a change in one tab keeps changes another tab already saved', () => {
+    const storage = new MemoryStorage();
+    // Both tabs loaded with no progress; tab A then marks a song part.
+    applyLocalChange(storage, { kind: 'songPart', songId: 'zombie', part: 'basic', done: true });
+    // Tab B, still holding the old empty snapshot, marks a skill.
+    const after = applyLocalChange(storage, { kind: 'skill', id: 'a', done: true });
+    expect(after.songParts).toEqual(['zombie:basic']);
+    expect(loadLocal(storage)).toEqual(after);
   });
 });

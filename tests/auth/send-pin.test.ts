@@ -1,5 +1,6 @@
-import { describe, expect, test } from 'vitest';
-import { lastPinFor, normalizeEmail, sendPin } from '@/auth/send-pin';
+import { describe, expect, test, vi } from 'vitest';
+import { lastPinFor, sendPin } from '@/auth/send-pin';
+import { normalizeEmail, pinErrorMessage } from '@/auth/pin';
 
 describe('sendPin', () => {
   test('logs PIN when no api key', async () => {
@@ -42,4 +43,17 @@ describe('sendPin', () => {
 
 test('normalizes email', () => {
   expect(normalizeEmail(' Rob@X.com ')).toBe('rob@x.com');
+});
+
+test('refuses to log PINs in production when no api key is set', async () => {
+  const log = vi.fn();
+  await expect(sendPin('a@b.com', '123456', { log, production: true })).rejects.toThrow(/RESEND_API_KEY/);
+  expect(log).not.toHaveBeenCalled();
+});
+
+test('explains expired and used-up PINs differently from wrong ones', () => {
+  expect(pinErrorMessage('INVALID_OTP')).toMatch(/didn't match/);
+  expect(pinErrorMessage('OTP_EXPIRED')).toMatch(/expired.*send a new one/i);
+  expect(pinErrorMessage('TOO_MANY_ATTEMPTS')).toMatch(/send a new one/i);
+  expect(pinErrorMessage(undefined)).toMatch(/didn't match/);
 });

@@ -2,9 +2,9 @@
 import { getSessionUser } from '@/auth/server';
 import { getDb } from '@/db/client';
 import { applyChangeToDb, getSnapshot, importSnapshot } from '@/db/progress';
+import type { SaveResult } from '@/progress/save';
 import { changeSchema, snapshotSchema, type ProgressChange, type ProgressSnapshot } from '@/progress/snapshot';
 
-export type SaveResult = { ok: true } | { ok: false; reason: 'signed-out' | 'invalid' };
 
 /** Saves one change for the signed-in learner. Guests save in the browser instead. */
 export async function saveProgressChange(change: ProgressChange): Promise<SaveResult> {

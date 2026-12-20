@@ -94,6 +94,16 @@ export function saveLocal(storage: KeyValueStorage, s: ProgressSnapshot): void {
   storage.setItem(LOCAL_KEY, JSON.stringify(s));
 }
 
+/**
+ * Applies a guest's change on top of what's in storage now, not what this tab
+ * loaded earlier, so two open tabs can't overwrite each other's progress.
+ */
+export function applyLocalChange(storage: KeyValueStorage, change: ProgressChange): ProgressSnapshot {
+  const after = applyChange(loadLocal(storage), change);
+  saveLocal(storage, after);
+  return after;
+}
+
 export function clearLocal(storage: KeyValueStorage): void {
   storage.removeItem(LOCAL_KEY);
 }

@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { normalizeEmail } from './pin';
 
 interface EmailSender {
   emails: {
@@ -10,13 +11,10 @@ export interface SendPinOptions {
   apiKey?: string;
   from?: string;
   log?: (message: string) => void;
+  /** Whether this is a deployed site, where PINs must be emailed, never logged. Defaults to NODE_ENV. */
+  production?: boolean;
   /** Injected in tests; defaults to a real Resend client. */
   resend?: EmailSender;
-}
-
-/** Emails are case-insensitive for sign-in: ' Rob@X.com ' and 'rob@x.com' are one account. */
-export function normalizeEmail(email: string): string {
-  return email.trim().toLowerCase();
 }
 
 // Only filled in when PINs are logged instead of emailed (local dev and e2e tests).
@@ -28,11 +26,15 @@ export function lastPinFor(email: string): string | undefined {
 
 /**
  * Sends a sign-in PIN by email through Resend. Without an API key (local
- * development) it prints the PIN to the server log instead.
+ * development) it prints the PIN to the server log instead; a production
+ * site without a key refuses rather than logging PINs nobody will receive.
  */
 export async function sendPin(email: string, otp: string, opts: SendPinOptions = {}): Promise<void> {
   const apiKey = opts.apiKey ?? process.env.RESEND_API_KEY;
   if (!apiKey) {
+    if (opts.production ?? process.env.NODE_ENV === 'production') {
+      throw new Error('RESEND_API_KEY is not set, so sign-in codes cannot be emailed.');
+    }
     lastPins.set(normalizeEmail(email), otp);
     (opts.log ?? console.log)(`[sign-in] PIN for ${email}: ${otp}`);
     return;

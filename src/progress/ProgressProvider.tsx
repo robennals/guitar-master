@@ -2,8 +2,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { importGuestProgress, saveProgressChange } from '@/app/actions/progress';
 import type { AccountProgress } from './account';
+import { saveErrorMessage, trySave } from './save';
 import {
-  applyChange, clearLocal, emptySnapshot, isEmpty, loadLocal, saveLocal,
+  applyChange, applyLocalChange, clearLocal, emptySnapshot, isEmpty, loadLocal,
   type ProgressChange, type ProgressSnapshot,
 } from './snapshot';
 
@@ -40,27 +41,30 @@ export function ProgressProvider({ account, children }: { account: AccountProgre
     setMode('account');
     const guest = loadLocal(localStorage);
     if (isEmpty(guest)) return;
-    importGuestProgress(guest).then((merged) => {
-      if (!merged) return;
-      clearLocal(localStorage);
-      setSnapshot(merged);
-    });
+    // If the merge fails, the guest progress stays in storage and is merged on the next page load.
+    importGuestProgress(guest).then(
+      (merged) => {
+        if (!merged) return;
+        clearLocal(localStorage);
+        setSnapshot(merged);
+      },
+      () => {},
+    );
   }, [account]);
 
   const apply = useCallback(
     async (change: ProgressChange) => {
-      const before = snapshot;
-      const after = applyChange(before, change);
-      setSnapshot(after);
       setError(null);
       if (mode !== 'account') {
-        saveLocal(localStorage, after);
+        setSnapshot(applyLocalChange(localStorage, change));
         return;
       }
-      const result = await saveProgressChange(change);
+      const before = snapshot;
+      setSnapshot(applyChange(before, change));
+      const result = await trySave(() => saveProgressChange(change));
       if (!result.ok) {
         setSnapshot(before);
-        setError(result.reason === 'signed-out' ? 'You were signed out — sign in again to save.' : 'Could not save that change.');
+        setError(saveErrorMessage(result.reason));
       }
     },
     [snapshot, mode],

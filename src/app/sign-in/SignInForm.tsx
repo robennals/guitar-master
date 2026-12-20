@@ -2,7 +2,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { authClient } from '@/auth/client';
-import { normalizeEmail } from '@/auth/send-pin';
+import { normalizeEmail, pinErrorMessage } from '@/auth/pin';
 import { safeNextPath } from '@/lib/safe-next-path';
 
 export function SignInForm() {
@@ -31,7 +31,7 @@ export function SignInForm() {
     const { error } = await authClient.signIn.emailOtp({ email: normalizeEmail(email), otp: pin.trim() });
     setBusy(false);
     if (error) {
-      setError("That code didn't match — check it or send a new one.");
+      setError(pinErrorMessage(error.code));
       return;
     }
     router.replace(next);
