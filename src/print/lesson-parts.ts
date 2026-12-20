@@ -12,6 +12,26 @@ export interface AppItem {
   label: string;
 }
 
+/**
+ * How a widget that only works in the app is described on paper, or null if it prints fine.
+ * Used both for the "Use the app for" box and for the note left where the widget was.
+ */
+export function describeAppItem(widget: string, props: Record<string, unknown>): AppItem | null {
+  const text = (key: string) => (typeof props[key] === 'string' ? props[key] : undefined);
+  switch (widget) {
+    case 'TabPlayer':
+      return { kind: 'listen', label: text('title') ?? 'Listen and play along' };
+    case 'EarQuiz':
+      return { kind: 'ear', label: 'Ear quiz' };
+    case 'ChangeTimer':
+      return { kind: 'timer', label: `Chord-change timer: ${text('from')} → ${text('to')}` };
+    case 'YouTube':
+      return { kind: 'video', label: text('title') ?? 'Video' };
+    default:
+      return null;
+  }
+}
+
 function parse(body: string): Root {
   return unified().use(remarkParse).use(remarkMdx).parse(body);
 }
@@ -67,11 +87,10 @@ export function appOnlyItems(body: string): AppItem[] {
   const items: AppItem[] = [];
   const visit = (nodes: RootContent[]) => {
     for (const node of nodes) {
-      if (isJsx(node)) {
-        if (node.name === 'TabPlayer') items.push({ kind: 'listen', label: attr(node, 'title') ?? 'Listen and play along' });
-        else if (node.name === 'EarQuiz') items.push({ kind: 'ear', label: 'Ear quiz' });
-        else if (node.name === 'ChangeTimer') items.push({ kind: 'timer', label: `Chord-change timer: ${attr(node, 'from')} → ${attr(node, 'to')}` });
-        else if (node.name === 'YouTube') items.push({ kind: 'video', label: attr(node, 'title') ?? 'Video' });
+      if (isJsx(node) && node.name) {
+        const props = Object.fromEntries(['title', 'from', 'to'].map((k) => [k, attr(node, k)]));
+        const item = describeAppItem(node.name, props);
+        if (item) items.push(item);
       }
       if ('children' in node) visit(node.children);
     }
