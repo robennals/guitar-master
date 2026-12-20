@@ -1,0 +1,33 @@
+import { notFound } from 'next/navigation';
+import { renderMdx } from '@/lib/mdx';
+
+// A gallery of every lesson widget, rendered through the same MDX path as real lessons.
+const GALLERY = `
+# Widget gallery
+
+<TabPlayer title="E minor pentatonic, open position" tex="\\tempo 90 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 | 0.2.8 3.2.8 0.1.8 3.1.8 r.2 |" />
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="B" frets="x-2-4-4-4-2" fingers="x-1-2-3-4-1" barre={2} />
+</ChordRow>
+
+<Fretboard scale="A minor pentatonic" from={5} to={8} />
+
+<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={90} />
+
+<EarQuiz kind="chord-quality" options={["major", "minor"]} rounds={3} scoreKey="dev:major-minor" />
+
+<ChangeTimer from="Em" to="C" scoreKey="dev:changes" seconds={5} />
+
+<Callout kind="why">Callouts explain why a skill matters.</Callout>
+
+<YouTube id="dQw4w9WgXcQ" title="Embedded video" />
+`;
+
+export default async function WidgetGallery() {
+  if (process.env.NODE_ENV === 'production') notFound();
+  return <main className="prose mx-auto max-w-3xl px-4 py-8">{await renderMdx(GALLERY)}</main>;
+}

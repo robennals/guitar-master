@@ -1,0 +1,60 @@
+import { describe, expect, test } from 'vitest';
+import { chordToAlphaTex, parseChordSpec, strumToAlphaTex } from '@/music/chords';
+import { checkTex } from '@/music/tex';
+
+describe('parseChordSpec', () => {
+  test('reads compact fret strings, low E first', () => {
+    expect(parseChordSpec('x32010')).toEqual({
+      strings: ['x', 3, 2, 0, 1, 0], fingers: [null, null, null, null, null, null], baseFret: 1,
+    });
+  });
+  test('reads finger numbers', () => {
+    expect(parseChordSpec('022000', '023000').fingers).toEqual([null, 2, 3, null, null, null]);
+  });
+  test('reads dashed specs with two-digit frets', () => {
+    const spec = parseChordSpec('x-x-10-10-10-x');
+    expect(spec.strings).toEqual(['x', 'x', 10, 10, 10, 'x']);
+    expect(spec.baseFret).toBe(10);
+  });
+  test('base fret stays 1 when the chord fits in the first 4 frets', () => {
+    expect(parseChordSpec('133211').baseFret).toBe(1);
+    expect(parseChordSpec('x-2-4-4-4-2').baseFret).toBe(1);
+    expect(parseChordSpec('x-3-5-5-5-3').baseFret).toBe(3);
+  });
+  test('rejects malformed specs', () => {
+    expect(() => parseChordSpec('x3201')).toThrow(/6 strings/);
+  });
+});
+
+describe('chordToAlphaTex', () => {
+  test('strummed chord is one beat with every played string', () => {
+    const tex = chordToAlphaTex(parseChordSpec('x32010'), { strum: 'down' });
+    expect(tex).toContain('(3.5 2.4 0.3 1.2 0.1)');
+    expect(checkTex(tex)).toBeNull();
+  });
+  test('arpeggio plays strings one at a time', () => {
+    const tex = chordToAlphaTex(parseChordSpec('022000'), { strum: 'arpeggio' });
+    expect(tex).toContain('0.6.8 2.5.8 2.4.8');
+    expect(checkTex(tex)).toBeNull();
+  });
+});
+
+describe('strumToAlphaTex', () => {
+  test('8 slots become eighth-note strums and rests', () => {
+    const tex = strumToAlphaTex('D-DU-UDU', parseChordSpec('320003'), 80);
+    expect(tex).toContain('\\tempo 80');
+    expect(tex.match(/\{bd\}/g)).toHaveLength(3);
+    expect(tex.match(/\{bu\}/g)).toHaveLength(3);
+    expect(tex.match(/r\.8/g)).toHaveLength(2);
+    expect(checkTex(tex)).toBeNull();
+  });
+  test('16 slots become sixteenths', () => {
+    const tex = strumToAlphaTex('D-U-D-U-D-U-D-U-', parseChordSpec('022000'), 70);
+    expect(tex).toContain('.16{bd}');
+    expect(checkTex(tex)).toBeNull();
+  });
+  test('rejects other lengths and symbols', () => {
+    expect(() => strumToAlphaTex('DUD', parseChordSpec('022000'), 80)).toThrow();
+    expect(() => strumToAlphaTex('DDDDDDDX', parseChordSpec('022000'), 80)).toThrow();
+  });
+});
