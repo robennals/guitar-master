@@ -43,3 +43,15 @@ test('song pages show arrangements and links', async ({ page }) => {
   await page.goto('/songs');
   await expect(page.getByRole('heading', { name: 'Songs' })).toBeVisible();
 });
+
+test('tab players load from 127.0.0.1 and broken tab shows an error box', async ({ page }) => {
+  // 127.0.0.1 counts as a different site from localhost to the dev server, which once refused it the player's code.
+  await page.goto('/dev/widgets');
+  const loopback = new URL(page.url());
+  loopback.hostname = '127.0.0.1';
+  await page.goto(loopback.href);
+  const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  await player.scrollIntoViewIfNeeded();
+  await expect(player.getByRole('button', { name: 'Play' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("This exercise couldn't be read")).toBeVisible();
+});

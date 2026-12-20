@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { checkTex } from '@/music/tex';
 import { createApi, type AlphaTabApi } from './alphatab';
 
@@ -18,7 +18,7 @@ interface Props {
 export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<AlphaTabApi | null>(null);
-  const [texError] = useState(() => checkTex(tex));
+  const texError = useMemo(() => checkTex(tex), [tex]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const error = texError ?? loadError;
   const [ready, setReady] = useState(false);
@@ -41,6 +41,8 @@ export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
       a.playerReady.on(() => setReady(true));
       a.playerStateChanged.on((e) => setPlaying(e.state === 1));
       a.tex(tex);
+    }, (e: unknown) => {
+      if (!cancelled) setLoadError(`the player failed to load (${e instanceof Error ? e.message : String(e)})`);
     });
     return () => {
       cancelled = true;
@@ -81,7 +83,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
           disabled={!ready}
           onClick={() => api.current?.playPause()}
         >
-          {!ready ? 'Loading…' : playing ? 'Pause' : 'Play'}
+          {!ready ? 'Loading sound…' : playing ? 'Pause' : 'Play'}
         </button>
         <button type="button" className={toggle} onClick={() => api.current?.stop()} disabled={!ready}>
           Stop
