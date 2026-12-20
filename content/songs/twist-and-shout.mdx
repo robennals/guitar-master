@@ -5,16 +5,150 @@ artist: "The Beatles"
 key: D major
 level: 2
 unlocksAfter: ["love-me-do"]
-outline: true
+outline: false
 arrangements:
   - id: basic-strum
     title: "D, G and A with a driving strum"
     requires: ["open-chord-d", "open-chord-g", "open-chord-a", "common-strum-pattern"]
+  - id: build-up
+    title: "With A7, accents and the big build-up"
+    requires: ["open-chord-d", "open-chord-g", "open-chord-a", "open-seventh-chords", "accents-and-dynamics"]
+  - id: walking-bass-line
+    title: "A rock'n'roll walking line on the low strings"
+    requires: ["low-string-riffs", "alternate-picking"]
 depths:
   understand: ["progression-i-iv-v"]
+  improvise: ["major-pentatonic"]
+  write: ["writing-a-chord-progression"]
   byEar: ["ear-i-iv-v"]
 links:
   tabs:
-    - label: Ultimate Guitar (search)
-      url: https://www.ultimate-guitar.com/search.php?search_type=title&value=Twist%20and%20Shout%20The%20Beatles
+    - { label: "Ultimate Guitar — chords in D with solo tab (rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/twist-and-shout-chords-489173" }
+  recording: { label: "Twist And Shout (Remastered 2009), The Beatles on YouTube", url: "https://www.youtube.com/watch?v=2RicaUqd9Hg" }
 ---
+
+## Overview
+
+The Beatles recorded Twist and Shout (a cover of a song first recorded by the Top Notes and made famous by the Isley Brothers) at the end of a long day in February 1963, in a single take, with John Lennon's voice almost gone. It's two and a half minutes of pure energy built on just **three chords**.
+
+What it teaches:
+
+- **I–IV–V** in its purest form: D, G and A, over and over, and how much drive that loop has.
+- **Dynamics as arrangement:** the famous build-up, where the band holds one chord and gets louder and louder.
+- **The rock'n'roll walking bass**, the line that powers so much early rock.
+
+## Key and progression
+
+**Key:** D major. **Tuning:** standard. **Capo:** none. **Tempo:** about 125 bpm, four beats to the bar.
+
+The whole song is a two-bar loop:
+
+| Bar 1 | | Bar 2 |
+|---|---|---|
+| **D** (2 beats) | **G** (2 beats) | **A** (4 beats) |
+| I | IV | V |
+
+| Section | What happens |
+|---|---|
+| Intro | The loop, about 2 times through |
+| Verses | The loop, 4 times per verse (8 bars), with call-and-response vocals |
+| Instrumental | The loop again, with a lead guitar line on top |
+| Build-up | Stays on **A** (often A7) for several bars, getting louder as the voices stack up |
+| More verses | The loop |
+| Ending | A last build-up, landing on a final D chord (often played as D9) |
+
+## Why it sounds like this
+
+- **V gets the most time.** D and G last two beats each, but A lasts a whole bar. Every loop leaves you hanging on the tense V, so the return to D at the start of each loop feels like a kick. That's the engine of the song.
+- **The loop never resolves for long.** Because the I only lasts two beats, the song never rests — it keeps rolling forward.
+- **The build-up.** Holding the V chord for bars on end, while the band gets louder and the voices climb one note at a time, stretches the tension to breaking point. When the band finally crashes back into D, it's a huge release. It's [accents and dynamics](/skills/accents-and-dynamics) used as the main event.
+- **Call and response.** A lead voice sings a line, the backing voices echo it. It's borrowed from gospel and R&B, and it gives a simple loop a sense of conversation.
+
+## Playing it: D, G and A with a driving strum
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+</ChordRow>
+
+The fast chord changes (two beats each for D and G) are the challenge. Two ways to strum it:
+
+**Simplest:** steady down-up eighth notes. This matches the record's driving feel.
+
+<TabPlayer title="The loop with down-up eighth notes" speed={60} loop tex="\tempo 125 .
+(0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |" />
+
+**With the common pattern:** play **D - D U** for each of D and G (half the pattern each), then the full **D - D U - U D U** on A.
+
+<StrumPattern pattern="D-DU-UDU" frets="x02220" tempo={100} />
+
+**Where this simplifies the record:** it leaves out the lead guitar lines, the bass part and the A7 colour, and treats the build-up as just more A.
+
+<ChangeTimer from="D" to="G" scoreKey="changes:twist-d-g" />
+
+<ChangeTimer from="G" to="A" scoreKey="changes:twist-g-a" />
+
+## Playing it: with A7, accents and the big build-up
+
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="A7" frets="x02020" fingers="002030" />
+</ChordRow>
+
+1. **Accent the backbeat.** Hit beats 2 and 4 harder, keeping the up-strokes light. The record swings hard on the backbeat.
+2. **Use A7 into the next loop.** Switching A to A7 toward the end of the bar adds an extra pull back to D. (Many chord sheets put A7 at the end of each line.)
+3. **Play the build-up.** On the long A section, start quiet and get louder every bar. Then hit the D on the return as hard as you dare.
+
+<TabPlayer title="Build-up: A getting louder, then back to the loop" speed={60} loop tex="\tempo 125 .
+(0.5 2.4 2.3 2.2 0.1).4{bd dy pp} (0.5 2.4 2.3 2.2 0.1).4{bd dy pp} (0.5 2.4 2.3 2.2 0.1).4{bd dy pp} (0.5 2.4 2.3 2.2 0.1).4{bd dy pp} |
+(0.5 2.4 2.3 2.2 0.1).4{bd dy p} (0.5 2.4 2.3 2.2 0.1).4{bd dy p} (0.5 2.4 2.3 2.2 0.1).4{bd dy p} (0.5 2.4 2.3 2.2 0.1).4{bd dy p} |
+(0.5 2.4 0.3 2.2 0.1).4{bd dy mf} (0.5 2.4 0.3 2.2 0.1).4{bd dy mf} (0.5 2.4 0.3 2.2 0.1).4{bd dy mf} (0.5 2.4 0.3 2.2 0.1).4{bd dy mf} |
+(0.5 2.4 0.3 2.2 0.1).8{bd dy f} (0.5 2.4 0.3 2.2 0.1).8{bd dy f} (0.5 2.4 0.3 2.2 0.1).8{bd dy f} (0.5 2.4 0.3 2.2 0.1).8{bd dy f} (0.5 2.4 0.3 2.2 0.1).8{bd dy ff} (0.5 2.4 0.3 2.2 0.1).8{bd dy ff} (0.5 2.4 0.3 2.2 0.1).8{bd dy ff} (0.5 2.4 0.3 2.2 0.1).8{bd dy ff} |
+(0.4 2.3 3.2 2.1).4{bd dy ff} (0.4 2.3 3.2 2.1).4{bd dy f} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy ff} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy f} |
+(0.5 2.4 2.3 2.2 0.1).4{bd dy ff} (0.5 2.4 2.3 2.2 0.1).4{bd dy f} (0.5 2.4 0.3 2.2 0.1).4{bd dy ff} (0.5 2.4 0.3 2.2 0.1).4{bd dy f} |" />
+
+Count the bars of the build-up on the recording — it's longer than four — and practise holding your nerve without rushing back to D early.
+
+## Playing it: a rock'n'roll walking line
+
+This is **our own** bass-style line in the rock'n'roll tradition, not a transcription of any part on the record: each chord gets a **root – 3rd – 5th – 6th** walk-up, exactly the pattern from [riffs on the low strings](/skills/low-string-riffs). Played alone, it outlines the whole progression; played along with the recording, it sits under the band.
+
+<TabPlayer title="Walking line over D – G – A (our own)" speed={60} loop tex="\tempo 125 . 0.4.8 4.4.8 2.3.8 4.3.8 3.6.8 2.5.8 0.4.8 2.4.8 | 0.5.8 4.5.8 2.4.8 4.4.8 2.4.8 4.5.8 0.5.4 |" />
+
+- Over **D** (open D string): D, F♯, A, B.
+- Over **G** (3rd fret, low E): G, B, D, E.
+- Over **A** (open A string): A, C♯, E, F♯, then back down.
+
+The lead guitar's own lines and solo are in the linked tab.
+
+A lesson from a well-known teacher:
+
+<YouTube id="Al_F4iSay1o" title="JustinGuitar — Twist and Shout, easy guitar lesson" />
+
+## Improvise over it
+
+The **D major pentatonic** scale (D E F♯ A B) works over the whole loop, because every chord is I, IV or V in D. You'll learn it in [major pentatonic](/skills/major-pentatonic). Until then, try picking just the roots of each chord on beat 1 and adding one neighbouring note before the next change.
+
+## Write like it
+
+Take a **I – IV – V** loop and give **V the most time**: two beats of I, two of IV, a whole bar of V. Then write a "build-up" section that holds V for four bars, getting louder, before crashing back to I. Try it in G (G – C – D) or A (A – D – E). See [write your first progression](/skills/writing-a-chord-progression).
+
+## By ear
+
+Once you know the song is in D, use [hearing I, IV and V](/skills/ear-i-iv-v):
+
+1. Hum home (D).
+2. Count the loop: how many beats before the first change? (Two.) And the second? (Two.) And how long is the third chord? (Four.)
+3. Name the three: the second is relaxed (IV), the third tense and held (V).
+4. In the build-up, notice that the bass stays put while the voices rise: the chord doesn't change, the tension does.
+
+<Callout kind="warning">
+**Check against the recording.**
+
+- **A or A7?** Chord sheets differ on where the A7 goes — some put it at the end of each line, some only in the build-up. Both work; let your ear decide.
+- **Bar counts.** Sources disagree on the length of the build-up (one analysis counts six bars) and the number of loops in the intro and instrumental. Count them on the recording.
+- **The ending.** One Ultimate Guitar version shows a chromatic climb up to D before a final D9; others simply end on D. A course analysis from Skidmore College describes the coda as building up to a final 9th chord played on guitar. D9 is a barre-style chord; a plain D is a fine substitute.
+- **Strum feel.** Some teachers suggest all down-strokes for extra drive; JustinGuitar teaches a busier sixteenth-note pattern simplified to eighths. The down-up eighth notes here are a middle ground.
+</Callout>
