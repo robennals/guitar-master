@@ -17,3 +17,8 @@ test('interactive-only widgets are replaced on paper', () => {
     expect(printComponents[name]).not.toBe(mdxComponents[name]);
   }
 });
+
+test('a listen-only exercise is described for the app box like any other player', async () => {
+  const { appOnlyItems } = await import('@/print/lesson-parts');
+  expect(appOnlyItems('<TabPlayer title="Mystery A" listenOnly tex="0.6.4" />')).toEqual([{ kind: 'listen', label: 'Mystery A' }]);
+});

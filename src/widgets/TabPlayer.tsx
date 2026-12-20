@@ -9,6 +9,8 @@ interface Props {
   /** Starting speed as a percentage of the written tempo. */
   speed?: number;
   loop?: boolean;
+  /** An ear-training exercise whose tab is the answer: printouts replace it with a pointer to the app. */
+  listenOnly?: boolean;
 }
 
 /**

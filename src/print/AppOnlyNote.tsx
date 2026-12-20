@@ -5,7 +5,7 @@ import type { YouTube } from '@/widgets/Basic';
 import { describeAppItem } from './lesson-parts';
 
 /** Left on paper where a widget that only works in the app (quiz, timer, video) was. */
-function AppOnlyNote({ widget, props }: { widget: string; props: Record<string, unknown> }) {
+export function AppOnlyNote({ widget, props }: { widget: string; props: Record<string, unknown> }) {
   const item = describeAppItem(widget, props);
   return (
     <p className="app-only-note my-3 border-l-4 border-stone-400 pl-3 text-sm italic text-stone-600">

@@ -26,7 +26,14 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
         <p className="mb-1 text-sm text-stone-500">
           <Link href={`/skills?area=${skill.area}&view=list`} className="hover:underline">{AREA_LABELS[skill.area]}</Link> · Level {skill.level}
         </p>
-        <h1 className="mb-2 text-3xl font-semibold">{skill.title}</h1>
+        <div className="flex items-start justify-between gap-4">
+          <h1 className="mb-2 text-3xl font-semibold">{skill.title}</h1>
+          {!skill.outline && (
+            <Link href={`/skills/${id}/print`} className="mt-1 shrink-0 rounded-md border border-stone-300 px-3 py-2 text-sm hover:bg-stone-100">
+              Print / PDF
+            </Link>
+          )}
+        </div>
         <p className="mb-6 text-lg text-stone-600">{skill.summary}</p>
         <SkillStatus skillId={id} />
         {skill.outline ? (

@@ -7,6 +7,9 @@ import { unified } from 'unified';
 /** Widgets that belong on a music stand: things you read while playing. */
 const PRACTICE_WIDGETS = new Set(['TabPlayer', 'ChordRow', 'ChordDiagram', 'StrumPattern', 'Fretboard']);
 
+/** A paragraph right before an exercise is carried onto the sheet if it's this short: an instruction, not an explanation. */
+const MAX_INSTRUCTION_LENGTH = 280;
+
 export interface AppItem {
   kind: 'listen' | 'ear' | 'timer' | 'video';
   label: string;
@@ -45,6 +48,12 @@ function attr(node: MdxJsxFlowElement, name: string): string | undefined {
   return typeof found?.value === 'string' ? found.value : undefined;
 }
 
+/** An ear-training exercise whose tab is the answer, so it mustn't be seen on paper. */
+function isListenOnly(node: MdxJsxFlowElement): boolean {
+  // Written as a bare attribute (<TabPlayer listenOnly … />), which has no value.
+  return node.attributes.some((a) => a.type === 'mdxJsxAttribute' && a.name === 'listenOnly' && a.value === null);
+}
+
 function sourceOf(body: string, node: RootContent): string {
   const start = node.position?.start.offset;
   const end = node.position?.end.offset;
@@ -55,7 +64,8 @@ function sourceOf(body: string, node: RootContent): string {
 /**
  * The MDX for a lesson's practice sheet: its own `<PracticeSheet>` block if it
  * has one; otherwise every top-level tab, chord, strum and fretboard widget
- * under the heading it sat under, then the "You're done when…" checklist.
+ * under the heading it sat under (with the short instruction just before it,
+ * if there is one), after the "You're done when…" checklist.
  */
 export function practiceSheetSource(body: string): string {
   const root = parse(body);
@@ -68,18 +78,22 @@ export function practiceSheetSource(body: string): string {
   // Headings seen since the last collected item; only those leading to an item are kept.
   let pendingHeadings: Heading[] = [];
   let checklist: string | undefined;
-  for (const node of root.children) {
+  root.children.forEach((node, i) => {
+    const before = root.children[i - 1];
     if (node.type === 'heading') {
       pendingHeadings = [...pendingHeadings.filter((h) => h.depth < node.depth), node];
-    } else if (isJsx(node) && node.name && PRACTICE_WIDGETS.has(node.name)) {
-      parts.push(...pendingHeadings.map((h) => sourceOf(body, h)), sourceOf(body, node));
+    } else if (isJsx(node) && node.name && PRACTICE_WIDGETS.has(node.name) && !isListenOnly(node)) {
+      const instruction = before?.type === 'paragraph' ? sourceOf(body, before) : undefined;
+      parts.push(...pendingHeadings.map((h) => sourceOf(body, h)));
+      if (instruction && instruction.length <= MAX_INSTRUCTION_LENGTH) parts.push(instruction);
+      parts.push(sourceOf(body, node));
       pendingHeadings = [];
     } else if (isJsx(node) && node.name === 'Callout' && attr(node, 'kind') === 'check') {
       checklist = sourceOf(body, node);
     }
-  }
-  if (checklist) parts.push(checklist);
-  return parts.join('\n\n');
+  });
+  // The goal goes first: on a music stand you want to know what "done" looks like before you start.
+  return (checklist ? [checklist, ...parts] : parts).join('\n\n');
 }
 
 /** The parts of a lesson that only work in the app, for the printout's "Use the app for" box. */

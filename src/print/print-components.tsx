@@ -1,6 +1,16 @@
 import { mdxComponents } from '@/widgets/mdx-components';
-import { PrintChangeTimer, PrintEarQuiz, PrintYouTube } from './AppOnlyNote';
-import { LargePrintTab, PrintTab } from './PrintTab';
+import type { ComponentProps } from 'react';
+import type { TabPlayer } from '@/widgets/TabPlayer';
+import { AppOnlyNote, PrintChangeTimer, PrintEarQuiz, PrintYouTube } from './AppOnlyNote';
+import { PrintTab } from './PrintTab';
+
+/** A tab exercise on paper: drawn, unless it's a listening exercise whose tab would give the answer away. */
+function paperTab(scale: number) {
+  return function PaperTab({ listenOnly, tex, title }: ComponentProps<typeof TabPlayer>) {
+    if (listenOnly) return <AppOnlyNote widget="TabPlayer" props={{ title }} />;
+    return <PrintTab tex={tex} title={title} scale={scale} />;
+  };
+}
 
 /**
  * Lesson widgets for the printed explanation. Chord diagrams, strum patterns
@@ -9,11 +19,11 @@ import { LargePrintTab, PrintTab } from './PrintTab';
  */
 export const printComponents = {
   ...mdxComponents,
-  TabPlayer: PrintTab,
+  TabPlayer: paperTab(0.9),
   EarQuiz: PrintEarQuiz,
   ChangeTimer: PrintChangeTimer,
   YouTube: PrintYouTube,
 } satisfies typeof mdxComponents;
 
 /** The practice sheet: the same, with tab drawn larger for reading from a music stand. */
-export const practiceComponents = { ...printComponents, TabPlayer: LargePrintTab } satisfies typeof mdxComponents;
+export const practiceComponents = { ...printComponents, TabPlayer: paperTab(1.05) } satisfies typeof mdxComponents;

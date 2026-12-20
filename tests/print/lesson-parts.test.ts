@@ -28,8 +28,40 @@ More words.
 <StrumPattern pattern="D-DU-UDU" />
 `);
     expect(practiceSheetSource(body)).toBe(
-      '## A\n\n<TabPlayer title="One" tex="0.6.4" />\n\n## B\n\n<ChordRow>\n  <ChordDiagram name="Em" frets="022000" />\n</ChordRow>\n\n<StrumPattern pattern="D-DU-UDU" />',
+      '## A\n\nSome words.\n\n<TabPlayer title="One" tex="0.6.4" />\n\n## B\n\n<ChordRow>\n  <ChordDiagram name="Em" frets="022000" />\n</ChordRow>\n\nMore words.\n\n<StrumPattern pattern="D-DU-UDU" />',
     );
+  });
+
+  test('brings along the short instruction just before an exercise', () => {
+    const body = lesson(`
+## Exercises
+
+**2. Strum along.** Play four down-strums per bar. Start at 50% speed.
+
+<TabPlayer tex="0.6.4" />
+
+${'A long explanation that goes on and on. '.repeat(10)}
+
+<TabPlayer tex="0.5.4" />
+`);
+    expect(practiceSheetSource(body)).toBe(
+      '## Exercises\n\n**2. Strum along.** Play four down-strums per bar. Start at 50% speed.\n\n<TabPlayer tex="0.6.4" />\n\n<TabPlayer tex="0.5.4" />',
+    );
+  });
+
+  test('leaves out listen-only exercises, whose tab would give away the answer', () => {
+    const body = lesson(`
+## Mystery progressions
+
+Which one turns minor?
+
+<TabPlayer title="Mystery A" listenOnly tex="0.6.4" />
+
+## Play it
+
+<TabPlayer title="Example" tex="3.6.4" />
+`);
+    expect(practiceSheetSource(body)).toBe('## Play it\n\n<TabPlayer title="Example" tex="3.6.4" />');
   });
 
   test('collects ChordRow once, not its diagrams', () => {
@@ -38,7 +70,7 @@ More words.
     expect(out.match(/<ChordDiagram/g)).toHaveLength(2);
   });
 
-  test('includes the check callout last and leaves other callouts out', () => {
+  test('puts the check callout first and leaves other callouts out', () => {
     const body = lesson(`
 <Callout kind="check">
 Done when it rings.
@@ -53,7 +85,7 @@ A tip.
 <Fretboard scale="A minor pentatonic" from={5} to={8} />
 `);
     expect(practiceSheetSource(body)).toBe(
-      '## A\n\n<Fretboard scale="A minor pentatonic" from={5} to={8} />\n\n<Callout kind="check">\nDone when it rings.\n</Callout>',
+      '<Callout kind="check">\nDone when it rings.\n</Callout>\n\n## A\n\n<Fretboard scale="A minor pentatonic" from={5} to={8} />',
     );
   });
 
@@ -124,9 +156,9 @@ describe('appOnlyItems', () => {
 
 describe('every written lesson', () => {
   const lessons = [...loadContent().skills.values()].filter((s) => !s.outline);
-  test.each(lessons.map((s) => [s.id, s] as const))('%s has a practice sheet that compiles and ends with its checklist', async (_, skill) => {
+  test.each(lessons.map((s) => [s.id, s] as const))('%s has a practice sheet that compiles and starts with its checklist', async (_, skill) => {
     const sheet = practiceSheetSource(skill.body);
     await expect(compile(sheet, { remarkPlugins: [remarkGfm] })).resolves.toBeTruthy();
-    expect(sheet.trimEnd()).toMatch(/<Callout kind="check">[\s\S]*<\/Callout>$/);
+    expect(sheet).toMatch(/^<Callout kind="check">[\s\S]*?<\/Callout>/);
   });
 });

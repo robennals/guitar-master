@@ -55,6 +55,3 @@ export function PrintTab({ tex, title, scale = 0.9 }: Props) {
   );
 }
 
-export function LargePrintTab(props: Props) {
-  return <PrintTab {...props} scale={1.15} />;
-}
