@@ -1,6 +1,11 @@
 export const AREAS = ['foundations', 'chords', 'rhythm', 'technique', 'lead', 'ear', 'theory', 'creativity'] as const;
 export type Area = (typeof AREAS)[number];
 
+export const AREA_LABELS: Record<Area, string> = {
+  foundations: 'Foundations', chords: 'Chords', rhythm: 'Rhythm', technique: 'Technique',
+  lead: 'Lead', ear: 'Ear', theory: 'Theory', creativity: 'Creativity',
+};
+
 /** The ways of knowing a song beyond playing it (playing is covered by arrangements). */
 export const DEPTHS = ['understand', 'improvise', 'write', 'byEar'] as const;
 export type Depth = (typeof DEPTHS)[number];

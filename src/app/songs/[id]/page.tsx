@@ -33,7 +33,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
       {song.outline ? (
         <p className="mt-8 rounded-xl border border-dashed border-stone-300 p-6 text-stone-600">Write-up coming soon.</p>
       ) : (
-        <div className="prose prose-stone mt-10 max-w-none">{await renderMdx(song.body)}</div>
+        <div className="prose prose-stone prose-code:before:content-none prose-code:after:content-none mt-10 max-w-none">{await renderMdx(song.body)}</div>
       )}
     </main>
   );

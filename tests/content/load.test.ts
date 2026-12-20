@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { loadContent } from '@/content/load';
 
@@ -30,4 +32,16 @@ describe('loadContent', () => {
   test('rejects duplicate ids', () => {
     expect(() => loadContent(path.join(fixtures, 'bad-dup'))).toThrow(/x\/dup\.mdx[\s\S]*y\/dup\.mdx/);
   });
+});
+
+test('outside production, edits to lesson files show up without a restart', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-content-'));
+  fs.mkdirSync(path.join(dir, 'skills'));
+  const file = path.join(dir, 'skills', 'x.mdx');
+  const write = (summary: string) =>
+    fs.writeFileSync(file, `---\nid: x\ntitle: X\nlevel: 0\narea: foundations\nsummary: ${summary}\n---\nBody`);
+  write('first');
+  expect(loadContent(dir).skills.get('x')!.summary).toBe('first');
+  write('second');
+  expect(loadContent(dir).skills.get('x')!.summary).toBe('second');
 });

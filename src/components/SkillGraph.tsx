@@ -4,7 +4,7 @@ import { Background, Controls, ReactFlow, type Edge, type Node } from '@xyflow/r
 import { useRouter } from 'next/navigation';
 import { useMemo } from 'react';
 import type { SkillSummary } from '@/content/catalog';
-import { AREA_LABELS } from '@/components/SkillBits';
+import { AREA_LABELS } from '@/content/types';
 import { layoutTree, NODE_HEIGHT, NODE_WIDTH } from '@/tree/layout';
 import type { SkillState } from '@/tree/state';
 
@@ -37,7 +37,7 @@ export function SkillGraph({ skills, states, highlight }: Props) {
       style: { width, border: 'none', background: 'transparent', boxShadow: 'none', fontWeight: 600, fontSize: 15, color: '#57534e', textAlign: align, padding: 0 },
     });
     const headers: Node[] = [
-      ...columns.map((c) => label(`header:${c.area}`, AREA_LABELS[c.area] ?? c.area, c.x, 0, c.width, 'center')),
+      ...columns.map((c) => label(`header:${c.area}`, AREA_LABELS[c.area], c.x, 0, c.width, 'center')),
       ...levels.map((l) => label(`level:${l.level}`, `Level ${l.level}`, -130, l.y + 14, 110, 'right')),
     ];
     const skillNodes: Node[] = skills.map((s) => {

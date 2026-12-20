@@ -1,4 +1,4 @@
-import { AREAS } from '@/content/types';
+import { AREAS, type Area } from '@/content/types';
 
 export const NODE_WIDTH = 180;
 export const NODE_HEIGHT = 50;
@@ -12,13 +12,13 @@ export interface LayoutNode {
   id: string;
   requires: string[];
   level: number;
-  area: string;
+  area: Area;
 }
 
 export interface TreeLayout {
   positions: Map<string, { x: number; y: number }>;
   /** One column per area that has skills, left to right. */
-  columns: { area: string; x: number; width: number }[];
+  columns: { area: Area; x: number; width: number }[];
   /** Where each level's band starts. */
   levels: { level: number; y: number }[];
 }
@@ -50,9 +50,7 @@ export function layoutTree(nodes: LayoutNode[]): TreeLayout {
     groups.set(key, [...(groups.get(key) ?? []), n]);
   }
 
-  const areas = [...AREAS, ...new Set(nodes.map((n) => n.area))].filter(
-    (a, i, all) => all.indexOf(a) === i && nodes.some((n) => n.area === a),
-  );
+  const areas = AREAS.filter((a) => nodes.some((n) => n.area === a));
   const columns: TreeLayout['columns'] = [];
   let x = 0;
   for (const area of areas) {
@@ -73,8 +71,8 @@ export function layoutTree(nodes: LayoutNode[]): TreeLayout {
 
   const positions = new Map<string, { x: number; y: number }>();
   for (const [key, group] of groups) {
-    const [area, level, d] = key.split('|');
-    const col = columns.find((c) => c.area === area)!;
+    const [, level, d] = key.split('|');
+    const col = columns.find((c) => c.area === group[0].area)!;
     const top = levels.find((l) => l.level === Number(level))!.y + Number(d) * (NODE_HEIGHT + GAP_Y);
     group.forEach((n, i) => positions.set(n.id, { x: col.x + i * (NODE_WIDTH + GAP_X), y: top }));
   }

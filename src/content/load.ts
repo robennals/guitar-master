@@ -32,9 +32,9 @@ function addUnique<T extends { id: string; filePath: string }>(map: Map<string, 
   map.set(item.id, item);
 }
 
-/** Reads and checks every lesson and song file. Memoized per directory. */
+/** Reads and checks every lesson and song file. Cached per directory in production only, so edits show up while developing. */
 export function loadContent(dir: string = path.join(process.cwd(), 'content')): Content {
-  const cached = cache.get(dir);
+  const cached = process.env.NODE_ENV === 'production' ? cache.get(dir) : undefined;
   if (cached) return cached;
 
   const skills = new Map<string, SkillMeta>();

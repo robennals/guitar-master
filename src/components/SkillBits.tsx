@@ -10,11 +10,6 @@ export const STATE_STYLES: Record<SkillState, { label: string; className: string
   locked: { label: 'Needs earlier skills', className: 'bg-stone-100 text-stone-500 border-stone-200' },
 };
 
-export const AREA_LABELS: Record<string, string> = {
-  foundations: 'Foundations', chords: 'Chords', rhythm: 'Rhythm', technique: 'Technique',
-  lead: 'Lead', ear: 'Ear', theory: 'Theory', creativity: 'Creativity',
-};
-
 export function StatePill({ state }: { state: SkillState }) {
   const s = STATE_STYLES[state];
   return <span className={`rounded-full border px-2 py-0.5 text-xs ${s.className}`}>{s.label}</span>;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { AREA_LABELS } from '@/components/SkillBits';
+import { AREA_LABELS } from '@/content/types';
 import { loadContent } from '@/content/load';
 import { renderMdx } from '@/lib/mdx';
 import { SkillStatus } from './SkillStatus';
@@ -34,7 +34,7 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
             Lesson coming soon. This skill is in the tree so you can see where it fits.
           </p>
         ) : (
-          <div className="prose prose-stone mt-8 max-w-none">{await renderMdx(skill.body)}</div>
+          <div className="prose prose-stone prose-code:before:content-none prose-code:after:content-none mt-8 max-w-none">{await renderMdx(skill.body)}</div>
         )}
         {skill.videos.length > 0 && (
           <section className="mt-10">
