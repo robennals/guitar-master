@@ -5,24 +5,306 @@ artist: "Radiohead"
 key: G major
 level: 3
 unlocksAfter: ["let-it-be"]
-outline: true
+outline: false
 arrangements:
   - id: simplified-strum
     title: "Strummed with simpler chords"
-    requires: ["open-chord-g", "open-chord-c", "common-strum-pattern"]
+    requires: ["open-chord-g", "open-chord-c", "open-seventh-chords", "common-strum-pattern"]
   - id: barre-strum
     title: "Strummed with full barre chords"
-    requires: ["barre-a-shape", "common-strum-pattern"]
+    requires: ["barre-a-shape", "muting-unused-strings", "common-strum-pattern"]
   - id: picked
     title: "The picked chord part"
-    requires: ["barre-a-shape", "arpeggio-picking", "muting-unused-strings"]
+    requires: ["barre-a-shape", "arpeggio-picking"]
 depths:
-  understand: ["borrowed-chords"]
+  understand: ["chords-in-a-key", "borrowed-chords"]
   improvise: ["minor-pentatonic-box-1"]
   write: ["borrowed-chords", "writing-a-chord-progression"]
-  byEar: ["ear-minor-iv"]
+  byEar: ["ear-minor-iv", "ear-finding-root-notes"]
 links:
   tabs:
-    - label: Ultimate Guitar (search)
-      url: https://www.ultimate-guitar.com/search.php?search_type=title&value=Creep%20Radiohead
+    - label: "Ultimate Guitar — chords (G, B, C, Cm, strum pattern)"
+      url: https://tabs.ultimate-guitar.com/tab/radiohead/creep-chords-4169
+    - label: "Ultimate Guitar — Official tab, including the full picked part (needs UG Pro)"
+      url: https://tabs.ultimate-guitar.com/tab/radiohead/creep-official-1911339
+  recording: { label: "Radiohead — Creep (official video)", url: "https://www.youtube.com/watch?v=XFkzRNyygfk" }
 ---
+
+## Overview
+
+*Creep* (Radiohead, 1992, from the album *Pablo Honey*) is four chords, round
+and round, for the whole song. It's a perfect first barre-chord song, and it
+teaches one of the most useful ideas in songwriting: how chords from
+**outside the key** create emotion.
+
+If you've looked at tabs for it before and found them hard, that's because the
+record uses two chords, B major and C minor, that have no easy open shape, and
+the picked part moves around the neck. This page gives you three ways in,
+easiest first:
+
+1. **Strummed with simpler chords** — no barres at all. Close to the record's
+   sound, with one honest compromise.
+2. **Strummed with full barre chords** — what the band plays.
+3. **The picked chord part** — our own simplified version of the clean,
+   picked sound of the verses.
+
+## Key and progression
+
+- **Key:** G major. Standard tuning, no capo.
+- **Tempo:** about 93 beats per minute, four beats to the bar.
+- **Progression:** every section (intro, verses, choruses and the loud middle
+  section) uses the same eight-bar loop, **two bars on each chord**:
+
+| Chord | G | B | C | Cm |
+|---|---|---|---|---|
+| Roman numeral | I | III | IV | iv |
+| Bars | 2 | 2 | 2 | 2 |
+
+- **Song form:** intro – verse – chorus – verse – chorus – middle section –
+  short verse – chorus. The song ends on G.
+
+The song never changes chords between sections. Everything you hear as
+"verse" or "chorus" comes from the band playing quieter or louder: a clean,
+picked guitar in the verses, then a wall of distorted strumming in the
+choruses. Just before the chorus, guitarist Jonny Greenwood hits three loud
+blasts of muted, dead strings ("ka-chunk") — the muting lesson teaches the
+dead-strum technique.
+
+## Why it sounds like this
+
+In G major, the "home" chords are G, Am, Bm, C, D and Em, made only from the
+notes G A B C D E F#. *Creep* uses two chords that break this rule, and each
+one adds a single note from outside the key.
+
+- **B major (III) adds D#.** The chord that belongs in G major is B *minor*
+  (B D F#). Radiohead play B *major* (B **D#** F#). D# isn't in the key, so
+  it sounds bright, surprising, slightly unsettling, and it wants to move up
+  one fret to E. The next chord, C, contains E: the D# resolves, like a
+  question being answered.
+- **C minor (iv) adds E♭.** C major (C E G) is in the key. C minor (C **E♭**
+  G) is *borrowed* from G minor. E♭ isn't in G major either; it sounds dark
+  and aching, and it wants to sink one fret to D. The next chord, G, contains
+  D, so it lands home softly.
+
+Put the two together and one voice hidden inside the chords traces a tiny
+chromatic wiggle, one fret at a time:
+
+**D (in G) → D# (in B) → E (in C) → E♭ (in Cm) → D (in G)**
+
+That's the whole emotional engine of the song: up, up — hopeful — then down,
+down — deflated. Hear it on its own, then with the chords:
+
+<TabPlayer
+  title="The hidden line: D, D#, E, E♭, D (B string)"
+  speed={80}
+  loop
+  tex="\tempo 93 . 3.2.1 | 4.2.1 | 5.2.1 | 4.2.1 |"
+/>
+
+<TabPlayer
+  title="The same line inside the chords"
+  speed={80}
+  loop
+  tex="\tempo 93 . (3.6 2.5 0.4 0.3 3.2 3.1).1{bd} | (2.5 4.4 4.3 4.2 2.1).1{bd} | (3.5 5.4 5.3 5.2 3.1).1{bd} | (3.5 5.4 5.3 4.2 3.1).1{bd} |"
+/>
+
+The same I–III–IV–iv idea is in the Hollies' *The Air That I Breathe*; its
+writers were later given a co-writing credit on *Creep* because of the
+similarity.
+
+## Playing it: strummed with simpler chords
+
+Two chords need help: B major and C minor. Here are the easiest substitutes
+that keep the notes that matter (the D# in B, the E♭ in Cm).
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320033" fingers="210034" />
+  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Cm" frets="x31013" fingers="031024" />
+</ChordRow>
+
+- **G** — this version (with the B string at fret 3) is the one the official
+  chord sheet uses; it puts D on top, which starts the hidden line. A normal
+  open G works too.
+- **B7 instead of B** — the open B7 has the vital D# (D string, fret 1) and
+  needs no barre. The trade-off: it adds an extra note, A, which makes the
+  chord sound bluesier and a little more restless than the record's clean,
+  ringing B major. The harmony still works because the D# still rises to the
+  E in C.
+- **Cm without a barre** — this is a genuine, complete C minor, not a
+  substitute: ring finger on the A string fret 3, index on the D string fret
+  1, middle on the B string fret 1, little finger on the high e fret 3. It
+  sounds lighter than the barre version but has exactly the right notes.
+  Notice it's your C chord with the D-string note lowered one fret: E to E♭.
+  If the little finger is too much at first, play only the top four strings
+  without it, keeping the high e silent with the edge of a finger.
+
+**A bonus:** in these shapes the hidden line moves along the **D string**:
+open (D), fret 1 (D#), fret 2 (E), fret 1 (E♭), open (D).
+
+### The strum
+
+Use the pattern that fits everything: **D – D U – U D U**.
+
+<StrumPattern pattern="D-DU-UDU" frets="320033" tempo={70} />
+
+Play one bar of the pattern per bar of music, so each chord gets the pattern
+twice. Start at 60–70% speed and work up to the record's 93 beats per minute.
+
+<TabPlayer
+  title="Simplified chords: the whole loop"
+  speed={65}
+  loop
+  tex="\tempo 93 .
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} | (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} |
+(2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).4{bu} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} | (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).4{bu} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.5 1.4 0.3 1.2 3.1).4{bd} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).4{bu} (1.4 0.3 1.2 3.1).8{bu} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).8{bu} | (3.5 1.4 0.3 1.2 3.1).4{bd} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).4{bu} (1.4 0.3 1.2 3.1).8{bu} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).8{bu} |"
+/>
+
+The hardest change is G to B7. Practise it on its own:
+
+<ChangeTimer from="G" to="B7" scoreKey="changes:g-b7" />
+
+**For a quieter verse**, strum only on beats 1 and 3 and let the chords ring;
+save the full pattern for the chorus.
+
+## Playing it: strummed with full barre chords
+
+These are the shapes on the official chord sheet. G can stay open; B, C and
+Cm are A-shape barres sitting at frets 2 and 3, right next to each other.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320033" fingers="210034" />
+  <ChordDiagram name="B" frets="x24442" fingers="013331" barre={2} />
+  <ChordDiagram name="C" frets="x35553" fingers="013331" barre={3} />
+  <ChordDiagram name="Cm" frets="x35543" fingers="013421" barre={3} />
+</ChordRow>
+
+- **B to C** is the same shape moved up one fret.
+- **C to Cm** keeps the barre and changes the fingers on top: the B-string
+  note drops from fret 5 to fret 4. Listen for it: that's the E falling to
+  E♭.
+- **B as x2444x** (high e muted by the ring finger) is completely fine and
+  is what many players do. Mute the low E with the tip of your index finger.
+- **A rockier G:** some players use the E-shape barre G at fret 3 (355433)
+  so every chord is a barre. It's heavier-sounding but a bigger jump to B.
+
+### The strum
+
+The same D – D U – U D U pattern works well. The official chord sheet gives a
+busier pattern in sixteenth notes (four slots per beat) that's closer to the
+record's chorus:
+
+<StrumPattern pattern="D---D--U-UD--UDU" frets="x24442" tempo={80} />
+
+If that feels fiddly, stay with D – D U – U D U: the chords matter far more
+than the exact strum. In the chorus, hit the strings hard; in the verses,
+play softly or switch to the picked part below.
+
+<TabPlayer
+  title="Barre chords: the whole loop"
+  speed={65}
+  loop
+  tex="\tempo 93 .
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} | (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} |
+(2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).4{bu} (4.4 4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).8{bu} | (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).4{bu} (4.4 4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).8{bu} |
+(3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).4{bu} (5.4 5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).8{bu} | (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).4{bu} (5.4 5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).8{bu} |
+(3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).4{bu} (5.4 5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).8{bu} | (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).4{bu} (5.4 5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).8{bu} |"
+/>
+
+<ChangeTimer from="G" to="B (barre)" scoreKey="changes:creep-g-b-barre" />
+
+## Playing it: the picked chord part
+
+On the record, the verses have a clean guitar picking the chords one note at
+a time, ringing together. The real part moves around the neck and changes
+from section to section (the official tab linked above has all of it). Here's
+**our own simplified version** of its core idea, which keeps your hand at the
+first five frets and needs **no full barres**: you only hold the strings you
+pick.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320033" fingers="210034" />
+  <ChordDiagram name="B (picked)" frets="x2444x" fingers="013330" />
+  <ChordDiagram name="C (picked)" frets="x3555x" fingers="013330" />
+  <ChordDiagram name="Cm (picked)" frets="x3554x" fingers="013420" />
+</ChordRow>
+
+The pattern for every chord is the same: **bass note, then the D, G and B
+strings, then rock between the G and B strings**, in steady eighth notes.
+The B string carries the hidden line, frets 3, 4, 5, 4: listen for it.
+
+<TabPlayer
+  title="Our picking pattern over Creep's loop"
+  speed={60}
+  loop
+  tex="\tempo 93 . :8
+3.6{lr} 0.4{lr} 0.3{lr} 3.2{lr} 0.3{lr} 3.2{lr} 0.3{lr} 0.4{lr} | 3.6{lr} 0.4{lr} 0.3{lr} 3.2{lr} 0.3{lr} 3.2{lr} 0.3{lr} 0.4{lr} |
+2.5{lr} 4.4{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.4{lr} | 2.5{lr} 4.4{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.4{lr} |
+3.5{lr} 5.4{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.4{lr} | 3.5{lr} 5.4{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.4{lr} |
+3.5{lr} 5.4{lr} 5.3{lr} 4.2{lr} 5.3{lr} 4.2{lr} 5.3{lr} 5.4{lr} | 3.5{lr} 5.4{lr} 5.3{lr} 4.2{lr} 5.3{lr} 4.2{lr} 5.3{lr} 5.4{lr} |"
+/>
+
+- **Hold the whole shape** for each bar so the notes ring into each other.
+- **Change early:** the last note of each bar is on the D string, so start
+  moving to the next chord's bass note as you pick it.
+- **Where this differs from the record:** the real part has a looser rhythm,
+  with some notes held longer, and plays several chords higher up the neck
+  with E-shape barres (around frets 7 and 8). Once our version is
+  comfortable, the official tab is the next step.
+
+## Improvise over it
+
+The E minor pentatonic scale (box 1) has the same five notes as G major
+pentatonic: G A B D E. It fits G and C well. Two notes clash with the
+borrowed chords, and they're exactly the "outside" notes:
+
+- Over **B**, avoid D (clashes with D#). Aim for B or D# instead.
+- Over **Cm**, avoid E (clashes with E♭). Aim for C, E♭ or G.
+
+A simple, very *Creep*-like improvisation: follow the hidden line, playing D,
+D#, E, E♭ and D at the start of each chord and decorating around it.
+
+## Write like it
+
+The recipe is reusable in any key: **I – III – IV – iv**, two bars each. Or
+just the end of it: **IV – iv – I** as a sad, tender way home.
+
+| Key | I | III | IV | iv |
+|---|---|---|---|---|
+| C | C | E | F | Fm |
+| D | D | F# | G | Gm |
+| A | A | C# | D | Dm |
+
+Try writing your own loop with one borrowed chord, then copy *Creep*'s other
+big idea: keep the chords the same and make the verse quiet and the chorus
+loud.
+
+## Play it by ear
+
+If you were working this out from the recording, the clues would be:
+
+- **The bass notes** go G, B, C, C. Find them on the low strings first.
+- **The chord on B sounds bright and surprising**, not sad: major, not the
+  Bm you'd expect in G.
+- **The bass stays on C while the mood darkens:** that's IV turning into iv,
+  the sound practised in the minor iv ear lesson.
+
+<Callout kind="warning">
+**Check against the recording.** Where the sources differ:
+
+- **Tempo:** the official chord sheet says 93 beats per minute; many other
+  sources say 92. The difference won't matter when playing along.
+- **Strum:** the official chord sheet's sixteenth-note pattern is one reading
+  of a loud, loose chorus part; the record doesn't repeat one exact pattern.
+  D – D U – U D U is a simplification.
+- **Chord shapes:** the official chord sheet uses A-shape B and Cm at frets 2
+  and 3. The official tab's picked part uses different shapes in different
+  sections, including E-shape barres at frets 7 and 8. Both are the same
+  four chords.
+- **Capo versions:** some popular tabs use a capo at fret 3 or 5 with other
+  chord shapes. The record is in G in standard tuning with no capo; those
+  versions are transposed or re-voiced.
+</Callout>
