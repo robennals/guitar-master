@@ -27,25 +27,31 @@ export interface Microphone {
  * Asks for the microphone, with the browser's voice-call processing turned
  * off: echo cancellation and noise suppression treat a held guitar note as
  * noise to remove. Call from a click handler, so Safari lets audio start.
+ *
+ * Never waits for the audio to start: on an iPad, `AudioContext.resume()`
+ * called after the permission prompt can stay pending until the next tap,
+ * which left the Listen button doing nothing.
  */
 export async function openMicrophone(): Promise<Microphone> {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error('this browser can’t use the microphone here (it needs a secure https page)');
   }
-  // Made before the permission prompt, while the click still counts as the user starting audio.
+  // Made and started before the permission prompt, while the click still counts as the user starting audio.
   const context = new AudioContext();
+  void context.resume().catch(() => {});
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
-    await context.resume();
     const analyser = context.createAnalyser();
     analyser.fftSize = FRAME_SIZE;
     context.createMediaStreamSource(stream).connect(analyser);
+    const stopWaking = keepAwake(context);
     return {
       sampleRate: context.sampleRate,
       read: (into) => analyser.getFloatTimeDomainData(into),
       close: () => {
+        stopWaking();
         for (const track of stream.getTracks()) track.stop();
         void context.close();
       },
@@ -54,6 +60,26 @@ export async function openMicrophone(): Promise<Microphone> {
     void context.close();
     throw e;
   }
+}
+
+/** Taps Safari counts as the user starting audio. */
+const TAP_EVENTS = ['touchend', 'click'] as const;
+
+/**
+ * Restarts the audio whenever it isn't running, now and on every tap (such
+ * as pressing Play): iPad Safari may hold it paused after the permission
+ * prompt, or pause it when the microphone turns on, until the user taps again.
+ * Returns a function that stops doing so.
+ */
+function keepAwake(context: AudioContext): () => void {
+  const wake = () => {
+    if (context.state !== 'running' && context.state !== 'closed') void context.resume().catch(() => {});
+  };
+  wake();
+  for (const type of TAP_EVENTS) document.addEventListener(type, wake, { capture: true, passive: true });
+  return () => {
+    for (const type of TAP_EVENTS) document.removeEventListener(type, wake, { capture: true });
+  };
 }
 
 /** Analyses what the microphone hears right now, allowing for the room and guitar the sound check measured. */
