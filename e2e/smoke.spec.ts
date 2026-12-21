@@ -54,6 +54,26 @@ test('song pages show arrangements and links', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Songs' })).toBeVisible();
 });
 
+test('searching narrows the song and skill lists', async ({ page }) => {
+  await page.goto('/songs');
+  await expect(page.getByRole('link', { name: /^Blackbird/ })).toBeVisible();
+  await page.getByLabel('Search songs or artists').fill('radiohead');
+  await expect(page.getByRole('link', { name: /^Creep/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Blackbird/ })).toHaveCount(0);
+  await page.getByLabel('Search songs or artists').fill('zzzz');
+  await expect(page.getByText('No songs match “zzzz”.')).toBeVisible();
+
+  await page.goto('/skills');
+  await page.getByLabel('Search skills').fill('holding');
+  await expect(page.getByRole('link', { name: 'Holding the guitar' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Reading tab' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.getByRole('link', { name: 'Reading tab' }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Chords' }).click();
+  await page.getByLabel('Search skills').fill('zzzz');
+  await expect(page.getByText('No skills match “zzzz” in Chords.')).toBeVisible();
+});
+
 test('tab players load from 127.0.0.1 and broken tab shows an error box', async ({ page }) => {
   // 127.0.0.1 counts as a different site from localhost to the dev server, which once refused it the player's code.
   await page.goto('/dev/widgets');

@@ -1,11 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { AreaIcon } from '@/components/areas';
 import { useCatalog } from '@/components/CatalogProvider';
+import { SearchBox } from '@/components/SearchBox';
 import { SkillRow } from '@/components/SkillBits';
-import { AREA_LABELS, AREAS, DEPTH_LABELS, isDepth } from '@/content/types';
+import { AREA_LABELS, AREAS, DEPTH_LABELS, isArea, isDepth } from '@/content/types';
+import { matchesSearch } from '@/lib/search';
 import { useProgress } from '@/progress/ProgressProvider';
 import type { SkillSummary } from '@/content/catalog';
 import { learningOrder, pathToTarget, skillStates, type SkillState, type SongPart } from '@/tree/state';
@@ -26,6 +28,7 @@ export function SkillTreeView() {
   const pathname = usePathname();
   const area = params.get('area');
   const target = parseTarget(params.get('target'));
+  const [query, setQuery] = useState('');
 
   const states = useMemo(() => skillStates(tree, done), [tree, done]);
   const targetParam = params.get('target');
@@ -34,7 +37,9 @@ export function SkillTreeView() {
     return t ? pathToTarget(tree, done, t.songId, t.part) : null;
   }, [tree, done, targetParam]);
   const order = useMemo(() => learningOrder(tree, [...skills.values()]), [tree, skills]);
-  const shown = order.map((id) => skills.get(id)!).filter((s) => !area || s.area === area);
+  const shown = order
+    .map((id) => skills.get(id)!)
+    .filter((s) => (!area || s.area === area) && matchesSearch(query, [s.title, s.summary, AREA_LABELS[s.area]]));
 
   const setParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
@@ -71,6 +76,9 @@ export function SkillTreeView() {
           )}
         </div>
       )}
+      <div className="mb-4">
+        <SearchBox value={query} onChange={setQuery} label="Search skills" />
+      </div>
       <div className="mb-8 flex flex-wrap items-center gap-2">
         <button type="button" className={chip(!area)} onClick={() => setParam('area', null)}>All areas</button>
         {AREAS.map((a) => (
@@ -79,6 +87,11 @@ export function SkillTreeView() {
           </button>
         ))}
       </div>
+      {shown.length === 0 && query.trim() && (
+        <p className="text-stone-500">
+          No skills match “{query.trim()}”{area && isArea(area) ? ` in ${AREA_LABELS[area]}` : ''}.
+        </p>
+      )}
       <SkillList skills={shown} states={states} />
     </div>
   );

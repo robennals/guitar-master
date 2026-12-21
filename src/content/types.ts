@@ -1,5 +1,8 @@
 export const AREAS = ['foundations', 'chords', 'rhythm', 'technique', 'lead', 'ear', 'theory', 'creativity'] as const;
 export type Area = (typeof AREAS)[number];
+export function isArea(value: string): value is Area {
+  return AREAS.some((a) => a === value);
+}
 
 export const AREA_LABELS: Record<Area, string> = {
   foundations: 'Foundations', chords: 'Chords', rhythm: 'Rhythm', technique: 'Technique',

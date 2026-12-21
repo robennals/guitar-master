@@ -1,21 +1,27 @@
 'use client';
 import Link from 'next/link';
+import { useState } from 'react';
 import { useCatalog } from '@/components/CatalogProvider';
 import { Check, Lock } from 'lucide-react';
 import { ProgressBar } from '@/components/ProgressBar';
+import { SearchBox } from '@/components/SearchBox';
 import { SongCover } from '@/components/SongCover';
+import { matchesSearch } from '@/lib/search';
 import { useProgress } from '@/progress/ProgressProvider';
 import { songPartProgress, songStates } from '@/tree/state';
 
 export function SongListView() {
   const { songs, tree } = useCatalog();
   const { done, songDone } = useProgress();
+  const [query, setQuery] = useState('');
   const states = songStates(tree, songDone);
-  const all = [...songs.values()];
+  const all = [...songs.values()].filter((s) => matchesSearch(query, [s.title, s.artist]));
   const levels = [...new Set(all.map((s) => s.level))].sort((a, b) => a - b);
 
   return (
     <div className="space-y-10">
+      <SearchBox value={query} onChange={setQuery} label="Search songs or artists" />
+      {all.length === 0 && query.trim() && <p className="text-stone-500">No songs match “{query.trim()}”.</p>}
       {levels.map((level) => (
         <section key={level}>
           <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Level {level}</h2>
