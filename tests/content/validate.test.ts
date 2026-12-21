@@ -84,4 +84,11 @@ describe('checkTex', () => {
   test('returns a message for invalid tex', () => {
     expect(checkTex('not tex {{')).toMatch(/not closed/i);
   });
+  test('rejects note effects written after the duration, which alphaTab rejects or reads as beat effects', () => {
+    expect(checkTex('\\tempo 80 . 5.3.2{v} r.2 |')).toMatch(/before the duration/);
+    expect(checkTex('\\tempo 80 . (0.6 2.5).4{bd pm} r.4 r.2 |')).toMatch(/before the duration/);
+  });
+  test('accepts note effects before the duration and strums after it', () => {
+    expect(checkTex('\\tempo 80 . 5.3{v}.2 7.3{b (0 4)}.4 (0.6{pm} 2.5{pm}).8{bd} r.8 |')).toBeNull();
+  });
 });

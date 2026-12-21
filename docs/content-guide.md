@@ -207,6 +207,13 @@ silently breaks `\tempo` (the tests reject it).
 - **Techniques** (in braces after the fret.string): hammer-on/pull-off to the
   next note `{h}`, slide to the next note `{sl}`, bend `{b (0 4)}` (4 = a
   whole step), vibrato `{v}`, palm mute `{pm}`, let ring `{lr}`.
+- **Note techniques go *before* the duration:** `3.1{h}.8`, `7.3{b (0 4)}.2`,
+  `(0.6{pm} 2.5{pm}).8`. Written after it (`3.1.8{h}`) most fail with
+  "Unrecognized property"; vibrato (`5.3.2{v}`) parses but becomes a
+  whammy-bar wobble on the whole beat. The tests reject both.
+  Only strum direction (`{bd}`, `{bu}`) goes after the duration.
+- **Swing:** `\tf triplet8th` at the start of a bar plays pairs of eighths
+  long-short until `\tf none`.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
 
 Keep exercises short (1–4 bars, loopable) and give a sensible starting tempo.
