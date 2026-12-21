@@ -41,7 +41,7 @@ describe('topoOrder', () => {
 
 describe('pathToTarget', () => {
   const withSong = makeContent({ a: [], b: ['a'], c: ['b'] }, [
-    { id: 's', arrangements: [{ id: 'basic', title: 'B', requires: ['c'] }] },
+    { id: 's', arrangements: [{ id: 'basic', title: 'B', requires: ['c'], tabs: [] }] },
   ]);
   test('lists not-done skills in order', () => {
     expect(pathToTarget(withSong, new Set(['a']), 's', { arrangement: 'basic' })).toEqual(['b', 'c']);

@@ -24,7 +24,7 @@ describe('validateContent', () => {
       {
         id: 's',
         unlocksAfter: ['other-song'],
-        arrangements: [{ id: 'basic', title: 'B', requires: ['missing-skill'] }],
+        arrangements: [{ id: 'basic', title: 'B', requires: ['missing-skill'], tabs: [] }],
         depths: { understand: ['missing-depth-skill'], improvise: [], write: [], byEar: [] },
       },
     ]);

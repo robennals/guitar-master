@@ -17,9 +17,9 @@ export function makeContent(
   for (const s of songs) {
     songMap.set(s.id!, {
       title: s.id!, artist: 'x', key: 'C', level: 1, unlocksAfter: [], outline: false,
-      arrangements: [{ id: 'basic', title: 'Basic', requires: [] }],
+      arrangements: [{ id: 'basic', title: 'Basic', requires: [], tabs: [] }],
       depths: { understand: [], improvise: [], write: [], byEar: [] },
-      links: { tabs: [] }, filePath: `${s.id}.mdx`, body: 'x', ...s,
+      links: {}, filePath: `${s.id}.mdx`, body: 'x', ...s,
     } as SongMeta);
   }
   return { skills: skillMap, songs: songMap };

@@ -50,6 +50,8 @@ export interface Arrangement {
   id: string;
   title: string;
   requires: string[];
+  /** Full tabs for this way of playing, needing only the skills in `requires`. At least one. */
+  tabs: Link[];
 }
 
 export interface SongMeta {
@@ -62,7 +64,7 @@ export interface SongMeta {
   /** Easiest first; always at least one. */
   arrangements: Arrangement[];
   depths: Record<Depth, string[]>;
-  links: { tabs: Link[]; recording?: Link };
+  links: { recording?: Link };
   outline: boolean;
   filePath: string;
   body: string;

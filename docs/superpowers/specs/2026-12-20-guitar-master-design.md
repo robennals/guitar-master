@@ -172,16 +172,17 @@ arrangements:            # "Play it" depth, easiest first
   - id: basic-strum
     title: Strummed open chords
     requires: [open-chord-em, open-chord-c, open-chord-g, open-chord-d, strum-eighths]
+    tabs:    [{ label: "Ultimate Guitar", url: "..." }]  # tabs playable with just these skills
   - id: full
     title: Album voicings with the picked verse
     requires: [cmaj7-g6-voicings, picking-chord-notes]   # illustrative ids
+    tabs:    [{ label: "Ultimate Guitar", url: "..." }]
 depths:
   understand: [minor-keys, i-vi-iii-vii]          # illustrative ids
   improvise:  [minor-pentatonic-box-1]
   write:      [writing-with-a-four-chord-loop]
   byEar:      [hearing-major-vs-minor, hearing-the-bass-note]
 links:
-  tabs:      [{ label: "Ultimate Guitar", url: "..." }]
   recording: { label: "YouTube", url: "..." }
 ```
 
