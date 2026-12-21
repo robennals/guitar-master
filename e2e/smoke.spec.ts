@@ -91,3 +91,24 @@ test('lesson prints as explanation plus practice sheet', async ({ page }) => {
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeHidden();
 });
+
+test('a looping hear button is a toggle that another snippet un-presses', async ({ page }) => {
+  await page.goto('/dev/widgets');
+  const loopButton = page.getByRole('button', { name: /Hear it \(loops\)/ });
+  await loopButton.scrollIntoViewIfNeeded();
+
+  // Pressing it starts the loop and leaves it pressed; pressing again stops it.
+  await loopButton.click();
+  await expect(loopButton).toHaveAttribute('aria-pressed', 'true');
+  await expect(loopButton).toHaveText('■ Hear it (loops)', { timeout: 30_000 });
+  await loopButton.click();
+  await expect(loopButton).toHaveAttribute('aria-pressed', 'false');
+  await expect(loopButton).toHaveText('▶ Hear it (loops)');
+
+  // Playing a chord takes over the shared player, so the loop button pops back up.
+  await loopButton.click();
+  await expect(loopButton).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: '▶ Hear it', exact: true }).first().click();
+  await expect(loopButton).toHaveAttribute('aria-pressed', 'false');
+});
+
