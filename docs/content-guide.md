@@ -122,6 +122,24 @@ the riff. Check the tab's content (its chords, positions and techniques)
 before linking it. If no tab fits, change the arrangement's skills to match
 the best tab rather than linking one the learner can't yet play.
 
+**The learner must also be able to read everything on the page.** Read the
+whole tab, not just the part you want, and check each thing on it against
+the lessons the arrangement requires (and everything they require):
+
+- **Chord sheets** need [reading a chord
+  sheet](../content/skills/foundations/reading-a-chord-sheet.mdx): chords over
+  lyrics, bar charts, repeats, N.C., and how to play chord names the learner
+  hasn't learned yet. **Tabs** need [reading
+  tab](../content/skills/foundations/reading-tab.mdx) and the technique lessons
+  for their symbols (`b`, `r`, `~`, `/`…). The tests check that every
+  arrangement inherits reading tab, and that chord sheets also inherit
+  reading a chord sheet.
+- **Say in the label what to use and what to skip** when the page holds more
+  than the arrangement: "the solos start at [1st Solo]", "learn Guitar 1",
+  "use the shapes on this page, not its chord boxes".
+- **Drop tabs that are hard to read** (full rhythm notation, garbled symbols,
+  chorus written as bare note names) when a cleaner tab covers the same part.
+
 **Lead parts are arrangements too.** If the record has a solo, an intro lead
 line or a melodic riff worth learning, give it its own arrangement listing
 the lead skills it needs (scale shape, bends, slides, vibrato…) and link a
