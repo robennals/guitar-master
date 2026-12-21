@@ -4,7 +4,7 @@ title: "C major"
 level: 1
 area: chords
 summary: "A stretch across three frets, and the start of many songs."
-requires: ["open-chord-am"]
+requires: ["open-chord-am", "open-chord-g"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to Play the C Chord", url: "https://www.youtube.com/watch?v=f18EV2dr008" }
@@ -68,6 +68,8 @@ learn the five-string C first and come back to this later.
 
 ## Exercises
 
+### Building it
+
 **1. String check.** Pick each string from the A string down. The G string (the
 open one in the middle) is the one to listen for.
 
@@ -90,16 +92,103 @@ strings.
 (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
 />
 
-**3. One-minute changes**, first Am ↔ C, then a harder one: Em ↔ C, where all
-the fingers move.
+**3. Am to C every two beats.** Only the ring finger moves, so this one can go
+fast. Start at 60%, aim for 100%. Then do one-minute changes.
+
+<TabPlayer
+  title="Am to C, every two beats"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
+/>
 
 <ChangeTimer from="Am" to="C" scoreKey="changes:am-c" />
 
+### Combining it
+
+**4. Em to C.** The opening change of *Zombie*, and a harder one: all the
+fingers move. Lift the Em shape, land the C shape, and start the strum on the
+A string. One bar each, start at 50%. Then one-minute changes.
+
+<TabPlayer
+  title="Em to C"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
+/>
+
 <ChangeTimer from="Em" to="C" scoreKey="changes:em-c" />
+
+**5. C to G, shape shifting.** Use the 3-2-4 G. Your ring and middle fingers
+each move one string toward the low E, keeping their frets; the index lifts
+and the pinky lands on the high e. One bar each, start at 50%. Then one-minute
+changes.
+
+<TabPlayer
+  title="C to G (3-2-4)"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G (3-2-4)'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
+/>
+
+<ChangeTimer from="G" to="C" scoreKey="changes:g-c" />
+
+**6. C, Em, Am, G.** A four-chord pop loop, one bar each. Start at 50%, aim
+for 100%.
+
+<TabPlayer
+  title="C, Em, Am, G"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
+/>
+
+**7. C, G, Am, G every two beats.** Changes on beats 1 and 3, as in many pop
+verses. Keep the strum going even if a chord lands late. Start at 50%, aim for
+100%.
+
+<TabPlayer
+  title="C, G, Am, G, every two beats"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
+/>
+
+### In a song
+
+**8. A ballad loop.** A bar each of Am, C and G, then two beats each of Em and
+G. Start at 60%; once it's clean at 100%, loop it for two minutes without
+stopping.
+
+<TabPlayer
+  title="Am, C, G, Em G"
+  speed={60}
+  loop
+  tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
+/>
 
 <Callout kind="check">
 You're done when:
 - all five strings of C ring when picked one by one, especially the open G;
-- you can play Am ↔ C in time at 70 beats per minute;
-- you can do 40 clean Am ↔ C changes and 30 Em ↔ C changes in a minute.
+- you can play Am ↔ C every two beats at 70 beats per minute;
+- you can do 40 clean Am ↔ C changes, and 30 each of Em ↔ C and G ↔ C, in a
+  minute;
+- you can loop exercise 8 at 80 beats per minute for two minutes without
+  stopping the strum.
 </Callout>

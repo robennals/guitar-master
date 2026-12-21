@@ -4,7 +4,7 @@ title: "D major"
 level: 1
 area: chords
 summary: "A bright triangle shape on the top four strings."
-requires: ["open-chord-a"]
+requires: ["open-chord-a", "open-chord-g", "open-chord-c"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to Play the D Chord on Guitar", url: "https://www.youtube.com/watch?v=QkrIZBLZEXw" }
@@ -74,6 +74,8 @@ move at all. That's one reason some players prefer it.
 
 ## Exercises
 
+### Building it
+
 **1. D string check.** Pick the four strings one at a time. All four should
 ring.
 
@@ -84,7 +86,20 @@ ring.
   tex="\tempo 70 . 0.4.4 2.3.4 3.2.4 2.1.4 | (0.4 2.3 3.2 2.1).1{bd} |"
 />
 
-**2. A to D.** Four strums of each. Start at 50% speed.
+**2. Start on the D string.** Pick the open D string, then strum D starting
+from that same string. In the second bar, strum four times without the
+picked note and keep the A and low E silent. Start at 60%.
+
+<TabPlayer
+  title="D: find the D string"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+0.4.4 (0.4 2.3 3.2 2.1).4{bd txt 'D'} 0.4.4 (0.4 2.3 3.2 2.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+/>
+
+**3. A to D.** Four strums of each. Start at 50% speed.
 
 <TabPlayer
   title="A to D"
@@ -95,13 +110,115 @@ ring.
 (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
 />
 
-**3. One-minute changes.**
+**4. A to D every two beats, index anchored.** Play A with the 2-1-3
+fingering so your index stays on the G string, 2nd fret, the whole time.
+Start at 50%, aim for 100%. Then do one-minute changes.
+
+<TabPlayer
+  title="A (2-1-3) to D, every two beats"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A (2-1-3)'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A (2-1-3)'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} |"
+/>
 
 <ChangeTimer from="A" to="D" scoreKey="changes:a-d" />
+
+### Combining it
+
+**5. D to G, ring finger anchored.** Use the ring-and-pinky G from the
+[G lesson](/skills/open-chord-g): your ring finger stays on the B string, 3rd
+fret, in both chords. One bar each, start at 50%. Then one-minute changes.
+
+<TabPlayer
+  title="D to G (ring and pinky)"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd txt 'G (ring and pinky)'} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} |"
+/>
+
+<ChangeTimer from="D" to="G" scoreKey="changes:d-g" />
+
+**6. A, D and E.** The three chords of rock and blues in A. One bar each, and
+remember E is the only one that uses all six strings. Start at 50%, aim for
+100%.
+
+<TabPlayer
+  title="A, D, E, D"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+/>
+
+**7. G, C, D, Em.** *Zombie* and *Brown Eyed Girl* are built from these four
+chords, each in its own order. One bar each. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="G, C, D, Em"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |"
+/>
+
+**8. G, C, D, Em every two beats.** The same four chords with half the time
+for each change. Start at 50%; it's fine to stay there for a few days.
+
+<TabPlayer
+  title="G, C, D, Em, every two beats"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |"
+/>
+
+**9. D, G, A, G every two beats.** A party-rock loop in D: two beats on each
+chord, all the way round. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="D, G, A, G, every two beats"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
+/>
+
+### In a song
+
+**10. A G–D–C loop.** Two beats of G, two of D, a bar of C; then G and D again
+and a bar of Am. Start at 60%; once it's clean at 100%, loop it for two
+minutes without stopping.
+
+<TabPlayer
+  title="G, D, C / G, D, Am"
+  speed={60}
+  loop
+  tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
+/>
 
 <Callout kind="check">
 You're done when:
 - all four strings of D ring cleanly, including the high e;
 - you start your strum on the D string most of the time without looking;
-- you can do 30 clean A ↔ D changes in a minute.
+- you can do 30 clean A ↔ D changes and 30 D ↔ G changes in a minute;
+- you can play G, C, D, Em changing every two beats (exercise 8) at 70 beats
+  per minute;
+- you can loop exercise 10 at 80 beats per minute for two minutes without
+  stopping the strum.
 </Callout>

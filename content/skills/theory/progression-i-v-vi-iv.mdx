@@ -4,7 +4,7 @@ title: "The I–V–vi–IV progression"
 level: 2
 area: theory
 summary: "The four chords behind a huge share of pop songs."
-requires: ["chords-in-a-key"]
+requires: ["chords-in-a-key", "changing-chords", "open-chord-g", "open-chord-c", "open-chord-d", "easy-f-chord", "common-strum-pattern", "picking-single-strings", "capo-basics"]
 outline: false
 videos:
   - { title: "JustinGuitar — 5 chord progressions you really should know", url: "https://www.youtube.com/watch?v=ThwuNjbJB00" }
@@ -38,7 +38,7 @@ G is the easiest key on the guitar — all four are chords you already know. C n
 
 ## Play it in G
 
-One bar per chord with the [common strum pattern](/skills/common-strum-pattern).
+The four shapes, in the order you play them:
 
 <ChordRow>
   <ChordDiagram name="G (I)" frets="320003" fingers="210003" />
@@ -46,20 +46,6 @@ One bar per chord with the [common strum pattern](/skills/common-strum-pattern).
   <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
   <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
 </ChordRow>
-
-<TabPlayer title="I – V – vi – IV in G" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
-
-## Play it in C — the Let It Be key
-
-In Let It Be the chords change every two beats, so the whole loop fits in two bars.
-
-<TabPlayer title="I – V – vi – IV in C, two beats per chord" speed={80} loop tex="\tempo 72 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |" />
 
 ## Rotations: same four chords, different start
 
@@ -69,7 +55,40 @@ Start the same loop on a different chord and the mood changes, because a differe
 - **IV – I – V – vi**: starts lifted, ends on the unresolved minor.
 - **I – vi – IV – V** (G, Em, C, D): a different order of the same chords — the classic 1950s "doo-wop" progression.
 
-Play the first rotation, vi – IV – I – V (Em, C, G, D), one bar per chord.
+## Common confusions
+
+- **"Every pop song is the same four chords" isn't quite true.** The chords are shared, but rhythm, melody, tempo and arrangement make songs completely different. That's good news: the progression is a starting point, not a cage.
+- **The order matters.** I – V – vi – IV and I – vi – IV – V use the same chords but feel different. Write down the order, not just the set.
+
+## Exercises
+
+### Building it
+
+**1. The near-miss change.** D to Em is the V to vi move at the heart of
+the loop. Count how many clean changes you make in a minute; aim for 30.
+
+<ChangeTimer from="D" to="Em" scoreKey="changes:d-em" />
+
+**2. I – V – vi – IV in G.** One bar per chord with the
+[common strum pattern](/skills/common-strum-pattern). Start at 80%; aim
+for 100% (80 bpm).
+
+<TabPlayer title="I – V – vi – IV in G" speed={80} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+
+**3. In C, the Let It Be key.** In Let It Be the chords change every two
+beats, so the whole loop (C, G, Am, F) fits in two bars. Start at 80%; aim
+for 100%.
+
+<TabPlayer title="I – V – vi – IV in C, two beats per chord" speed={80} loop tex="\tempo 72 .
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |" />
+
+**4. A rotation: vi – IV – I – V.** Em, C, G, D, one bar each. Listen to
+how starting on Em makes the same chords sound darker. Aim for 100%.
 
 <TabPlayer title="vi – IV – I – V in G" speed={80} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
@@ -77,16 +96,49 @@ Play the first rotation, vi – IV – I – V (Em, C, G, D), one bar per chord.
 (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
 (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |" />
 
-## Common confusions
+### Combining it
 
-- **"Every pop song is the same four chords" isn't quite true.** The chords are shared, but rhythm, melody, tempo and arrangement make songs completely different. That's good news: the progression is a starting point, not a cage.
-- **The order matters.** I – V – vi – IV and I – vi – IV – V use the same chords but feel different. Write down the order, not just the set.
+**5. Capo 4: the I'm Yours key.** Capo on fret 4 and play the G-shape loop
+with the common strum. It now sounds in B (B, F♯, G♯m, E). Start at 70%;
+aim for 100%.
+
+<TabPlayer title="Capo 4, G shapes: I – V – vi – IV in B" speed={70} loop tex="\tempo 80 \capo 4 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+
+**6. Strum, then pick.** Strum G and D, then hold Em and C and pick them:
+bass note first, then the top strings. Switch at bar 3 without a gap.
+Start at 60%; aim for 100% (80 bpm).
+
+<TabPlayer title="I – V strummed, vi – IV picked, in G" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+0.6.4{txt 'Hold Em'} 0.3.8 0.2.8 0.1.4 0.2.4 |
+3.5.4{txt 'Hold C'} 0.3.8 1.2.8 0.1.4 1.2.4 |" />
+
+### In a song
+
+**7. Piano-ballad feel in C.** Two beats per chord: pick the bass note on
+the beat, then strum down-up. Find each bass note before you strum. Start
+at 60%; aim for 100% (72 bpm).
+
+<TabPlayer title="Bass and strum: C – G – Am – F" speed={60} loop tex="\tempo 72 .
+3.5.4 (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} 3.6.4 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+0.5.4 (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} 3.4.4 (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |" />
+
+**8. Two minutes, two orders.** Without the player: G, D, Em, C four
+times, then Em, C, G, D four times, and back, all with the common strum at
+80 bpm. Keep going through each switch for two minutes without stopping.
 
 <Callout kind="check">
 You're done when:
 
-- you can play I – V – vi – IV in G with the common strum, changing chords on time for a full minute;
-- you can play it in C at Let It Be's speed (two beats per chord);
 - you can name the four chords of the progression in G and C without looking;
-- you can explain what the V → vi "near miss" does, and play the vi – IV – I – V rotation.
+- you make 30 clean D to Em changes in a minute;
+- you can play I – V – vi – IV in G with the common strum at 80 bpm, changing chords on time for a full minute;
+- you can play it in C at Let It Be's speed (two beats per chord), strummed and with bass-and-strum;
+- you can switch from strumming to picking at bar 3 of exercise 6 without a gap;
+- you can explain what the V → vi "near miss" does, and play two minutes of exercise 8 without stopping.
 </Callout>

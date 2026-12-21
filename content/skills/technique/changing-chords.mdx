@@ -93,12 +93,9 @@ The famous drill (popularised by Justin Sandercoe of JustinGuitar):
 Speed comes from accuracy, not from rushing. A slow change where everything
 lands is better than a fast one where you have to fix fingers.
 
-<ChangeTimer from="Em" to="Am" scoreKey="changes:em-am" />
-
-As you learn more chords, do one-minute changes for each new pair: Am ↔ C,
-Em ↔ G, A ↔ D, G ↔ C, D ↔ G.
-
-<ChangeTimer from="G" to="C" scoreKey="changes:g-c" />
+As you learn more chords, each chord lesson gives you one-minute changes for
+its new pairs: Am ↔ C, Em ↔ G, A ↔ D, G ↔ C, D ↔ G. Start here with Em ↔ Am
+(exercise 6 below).
 
 ## Common problems
 
@@ -112,30 +109,117 @@ Em ↔ G, A ↔ D, G ↔ C, D ↔ G.
 - **Tension.** You can't change fast with a tight hand. Shake your hand loose
   between rounds, and check you're not gripping with the thumb.
 
-## Exercise: in time
+## Exercises
 
-Once the one-minute changes are going well, change in time with the player:
-Em and Am, then the same pattern with C. Two bars each, four strums a bar.
-Start at 50% speed.
+These all use Em and Am, so every trick above gets practised on chords you
+know. Use the same ladder on every new pair you learn.
+
+### Building it
+
+**1. Change in the silence.** Two strums of Em, then two silent beats to move
+the shape in the air to Am and land it. The middle and ring fingers move
+across one string together; the index joins them. Start at 60%.
 
 <TabPlayer
-  title="Em, Am, C, Am in time"
+  title="Em to Am, two silent beats"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.2 |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} r.2 |"
+/>
+
+**2. Change in one beat.** Three strums, then one silent beat to change. Land
+on beat 1 every time. Start at 60%, aim for 100%.
+
+<TabPlayer
+  title="Em to Am, one silent beat"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 |"
+/>
+
+**3. No gap.** Four strums of each, with no silence at all: lift on the last
+beat and land on the next beat 1. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="Em to Am, no gap"
   speed={50}
   loop
   tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
 />
 
-If you haven't learned C yet, play Am through bars 3 and 4.
+**4. Every two beats.** Two strums of each chord, changing on beats 1 and 3.
+Keep the strum going even if a chord isn't ready. Start at 50%, aim for
+100%.
+
+<TabPlayer
+  title="Em and Am, every two beats"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
+/>
+
+**5. Every two beats, changing early.** The same changes with the last-strum
+trick: the "and" after beats 2 and 4 is an open-string strum while your
+fingers move. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="Em and Am, last-strum trick"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |"
+/>
+
+**6. One-minute changes.** Strum once on each chord and count only clean
+changes. Do this every day and write down your score.
+
+<ChangeTimer from="Em" to="Am" scoreKey="changes:em-am" />
+
+**7. Every beat.** The hardest version: a new chord on every beat. Start at
+40% and only speed up when every chord rings.
+
+<TabPlayer
+  title="Em and Am, every beat"
+  speed={40}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} |"
+/>
+
+### In a song
+
+**8. A moody minor loop.** A bar each of Em and Am with the last-strum trick,
+then two beats each, then a bar of Em. Start at 60%; once it's clean at 100%,
+loop it for two minutes without stopping.
+
+<TabPlayer
+  title="Em and Am loop"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |"
+/>
 
 <Callout kind="check">
 You're done when:
 - you can do 30 clean Em ↔ Am changes in one minute;
 - you move fingers as a group, and leave anchor fingers down when chords
   share them;
-- you can play the "in time" exercise at 100% speed (70 beats per minute)
-  without ever stopping the strum.
+- you can play exercise 5 (every two beats, changing early) at 100% speed (70
+  beats per minute);
+- you can loop exercise 8 at 70 beats per minute for two minutes without ever
+  stopping the strum.
 </Callout>

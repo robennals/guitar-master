@@ -4,7 +4,7 @@ title: "The I–IV–V progression"
 level: 2
 area: theory
 summary: "The three chords behind rock'n'roll, blues and folk."
-requires: ["chords-in-a-key"]
+requires: ["chords-in-a-key", "changing-chords", "open-chord-g", "open-chord-c", "open-chord-d", "common-strum-pattern", "picking-single-strings", "capo-basics"]
 outline: false
 videos:
   - { title: "JustinGuitar — 5 chord progressions you really should know", url: "https://www.youtube.com/watch?v=ThwuNjbJB00" }
@@ -55,9 +55,17 @@ The three chords come in a few classic arrangements. Each sounds different even 
 3. **I – V – IV – I** — the V drops back to IV before home, a softer landing that's very common in rock. Love Me Do's middle section goes V – IV – I.
 4. **The 12-bar blues** — four bars of I, two of IV, two of I, then V, IV, I, V. You'll learn it properly later.
 
-## Play it
+## Common confusions
 
-**1. I – IV – V – IV in D** (D, G, A, G), one bar each, with the [common strum pattern](/skills/common-strum-pattern) or simple down-strokes.
+- **"The IV" means the chord, not the number four in time.** Counting beats and numbering chords are separate ideas.
+- **Songs don't spend equal time on each chord.** Twist and Shout spends half a bar on I, half on IV and a whole bar on V. The numerals tell you *which* chords; listen for *how long*.
+- **V or V7?** They do the same job. The seventh just adds more pull home.
+
+## Exercises
+
+### Building it
+
+**1. I – IV – V – IV in D** (D, G, A, G), one bar each, with simple down-strokes. Start at 80%; aim for 100% (80 bpm).
 
 <TabPlayer title="I – IV – V – IV in D" speed={80} loop tex="\tempo 80 .
 (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
@@ -81,21 +89,66 @@ The three chords come in a few classic arrangements. Each sounds different even 
 (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |
 (0.5 2.4 2.3 2.2 0.1).2{bd} (0.5 2.4 2.3 2.2 0.1).2{bd} |" />
 
-## Make it yours
+**4. One-minute G to D.** The I to V change in G is the one most people
+fumble. Count how many clean changes you make in a minute; aim for 30.
 
-Pick any of the five keys and any of the orders above. Play it for two minutes, hum along, and try making up a tune over it. You've just done what thousands of songwriters did in the 1950s and 60s.
+<ChangeTimer from="G" to="D" scoreKey="changes:g-d" />
 
-## Common confusions
+### Combining it
 
-- **"The IV" means the chord, not the number four in time.** Counting beats and numbering chords are separate ideas.
-- **Songs don't spend equal time on each chord.** Twist and Shout spends half a bar on I, half on IV and a whole bar on V. The numerals tell you *which* chords; listen for *how long*.
-- **V or V7?** They do the same job. The seventh just adds more pull home.
+**5. Picked instead of strummed.** I – IV – V – IV in G: hold each chord,
+pick its bass note, then the top strings one at a time. Start at 60%; aim
+for 100% (80 bpm) with each chord ready on beat 1.
+
+<TabPlayer title="I – IV – V – IV in G, picked" speed={60} loop tex="\tempo 80 .
+3.6.4{txt 'Hold G'} 0.3.8 0.2.8 3.1.4 0.2.4 |
+3.5.4{txt 'Hold C'} 0.3.8 1.2.8 0.1.4 1.2.4 |
+0.4.4{txt 'Hold D'} 2.3.8 3.2.8 2.1.4 3.2.4 |
+3.5.4{txt 'Hold C'} 0.3.8 1.2.8 0.1.4 1.2.4 |" />
+
+**6. Strum, then pick.** Same chords: the common strum for G and C, then
+pick D and C as in exercise 5. Switch your picking hand at bar 3 without a
+gap. Start at 60%; aim for 100%.
+
+<TabPlayer title="I – IV strummed, V – IV picked, in G" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+0.4.4{txt 'Hold D'} 2.3.8 3.2.8 2.1.4 3.2.4 |
+3.5.4{txt 'Hold C'} 0.3.8 1.2.8 0.1.4 1.2.4 |" />
+
+**7. New key, same shapes.** Capo on fret 2 and play I – IV – V – IV with
+G, C and D shapes. It now sounds in A: say the real chords (A, D, E, D) as
+you change. Start at 70%; aim for 100%.
+
+<TabPlayer title="Capo 2, G shapes: I – IV – V – IV in A" speed={70} loop tex="\tempo 80 \capo 2 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+
+### In a song
+
+**8. The rock'n'roll loop.** D for two beats, G for two, then a whole bar
+of A: the shape of Twist and Shout. Down-up eighths, changing to G on beat
+3. Start at 60%; aim for 100% (120 bpm).
+
+<TabPlayer title="Rock'n'roll loop in D: I – IV, V" speed={60} loop tex="\tempo 120 .
+(0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |" />
+
+**9. Make it yours.** Pick any of the five keys and any of the orders
+above, strummed or picked. Play it for two minutes without stopping, hum
+along, and try making up a tune over it. You've just done what thousands
+of songwriters did in the 1950s and 60s.
 
 <Callout kind="check">
 You're done when:
 
 - you can name I, IV and V in G, C, D, A and E without looking;
 - you can explain the job of each chord (home, away, tension) and why the three cover the whole scale;
-- you can play all three exercises along with the player at full speed;
-- you can name the progression of Twist and Shout (I–IV–V in D).
+- you can play exercises 1–3 along with the player at full speed (80 bpm);
+- you make 30 clean G to D changes in a minute;
+- you can play exercise 6 at 80 bpm, switching from strumming to picking at bar 3 without a gap;
+- you can play the capo 2 version and name the real chords as you go;
+- you can loop the rock'n'roll pattern at 120 bpm for a minute, and name the progression of Twist and Shout (I–IV–V in D).
 </Callout>

@@ -4,7 +4,7 @@ title: "Fingerpicking patterns"
 level: 4
 area: technique
 summary: "Thumb on the bass, fingers on the treble: your first picking patterns."
-requires: ["arpeggio-picking"]
+requires: ["arpeggio-picking", "arpeggios-through-changes"]
 outline: false
 ---
 
@@ -134,6 +134,48 @@ Em, A for C and Am.
 - **Notes cut off at changes.** Same as with a pick: keep fingers down until
   the last moment, and get the bass note first.
 
+## More exercises
+
+Patterns 1 to 3 above are exercises 1 to 3. These take them through chord
+changes and into song-like loops. The new chords are D, A and the easy F;
+F's root is on the D string, so its thumb notes stay on that string.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+</ChordRow>
+
+### Building it
+
+**4. Thumb alone through C, G, Am, F.** Just the thumb, two notes per bar: the root, then a second bass note. Look at the bass strings and say each chord's root string out loud. Start at 60%, aim for 100% (80 bpm).
+
+<TabPlayer title="Thumb only: C, G, Am, F" speed={60} loop tex="\tempo 80 . 3.5{lr}.2{txt 'Hold C'} 2.4{lr}.2 | 3.6{lr}.2{txt 'Hold G'} 0.4{lr}.2 | 0.5{lr}.2{txt 'Hold Am'} 2.4{lr}.2 | 3.4{lr}.2{txt 'Hold F'} 3.4{lr}.2 |" />
+
+**5. The forward roll in 4/4.** **p i m a, p i m a**: thumb on beats 1 and 3, fingers rolling upward after each. Over D and A; on D the second thumb note is the open A string. Start at 60%, aim for 100% (80 bpm).
+
+<TabPlayer title="Forward roll over D and A" speed={60} loop tex="\tempo 80 . :8 0.4{lr}.8{txt 'Hold D'} 2.3{lr} 3.2{lr} 2.1{lr} 0.5{lr} 2.3{lr} 3.2{lr} 2.1{lr} | 0.5{lr}.8{txt 'Hold A'} 2.3{lr} 2.2{lr} 0.1{lr} 2.4{lr} 2.3{lr} 2.2{lr} 0.1{lr} |" />
+
+### Combining it
+
+**6. The pinch through C, G, Am, F.** Pattern 3 through the progression of *Let It Be*. Thumb finds each root first; the open G at the end of the C and G bars is your moment to move. Start at 50%, aim for 100% (80 bpm).
+
+<TabPlayer title="Pinch pattern: C, G, Am, F" speed={50} loop tex="\tempo 80 . :8 (3.5{lr} 0.1{lr}).8{txt 'Hold C'} 0.3{lr} 1.2{lr} 0.3{lr} (2.4{lr} 0.1{lr}) 0.3{lr} 1.2{lr} 0.3{lr} | (3.6{lr} 3.1{lr}).8{txt 'Hold G'} 0.3{lr} 0.2{lr} 0.3{lr} (0.4{lr} 3.1{lr}) 0.3{lr} 0.2{lr} 0.3{lr} | (0.5{lr} 0.1{lr}).8{txt 'Hold Am'} 2.3{lr} 1.2{lr} 2.3{lr} (2.4{lr} 0.1{lr}) 2.3{lr} 1.2{lr} 2.3{lr} | (3.4{lr} 1.1{lr}).8{txt 'Hold F'} 2.3{lr} 1.2{lr} 2.3{lr} (3.4{lr} 1.1{lr}) 2.3{lr} 1.2{lr} 2.3{lr} |" />
+
+**7. Two chords in a bar.** Pattern 1, but the chord changes on beat 3: C then G, Am then F. The thumb must land on the new root exactly on beat 3. Start at 50%, aim for 100% (80 bpm).
+
+<TabPlayer title="Change on beat 3: C–G, Am–F" speed={50} loop tex="\tempo 80 . 3.5{lr}.4{txt 'Hold C'} (0.3{lr} 1.2{lr} 0.1{lr}).4 3.6{lr}.4{txt 'Hold G'} (0.3{lr} 0.2{lr} 3.1{lr}).4 | 0.5{lr}.4{txt 'Hold Am'} (2.3{lr} 1.2{lr} 0.1{lr}).4 3.4{lr}.4{txt 'Hold F'} (2.3{lr} 1.2{lr} 1.1{lr}).4 |" />
+
+### In a song
+
+**8. A loop in D.** Our own pinch loop through D, Em, G and A, in the style of *Hey There Delilah*: brisk and even, with the thumb jumping strings at every change. Start at 50%, aim for 100% (90 bpm).
+
+<TabPlayer title="Pinch loop: D, Em, G, A (our own)" speed={50} loop tex="\tempo 90 . :8 (0.4{lr} 2.1{lr}).8{txt 'Hold D'} 2.3{lr} 3.2{lr} 2.3{lr} (0.5{lr} 2.1{lr}) 2.3{lr} 3.2{lr} 2.3{lr} | (0.6{lr} 0.1{lr}).8{txt 'Hold Em'} 0.3{lr} 0.2{lr} 0.3{lr} (2.4{lr} 0.1{lr}) 0.3{lr} 0.2{lr} 0.3{lr} | (3.6{lr} 3.1{lr}).8{txt 'Hold G'} 0.3{lr} 0.2{lr} 0.3{lr} (0.4{lr} 3.1{lr}) 0.3{lr} 0.2{lr} 0.3{lr} | (0.5{lr} 0.1{lr}).8{txt 'Hold A'} 2.3{lr} 2.2{lr} 2.3{lr} (2.4{lr} 0.1{lr}) 2.3{lr} 2.2{lr} 2.3{lr} |" />
+
+**9. Switch patterns every bar.** Pattern 1 on C, the pinch on Am, pattern 1 on F, the pinch on G. Songs change pattern as well as chord. Once it's steady, loop it for two minutes without stopping. Start at 50%, aim for two minutes at 100% (80 bpm).
+
+<TabPlayer title="Mixed patterns: C, Am, F, G" speed={50} loop tex="\tempo 80 . 3.5{lr}.4{txt 'Hold C, pattern 1'} (0.3{lr} 1.2{lr} 0.1{lr}).4 2.4{lr}.4 (0.3{lr} 1.2{lr} 0.1{lr}).4 | :8 (0.5{lr} 0.1{lr}).8{txt 'Hold Am, pinch'} 2.3{lr} 1.2{lr} 2.3{lr} (2.4{lr} 0.1{lr}) 2.3{lr} 1.2{lr} 2.3{lr} | 3.4{lr}.4{txt 'Hold F, pattern 1'} (2.3{lr} 1.2{lr} 1.1{lr}).4 3.4{lr}.4 (2.3{lr} 1.2{lr} 1.1{lr}).4 | (3.6{lr} 3.1{lr}).8{txt 'Hold G, pinch'} 0.3{lr} 0.2{lr} 0.3{lr} (0.4{lr} 3.1{lr}) 0.3{lr} 0.2{lr} 0.3{lr} |" />
+
 <Callout kind="tip">
 Practise each pattern on one chord until you can do it while looking away
 from your picking hand, even while talking. When the pattern runs on its own,
@@ -144,8 +186,12 @@ all your attention can go to the chord changes.
 You're done when:
 - you can play each of the three patterns on a single held chord without
   looking at your picking hand;
-- you can play pattern 3 through C, Am, Em and G at full speed (80 beats per
-  minute), looping, with the thumb finding each new root on time;
+- you can play the pinch through C, G, Am and F (exercise 6) at full speed
+  (80 beats per minute), looping, with the thumb finding each new root on time;
+- you can change chord on beat 3 (exercise 7) without the thumb arriving late;
+- you can play the D loop (exercise 8) at 90 beats per minute;
+- you can loop the mixed-pattern exercise 9 for two minutes at 80 beats per
+  minute;
 - the thumb and fingers sound balanced, with no slaps or buzzes;
 - you can take a song you strum and play it with one of these patterns
   instead.

@@ -4,7 +4,7 @@ title: "Thumb-over chords and fills"
 level: 5
 area: technique
 summary: "Hendrix-style chord playing with melodic fills, as in Under the Bridge."
-requires: ["chord-embellishments", "triads-up-the-neck"]
+requires: ["chord-embellishments", "triads-up-the-neck", "double-stops"]
 outline: false
 ---
 
@@ -96,7 +96,31 @@ thing; the fills are decoration.
 
 ## Exercises
 
-**1. One chord, two fills.** Hold the G grip. Strum, then hammer the 3rd on
+### Building it
+
+**1. The grip alone.** Pick each string of the G grip, then strum it; bar 2
+does the same for F at fret 1. Listen for the A string staying silent. Start
+at 60%; aim for 100% (70 beats per minute).
+
+<TabPlayer
+  title="G and F thumb-over grips, string by string"
+  speed={60}
+  loop
+  tex="\tempo 70 . 3.6.8 5.4.8 4.3.8 3.2.8 3.1.8 r.8 (3.6 5.4 4.3 3.2 3.1).4{bd} | 1.6.8 3.4.8 2.3.8 1.2.8 1.1.8 r.8 (1.6 3.4 2.3 1.2 1.1).4{bd} |"
+/>
+
+**2. One fill at a time.** Bar 1: strum G, then hammer the 3rd on the G
+string (fret 3 to 4), twice. Bar 2: the add9 on the high e (fret 3 to 5 and
+back). Start at 60%; aim for 100% (70 beats per minute).
+
+<TabPlayer
+  title="The 3rd, then the add9"
+  speed={60}
+  loop
+  tex="\tempo 70 . (3.6 5.4 4.3 3.2 3.1).4{bd} 3.3{h}.8 4.3.8 (3.6 5.4 4.3 3.2 3.1).4{bd} 3.3{h}.8 4.3.8 | (3.6 5.4 4.3 3.2 3.1).4{bd} 3.1{h}.8 5.1{h}.8 3.1.4 (3.6 5.4 4.3 3.2 3.1).4{bd} |"
+/>
+
+**3. One chord, two fills.** Hold the G grip. Strum, then hammer the 3rd on
 the G string, then play a hammer-on and pull-off on the high e. In bar 2,
 the fill moves to the B string. Start at 60%.
 
@@ -109,7 +133,18 @@ the fill moves to the B string. Start at 60%.
 (3.6 5.4 4.3 3.2 3.1).4{bd} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} 3.2{h}.8 5.2{h}.8 3.2.8 r.8 |"
 />
 
-**2. Three grips, close together.** F, G and A minor are the same grip at
+**4. The sus4 and the 6th.** Bar 1: on the G string, hammer from fret 4 to
+5 and pull back (the sus4). Bar 2: on the B string, hammer from fret 3 to 5
+and pull back (the 6th). Start at 60%; aim for 100%.
+
+<TabPlayer
+  title="Sus4 and 6th fills on G"
+  speed={60}
+  loop
+  tex="\tempo 70 . (3.6 5.4 4.3 3.2 3.1).4{bd} 4.3{h}.8 5.3{h}.8 4.3.4 (3.6 5.4 4.3 3.2 3.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd} 3.2{h}.8 5.2{h}.8 3.2.4 (3.6 5.4 4.3 3.2 3.1).4{bd} |"
+/>
+
+**5. Three grips, close together.** F, G and A minor are the same grip at
 frets 1, 3 and 5 (A minor uses the minor version: the middle finger comes
 off). Each bar is strum, a fill, strum. Aim for 100% (70 beats per minute).
 
@@ -133,7 +168,59 @@ off). Each bar is strum, a fill, strum. Aim for 100% (70 beats per minute).
 On Am, the fills are pull-offs from the 8th fret: your first finger is
 already sitting in the first box of the [A minor pentatonic](/skills/minor-pentatonic-box-1).
 
-**3. Make your own.** Loop F – G – Am – G slowly and invent a different fill
+### Combining it
+
+These use the [double stops](/skills/double-stops) you already know, two
+notes at once, to walk from one chord to the next. Fills like this, between
+thumb-over chords, are all over *Little Wing*, *Under the Bridge* and *Slow
+Dancing in a Burning Room*. The patterns here are our own.
+
+**6. Thirds into the next chord.** On G, strum, then walk down three thirds
+on the G and B strings (C+E, B+D, A+C) to land on F. On F, hammer the G
+string from fret 1 to 2 while the B string rings. Start at 50%; aim for 70
+beats per minute.
+
+<TabPlayer
+  title="G to F with a walking double stop"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(3.6 5.4 4.3 3.2 3.1).4{bd} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} (5.3 5.2).8 (4.3 3.2).8 (2.3 1.2).4 |
+(1.6 3.4 2.3 1.2 1.1).4{bd} (1.6 3.4 2.3 1.2 1.1).8{bd} (1.6 3.4 2.3 1.2 1.1).8{bu} (1.3{h} 1.2).8 (2.3 -.2).8 (1.6 3.4 2.3 1.2 1.1).4{bd} |"
+/>
+
+**7. Sixths between Am and G.** Pluck the G and high e strings together
+(pick and middle finger), B string silent. On Am, slide a sixth down from
+fret 7 to 5; at the end of each bar, a sixth leads into the next chord.
+Start at 50%; aim for 70 beats per minute.
+
+<TabPlayer
+  title="Am to G with sixths"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(5.6 7.4 5.3 5.2 5.1).4{bd} (7.3{sl} 7.1{sl}).8 (5.3 5.1).8 (5.6 7.4 5.3 5.2 5.1).4{bd} (5.3 5.1).8 (4.3 3.1).8 |
+(3.6 5.4 4.3 3.2 3.1).4{bd} 3.3{h}.8 4.3.8 (3.6 5.4 4.3 3.2 3.1).4{bd} (4.3 3.1).8 (5.3 5.1).8 |"
+/>
+
+### In a song
+
+**8. Put it together.** Am – G – F – G: the sixths from exercise 7 and the
+thirds from exercise 6, joined into one loop. Strum on beat 1 of every bar.
+Start at 50%; aim for 70 beats per minute, then loop it for two minutes.
+
+<TabPlayer
+  title="Am – G – F – G with double-stop fills"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(5.6 7.4 5.3 5.2 5.1).4{bd} (7.3{sl} 7.1{sl}).8 (5.3 5.1).8 (5.6 7.4 5.3 5.2 5.1).4{bd} (5.3 5.1).8 (4.3 3.1).8 |
+(3.6 5.4 4.3 3.2 3.1).4{bd} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} (5.3 5.2).8 (4.3 3.2).8 (2.3 1.2).4 |
+(1.6 3.4 2.3 1.2 1.1).4{bd} (1.6 3.4 2.3 1.2 1.1).8{bd} (1.6 3.4 2.3 1.2 1.1).8{bu} (1.3{h} 1.2).8 (2.3 -.2).8 (1.6 3.4 2.3 1.2 1.1).4{bd} |
+(3.6 5.4 4.3 3.2 3.1).4{bd} 3.3{h}.8 4.3.8 (3.6 5.4 4.3 3.2 3.1).4{bd} (4.3 3.1).8 (5.3 5.1).8 |"
+/>
+
+**9. Make your own.** Loop F – G – Am – G slowly and invent a different fill
 for each chord, using only notes within two frets of the grip. Hum a line
 first, then find it.
 
@@ -141,9 +228,12 @@ first, then find it.
 You're done when:
 - you can play the thumb-over grip for F, G and Am with every string you
   want ringing and the A string silent;
-- you can play exercise 2 at 70 beats per minute without the rhythm
+- you can play exercise 5 at 70 beats per minute without the rhythm
   stopping for the fills;
 - you can name the job of each fill note (3rd, sus4, 6th or add9);
+- you can play exercises 6 and 7 at 70 beats per minute, with both notes of
+  every double stop clear and the next chord landing on beat 1;
+- you can loop exercise 8 for two minutes at 70 beats per minute;
 - you can improvise a different fill on each chord, keeping the strum on
   beat 1.
 </Callout>

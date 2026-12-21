@@ -4,7 +4,7 @@ title: "A-shape barre chords"
 level: 3
 area: chords
 summary: "The A and A minor shapes with a barre: B, C, Bm, Cm and more."
-requires: ["barre-e-shape", "open-chord-a", "open-chord-am"]
+requires: ["barre-e-shape", "open-chord-a", "open-chord-am", "open-chord-d"]
 outline: false
 videos:
   - { title: "JustinGuitar — A Shape Major Barre Chords", url: "https://www.youtube.com/watch?v=C7k0CWgI-xI" }
@@ -110,6 +110,8 @@ little, so the index can be the barre.
 
 ## Exercises
 
+### Building it
+
 **1. String check.** Pick each string of Cm, then strum it.
 
 <TabPlayer
@@ -119,7 +121,18 @@ little, so the index can be the barre.
   tex="\tempo 70 . 3.5.8 5.4.8 5.3.8 4.2.8 3.1.8 r.8 (3.5 5.4 5.3 4.2 3.1).4{bd} |"
 />
 
-**2. B, C, Cm.** Four strums on each. Notice C to Cm moves just one note, on
+**2. B in three stages.** A bar of the B power chord (two strings), a bar of
+x2444x, a bar of the full shape. Strum only the strings shown. Start at 60%;
+aim for 100% (70 beats per minute).
+
+<TabPlayer
+  title="B5, then x2444x, then full B"
+  speed={60}
+  loop
+  tex="\tempo 70 . (2.5 4.4).4{bd} (2.5 4.4).4{bd} (2.5 4.4).4{bd} (2.5 4.4).4{bd} | (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} | (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |"
+/>
+
+**3. B, C, Cm.** Four strums on each. Notice C to Cm moves just one note, on
 the B string, down one fret.
 
 <TabPlayer
@@ -129,10 +142,85 @@ the B string, down one fret.
   tex="\tempo 70 . (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} | (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} | (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} |"
 />
 
-**3. One-minute changes.** G (open or barre) to B is the hardest move in
+**4. Higher up.** D, Dm, E, Em at frets 5 and 7, two strums each. The
+higher frets are closer together, so the shape feels tighter. Start at 60%;
+aim for 100%.
+
+<TabPlayer
+  title="D – Dm – E – Em"
+  speed={60}
+  loop
+  tex="\tempo 70 . (5.5 7.4 7.3 7.2 5.1).2{bd} (5.5 7.4 7.3 7.2 5.1).2{bd} | (5.5 7.4 7.3 6.2 5.1).2{bd} (5.5 7.4 7.3 6.2 5.1).2{bd} | (7.5 9.4 9.3 9.2 7.1).2{bd} (7.5 9.4 9.3 9.2 7.1).2{bd} | (7.5 9.4 9.3 8.2 7.1).2{bd} (7.5 9.4 9.3 8.2 7.1).2{bd} |"
+/>
+
+**5. One-minute changes.** G (open or barre) to B is the hardest move in
 *Creep*. Time it.
 
 <ChangeTimer from="G" to="B (barre)" scoreKey="changes:g-b-barre" />
+
+### Combining it
+
+**6. Same fret, other string.** G (E shape, fret 3) to C (A shape, fret 3),
+then A (E shape, fret 5) to D (A shape, fret 5). The barre stays at the same
+fret; only the shape changes. Start at 50%; aim for 100% (80 beats per minute).
+
+<TabPlayer
+  title="G – C at fret 3, A – D at fret 5"
+  speed={50}
+  loop
+  tex="\tempo 80 . (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} | (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} | (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} | (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} |"
+/>
+
+**7. D and Bm.** Open D to the Bm barre at fret 2 and back, a bar each,
+changing on beat 1. It's one of the most common changes in songs in D.
+Start at 50%; aim for 100% (80 beats per minute).
+
+<TabPlayer
+  title="D – Bm"
+  speed={50}
+  loop
+  tex="\tempo 80 . (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} | (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} |"
+/>
+
+<ChangeTimer from="D" to="Bm" scoreKey="changes:d-bm" />
+
+**8. Open and barre in one progression.** D and A open, Bm as an A-shape
+barre at fret 2, G as an E-shape barre at fret 3. Four strums a chord.
+Start at 50%; aim for 100% (80 beats per minute).
+
+<TabPlayer
+  title="D – Bm – G – A, open and barre"
+  speed={50}
+  loop
+  tex="\tempo 80 . (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} | (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} | (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |"
+/>
+
+For full strum patterns through changes like these, see [changing between
+open and barre chords](/skills/changing-to-barre-chords).
+
+### In a song
+
+**9. All barres, close together.** Bm (A shape, fret 2), G (E shape, fret 3),
+D (A shape, fret 5), A (E shape, fret 5), with eighth-note down-strums. Our
+own pattern. Start at 60%; aim for 100% (100 beats per minute).
+
+<TabPlayer
+  title="Bm – G – D – A in barre chords"
+  speed={60}
+  loop
+  tex="\tempo 100 . (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} | (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} | (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} |"
+/>
+
+**10. Two minutes of barres.** C (A shape, fret 3), Am (E shape, fret 5), Dm
+(A shape, fret 5), G (E shape, fret 3). Loop it for two minutes at 80 beats
+per minute without stopping.
+
+<TabPlayer
+  title="C – Am – Dm – G, two minutes"
+  speed={100}
+  loop
+  tex="\tempo 80 . (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} | (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} | (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} |"
+/>
 
 <Callout kind="check">
 You're done when:
@@ -140,5 +228,9 @@ You're done when:
   string;
 - you can play the "B, C and Cm" exercise at 100% speed (70 beats per minute)
   with no gaps at the changes;
-- you manage 20 or more G to B changes in a minute.
+- you manage 20 or more G to B changes, and 25 or more D to Bm changes, in a
+  minute;
+- you can play D – Bm – G – A (exercise 8) at 80 beats per minute with every
+  change on beat 1;
+- you can loop exercise 10 for two minutes at 80 beats per minute.
 </Callout>

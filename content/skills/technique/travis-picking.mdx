@@ -110,6 +110,88 @@ the notes: the pattern stays the same, the melody changes.
   pinch).
 - **Rushing.** Travis picking tends to speed up. Play with the metronome on.
 
+## More exercises
+
+### Variations
+
+**4. Melody notes on top.** The pinch pattern on C and Am, but the ring finger
+plays the high e on the pinch and in the middle of the bar. The thumb doesn't
+change at all; only the top notes do. Start at 50%, aim for 100% (80 bpm).
+
+<TabPlayer
+  title="Ring finger on the high e: C and Am"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 (3.5{lr} 0.1{lr}).8{txt 'Hold C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} | (0.5{lr} 0.1{lr}).8{txt 'Hold Am'} 1.2{lr} 2.4{lr} 0.1{lr} 0.5{lr} 1.2{lr} 2.4{lr} 2.3{lr} |"
+/>
+
+**5. Three bass strings on C.** The tip below, as an exercise: on beat 3 your
+ring finger hops from the A string to the low E, fret 3, so the bass goes C, E,
+G, E. Hop back for the next bar. Start at 50%.
+
+<TabPlayer
+  title="C with a three-string bass"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 (3.5{lr} 1.2{lr}).8{txt 'Hold C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.6{lr}.8{txt 'Ring finger to low E'} 0.3{lr} 2.4{lr} 1.2{lr} |"
+/>
+
+**6. New thumb pairs: D, A, E.** The basic pattern (thumb, m, thumb, i) on
+three more chords. On D the thumb plays the open D and the G string, fret 2,
+so the fingers move up a string to the B and high e. A uses the A and D
+strings; E the low E and D strings. Start at 50%, aim for 100%.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer
+  title="Basic pattern on D, A, E, A"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 0.4{lr}.8{txt 'Hold D'} 2.1{lr} 2.3{lr} 3.2{lr} 0.4{lr} 2.1{lr} 2.3{lr} 3.2{lr} | 0.5{lr}.8{txt 'Hold A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} | 0.6{lr}.8{txt 'Hold E'} 0.2{lr} 2.4{lr} 1.3{lr} 0.6{lr} 0.2{lr} 2.4{lr} 1.3{lr} | 0.5{lr}.8{txt 'Hold A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |"
+/>
+
+### Combining it
+
+**7. Through G, D, Em, C.** The pinch pattern, with the thumb switching string
+pair at every change: low E and D for G, D and G for D, low E and D for Em, A
+and D for C. Get the new root down first. Start at 50%, aim for 100% (80 bpm).
+
+<TabPlayer
+  title="Pinch pattern: G, D, Em, C"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 (3.6{lr} 0.2{lr}).8{txt 'Hold G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} | (0.4{lr} 2.1{lr}).8{txt 'Hold D'} 3.2{lr} 2.3{lr} 2.1{lr} 0.4{lr} 3.2{lr} 2.3{lr} 2.1{lr} | (0.6{lr} 0.2{lr}).8{txt 'Hold Em'} 0.3{lr} 2.4{lr} 0.2{lr} 0.6{lr} 0.3{lr} 2.4{lr} 0.2{lr} | (3.5{lr} 1.2{lr}).8{txt 'Hold C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.5{lr} 0.3{lr} 2.4{lr} 1.2{lr} |"
+/>
+
+**8. Two chords in a bar.** A full bar of Am, then F for beats 1 and 2 and G
+for beats 3 and 4. On the easy F the thumb plays the D string, fret 3, and the
+G string, fret 2. The thumb must not hesitate on beat 3. Start at 50%.
+
+<TabPlayer
+  title="Am, then F and G in one bar"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 (0.5{lr} 1.2{lr}).8{txt 'Hold Am'} 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} | (3.4{lr} 1.1{lr}).8{txt 'Hold F'} 1.2{lr} 2.3{lr} 1.1{lr} 3.6{lr}.8{txt 'Hold G'} 0.2{lr} 0.4{lr} 0.3{lr} |"
+/>
+
+### In a song
+
+**9. A folk loop in G.** Our own 4-bar loop over G, C, D and G, in the style
+of *The Boxer*: the thumb keeps the time while the pinches and the high notes
+make a small tune. When it's steady, loop it for two minutes without the thumb
+missing a beat. Start at 50%, aim for 100% (80 bpm).
+
+<TabPlayer
+  title="Folk loop: G, C, D, G (our own)"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 (3.6{lr} 3.1{lr}).8{txt 'Hold G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} | (3.5{lr} 0.1{lr}).8{txt 'Hold C'} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} | (0.4{lr} 2.1{lr}).8{txt 'Hold D'} 3.2{lr} 2.3{lr} 2.1{lr} 0.4{lr} 3.2{lr} 2.3{lr} 3.2{lr} | (3.6{lr} 0.2{lr}).8{txt 'Hold G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 3.1{lr} |"
+/>
+
 <Callout kind="tip">
 Many players move the thumb across *three* strings on some chords. On C, try
 moving your ring finger from the A string to the low E string, fret 3, for
@@ -122,6 +204,10 @@ You're done when:
 - you can play the thumb-only exercise through all four chords while talking;
 - you can play the pinch pattern through C, Am, Em and G at full speed (80
   beats per minute), looping for a minute, with the thumb never missing a beat;
+- you know the thumb's two strings for C, Am, G, Em, D, A, E and F without looking;
+- you can play exercise 7 (G, D, Em, C) and exercise 8 (the F–G bar) at 80
+  beats per minute with no gap at any change;
+- you can loop the folk loop (exercise 9) for two minutes at 80 beats per minute;
 - the bass and treble are balanced, and the bass sounds slightly muted;
 - you can play a song you know with Travis picking instead of strumming.
 </Callout>

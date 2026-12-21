@@ -4,7 +4,7 @@ title: "Power chords"
 level: 3
 area: chords
 summary: "Two- and three-note rock chords you can slide anywhere."
-requires: ["notes-on-low-strings", "fretting-a-clean-note"]
+requires: ["notes-on-low-strings", "fretting-a-clean-note", "strumming-eighth-notes"]
 outline: false
 videos:
   - { title: "JustinGuitar — Your Ultimate Power Chords Guide for Beginners", url: "https://www.youtube.com/watch?v=ZBYoI7e3v5Y" }
@@ -83,6 +83,8 @@ That makes fast strumming much easier.
 
 ## Exercises
 
+### Building it
+
 **1. Moving power chords.** Our own riff: G5, then B♭5, C5 with eighth-note
 downstrokes. Start slow.
 
@@ -104,7 +106,70 @@ to D5 (A string, fret 5).
   tex="\tempo 100 . (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} | (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).4{bd} |"
 />
 
-**3. Any song.** Take a song's chord sheet and play every chord as a power
+**3. A new chord every beat.** E5, G5, A5, G5, then E5, G5, B♭5, A5, one
+down-stroke each. E5 uses the open low E as its root, so only fret 2 is
+fretted. Relax as you move. Start at 60%, aim for 100% (100 bpm).
+
+<TabPlayer
+  title="Changing on every beat"
+  speed={60}
+  loop
+  tex="\tempo 100 .
+(0.6 2.5 2.4).4{bd} (3.6 5.5 5.4).4{bd} (5.6 7.5 7.4).4{bd} (3.6 5.5 5.4).4{bd} |
+(0.6 2.5 2.4).4{bd} (3.6 5.5 5.4).4{bd} (6.6 8.5 8.4).4{bd} (5.6 7.5 7.4).4{bd} |"
+/>
+
+### Combining it
+
+**4. Dead strums between chords.** Two chord strokes, then two dead strums:
+relax your grip so the fingers still touch the strings but stop pressing,
+and you get a dry "chk". Change chords during the dead strums. Start at 60%,
+aim for 100% (100 bpm).
+
+<TabPlayer
+  title="G5, C5, D5, C5 with dead strums"
+  speed={60}
+  loop
+  tex="\tempo 100 .
+(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bd} |
+(5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bd} |"
+/>
+
+**5. The push.** Down-up eighths with dead strums: A5, D5, C5, G5. The
+changes into bars 2, 3 and 4 come early, on the last up-strum of the bar
+before, and ring over beat 1 without a new strike. Start at 50%, aim for
+100% (100 bpm).
+
+<TabPlayer
+  title="Pushed changes with dead strums"
+  speed={50}
+  loop
+  tex="\tempo 100 .
+(5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bu} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bu} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bu} (x.6 x.5 x.4).8{bd} (5.5 7.4 7.3).8{bu} |
+(-.5 -.4 -.3).8 (5.5 7.4 7.3).8{bu} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bu} (5.5 7.4 7.3).8{bd} (x.5 x.4 x.3).8{bu} (x.5 x.4 x.3).8{bd} (3.5 5.4 5.3).8{bu} |
+(-.5 -.4 -.3).8 (3.5 5.4 5.3).8{bu} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bu} (3.5 5.4 5.3).8{bd} (x.5 x.4 x.3).8{bu} (x.5 x.4 x.3).8{bd} (3.6 5.5 5.4).8{bu} |
+(-.6 -.5 -.4).8 (3.6 5.5 5.4).8{bu} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bu} (3.6 5.5 5.4).8{bd} (x.6 x.5 x.4).8{bu} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bu} |"
+/>
+
+### In a song
+
+**6. Two-minute loop.** Eighth-note down-strokes, a chord every two beats:
+E5 G5, A5 C5, D5 C5, G5 A5. It mixes E-string and A-string roots and moves
+along the neck. Start at 60%; aim to loop it for two minutes at 100% (110
+bpm).
+
+<TabPlayer
+  title="E5 G5, A5 C5, D5 C5, G5 A5"
+  speed={60}
+  loop
+  tex="\tempo 110 .
+(0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |
+(5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
+(5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
+(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |"
+/>
+
+**7. Any song.** Take a song's chord sheet and play every chord as a power
 chord, major or minor. It'll sound like a rock version of the song.
 
 <Callout kind="check">
@@ -113,6 +178,9 @@ You're done when:
   five seconds;
 - you can strum all six strings over a power chord and only its two or three
   notes sound;
-- you can play both exercises at 100% speed (100 beats per minute) without
-  stopping.
+- you can play exercises 1 to 3 at 100% speed (100 beats per minute) without
+  stopping;
+- you can play exercises 4 and 5 at 100 bpm with the dead strums dry and
+  every change on time;
+- you can loop exercise 6 for two minutes at 110 bpm.
 </Callout>

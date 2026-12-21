@@ -126,6 +126,8 @@ for songs in A minor.
 
 ## Exercises
 
+### Building it
+
 **1. Position 1, root to root.** Two octaves of C major, from the low E
 string fret 8 up to the high e fret 8 and back down. Start at 60% and aim
 for 100% (80 beats per minute), alternate picking throughout.
@@ -147,20 +149,68 @@ Index on every fret 7, little finger on every fret 10.
   tex="\tempo 80 . 8.6.8 10.6.8 7.5.8 8.5.8 10.5.8 7.4.8 9.4.8 10.4.8 | 7.3.8 9.3.8 10.3.8 8.2.8 10.2.8 7.1.8 8.1.8 7.1.8 | 10.2.8 8.2.8 10.3.8 9.3.8 7.3.8 10.4.8 9.4.8 7.4.8 | 10.5.8 8.5.8 7.5.8 10.6.8 8.6.2 |"
 />
 
-**3. Hear the extra notes.** Our own short melody in position 1. Listen to
+**3. Thirds.** Up one octave in pairs a note apart (C–E, D–F, E–G…), then
+back down the same way. Start at 50%; aim for 100% (80 beats per minute).
+Then play it in A major, little finger on fret 5.
+
+<TabPlayer
+  title="C major in thirds, position 1"
+  speed={50}
+  loop
+  tex="\tempo 80 . 8.6.8{txt 'Position 1, index at fret 5'} 7.5.8 5.5.8 8.5.8 7.5.8 5.4.8 8.5.8 7.4.8 | 5.4.8 4.3.8 7.4.8 5.3.8 4.3.8 7.3.8 5.3.4 | 5.3.8 7.4.8 4.3.8 5.4.8 7.4.8 8.5.8 5.4.8 7.5.8 | 8.5.8 5.5.8 7.5.8 8.6.8 5.5.8 7.6.8 8.6.4 |"
+/>
+
+**4. Hear the extra notes.** Our own short melody in position 1. Listen to
 F stepping down to E in the first bar, and B rising to C at the end.
 
 <TabPlayer
   title="A melody using the 4 and the 7"
   speed={70}
   loop
-  tex="\tempo 80 . 5.2.8 6.2.8 8.2.4 5.2.8 7.3.8 5.3.4 | 4.3.8 5.3.8 7.3.8 4.3.8 5.3.2 |"
+  tex="\tempo 80 . 5.2.8 6.2.8 8.2.4 6.2.8 5.2.8 7.3.4 | 4.3.8 5.3.8 7.3.8 4.3.8 5.3.2 |"
 />
 
-**4. Improvise.** Over the C – F – C – G backing from the
+**5. Slide into position 2.** Climb position 1, slide your ring finger from
+fret 7 to 9 on the G string to land in position 2, then slide 9 to 7 on the
+way down. Start at 50%; aim for 100% (80 beats per minute).
+
+<TabPlayer
+  title="Position 1 to position 2 and back"
+  speed={50}
+  loop
+  tex="\tempo 80 . 5.4.8{txt 'Position 1, index at fret 5'} 7.4.8 4.3.8 5.3.8 7.3{sl}.8 9.3.8{txt 'Slide: position 2, index at fret 7'} 10.3.8 8.2.8 | 10.2.8 7.1.8 8.1.4 7.1.8 10.2.8 8.2.4 | 10.3.8 9.3{sl}.8 7.3.8{txt 'Slide: position 1'} 5.3.8 4.3.8 7.4.8 5.4.8 8.5.8 | 7.5.8 5.5.8 8.6.2 r.4 |"
+/>
+
+### Combining it
+
+**6. F over F, B into C.** Our own line over the C – F – C – G backing from
+the [major pentatonic lesson](/skills/major-pentatonic). It lands on F as the F
+chord arrives, and its last note, B, rises to C as the loop restarts.
+
+<TabPlayer
+  title="Using the 4 and the 7 over C – F – C – G"
+  speed={60}
+  loop
+  tex="\tempo 80 . 5.3.4 5.2.8 7.3.8 5.2.2 | 6.2.2 8.2.8 5.1.8 6.2.4 | 8.1.4 7.1.8 5.1.8 8.2.2 | 7.3.4 4.3.4 5.4.8 7.4.8 4.3.4 |"
+/>
+
+### In a song
+
+**7. Strum and fill in A minor.** Strum Am, fill with A natural minor (the
+same seven notes, A as home), strum Em, fill again. The fills use F and B,
+the notes the pentatonic leaves out. Start at 50%; aim for 100%.
+
+<TabPlayer
+  title="Am and Em strums with natural minor fills"
+  speed={50}
+  loop
+  tex="\tempo 80 . (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Hold Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 | 5.2.8{txt 'Position 1, index at fret 5'} 6.2.8 5.2.8 7.3.8 5.3.8 4.3.8 7.4.4 | (0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Hold Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 | 7.1.8{txt 'Position 1, index at fret 5'} 5.1.8 8.2.8 5.2.8 7.3.8 4.3.8 5.2.4 |"
+/>
+
+**8. Improvise.** Over the C – F – C – G backing from the
 [major pentatonic lesson](/skills/major-pentatonic), solo in position 1,
-then position 2. Try landing on F over the F chord and B just before the C
-comes back.
+then position 2, for two minutes each. Try landing on F over the F chord and
+B just before the C comes back.
 
 <Callout kind="check">
 You're done when:
@@ -169,6 +219,9 @@ You're done when:
 - you can play positions 1 and 2 root to root at 80 beats per minute in
   eighth notes, and find the other three with the pentatonic boxes as your
   guide;
+- you can play the thirds in exercise 3 at 80 beats per minute;
 - you can play position 1 in G and A major as well as C;
+- you can play exercise 7 at 80 beats per minute, moving between the open
+  chords and position 1 without a gap;
 - you can make up a short melody that resolves B to C, and hear the pull.
 </Callout>

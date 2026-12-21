@@ -50,17 +50,17 @@ difference between minor and major.
 
 ## Exercises
 
-**1. Minor, major, minor, major.** Hold Em, strum, then add and remove the
-index finger, two bars each. Listen to the mood flip. Fingers 2 and 3 should
-never move.
+All the strums here are single downstrokes on the beat. Count "1, 2, 3, 4" out loud as you play.
+
+### Building it
+
+**1. E string check.** Hold E and pick each string from low to high, then strum. All six should ring; listen hardest to the open B string just under your index finger. Start at 60%.
 
 <TabPlayer
-  title="Em to E: one finger changes everything"
+  title="E: one string at a time"
   speed={60}
   loop
-  tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+  tex="\tempo 70 . 0.6.4 2.5.4 2.4.4 1.3.4 | 0.2.4 0.1.4 (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |"
 />
 
 **2. Just the moving note.** Pick only the G string while you add and lift the
@@ -74,7 +74,77 @@ ear to find it inside the full chord.
   tex="\tempo 70 . 0.3.2 1.3.2 | 0.3.2 1.3.2 |"
 />
 
-**3. E and Am** (once you've learned [A minor](/skills/open-chord-am)). E and
+**3. Minor, major, minor, major.** Hold Em, strum, then add and remove the
+index finger, a bar of each. Listen to the mood flip. Fingers 2 and 3 should
+never move.
+
+<TabPlayer
+  title="Em to E: one finger changes everything"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+/>
+
+### Combining it
+
+**4. Change on beat 3.** Two strums of Em, then two of E, in each bar. Only the index finger moves, and it lands exactly on beat 3. Start at 60%, aim for 100%.
+
+<TabPlayer
+  title="Em and E, two beats each"
+  speed={60}
+  loop
+  tex="\tempo 70 . (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+/>
+
+**5. Change every beat.** Em, E, Em, E: the index finger goes on and off with every strum. Keep it close to the string so it has only a tiny distance to travel. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="Em and E, one beat each"
+  speed={50}
+  loop
+  tex="\tempo 70 . (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+/>
+
+**6. One-minute Em ↔ E changes.** Take your fingers fully off between chords this time, so you practise finding the whole E shape. Strum once on each chord; only count changes where every string rings.
+
+<ChangeTimer from="Em" to="E" scoreKey="changes:em-e" />
+
+**7. Pick into the chord.** Hold Em: pick the low E, strum, pick the open G, then add your index to fret 1 and pick the G again — now you're holding E. Strum E in bar 2. Start at 60%, aim for 100%.
+
+<TabPlayer
+  title="Hold Em, add the index, strum E"
+  speed={60}
+  loop
+  tex="\tempo 70 . 0.6.4{txt 'Hold Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 0.3.4 1.3.4{txt 'Index on'} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |"
+/>
+
+**8. Riff into E.** A rising riff on the low E string (middle finger on fret 2, little finger on fret 4), then grab E in time for beat 1 of bar 2. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="Low E riff, then E"
+  speed={50}
+  loop
+  tex="\tempo 70 . 0.6.4 2.6.4 4.6.4 2.6.4 | (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |"
+/>
+
+### In a song
+
+**9. Four-bar rock loop.** A bass note on every beat 1, strums of E, and a bar of Em for contrast, in the style of bright E-based rock. Loop it for two minutes at 100% (70 bpm) without stopping.
+
+<TabPlayer
+  title="E and Em: a four-bar loop"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+0.6.4{txt 'Hold E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+0.6.4 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+0.6.4{txt 'Hold Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+0.6.4{txt 'Hold E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+/>
+
+**10. E and Am** (once you've learned [A minor](/skills/open-chord-am)). E and
 Am are the same shape on different strings: the whole hand just moves over one
 string. On the change, try to move all three fingers as one unit.
 
@@ -83,7 +153,10 @@ string. On the change, try to move all three fingers as one unit.
 <Callout kind="check">
 You're done when:
 - all six strings of E ring cleanly;
-- you can switch Em ↔ E in time at 70 beats per minute without stopping;
+- you can switch Em ↔ E in time at 70 beats per minute without stopping, changing on beat 3 (exercise 4) and on every beat (exercise 5);
+- you can do 30 clean Em ↔ E changes in a minute, lifting your fingers right off each time;
+- you can play exercise 8 at 100% with E ringing on beat 1 of bar 2;
+- you can loop exercise 9 for two minutes at 70 beats per minute;
 - with your eyes closed, someone plays Em or E and you can say which one it
   was (happy or sad) most of the time;
 - if you know Am, you can do 30 clean E ↔ Am changes in a minute.
