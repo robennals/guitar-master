@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Fraunces, Inter } from 'next/font/google';
+import Script from 'next/script';
 import { CatalogProvider } from '@/components/CatalogProvider';
 import { buildCatalog } from '@/content/catalog';
 import { loadContent } from '@/content/load';
@@ -27,6 +28,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {children}
           </ProgressProvider>
         </CatalogProvider>
+        {/* Cookieless analytics (github.com/robennals/analytics): no cookies, no ids kept across visits. */}
+        <Script src="https://a.ennals.org/a.js" data-site="guitar" strategy="afterInteractive" />
       </body>
     </html>
   );
