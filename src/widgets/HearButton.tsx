@@ -2,7 +2,9 @@
 import { useEffect, useState } from 'react';
 import { currentOwner, playTex, stopAll, useSharedPlayer, type SharedPlayer } from './synth';
 
-const base = 'min-h-11 rounded-md border px-3 py-2 text-sm disabled:opacity-50';
+const base = 'min-h-11 rounded-full px-4 py-2 text-sm font-medium transition disabled:opacity-50';
+const idle = 'bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-amber-50 hover:text-amber-800 hover:ring-amber-300';
+const pressedStyle = 'bg-amber-100 text-amber-900 ring-2 ring-amber-500';
 
 interface Props {
   tex: string;
@@ -28,7 +30,7 @@ function PlayOnce({ tex, label, player }: { tex: string; label: string; player: 
     <button
       data-interactive
       type="button"
-      className={`${base} border-stone-300 hover:bg-stone-100`}
+      className={`${base} ${idle}`}
       disabled={loading}
       onClick={async () => {
         setLoading(true);
@@ -58,7 +60,7 @@ function LoopToggle({ tex, label, player }: { tex: string; label: string; player
       data-interactive
       type="button"
       aria-pressed={pressed}
-      className={`${base} ${pressed ? 'border-amber-600 bg-amber-50 text-amber-900' : 'border-stone-300 hover:bg-stone-100'}`}
+      className={`${base} ${pressed ? pressedStyle : idle}`}
       onClick={async () => {
         if (pressed) return stopAll();
         setLoading(true);

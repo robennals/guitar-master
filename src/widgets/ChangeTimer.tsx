@@ -31,13 +31,13 @@ export function ChangeTimer({ from, to, scoreKey, seconds = 60 }: Props) {
   const done = left === 0;
 
   return (
-    <figure className="my-6 rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+    <figure className="my-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
       <div className="mb-2 flex items-baseline justify-between">
         <span className="font-medium">One-minute changes: {from} ↔ {to}</span>
         {best !== undefined && <span className="text-sm text-stone-600">Your best: {best}</span>}
       </div>
       {!running && !done && (
-        <button type="button" className="min-h-11 rounded-md bg-amber-600 px-4 py-2 font-semibold text-white" onClick={() => { setLeft(seconds); setSaved(null); setCount(''); }}>
+        <button type="button" className="min-h-11 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400" onClick={() => { setLeft(seconds); setSaved(null); setCount(''); }}>
           Start the {seconds}-second timer
         </button>
       )}
@@ -58,7 +58,7 @@ export function ChangeTimer({ from, to, scoreKey, seconds = 60 }: Props) {
             Time! How many clean changes?
             <input className="w-20 rounded-md border border-stone-300 px-2 py-2" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value.replace(/\D/g, ''))} autoFocus />
           </label>
-          <button className="min-h-11 rounded-md bg-amber-600 px-4 py-2 font-semibold text-white">Save</button>
+          <button className="min-h-11 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400">Save</button>
         </form>
       )}
       {saved !== null && <p className="mt-2 text-sm text-stone-700">Saved {saved}. Aim to beat it tomorrow.</p>}

@@ -76,12 +76,12 @@ export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
   const off = 'border-stone-300 text-stone-600';
 
   return (
-    <figure className="my-6 rounded-xl border border-stone-200 bg-white p-3 shadow-sm">
+    <figure className="my-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
       {title && <figcaption className="mb-2 font-medium">{title}</figcaption>}
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
-          className="min-h-11 min-w-24 rounded-md bg-amber-600 px-4 py-2 font-semibold text-white disabled:opacity-50"
+          className="min-h-11 min-w-24 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400 disabled:opacity-50"
           disabled={!ready}
           onClick={() => api.current?.playPause()}
         >

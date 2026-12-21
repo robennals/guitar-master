@@ -1,7 +1,27 @@
 import * as alphaTab from '@coderline/alphatab';
 
+/**
+ * Effects that belong to a note, so must sit between the string and the duration
+ * (`5.3{v}.2`). Written after the duration (`5.3.2{v}`), alphaTab rejects most of them;
+ * vibrato and a few others parse, but as whole-beat (whammy-bar) effects, not finger technique.
+ */
+const NOTE_EFFECTS = new Set(['v', 'h', 'sl', 'ss', 'sib', 'sia', 'sou', 'sod', 'psu', 'psd', 'b', 'lr', 'pm', 'g', 'ac', 'hac']);
+/** A brace group right after a note's or chord's duration: `5.3.2{...}`, `(...).8{...}`. */
+const AFTER_DURATION = /(?:\b(?:\d+|x)\.\d\.\d+|\)\.\d+)\{([^}]*)\}/g;
+
+function misplacedNoteEffect(tex: string): string | null {
+  for (const m of tex.matchAll(AFTER_DURATION)) {
+    const words = m[1].replace(/\([^)]*\)/g, ' ').split(/\s+/);
+    const effect = words.find((w) => NOTE_EFFECTS.has(w));
+    if (effect) return `"${m[0]}": put the note effect {${effect}} before the duration, e.g. 5.3{${effect}}.4`;
+  }
+  return null;
+}
+
 /** Parses alphaTex and returns null if it's valid, or a readable error message. */
 export function checkTex(tex: string): string | null {
+  const misplaced = misplacedNoteEffect(tex);
+  if (misplaced) return misplaced;
   try {
     const importer = new alphaTab.importer.AlphaTexImporter();
     importer.initFromString(tex, new alphaTab.Settings());

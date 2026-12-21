@@ -5,13 +5,217 @@ artist: "The Cranberries"
 key: D major
 level: 4
 unlocksAfter: ["zombie"]
-outline: true
+outline: false
 arrangements:
   - id: strum
     title: "Open and barre chords"
     requires: ["barre-a-shape", "common-strum-pattern"]
+depths:
+  understand: ["borrowed-chords"]
+  improvise: ["major-pentatonic"]
+  write: ["writing-a-chord-progression"]
+  byEar: ["ear-hearing-chord-changes"]
 links:
   tabs:
-    - label: Ultimate Guitar (search)
-      url: https://www.ultimate-guitar.com/search.php?search_type=title&value=Linger%20The%20Cranberries
+    - label: "Ultimate Guitar — chords with the intro (most popular version)"
+      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-chords-612578
+    - label: "Ultimate Guitar — tab of both guitar parts, with the A6/A and C/Cmaj7 variations"
+      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-tabs-16265
+    - label: "Ultimate Guitar — Official tab (needs UG Pro)"
+      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-official-2466400
+  recording: { label: "The Cranberries — Linger (official video)", url: "https://www.youtube.com/watch?v=G6Kspj3OO0s" }
 ---
+
+## Overview
+
+*Linger* was the Cranberries' first big hit, from their 1993 debut album
+*Everybody Else Is Doing It, So Why Can't We?*, written by singer Dolores
+O'Riordan and guitarist Noel Hogan. Where *Zombie* is loud and angry,
+*Linger* is soft and swaying: strummed acoustic and chiming electric guitar
+under a string section.
+
+It's a great song for learning that **small changes inside a chord** make an
+arrangement shimmer. The whole song is one four-chord loop, but two of the
+chords keep flickering between two versions: A6 and A, C and Cmaj7. You'll
+learn the loop first, then the flickers, then an intro pattern of our own in
+the style of the record's.
+
+## Key and progression
+
+- **Key:** D major. Standard tuning, no capo.
+- **Tempo:** about 95 beats per minute, four beats to the bar.
+- **Intro:** a picked pattern on the top three strings, rocking between a D
+  chord and the same notes with an open G string underneath, then into the
+  main loop.
+- **Verse and chorus:** the same loop, one bar per chord:
+
+| Chord | D | A6 (or A) | C (or Cmaj7) | G |
+|---|---|---|---|---|
+| Roman numeral | I | V | ♭VII | IV |
+
+The chorus is the same loop as the verse; the band and strings simply get
+fuller.
+
+## Why it sounds like this
+
+- **A chord from outside the key.** D major's chords are D, Em, F♯m, G, A,
+  Bm and C♯dim, built from the notes D E F♯ G A B C♯. **C major** isn't
+  among them: it uses C natural instead of C♯. Like the
+  [borrowed chords](/skills/borrowed-chords) in *Creep*, it's taken from the
+  key's darker twin, D minor. Here it gives a wistful, slightly folky lift
+  rather than drama.
+- **A soft way home.** Look at the last three chords: C, G, D. Each one is
+  the IV chord of the next (C is IV in G; G is IV in D). This "falling back
+  home by fourths" sounds gentle and inevitable, with none of the tension of
+  a V chord resolving. It's a favourite move of the Beatles and of folk and
+  rock songs.
+- **Sixths and sevenths.** **A6** is A with an F♯ added on top. F♯ is also
+  in the D chord before it, so the top note stays put as the chord changes:
+  smooth and floating. **Cmaj7** is C with B added, a dreamy note that then
+  stays in the G chord. Flickering between A6 and A, or C and Cmaj7, makes
+  the strum sparkle without changing the harmony.
+
+## Playing it: open and barre chords
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A6" frets="x02222" fingers="001111" barre={2} />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+</ChordRow>
+
+- **A6 is a one-finger barre.** Lay your index finger flat across the D, G,
+  B and high e strings at fret 2, exactly like the barre in an
+  [A-shape barre chord](/skills/barre-a-shape), and let the A string ring
+  open. Keep the low E silent with the tip of the same finger or simply
+  don't strum it.
+- **G:** either open G works. This one (high e at fret 3) puts G on top;
+  320033 is fine too.
+
+**1. The strum.** Use the pattern that fits everything, D – D U – U D U, one
+bar per chord. Keep it light: this is a gentle song.
+
+<StrumPattern pattern="D-DU-UDU" frets="xx0232" tempo={95} />
+
+**2. The loop.** D, A6, C, G, one bar each. Start at 60% and work up to 95
+beats per minute.
+
+<TabPlayer
+  title="Linger loop: D, A6, C, G"
+  speed={60}
+  loop
+  tex="\tempo 95 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(0.5 2.4 2.3 2.2 2.1).4{bd} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).4{bu} (2.4 2.3 2.2 2.1).8{bu} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
+/>
+
+The trickiest change is from the A6 barre to C. Drill it:
+
+<ChangeTimer from="A6" to="C" scoreKey="changes:a6-c" />
+
+### The flickers: A6 to A, C to Cmaj7
+
+On the record, the A6 and C bars don't sit still. Halfway through each bar
+the chord changes colour:
+
+<ChordRow>
+  <ChordDiagram name="A6" frets="x02222" fingers="001234" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
+</ChordRow>
+
+- **A6 to A:** for this, fret A6 with four fingers instead of the barre: your
+  normal A chord, plus the little finger on the high e at fret 2. Lift the
+  little finger and it's A. Four fingers in one fret is a squeeze; if it's
+  too cramped for now, keep the A6 barre for the whole bar. It still sounds
+  right.
+- **C to Cmaj7:** lift your index finger off the B string. The open B string
+  makes it Cmaj7.
+
+**3. The loop with flickers.** In the A6 and C bars, switch on the "and" of
+beat 3 (the second up-strum), so the change happens between strums.
+
+<TabPlayer
+  title="Linger loop with A6–A and C–Cmaj7"
+  speed={60}
+  loop
+  tex="\tempo 95 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(0.5 2.4 2.3 2.2 2.1).4{bd} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (3.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
+/>
+
+### An intro in the record's style
+
+The record opens with a clean electric guitar picking the **top three
+strings** of a D chord, then lifting the finger off the G string so the open
+G rings underneath the same two top notes. Here's **our own pattern** using
+that idea: hold D and pick G, B, e, B over and over; in the second bar, lift
+your index finger off the G string.
+
+**4. Picked intro idea.** Alternate picking, steady eighth notes, letting
+every note ring.
+
+<TabPlayer
+  title="Our intro pattern: D, then D with open G"
+  speed={60}
+  loop
+  tex="\tempo 95 . :8 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} | 0.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 0.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} |"
+/>
+
+**Where this simplifies the record:** the record layers two guitars (an
+electric picking the intro, an acoustic strumming) plus strings, and its
+picking pattern repeats in groups of three notes, which makes it roll across
+the beat. Our pattern is steadier and easier to hold. The tab links above
+have both guitar parts.
+
+## Improvise over it
+
+**D major pentatonic** (D E F♯ A B) fits the D, A6 and G chords perfectly.
+Over the C chord, F♯ and B rub against it: lean on **E** (in the C chord and
+in the scale) and D, and move on. That clash is a useful lesson in itself:
+when a song borrows a chord, the scale needs a small adjustment too. For a
+very *Linger* feel, use slow notes that follow the top of the chords: F♯ over
+D and A6, E over C, D over G.
+
+## Write like it
+
+Two ideas to steal:
+
+- **The ♭VII – IV – I ending.** In any major key, go to the chord one whole
+  step below the home chord, then IV, then home: in G that's F – C – G; in A,
+  G – D – A. See [writing a chord progression](/skills/writing-a-chord-progression).
+- **Flickers.** Take any loop you already play and, in one or two chords,
+  lift or add a finger halfway through the bar (C to Cmaj7, A to A6, D to
+  Dsus2). The harmony stays the same; the strum comes alive.
+
+## By ear
+
+- **Count the changes.** One chord per bar, four bars per loop. Clap along
+  and say the chord names on beat 1. ([Hearing chord changes](/skills/ear-hearing-chord-changes)
+  practises this.)
+- **Hear the outsider.** The third chord (C) sounds a little unexpected,
+  darker than the others. That's the borrowed ♭VII. If you tried C♯m or A
+  there, it would sound wrong.
+- **Hear the flicker.** Listen closely in the second and third bars of each
+  loop: the strummed chord changes colour halfway through.
+
+<Callout kind="warning">
+**Check against the recording.** Where the sources differ:
+
+- **A6 or A, C or Cmaj7 (or Cadd9).** The most popular chord sheet writes
+  A6 and Cadd9; another writes A6 then A, and C then Cmaj7; a detailed tab
+  alternates A6/A and C/Cmaj7 and adds a third C variation. Hooktheory
+  hears C(add9). All of these are the same chords with different added
+  notes: choose by ear.
+- **The intro order.** Tabs disagree on whether the intro starts on the D
+  shape or the open-G shape, and on its exact rhythm (a steady three-note
+  roll, or three notes and a gap). Listen to the record.
+- **Tempo.** Most sources say about 95 beats per minute; one published
+  songbook marks 88. 95 matches the record.
+- **G voicing.** Sheets differ between 320003 and 320033; both fit.
+</Callout>

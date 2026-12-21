@@ -5,13 +5,245 @@ artist: "The Cranberries"
 key: E major
 level: 5
 unlocksAfter: ["linger"]
-outline: true
+outline: false
 arrangements:
   - id: strum
-    title: "Chiming open-string chords"
-    requires: ["capo-basics", "chord-embellishments"]
+    title: "Chiming open-string chords (capo 2)"
+    requires: ["capo-basics", "chord-embellishments", "open-chord-g", "easy-f-chord", "strumming-eighth-notes"]
+  - id: record-shapes
+    title: "The record's shapes: a moving E shape with open strings ringing"
+    requires: ["open-chord-e", "moving-chord-shapes", "chord-embellishments", "open-chord-g", "open-chord-c"]
+depths:
+  understand: ["progression-i-iv-v", "more-borrowed-chords"]
+  improvise: ["major-pentatonic"]
+  write: ["writing-a-chord-progression"]
+  byEar: ["ear-i-iv-v"]
 links:
   tabs:
-    - label: Ultimate Guitar (search)
-      url: https://www.ultimate-guitar.com/search.php?search_type=title&value=Dreams%20The%20Cranberries
+    - label: "Ultimate Guitar — chords with capo 2 (most popular version)"
+      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-chords-1485486
+    - label: "Ultimate Guitar — detailed tab with the record's ringing chord shapes"
+      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-tabs-16311
+    - label: "Ultimate Guitar — Official tab (needs UG Pro)"
+      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-official-2700996
+  recording: { label: "The Cranberries — Dreams (official video)", url: "https://www.youtube.com/watch?v=Yam5uK6e-bQ" }
 ---
+
+## Overview
+
+*Dreams* (The Cranberries, 1992, their debut single, later on *Everybody
+Else Is Doing It, So Why Can't We?*) is built on just **three chords**, the
+I, IV and V of E major. What makes it shimmer is *how* they're played: Noel
+Hogan's guitars let open strings ring on top of every chord, so the same
+high notes chime through the whole progression.
+
+That's the lesson here: you can make three plain chords sound magical by
+**embellishing** them and letting open strings ring. Two ways in:
+
+1. **Capo 2 with open D, G and A shapes** — easy, bright, and with sus
+   chords and a maj7 for sparkle.
+2. **The record's shapes** — an open E shape slid up the neck with the top
+   two strings left open, which is where the chime really comes from.
+
+## Key and progression
+
+- **Key:** E major. Standard tuning.
+- **Tempo:** about 128 beats per minute, four beats to the bar. It drives
+  along.
+
+| Section | Chords (sounding) | In E major | With capo 2 |
+|---|---|---|---|
+| Intro, verse, chorus | E – A – B – E, round and round | I – IV – V – I | D – G – A – D |
+| Interlude (the chanting section) | G – C, round again | ♭III – ♭VI | F – B♭ |
+
+- **Nearly the whole song is one loop.** Intro, verses and chorus all use
+  E – A – B – E (about two bars each in the intro). Only the interlude
+  changes chords.
+- **Song form:** intro – verses on the main loop – the interlude – more
+  verses – a long outro on the main loop.
+
+## Why it sounds like this
+
+- **I – IV – V, the oldest trick in the book.** E, A and B are the three
+  main chords of E major (see [I–IV–V](/skills/progression-i-iv-v)). On
+  their own they could sound like a plain folk song.
+- **Open strings that never stop ringing.** On the record the guitar plays
+  A and B as an **open E shape moved up the neck**, leaving the B and high E
+  strings open. Those two notes, B and E, belong to the home chord, E, and
+  add colour to the other two, so they ring through every change like a
+  bell. Over
+  A, the open B adds a dreamy 9th; over B, the open E adds a suspended,
+  floating 4th.
+- **Effects.** The guitars are drenched in chorus, echo and tremolo. On an
+  acoustic you can't copy that, but ringing open strings get you surprisingly
+  close.
+- **A sudden turn to the dark side.** The interlude jumps to G and C, two
+  chords borrowed from E *minor* (♭III and ♭VI). After so much bright
+  E – A – B, it sounds like a cloud passing over. Then the main loop comes
+  back and the sun's out again. [More borrowed
+  chords](/skills/more-borrowed-chords) explains the trick.
+
+## Playing it: capo 2, open D, G and A shapes
+
+Put a [capo](/skills/capo-basics) on fret 2. Now the D shape sounds as E, G
+as A and A as B, and you're playing in the record's key with open chords.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
+  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
+</ChordRow>
+
+(Chord names are the shapes, relative to the capo. Fret numbers count from
+the capo too.)
+
+- **The sus chords** are the [embellishments](/skills/chord-embellishments)
+  you already know: add a finger (sus4) or lift one (sus2) for a beat, then
+  go back to the plain chord.
+- **Gmaj7** is G with the high e at fret 2 instead of 3, fretted with the
+  index finger. It has the dreamy colour the record's A chord has.
+
+**The strum:** a driving eighth-note pattern, down on beat 1 and then
+down-up through the rest of the bar. Keep your hand moving and strum lightly
+so the top strings ring.
+
+<StrumPattern pattern="D-DUDUDU" frets="xx0232" tempo={100} />
+
+**Play the loop with decorations.** One strum per beat so you can hear each
+change; once it's smooth, use the strum pattern above instead. Start at 60%
+and build up to 128 beats per minute.
+
+<TabPlayer
+  title="Capo 2: D, G, A, D with sus and maj7 colours"
+  speed={60}
+  loop
+  tex="\tempo 128 \capo 2 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 3.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+/>
+
+On the record each chord lasts about two bars; play each bar of the loop
+twice to match it.
+
+<ChangeTimer from="G" to="A" scoreKey="changes:g-a" />
+
+### The interlude
+
+With the capo on, the interlude's G and C become F and B♭ shapes. Use the
+[easy F](/skills/easy-f-chord) and a small B♭: ring finger flattened across
+the D, G and B strings at fret 3, index on the high e at fret 1.
+
+<ChordRow>
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" />
+  <ChordDiagram name="Bb" frets="xx3331" fingers="003331" />
+</ChordRow>
+
+**Play the interlude.** One chord per bar, two downstrums per bar, letting
+them ring: on the record this section is sparse and spacey.
+
+<TabPlayer
+  title="Interlude with capo 2: F and B♭ shapes"
+  speed={70}
+  loop
+  tex="\tempo 128 \capo 2 . (3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} | (3.4 3.3 3.2 1.1).2{bd} (3.4 3.3 3.2 1.1).2{bd} |"
+/>
+
+**Where this simplifies the record:** the record's A and B chords are the
+higher, ringing shapes in the next section, with layered electric guitars
+and effects. The capo version has the right chords and a similar bright
+sparkle.
+
+## Playing it: the record's shapes
+
+No capo. Take an open **E** chord, keep its shape, and slide the bottom four
+notes up the neck while the **B and high E strings stay open**:
+
+<ChordRow>
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="Aadd9" frets="577600" fingers="134200" />
+  <ChordDiagram name="Badd11" frets="799800" fingers="134200" />
+</ChordRow>
+
+- **Same fingers, three places.** For A, your index finger takes the place
+  of the nut at fret 5 (the root, A, on the low E string, as in [moving
+  shapes](/skills/moving-chord-shapes)). For B, move everything up two more
+  frets.
+- **Why it chimes:** the open B and E strings don't move. Over A they add a
+  9th (B); over B they add a 4th (E). The chords are still clearly A and B,
+  with a halo of open strings on top.
+- **Changing shapes:** slide the whole hand as one unit and keep the picking
+  hand going; the open strings cover the gap.
+
+**Play the main loop with the ringing shapes.** One bar per chord here; on
+the record each lasts about two bars. Start at 60%.
+
+<TabPlayer
+  title="E, Aadd9, Badd11, E: open strings ringing"
+  speed={60}
+  loop
+  tex="\tempo 128 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} |
+(5.6 7.5 7.4 6.3 0.2 0.1).4{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} |
+(7.6 9.5 9.4 8.3 0.2 0.1).4{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} |"
+/>
+
+For the interlude, play ordinary open **G** and **C** chords, one per bar,
+and let them ring.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+## Improvise over it
+
+The main loop is pure E major, so **E major pentatonic** (E F♯ G♯ B C♯)
+fits everywhere and sounds bright and open. Try long, ringing notes rather
+than fast runs, in the spirit of the record. Over the G – C interlude,
+switch to notes of those chords (G, B, D and C, E, G), or just leave space.
+See [major pentatonic](/skills/major-pentatonic).
+
+## Write like it
+
+Two ideas to take into your own songs:
+
+- **Find a moving shape with open strings ringing.** Try sliding an open E
+  or A shape up the neck while leaving the top strings open. Some positions
+  will sound gorgeous, some won't; keep the gorgeous ones and build a
+  progression from them.
+- **Interrupt a bright loop with borrowed chords.** Write a I – IV – V loop,
+  then add a short section on ♭III and ♭VI (in E, that's G and C) before
+  coming back. The contrast does the work.
+
+## By ear
+
+- **Three chords, which is which?** The loop goes home (I), to IV, to V, and
+  back home. The [I, IV and V ear lesson](/skills/ear-i-iv-v) trains exactly
+  this.
+- **Listen for the drone.** Pick out the high notes that keep ringing over
+  every chord. Can you hear that they don't change while the bass does?
+
+<YouTube id="u6vUXE9ou4I" title="Marty Music — The Cranberries 'Dreams' guitar lesson" />
+
+<Callout kind="warning">
+**Check against the recording.** Where the sources differ:
+
+- **Capo or not:** the most popular chord sheet uses capo 2 with D, G and A
+  shapes. A detailed transcription uses no capo, with open E and the
+  moving-E-shape A and B above (or plain barre A and B). Both are in E.
+- **Chord names:** one sheet calls the chords E, Amaj9 and B7add11; others
+  just write E, A and B. The extra colours come from open strings and layered
+  guitars; any of these versions fits.
+- **Gmaj7 in the capo version** is our choice to echo the record's dreamy A
+  chord; plain G is fine.
+- **Chord lengths:** sheets differ on how many bars each chord lasts in the
+  verse. Listen and follow the record.
+- **Tempo:** sources give 128 or 129 BPM.
+</Callout>

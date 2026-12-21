@@ -24,9 +24,9 @@ export function SkillStatus({ skillId, compact = false }: { skillId: string; com
   }
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-4">
+    <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
       {missing.length > 0 && (
-        <div className="mb-3 rounded-lg border border-stone-300 bg-stone-50 p-3">
+        <div className="mb-4 rounded-xl bg-stone-100 p-4">
           <p className="font-semibold text-stone-700">🔒 Locked</p>
           <p className="text-sm text-stone-600">
             You can read this lesson, but you can mark it done only after these skills: <SkillLinks ids={missing} />
@@ -34,12 +34,12 @@ export function SkillStatus({ skillId, compact = false }: { skillId: string; com
         </div>
       )}
       {skill.requires.length > 0 && (
-        <p className="mb-3 text-sm text-stone-700">
+        <p className="mb-4 text-sm text-stone-600">
           Builds on:{' '}
           {skill.requires.map((r, i) => (
             <span key={r}>
               {i > 0 && ', '}
-              <Link className={`underline ${done.has(r) ? 'text-green-700' : ''}`} href={`/skills/${r}`}>
+              <Link className={`font-medium underline decoration-stone-300 underline-offset-2 hover:decoration-stone-500 ${done.has(r) ? 'text-emerald-700' : ''}`} href={`/skills/${r}`}>
                 {skills.get(r)?.title ?? r}
               </Link>
               {done.has(r) && ' ✓'}
