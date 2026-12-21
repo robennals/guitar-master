@@ -24,7 +24,7 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
 
   // That unlocks the skills that build on it.
-  await page.goto('/skills/reading-tab');
+  await page.goto('/skills/fretting-a-clean-note');
   await expect(page.getByRole('button', { name: 'Mark as done' }).first()).toBeEnabled();
 
   // Sign in: a wrong PIN shows an error, the right one signs in and returns to the lesson.
