@@ -17,7 +17,7 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
 
   // A guest can mark a skill done, and it survives a reload.
   await page.goto(SKILL);
-  await expect(page.getByText('Guest — progress saved in this browser')).toBeVisible();
+  await expect(page.getByText('Guest — progress saved in this browser').first()).toBeVisible();
   await page.getByRole('button', { name: 'Mark as done' }).first().click();
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
   await page.reload();
@@ -40,7 +40,10 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   await page.getByLabel('6-digit code').fill(pin);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(new RegExp(`${SKILL}$`));
-  await expect(page.getByText(email)).toBeVisible();
+  await expect(page.getByText(email).first()).toBeVisible();
+  const { width, height } = page.viewportSize()!;
+  await expectTopBarFits(page);
+  await page.setViewportSize({ width, height });
 
   // Guest progress was merged into the account: still done with local storage cleared.
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
@@ -320,4 +323,44 @@ test('the chord sequence book filters by style, transposes, and lights up the ch
   // Changing key stops the old one.
   await player.getByLabel('Key').selectOption('D');
   await expect(player.locator('[data-sounding]')).toHaveCount(0);
+});
+
+/** Fails if anything in the top bar is cut off, or makes the page scroll sideways, at any width from a small phone up. */
+async function expectTopBarFits(page: Page) {
+  for (const width of [320, 359, 360, 390, 480, 639, 640, 700, 767, 768, 900, 1023, 1024, 1279, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const overflow = await page.getByRole('navigation', { name: 'Main' }).evaluate((nav) => {
+      const right = nav.getBoundingClientRect().right;
+      const cutOff = [...nav.querySelectorAll('a, button')].some((el) => el.getBoundingClientRect().right > right);
+      return cutOff || document.documentElement.scrollWidth > window.innerWidth;
+    });
+    expect(overflow, `top bar at ${width}px`).toBe(false);
+  }
+}
+
+test('the top bar fits at every width, collapsing to a menu', async ({ page }) => {
+  await page.goto('/sequences');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await expect(nav.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await expectTopBarFits(page);
+  await expect(nav.getByRole('button', { name: 'Menu' })).toBeHidden();
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(nav.getByRole('link', { name: 'Sign in' })).toBeVisible();
+  const menuButton = nav.getByRole('button', { name: 'Menu' });
+  const menu = page.locator('#nav-menu');
+  await menuButton.click();
+  await expect(menu.getByRole('link', { name: 'Sequences' })).toHaveAttribute('aria-current', 'page');
+
+  // Escape or a tap elsewhere closes it, and so does choosing a page.
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await menuButton.click();
+  await page.mouse.click(4, 700);
+  await expect(menu).toBeHidden();
+  await page.goto('/sequences');
+  await menuButton.click();
+  await menu.getByRole('link', { name: 'Songs' }).click();
+  await expect(page).toHaveURL(/\/songs$/);
+  await expect(menu).toBeHidden();
 });
