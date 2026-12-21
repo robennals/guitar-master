@@ -5,5 +5,227 @@ level: 6
 area: ear
 summary: "Learn a solo note by note from the recording."
 requires: ["transcribing-a-song", "major-scale-shapes"]
-outline: true
+outline: false
 ---
+
+In this lesson you'll learn to work out a guitar solo from a recording:
+slow it down, find the key and the box the guitarist is playing in, then
+take it one short phrase at a time, including the bends, slides and
+hammer-ons. You'll practise on four short licks of our own, then on real
+solos.
+
+<Callout kind="why">
+Learning solos by ear is how most great lead players learned: it fills
+your hands with real musical phrases instead of scale exercises, and you
+pick up each player's tricks (where they bend, when they leave space).
+It also sharpens the link between hearing a note and knowing where it is,
+which is exactly what you need to improvise. And it frees you from tab:
+solo tabs online are often wrong, especially about bends and positions.
+</Callout>
+
+## Choose the right solo
+
+Your first few solos should be **slow, short and singable**. Melodic solos,
+like the one in [*Let It Be*](/songs/let-it-be), are far easier than fast
+shred. If you can't sing a solo all the way through, you're not ready to
+work it out yet: listen to it ten more times first.
+
+## The method
+
+1. **Work out the song first.** Find the key and the chords under the solo,
+   as in [working out a whole song](/skills/transcribing-a-song). Solos
+   usually sit over a verse or chorus progression you already know.
+2. **Slow it down and loop it.** Most solos are too fast to hear note by
+   note. Set your slow-down tool to 50–75% (it must keep the pitch) and
+   loop one phrase.
+3. **Split it into phrases.** A phrase is a group of notes between pauses,
+   like a sentence. Most solos are a string of two- to four-bar phrases.
+   Number them and work on one at a time.
+4. **Find the first note.** Hum it, then search for it on the guitar, as in
+   [playing a melody by ear](/skills/ear-melody-by-ear).
+5. **Find the box.** Most rock, blues and pop solos stay in one
+   [pentatonic box](/skills/pentatonic-across-the-neck) or one
+   [major scale shape](/skills/major-scale-shapes) for a phrase or more.
+   Once the first note tells you roughly where the guitarist's hand is, the
+   box shows you the few notes the next one is likely to be.
+6. **Note by note.** Sing two notes. Up or down? Step or leap? Find it in
+   the box. If no note in the box fits, it's probably one of the two notes
+   the full major scale adds to the pentatonic (the 2 and ♭6 in a minor
+   key).
+7. **Add the techniques.** Listen for how each note *moves* (see below).
+8. **Get the rhythm.** Count along at slow speed and decide which notes
+   fall on beats and which on "&"s.
+9. **Play it with the record,** slow first, then faster, phrase by phrase.
+   Then join the phrases.
+
+Here's the map for a solo in A minor around the 5th fret: box 1 of the
+minor pentatonic plus the two extra notes of the full scale, B (the 2) and
+F (the ♭6).
+
+<Fretboard scale="A minor" from={4} to={8} labels="intervals" />
+
+## Hearing techniques
+
+- **Bend:** the pitch *glides* up to a note. Find the note it ends on
+  first. Then try bending from two frets lower (a whole-step bend, the
+  most common) or one fret lower (a half step). Bends are easiest, and so
+  most likely, on the G and B strings. See [string bending](/skills/string-bending).
+- **Slide:** a glide too, but you hear the frets go by, and it usually
+  moves further than a bend. See [slides](/skills/slides).
+- **Hammer-on or pull-off:** two notes with only one pick attack, so the
+  second note is smoother and a little quieter. See
+  [hammer-ons and pull-offs](/skills/hammer-ons-and-pull-offs).
+- **Vibrato:** a held note that wobbles in pitch. See
+  [vibrato](/skills/vibrato).
+
+**Bend sizes.** Each round plays two notes, twice. Is the gap a half step
+(minor 2nd), a whole step (major 2nd) or a step and a half (minor 3rd)?
+Those are the three sizes of bend you'll meet.
+
+<EarQuiz kind="interval" options={["minor 2nd", "major 2nd", "minor 3rd"]} rounds={10} scoreKey="ear:solo-bend-sizes" />
+
+## Worked example
+
+**1. Listen, then follow the steps.** This is a two-bar phrase in A
+minor. Listen first, then read how it was worked out, then play it.
+
+<TabPlayer
+  title="Worked example in A minor"
+  speed={70}
+  loop
+  tex="\tempo 80 . 5.2.8 8.2.8 7.3{b (0 4)}.4 5.2.8 7.3.8 5.3.4 | 7.4.2 r.2 |"
+/>
+
+- **First note:** humming and searching finds E. In box 1, E sits on the
+  B string, fret 5, so that's where the hand starts.
+- **Second note:** a leap up of three frets, to G on the B string, fret 8.
+- **Third note:** it glides up from below to E. Bending from two frets
+  lower in the box gives the G string, fret 7, bent a whole step.
+- **The rest:** E again (B string, 5), then stepping down through the box:
+  D (G string, 7), C (G string, 5), and a long A (D string, 7), the root.
+- **Rhythm:** two quick notes, a longer bent note, two quick notes, a beat
+  on C, then a held A to finish.
+
+## Mystery licks
+
+All four are in A minor, around box 1. Don't look at the tab. Slow each
+one down with the speed slider, work it out with the method, write it as
+tab, then check.
+
+<TabPlayer
+  title="Mystery lick A"
+  listenOnly
+  tex="\tempo 80 . 8.1.8 5.1.8 8.2.8 5.2.8 7.3.4 5.3.4 | 7.4.2 r.2 |"
+/>
+
+<TabPlayer
+  title="Mystery lick B (one bend)"
+  listenOnly
+  tex="\tempo 80 . 8.2{b (0 4)}.4 5.1.4 8.2.8 5.2.8 7.3.4 | 5.3.8 7.3.8 5.3.4 7.4.2 |"
+/>
+
+<TabPlayer
+  title="Mystery lick C (a hammer-on, a pull-off and a slide)"
+  listenOnly
+  tex="\tempo 80 . 5.3{h}.8 7.3.8 5.2.4 8.2{h}.8 5.2.8 7.3.4 | 5.3.4 5.4{sl}.4 7.4.2 |"
+/>
+
+<TabPlayer
+  title="Mystery lick D (two notes outside the pentatonic)"
+  listenOnly
+  tex="\tempo 80 . 8.1.8 7.1.8 5.1.8 8.2.8 6.2.4 5.2.4 | 7.3.8 5.3.8 4.3.4 7.4.2 |"
+/>
+
+<details>
+<summary>Answers</summary>
+
+The same notes played elsewhere on the neck are right too; these are the
+positions in box 1.
+
+**A:** C A G E D C, then A. Straight down box 1.
+
+```
+e|-8-5---------|-----|
+B|-----8-5-----|-----|
+G|---------7-5-|-----|
+D|-------------|-7---|
+```
+
+**B:** G bent up a whole step to A, then A, G, E, D, then C D C A.
+(`8b10` means fret 8, bent until it sounds like fret 10.)
+
+```
+e|------5-------|---------|
+B|-8b10---8-5---|---------|
+G|------------7-|-5-7-5---|
+D|--------------|-------7-|
+```
+
+**C:** C hammered to D, E, G pulled off to E, D, then C and a slide from G
+up to A.
+
+```
+e|------------------|-----------|
+B|-------5-8p5------|-----------|
+G|-5h7----------7---|-5---------|
+D|------------------|----5/7----|
+```
+
+**D:** the A minor scale running down from C: C B A G F E, then D C B A.
+B and F aren't in the pentatonic box; they're the 2 and ♭6 from the full
+scale.
+
+```
+e|-8-7-5-------|---------|
+B|-------8-6-5-|---------|
+G|-------------|-7-5-4---|
+D|-------------|-------7-|
+```
+</details>
+
+**2. Play the licks back.** Once you've checked, play each lick along with
+its player, starting slow. Playing it in time with the recording is the
+final test that you heard it right.
+
+## On real solos
+
+Work these out from the recordings, then check your version against a
+well-rated tab (for songs on our site, use the tab links on the song page):
+
+- **The solo in *[Let It Be](/songs/let-it-be)*:** melodic, mostly in one
+  box of C major pentatonic. The single and the album have *different*
+  solos, so check which recording your tab follows.
+- **The intro lead of Pink Floyd's *Wish You Were Here*:** slow, acoustic
+  and very singable.
+- **The first solo of Pink Floyd's *Comfortably Numb*:** slow, with big
+  expressive bends. Great practice for hearing bend sizes.
+
+Write down each phrase as you finish it, and play from the start each time
+you add one.
+
+## Common problems
+
+- **It's just too fast.** Slow it more, and loop even shorter: two or
+  three notes. Speed comes later, from playing along.
+- **You found the notes but it sounds wrong.** Probably the position or
+  the technique. The same note on a different string sounds different, and
+  a fretted note doesn't sound like a bent one. Try the other places that
+  note lives.
+- **The bend never quite matches.** Find the target pitch first by
+  fretting it, then bend until your bent note matches the fretted one. The
+  player may also bend only part of the way: a slightly bent "blues curl"
+  is common.
+- **The guitar is buried in the mix.** Try a live version, a cover or an
+  isolated-guitar track, then come back to the record.
+- **The tab online disagrees with you.** Check both against the recording
+  at slow speed. Online solo tabs are often wrong.
+
+<Callout kind="check">
+You're done when:
+- you score 8 out of 10 or better on the bend-sizes quiz;
+- you've worked out all four mystery licks (right notes, right techniques)
+  before opening the answers;
+- you can play each mystery lick along with its player at full speed;
+- you've worked out one real solo, phrase by phrase, and can play it along
+  with the recording at 75% speed or faster.
+</Callout>
