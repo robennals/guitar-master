@@ -29,9 +29,9 @@ The simplest chords, **triads**, are three different notes:
 
 1. The **root**: the note the chord is named after. E for E major, A for A
    minor.
-2. The **third**: a note roughly a third of the way up the alphabet from the
-   root (E → F → **G**).
-3. The **fifth**: further up again (E → F → G → A → **B**).
+2. The **third**: count three letters up the alphabet, counting the root as
+   one (E, F, **G**).
+3. The **fifth**: count five letters up (E, F, G, A, **B**).
 
 On guitar you strum six strings, but they only contain these three notes,
 repeated in different octaves. E major's six strings play E, B, E, G♯, B, E:
@@ -58,12 +58,12 @@ sounds dark. The fifth is 7 half steps above the root in both.
 Here they are on the low E string. First **E major**: open (E), fret 4
 (G♯), fret 7 (B).
 
-<Fretboard notes="6:0,6:4,6:7" from={0} to={8} labels="none" />
+<Fretboard notes="6:0,6:4,6:7" from={0} to={8} labels="names" />
 
 Then **E minor**: open (E), fret 3 (G), fret 7 (B). Root and fifth stay put;
 only the middle note moves, by one fret.
 
-<Fretboard notes="6:0,6:3,6:7" from={0} to={8} labels="none" />
+<Fretboard notes="6:0,6:3,6:7" from={0} to={8} labels="names" />
 
 Listen: root, third, fifth, then all three together, first major, then minor.
 
@@ -114,15 +114,6 @@ strings play C, E, G, C, E.
 Try D minor: D, then 3 half steps (D♯, E, **F**), then 4 more (F♯, G, G♯,
 **A**). D minor = **D F A**.
 
-## Train your ear on the third
-
-The difference between a major third and a minor third is the whole
-difference between major and minor. This quiz plays two notes on one string,
-back and forth. Is the gap a major third (4 frets) or a minor third (3
-frets)?
-
-<EarQuiz kind="interval" options={["minor 3rd", "major 3rd"]} rounds={10} scoreKey="ear:thirds" />
-
 ## Common confusions
 
 - **"Third" is about letters, not frets.** E to G is a third because it skips
@@ -132,11 +123,31 @@ frets)?
 - **Extra notes.** Chords like Em7 or D6/9 add more notes on top of the
   triad. They're still major or minor according to their third.
 
+## Exercises
+
+**1. Build A major and A minor.** On the A string (string 5): open, fret 4,
+fret 7 is A major (A C♯ E); open, fret 3, fret 7 is A minor (A C E). Then
+strum the A and Am shapes from above.
+
+<TabPlayer
+  title="A major then A minor, built up note by note"
+  speed={70}
+  loop
+  tex="\tempo 80 .
+0.5.4 4.5.4 7.5.4 r.4 | (0.5 2.4 2.3 2.2 0.1).1{bd} |
+0.5.4 3.5.4 7.5.4 r.4 | (0.5 2.4 2.3 1.2 0.1).1{bd} |"
+/>
+
+**2. Hear the third.** The quiz plays two notes on one string, back and
+forth. Is the gap a major third (4 frets) or a minor third (3 frets)?
+
+<EarQuiz kind="interval" options={["minor 3rd", "major 3rd"]} rounds={10} scoreKey="ear:thirds" />
+
 <Callout kind="check">
 You're done when:
 - you can explain in one sentence what makes a chord major or minor (the
   third: 4 half steps above the root for major, 3 for minor);
-- you can work out the three notes of G major and A minor by counting
-  (answers: G B D, and A C E);
+- you can work out the three notes of G major and B minor by counting
+  (answers: G B D, and B D F♯);
 - you score 8 out of 10 or better on the thirds quiz.
 </Callout>
