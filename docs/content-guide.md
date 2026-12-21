@@ -59,6 +59,20 @@ Keep lessons focused: one skill, roughly 400–900 words plus widgets.
 Use `##` headings for sections. Don't repeat the title as a heading (the page
 shows it).
 
+### Keeping text and diagrams together
+
+- **Text must match the diagram.** When the text says which finger goes
+  where, it must agree with the diagram's `fingers` string by string. A finger
+  number repeated across strings (`013331`) means one finger lies flat across
+  them; don't describe that as three separate fingers.
+- **Say when there's more than one common fingering.** If players genuinely
+  use several (open A, open G, the A-shape barre…), name them briefly and
+  give each one the text describes in detail its own diagram.
+- **Put text next to the thing it describes.** Each chord, shape or exercise
+  gets its own heading (when there are several) with its diagram and its
+  text together. Don't show a row of different shapes and explain them
+  separately further down; split the row instead.
+
 ## Song files
 
 Path: `content/songs/<id>.mdx`.
