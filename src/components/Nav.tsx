@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/', label: 'Home' },
   { href: '/skills', label: 'Skills' },
   { href: '/songs', label: 'Songs' },
+  { href: '/chords', label: 'Chords' },
 ];
 
 /** The app's mark: a guitar pick with three strings across it. */
@@ -44,13 +45,14 @@ export function Nav() {
               key={l.href}
               href={l.href}
               aria-current={active ? 'page' : undefined}
-              className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors sm:px-4 ${active ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-200/60 hover:text-stone-900'}`}
+              // On phones the logo is the way home, leaving room for the other links.
+              className={`${l.href === '/' ? 'hidden sm:block' : ''} rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors sm:px-4 ${active ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-200/60 hover:text-stone-900'}`}
             >
               {l.label}
             </Link>
           );
         })}
-        <div className="ml-auto flex items-center gap-3 text-sm">
+        <div className="ml-auto flex shrink-0 items-center gap-3 text-sm">
           {mode === 'account' ? (
             <>
               <span className="hidden items-center gap-2 text-stone-600 sm:flex">
@@ -73,7 +75,7 @@ export function Nav() {
                 Guest — progress saved in this browser.
               </span>
               <Link
-                className="rounded-full bg-stone-900 px-4 py-1.5 font-medium text-white shadow-sm hover:bg-stone-700"
+                className="rounded-full bg-stone-900 px-3 py-1.5 font-medium whitespace-nowrap text-white shadow-sm hover:bg-stone-700 sm:px-4"
                 href={`/sign-in?next=${encodeURIComponent(pathname)}`}
               >
                 Sign in

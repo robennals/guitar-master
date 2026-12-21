@@ -8,6 +8,9 @@ Every lesson can also be printed (or saved as a PDF from the browser's Print
 dialog) as an explanation plus a practice sheet for a music stand. See
 [printable lessons](docs/superpowers/specs/2026-12-20-print-lessons-design.md).
 
+The [chord book](docs/chord-book.md) looks up any chord: every way to play it,
+and the chords — including simpler ones — that can stand in for it.
+
 ## Running locally
 
 1. **Install:** `pnpm install` (also copies alphaTab's font and soundfont into `public/alphatab`).
