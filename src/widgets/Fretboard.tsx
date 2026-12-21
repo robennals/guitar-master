@@ -1,5 +1,5 @@
 'use client';
-import { notesOnFretboard, parseScaleName, type FretNote } from '@/music/notes';
+import { notesFromSpec, notesOnFretboard, parseScaleName, type FretNote } from '@/music/notes';
 
 interface Props {
   /** e.g. "A minor pentatonic". */
@@ -19,13 +19,6 @@ const LEFT = 34;
 const TOP = 20;
 const DOTS = [3, 5, 7, 9, 15, 17, 19, 21];
 
-function parseNotes(spec: string): FretNote[] {
-  return spec.split(',').map((pair) => {
-    const [s, f] = pair.split(':').map(Number);
-    return { string: s, fret: f, interval: '', name: '' };
-  });
-}
-
 /** A horizontal neck drawn like tab (high E on top, low E at the bottom) with notes marked. */
 export function Fretboard({ scale, notes, from = 0, to, labels = 'intervals' }: Props) {
   const last = to ?? from + 4;
@@ -34,7 +27,7 @@ export function Fretboard({ scale, notes, from = 0, to, labels = 'intervals' }: 
     const { root, scale: kind } = parseScaleName(scale);
     marked = notesOnFretboard(kind, root, from, last);
   } else if (notes) {
-    marked = parseNotes(notes);
+    marked = notesFromSpec(notes);
   }
   const fretCount = last - from + 1;
   const width = LEFT + fretCount * FRET_W + 10;

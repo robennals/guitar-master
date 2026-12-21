@@ -6,9 +6,9 @@ import { PrintTab } from './PrintTab';
 
 /** A tab exercise on paper: drawn, unless it's a listening exercise whose tab would give the answer away. */
 function paperTab(scale: number) {
-  return function PaperTab({ listenOnly, tex, title }: ComponentProps<typeof TabPlayer>) {
+  return function PaperTab({ listenOnly, tex, title, notation }: ComponentProps<typeof TabPlayer>) {
     if (listenOnly) return <AppOnlyNote widget="TabPlayer" props={{ title }} />;
-    return <PrintTab tex={tex} title={title} scale={scale} />;
+    return <PrintTab tex={tex} title={title} scale={scale} notation={notation} />;
   };
 }
 

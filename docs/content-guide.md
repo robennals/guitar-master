@@ -146,7 +146,7 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: printouts send the learner to the app instead of showing it) | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in. |
+| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: printouts send the learner to the app instead of showing it), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
 | `<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />` | `scale` ("<root> <major \| minor \| dorian \| mixolydian \| minor pentatonic \| major pentatonic \| blues>") **or** `notes="6:3,5:2"` (string:fret, 6 = low E), `from`, `to`, `labels` ("intervals" \| "names" \| "none") | Scales, note locations, chord tones. |
@@ -212,6 +212,11 @@ silently breaks `\tempo` (the tests reject it).
   "Unrecognized property"; vibrato (`5.3.2{v}`) parses but becomes a
   whammy-bar wobble on the whole beat. The tests reject both.
   Only strum direction (`{bd}`, `{bu}`) goes after the duration.
+- **Other tunings:** `\tuning (E4 B3 G3 D3 A2 D2)` in the header (this is
+  drop D). List the **thinnest string first**; the other way round parses
+  but every note sounds wrong. Chord diagrams' "Hear it" always plays
+  standard tuning, so use tab players for other tunings, and name the
+  tuning in the title (printouts leave the tuning line off).
 - **Swing:** `\tf triplet8th` at the start of a bar plays pairs of eighths
   long-short until `\tf none`.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
