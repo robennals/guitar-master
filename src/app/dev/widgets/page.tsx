@@ -7,6 +7,8 @@ const GALLERY = `
 
 <TabPlayer title="E minor pentatonic, open position" tex="\\tempo 90 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 | 0.2.8 3.2.8 0.1.8 3.1.8 r.2 |" />
 
+<TabPlayer title="With how-to-think labels" tex="\\tempo 90 . 0.5{lr}.8{txt 'Hold Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 | 5.6.8{txt 'Am pentatonic, fret 5'} 8.6.8 5.5.8 7.5.8 5.4.8 7.4.8 5.3.8 7.3.8 |" />
+
 <TabPlayer title="Broken on purpose" tex="3.3 (((" />
 
 <ChordRow>
