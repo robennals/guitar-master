@@ -1,7 +1,7 @@
 'use client';
 import { chordToAlphaTex, parseChordSpec, stringToAlphaTex } from '@/music/chords';
 import { HearButton } from './HearButton';
-import { playTex } from './synth';
+import { playTex, useSharedPlayer } from './synth';
 
 interface Props {
   name: string;
@@ -26,6 +26,7 @@ const H = TOP + FRETS_SHOWN * FRET_GAP + 8;
 /**
  * A chord box: strings run top to bottom, low E on the left, like most chord charts.
  * "Hear it" strums the chord; clicking a string plays just that string.
+ * Strings light up while they sound.
  */
 export function ChordDiagram({ name, frets, fingers, barre }: Props) {
   const spec = parseChordSpec(frets, fingers);
@@ -34,6 +35,8 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
   const barreStrings = barre
     ? spec.strings.map((f, i) => (f === barre ? i : -1)).filter((i) => i >= 0)
     : [];
+  const player = useSharedPlayer();
+  const play = (tex: string) => void playTex(tex, { owner: player.owner });
 
   return (
     <figure className="inline-flex flex-col items-center gap-1 align-top">
@@ -43,8 +46,15 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
         </text>
         {spec.strings.map((_, i) => {
           const tex = stringToAlphaTex(spec, i);
+          const sounding = player.sounding?.strings.includes(i) ?? false;
           const line = (
-            <line x1={x(i)} x2={x(i)} y1={TOP} y2={TOP + FRETS_SHOWN * FRET_GAP} className="stroke-stone-500 group-hover:stroke-amber-600 group-hover:stroke-2 group-focus-visible:stroke-amber-600 group-focus-visible:stroke-2" />
+            <line
+              x1={x(i)}
+              x2={x(i)}
+              y1={TOP}
+              y2={TOP + FRETS_SHOWN * FRET_GAP}
+              className={sounding ? 'stroke-amber-600 stroke-[3]' : 'stroke-stone-500 group-hover:stroke-amber-600 group-hover:stroke-2 group-focus-visible:stroke-amber-600 group-focus-visible:stroke-2'}
+            />
           );
           if (!tex) return <g key={`s${i}`}>{line}</g>;
           return (
@@ -53,12 +63,13 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
               role="button"
               tabIndex={0}
               aria-label={`Play the ${STRING_NAMES[i]} string`}
+              data-sounding={sounding || undefined}
               className="group cursor-pointer outline-none"
-              onClick={() => void playTex(tex)}
+              onClick={() => play(tex)}
               onKeyDown={(e) => {
                 if (e.key !== 'Enter' && e.key !== ' ') return;
                 e.preventDefault();
-                void playTex(tex);
+                play(tex);
               }}
             >
               <rect
@@ -67,7 +78,7 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
                 width={STRING_GAP}
                 height={FRETS_SHOWN * FRET_GAP + 22}
                 rx={4}
-                className="fill-transparent group-hover:fill-amber-100 group-focus-visible:fill-amber-100"
+                className={sounding ? 'fill-amber-100' : 'fill-transparent group-hover:fill-amber-100 group-focus-visible:fill-amber-100'}
               />
               {line}
             </g>
@@ -113,7 +124,7 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
           )}
         </g>
       </svg>
-      <HearButton tex={chordToAlphaTex(spec)} />
+      <HearButton tex={chordToAlphaTex(spec)} player={player} />
     </figure>
   );
 }
