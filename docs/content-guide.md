@@ -90,20 +90,42 @@ arrangements:                  # ways to play it, EASIEST FIRST
   - id: simplified-strum
     title: "Strummed with simpler chords"
     requires: ["open-chord-g", "open-chord-c", "common-strum-pattern"]
+    tabs:                      # at least one; see "Tabs for each arrangement" below
+      - { label: "Ultimate Guitar — chords with B7 and Cm (version 3)", url: "https://tabs.ultimate-guitar.com/tab/..." }
   - id: barre-strum
     title: "Strummed with full barre chords"
     requires: ["barre-a-shape", "common-strum-pattern"]
+    tabs:
+      - { label: "Ultimate Guitar — chords (most popular version)", url: "https://tabs.ultimate-guitar.com/tab/..." }
+  - id: solo
+    title: "The guitar solo"
+    requires: ["minor-pentatonic-box-1", "string-bending", "vibrato"]
+    tabs:
+      - { label: "Ultimate Guitar — solo tab", url: "https://tabs.ultimate-guitar.com/tab/..." }
 depths:                        # going deeper; each lists skills from the tree
   understand: ["borrowed-chords"]
   improvise: ["minor-pentatonic-box-1"]
   write: ["writing-a-chord-progression"]
   byEar: ["ear-minor-iv"]
 links:
-  tabs:                        # specific pages where the learner can read the full tab
-    - { label: "Ultimate Guitar (official)", url: "https://tabs.ultimate-guitar.com/tab/..." }
   recording: { label: "Official video", url: "https://www.youtube.com/watch?v=..." }
 ---
 ```
+
+### Tabs for each arrangement
+
+Every arrangement links to at least one full tab, shown on its card. The tab
+must be playable with **only the skills that arrangement lists**: a
+"simpler chords" arrangement links to a chord sheet that uses those simpler
+chords, not one full of barre chords; a riff arrangement links to a tab of
+the riff. Check the tab's content (its chords, positions and techniques)
+before linking it. If no tab fits, change the arrangement's skills to match
+the best tab rather than linking one the learner can't yet play.
+
+**Lead parts are arrangements too.** If the record has a solo, an intro lead
+line or a melodic riff worth learning, give it its own arrangement listing
+the lead skills it needs (scale shape, bends, slides, vibrato…) and link a
+tab of that part, so the song isn't listed as chords only.
 
 Skills are **general**, never song-specific: a song points at shared skills
 ("borrowed chords"), and what's special about the song goes in its body.

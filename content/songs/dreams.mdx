@@ -10,22 +10,26 @@ arrangements:
   - id: strum
     title: "Chiming open-string chords (capo 2)"
     requires: ["capo-basics", "chord-embellishments", "open-chord-g", "easy-f-chord", "strumming-eighth-notes"]
+    tabs:
+      - { label: "Ultimate Guitar — chords with capo 2: D, G, A, and F and B♭ for the interlude (most popular version)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-chords-1485486" }
   - id: record-shapes
     title: "The record's shapes: a moving E shape with open strings ringing"
     requires: ["open-chord-e", "moving-chord-shapes", "chord-embellishments", "open-chord-g", "open-chord-c"]
+    tabs:
+      - { label: "Ultimate Guitar — detailed tab with the record's ringing chord shapes, no capo", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-tabs-16311" }
+      - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-official-2700996" }
+  - id: picked-part
+    title: "The picked verse part"
+    requires: ["open-chord-e", "open-seventh-chords", "arpeggio-picking"]
+    tabs:
+      - { label: "Ultimate Guitar — chords with the picked part written out at the top (E, Amaj7, B7, no capo)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-chords-1685469" }
+      - { label: "Ultimate Guitar — detailed tab; the picked part is Riff A", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-tabs-16311" }
 depths:
   understand: ["progression-i-iv-v", "more-borrowed-chords"]
   improvise: ["major-pentatonic"]
   write: ["writing-a-chord-progression"]
   byEar: ["ear-i-iv-v"]
 links:
-  tabs:
-    - label: "Ultimate Guitar — chords with capo 2 (most popular version)"
-      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-chords-1485486
-    - label: "Ultimate Guitar — detailed tab with the record's ringing chord shapes"
-      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-tabs-16311
-    - label: "Ultimate Guitar — Official tab (needs UG Pro)"
-      url: https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-official-2700996
   recording: { label: "The Cranberries — Dreams (official video)", url: "https://www.youtube.com/watch?v=Yam5uK6e-bQ" }
 ---
 
@@ -38,12 +42,14 @@ Hogan's guitars let open strings ring on top of every chord, so the same
 high notes chime through the whole progression.
 
 That's the lesson here: you can make three plain chords sound magical by
-**embellishing** them and letting open strings ring. Two ways in:
+**embellishing** them and letting open strings ring. Three ways in:
 
 1. **Capo 2 with open D, G and A shapes** — easy, bright, and with sus
    chords and a maj7 for sparkle.
 2. **The record's shapes** — an open E shape slid up the neck with the top
    two strings left open, which is where the chime really comes from.
+3. **The picked verse part** — the record's quiet, rippling guitar figure:
+   a bass note with the open B string and one moving note above it.
 
 ## Key and progression
 
@@ -202,6 +208,51 @@ and let them ring.
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
+## Playing it: the picked verse part
+
+In the quieter parts of the verses (and under the outro), the record's
+guitar stops strumming and picks a gentle, rippling figure instead. It's
+easier than it sounds: **each bar is a bass note, the open B string, and one
+note on the G string**, picked over and over with lots of echo.
+
+<ChordRow>
+  <ChordDiagram name="E (top)" frets="xx210x" fingers="002100" />
+  <ChordDiagram name="Amaj7 (top)" frets="x0x10x" fingers="000100" />
+  <ChordDiagram name="B7 (top)" frets="x2x20x" fingers="020300" />
+</ChordRow>
+
+- **Only one finger really moves.** For E and Amaj7 the G string stays at
+  fret 1 (the note G♯); only the bass changes, from the D string to the open
+  A string. That's why chord sheets call the second chord Amaj7: the G♯
+  ringing over A makes it dreamy.
+- **For B7,** the G string moves up to fret 2 and the bass moves to the A
+  string, fret 2: the same notes as the bottom of the open
+  [B7 chord](/skills/open-seventh-chords).
+- **The open B string never changes.** It's the same drone that makes the
+  strummed part chime.
+
+**Our own simplified pattern.** Bass note on beat 1, then rock between the
+open B string and the G-string note in steady eighth notes. One bar per
+chord here; on the record each chord lasts about two bars. Let every note
+ring.
+
+<TabPlayer
+  title="Our picking pattern over E, Amaj7, B7, E"
+  speed={60}
+  loop
+  tex="\tempo 128 . :8
+2.4{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |
+0.5{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |
+2.5{lr} 0.2{lr} 2.3{lr} 0.2{lr} 2.3{lr} 0.2{lr} 2.3{lr} 0.2{lr} |
+2.4{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |"
+/>
+
+**Where this simplifies the record:** the record's figure has a looser,
+syncopated rhythm, with the open B string landing off the beat and the bass
+note ringing underneath, and the echo effect fills in the gaps. Once our
+pattern is steady, read the real rhythm in the tabs linked on this
+arrangement.
+
 ## Improvise over it
 
 The main loop is pure E major, so **E major pentatonic** (E F♯ G♯ B C♯)
@@ -246,4 +297,7 @@ Two ideas to take into your own songs:
 - **Chord lengths:** sheets differ on how many bars each chord lasts in the
   verse. Listen and follow the record.
 - **Tempo:** sources give 128 or 129 BPM.
+- **The picked part's chord names.** Sheets call its chords E, Amaj7 and
+  B7, or E, A and B: the picked notes are the same either way. The tabs also
+  differ slightly on which beats the bass notes fall on.
 </Callout>

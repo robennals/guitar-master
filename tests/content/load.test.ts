@@ -20,6 +20,7 @@ describe('loadContent', () => {
   test('loads songs', () => {
     const s = loadContent(path.join(fixtures, 'content')).songs.get('s')!;
     expect(s.arrangements[0].id).toBe('basic');
+    expect(s.arrangements[0].tabs).toEqual([{ label: 'Ultimate Guitar', url: 'https://example.com' }]);
     expect(s.depths.write).toEqual([]);
     expect(s.depths.understand).toEqual(['b']);
     expect(s.unlocksAfter).toEqual([]);
@@ -27,6 +28,10 @@ describe('loadContent', () => {
 
   test('rejects bad frontmatter with file path in message', () => {
     expect(() => loadContent(path.join(fixtures, 'bad-missing-title'))).toThrow(/m\.mdx/);
+  });
+
+  test('rejects an arrangement with no tab to read', () => {
+    expect(() => loadContent(path.join(fixtures, 'bad-no-tabs'))).toThrow(/n\.mdx/);
   });
 
   test('rejects duplicate ids', () => {

@@ -1,18 +1,21 @@
 'use client';
 import Link from 'next/link';
 import { useCatalog } from '@/components/CatalogProvider';
-import { DEPTHS, DEPTH_LABELS } from '@/content/types';
+import { DEPTHS, DEPTH_LABELS, type Link as TabLink } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import { songPartProgress } from '@/tree/state';
 
-/** The ways to play a song (easiest first) and the ways to go deeper, each with its skills and a "done" toggle. */
+/**
+ * The ways to play a song (easiest first) and the ways to go deeper, each with its skills and a "done" toggle.
+ * Each way to play it links to full tabs that need only its listed skills.
+ */
 export function SongParts({ songId }: { songId: string }) {
   const { songs, skills } = useCatalog();
   const { done, songDone, snapshot, apply } = useProgress();
   const song = songs.get(songId)!;
   const isTarget = (part: string) => snapshot.targets.some((t) => t.songId === songId && t.part === part);
 
-  const Part = ({ part, title, requires, doneLabel }: { part: string; title: string; requires: string[]; doneLabel: string }) => {
+  const Part = ({ part, title, requires, tabs = [], doneLabel }: { part: string; title: string; requires: string[]; tabs?: TabLink[]; doneLabel: string }) => {
     const p = songPartProgress(done, requires);
     const partDone = songDone.has(`${songId}:${part}`);
     return (
@@ -28,6 +31,17 @@ export function SongParts({ songId }: { songId: string }) {
                 <Link href={`/skills/${id}`} className={`inline-block rounded-full px-2.5 py-1 transition ${done.has(id) ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' : 'bg-stone-50 text-stone-700 ring-1 ring-stone-200 hover:ring-stone-300'}`}>
                   {done.has(id) && '✓ '}{skills.get(id)?.title ?? id}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        {tabs.length > 0 && (
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {tabs.map((t) => (
+              <li key={t.url}>
+                <a className="inline-block rounded-full bg-white px-3 py-1.5 font-medium text-stone-700 ring-1 ring-stone-200 transition hover:ring-stone-300" href={t.url} target="_blank" rel="noreferrer">
+                  Full tab: {t.label} ↗
+                </a>
               </li>
             ))}
           </ul>
@@ -64,7 +78,7 @@ export function SongParts({ songId }: { songId: string }) {
         <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Ways to play it</h2>
         <ol className="space-y-3">
           {song.arrangements.map((a) => (
-            <Part key={a.id} part={a.id} title={a.title} requires={a.requires} doneLabel="I can play this" />
+            <Part key={a.id} part={a.id} title={a.title} requires={a.requires} tabs={a.tabs} doneLabel="I can play this" />
           ))}
         </ol>
       </section>

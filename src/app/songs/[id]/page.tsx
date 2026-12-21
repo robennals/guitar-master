@@ -29,11 +29,6 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
             ▶ Listen: {song.links.recording.label}
           </a>
         )}
-        {song.links.tabs.map((t) => (
-          <a key={t.url} className="rounded-full bg-white px-4 py-2 font-medium text-stone-700 shadow-sm ring-1 ring-stone-200 transition hover:ring-stone-300" href={t.url} target="_blank" rel="noreferrer">
-            Full tab: {t.label} ↗
-          </a>
-        ))}
       </div>
       <SongParts songId={id} />
       {song.outline ? (

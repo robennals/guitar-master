@@ -24,10 +24,17 @@ export const songFrontmatter = z.object({
   unlocksAfter: ids,
   outline: z.boolean().default(false),
   arrangements: z
-    .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), title: z.string(), requires: ids }))
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z0-9-]+$/),
+        title: z.string(),
+        requires: ids,
+        tabs: z.array(link).min(1),
+      }),
+    )
     .min(1),
   depths: z
     .object({ understand: ids, improvise: ids, write: ids, byEar: ids })
     .default({ understand: [], improvise: [], write: [], byEar: [] }),
-  links: z.object({ tabs: z.array(link).default([]), recording: link.optional() }).default({ tabs: [] }),
+  links: z.object({ recording: link.optional() }).default({}),
 });
