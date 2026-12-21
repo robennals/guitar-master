@@ -4,7 +4,7 @@ title: "Notes on the E and A strings"
 level: 3
 area: theory
 summary: "Find any note on the two bass strings to place barre and power chords."
-requires: ["the-musical-alphabet"]
+requires: ["the-musical-alphabet", "picking-single-strings", "changing-chords", "strumming-quarter-notes", "open-chord-g", "open-chord-c", "open-chord-d"]
 outline: false
 videos:
   - { title: "JustinGuitar — Finding Notes on the Guitar Neck Using Octaves", url: "https://www.youtube.com/watch?v=wElX3v3POWU" }
@@ -87,6 +87,8 @@ again for A and D, two frets higher.
 
 ## Exercises
 
+### Building it
+
 **1. Say the names.** Play up the low E string's natural notes, saying each
 name aloud. Then the A string.
 
@@ -112,12 +114,72 @@ find each one on the *other* string too.
   tex="\tempo 70 . 3.6.2 3.6.2 | 2.5.2 2.5.2 | 3.5.2 3.5.2 | 3.5.2 3.6.2 |"
 />
 
+**4. Every A, then every C and D.** Bar 1 is every A from the nut to fret
+12 on these two strings; bar 2 is both Cs, then both Ds. Say each name and
+fret as you play. Start at 60%; aim for 100% (70 bpm).
+
+<TabPlayer
+  title="Every A, then C and D on both strings"
+  speed={60}
+  loop
+  tex="\tempo 70 . 0.5.4 5.6.4 12.5.4 r.4 | 3.5.4 8.6.4 5.5.4 10.6.4 |"
+/>
+
+**5. Sharps and flats.** F♯ and B♭, C♯ and E♭, G♯, then F♯ on the A string.
+Find each from the nearest landmark before the player gets there. Start at
+60%; aim for 100%.
+
+<TabPlayer
+  title="F#, Bb, C#, Eb, G#, F#"
+  speed={60}
+  loop
+  tex="\tempo 70 . 2.6.4 1.5.4 4.5.4 6.5.4 | 4.6.4 9.5.4 r.2 |"
+/>
+
+### Combining it
+
+**6. Root, then the chord.** G, D, Em, C: play each chord's root on the
+low E or A string on beat 1, then strum the chord three times. D's root is
+on the A string at fret 5; the open D chord has the same note an octave up.
+Start at 60%; aim for 100% (80 bpm).
+
+<TabPlayer
+  title="Roots then chords: G, D, Em, C"
+  speed={60}
+  loop
+  tex="\tempo 80 .
+3.6.4{txt 'G root'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+5.5.4{txt 'D root'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+0.6.4{txt 'Em root'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+3.5.4{txt 'C root'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
+/>
+
+**7. One bass line, two places.** C, A, F, G, two beats each: bars 1 and 2
+near the nut, bars 3 and 4 the same notes higher up on the other string.
+Start at 60%; aim for 100% (80 bpm) with no pause at the jump.
+
+<TabPlayer
+  title="Bass line C, A, F, G, low then high"
+  speed={60}
+  loop
+  tex="\tempo 80 . 3.5.2 0.5.2 | 1.6.2 3.6.2 | 8.6.2{txt 'Shift up'} 5.6.2 | 8.5.2 10.5.2 |"
+/>
+
+### Every day
+
+**8. Twenty in a minute.** Have someone (or a random-note app) call out
+notes, sharps and flats included, and play each one on the string they
+name. Aim for twenty correct notes in a minute.
+
 <Callout kind="check">
 You're done when:
 - someone (or a random-note app) names a natural note and you can play it on
   the low E string within three seconds, and on the A string within three
   seconds;
 - you can find any sharp or flat (F#, Bb, C#, Eb) on either string within
-  five seconds;
-- you can play G, B and C on both strings without counting from the nut.
+  five seconds, and get twenty called notes right in a minute;
+- you can play G, B and C on both strings without counting from the nut;
+- you can play exercise 6, root then chord, at 80 bpm without a gap
+  before each root;
+- you can play the bass line in exercise 7 in both places at 80 bpm.
 </Callout>

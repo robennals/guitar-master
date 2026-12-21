@@ -4,7 +4,7 @@ title: "Sixteenth-note strumming"
 level: 4
 area: rhythm
 summary: "Split each beat into four: the busier strum behind Wonderwall and countless acoustic songs."
-requires: ["common-strum-pattern"]
+requires: ["common-strum-pattern", "accents-and-dynamics"]
 outline: false
 ---
 
@@ -69,6 +69,8 @@ so you always know which way to strum.
 
 ## Exercises
 
+### Building it
+
 **1. Eighths, then sixteenths.** One bar of eighth notes, then one bar of
 sixteenths on E minor, at the same tempo. Feel your hand double its speed.
 Start at 60 bpm.
@@ -82,7 +84,12 @@ Start at 60 bpm.
 (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |"
 />
 
-**2. The gallop.** In each beat, play "1, &, a": down, down, up. The missed
+**2. Loud beats, light in-betweens.** Straight sixteenths on E minor, with the down-stroke on each number louder and the other three light. This turns the wash of strums into a groove. Start at 75% (60 bpm), aim for 100% (80 bpm).
+
+<TabPlayer title="Sixteenths with the beat accented" speed={75} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} |" />
+
+**3. The gallop.** In each beat, play "1, &, a": down, down, up. The missed
 "e" is a ghost stroke: your hand goes up without touching the strings.
 E minor for a bar, then G.
 
@@ -95,7 +102,7 @@ E minor for a bar, then G.
 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |"
 />
 
-**3. The common pattern, twice as fast.** Here's a neat trick: take the
+**4. The common pattern, twice as fast.** Here's a neat trick: take the
 **D - D U - U D U** pattern you already know and squeeze it into two beats
 of sixteenths. It fits twice in a bar and sounds much busier, but your hand
 does exactly the same thing it always did.
@@ -119,12 +126,51 @@ for 100% (85 bpm), which is about the speed of *Wonderwall*.
 The player writes ghost strokes as longer notes, because the chord keeps
 ringing through them. Your hand still moves on them.
 
-**4. A skipped beat three.** One more pattern to stretch you. It skips the
+**5. A skipped beat three.** One more pattern to stretch you. It skips the
 down-stroke on beat 3, so the up-strokes on the "a" of 2 and the "e" of 3
 carry you over it. Count "1 & 2 & a (3) e & 4 e (&) a" and keep the hand
 moving.
 
 <StrumPattern pattern="D-D-D-DU-UD-DU-U" frets="320003" tempo={70} />
+
+### Combining it
+
+**6. Anchor fingers.** Four shapes that share the ring and little fingers on fret 3 of the B and high e strings, the trick behind *Wonderwall*. Only the other fingers move between chords.
+
+<ChordRow>
+  <ChordDiagram name="Em7" frets="022033" fingers="012034" />
+  <ChordDiagram name="G" frets="320033" fingers="210034" />
+  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
+  <ChordDiagram name="A7sus4" frets="x02033" fingers="001034" />
+</ChordRow>
+
+Play the doubled common pattern through them, one bar each, keeping ring and little fingers down the whole time. Start at 60%, aim for 100% (85 bpm).
+
+<TabPlayer title="Anchor-finger shapes in sixteenths" speed={60} loop tex="\tempo 85 .
+(0.6 2.5 2.4 0.3 3.2 3.1).8{bd txt 'Em7, ring and pinky stay'} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} (0.6 2.5 2.4 0.3 3.2 3.1).8{bd} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} |
+(3.6 2.5 0.4 0.3 3.2 3.1).8{bd txt 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).8{bu} (0.4 0.3 3.2 3.1).16{bu} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).16{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).8{bu} (0.4 0.3 3.2 3.1).16{bu} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).16{bu} |
+(0.4 2.3 3.2 3.1).8{bd txt 'Dsus4'} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).8{bu} (2.3 3.2 3.1).16{bu} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).16{bu} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).8{bu} (2.3 3.2 3.1).16{bu} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).16{bu} |
+(0.5 2.4 0.3 3.2 3.1).8{bd txt 'A7sus4'} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} (0.5 2.4 0.3 3.2 3.1).8{bd} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} |" />
+
+**7. Two chords in a bar.** Am and G get two beats each, then C gets a whole bar: quick changes like *Riptide*'s. The up-stroke just before each change hits open strings while your fingers move. Start at 60%, aim for 100% (80 bpm).
+
+<TabPlayer title="Quick changes: Am, G, C" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).16{bd} (2.4 2.3 1.2 0.1).8{bu} (2.4 2.3 1.2 0.1).16{bu} (0.5 2.4 2.3 1.2 0.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} |
+(3.5 2.4 0.3 1.2 0.1).8{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} |" />
+
+<ChangeTimer from="Am" to="G" scoreKey="changes:am-g" />
+
+**8. Eighths for the verse, sixteenths for the chorus.** Two quiet bars of the eighth-note common pattern on G and C, then two loud bars of the sixteenth version on G and D. Same tempo throughout. Start at 70%, aim for 100%.
+
+<TabPlayer title="Eighth-note verse, sixteenth-note chorus" speed={70} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy mp txt 'Verse, eighths: G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy mp} (0.4 0.3 0.2 3.1).4{bu dy p} (0.4 0.3 0.2 3.1).8{bu dy p} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy mp} (0.4 0.3 0.2 3.1).8{bu dy p} |
+(3.5 2.4 0.3 1.2 0.1).4{bd dy mp txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd dy mp} (2.4 0.3 1.2 0.1).4{bu dy p} (2.4 0.3 1.2 0.1).8{bu dy p} (3.5 2.4 0.3 1.2 0.1).8{bd dy mp} (2.4 0.3 1.2 0.1).8{bu dy p} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy f txt 'Chorus, sixteenths: G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).8{bu dy mf} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy f} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).8{bu dy mf} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).16{bu dy mf} |
+(0.4 2.3 3.2 2.1).8{bd dy f txt 'D'} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).8{bu dy mf} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).8{bd dy f} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).8{bu dy mf} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).16{bu dy mf} |" />
+
+### In a song
+
+**9. Two minutes on the anchor loop.** Loop exercise 6 at 100% (85 bpm) for two minutes. Ring and little fingers never lift, and the strumming hand never stops.
 
 <Callout kind="tip">
 If a pattern won't come, play straight sixteenths (exercise 1) and drop out
@@ -138,6 +184,10 @@ You're done when:
   without your arm tightening or the rhythm drifting;
 - you can say "1 e & a" while strumming, with every down-stroke on a number
   or "&";
-- you can play exercise 3 through all four chords at 85 bpm, looping four
-  times without a stumble at the chord changes.
+- you can play exercise 4 through all four chords at 85 bpm, looping four
+  times without a stumble at the chord changes;
+- you can play exercise 7, with two chords in the first bar, at 80 bpm
+  without the pattern breaking at the changes;
+- you can loop the anchor-finger shapes (exercise 6) for two minutes at 85
+  bpm with ring and little fingers never lifting.
 </Callout>

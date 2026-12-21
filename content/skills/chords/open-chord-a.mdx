@@ -4,7 +4,7 @@ title: "A major"
 level: 1
 area: chords
 summary: "Three fingers squeezed into the second fret."
-requires: ["open-chord-am"]
+requires: ["open-chord-am", "open-chord-e"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to Play the A Chord", url: "https://www.youtube.com/watch?v=1X2rW5ATdLQ" }
@@ -71,7 +71,32 @@ this in rock songs later.
 
 ## Exercises
 
-**1. Am, A, Am, A.** With the standard fingerings every finger moves, but your
+### Building it
+
+**1. String check.** Pick each string of A one at a time. The high e is the one
+that usually dies; listen for it.
+
+<TabPlayer
+  title="A: one string at a time"
+  speed={60}
+  loop
+  tex="\tempo 70 . 0.5.4 2.4.4 2.3.4 2.2.4 | 0.1.4 r.4 (0.5 2.4 2.3 2.2 0.1).2{bd} |"
+/>
+
+**2. Lift and land.** Strum A on beats 1 and 2, lift your fingers a few
+millimetres during the silent beats 3 and 4, and land all three together on
+the next beat 1. Start at 60%, aim for 100%.
+
+<TabPlayer
+  title="A: lift and land"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2 |
+(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2 |"
+/>
+
+**3. Am, A, Am, A.** With the standard fingerings every finger moves, but your
 hand stays in the same place on the neck. Switch slowly and listen for the one
 note that really changes, on the B string.
 
@@ -84,25 +109,73 @@ note that really changes, on the B string.
 (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |"
 />
 
-**2. String check.** Pick each string of A one at a time. The high e is the one
-that usually dies; listen for it.
+**4. Am to A with an anchor.** Use the 2-1-3 A: your middle finger stays on the
+D string, 2nd fret, in both chords. Change every two beats. Start at 50%, aim
+for 100%.
 
 <TabPlayer
-  title="A: one string at a time"
-  speed={60}
+  title="Am to A (2-1-3), every two beats"
+  speed={50}
   loop
-  tex="\tempo 70 . 0.5.4 2.4.4 2.3.4 2.2.4 | 0.1.4 r.4 (0.5 2.4 2.3 2.2 0.1).2{bd} |"
+  tex="\tempo 70 .
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd txt 'A (2-1-3)'} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd txt 'A (2-1-3)'} (0.5 2.4 2.3 2.2 0.1).4{bd} |"
 />
 
-**3. One-minute changes, A and E** (if you've learned [E major](/skills/open-chord-e)).
-This pair is used constantly together.
+### Combining it
+
+**5. A to E.** A and E are the two chords of countless rock and blues songs in
+A. Every finger moves, so lift them as one shape. E starts on the low E string,
+so aim your strum lower. One bar each, start at 50%.
+
+<TabPlayer
+  title="A to E"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+/>
+
+**6. One-minute changes, A and E.** Strum once on each chord and count only
+the ones where every string rings.
 
 <ChangeTimer from="A" to="E" scoreKey="changes:a-e" />
+
+**7. A and E every two beats.** Half the time to change. Keep the strum steady
+even if a chord isn't quite ready. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="A and E, every two beats"
+  speed={50}
+  loop
+  tex="\tempo 70 .
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |"
+/>
+
+### In a song
+
+**8. A rock loop in A.** A bar of A, a bar of E, then two beats each, then
+home to A. Start at 60%; once it's clean at 100%, loop it for two minutes
+without stopping.
+
+<TabPlayer
+  title="A and E loop"
+  speed={60}
+  loop
+  tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |"
+/>
 
 <Callout kind="check">
 You're done when:
 - all five strings of A ring when picked one by one, including the high e;
-- you can switch Am ↔ A in time at 70 beats per minute;
-- you can do 30 clean changes in a minute between A and another chord you
-  know.
+- you can switch Am ↔ A every two beats at 70 beats per minute;
+- you can do 30 clean A ↔ E changes in a minute;
+- you can loop exercise 8 (A and E) at 80 beats per minute for two minutes
+  without stopping the strum.
 </Callout>

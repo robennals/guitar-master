@@ -4,7 +4,7 @@ title: "Down-up strumming"
 level: 1
 area: rhythm
 summary: "Keep your hand moving down and up in eighth notes, like a pendulum."
-requires: ["strumming-quarter-notes"]
+requires: ["strumming-quarter-notes", "changing-chords", "open-chord-g", "open-chord-c"]
 outline: false
 videos:
   - { title: "JustinGuitar — Strumming: All About Up Strums", url: "https://www.youtube.com/watch?v=JrIxNphnhrM" }
@@ -85,6 +85,8 @@ Strum patterns are just these choices. The hand motion never changes.
 
 ## Exercises
 
+### Building it
+
 **1. Straight eighths on Em.** Eight strums a bar: down, up, down, up. Start
 at 60% speed.
 
@@ -96,9 +98,29 @@ at 60% speed.
 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |"
 />
 
-**2. Eighths with a change.** One bar of Em, one bar of Am, down-up all the
-way. (If you don't know Am yet, stay on Em and come back to this later.) Use the [last-strum trick](/skills/changing-chords) if you know it: the
-final upstroke of each bar can be open strings.
+**2. Strong downs, light ups.** Same motion, but let the downs be full and
+the ups just brush the top three strings. Start at 60%, aim for 100% with the
+difference still clear.
+
+<TabPlayer title="Strong downs, light ups" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} |" />
+
+**3. Missing on purpose.** Play `D-DUD-DU` along with the player. Say the
+counts as you go: "1, (miss), 2 & 3, (miss), 4 &". Start at 60%, aim for
+100%.
+
+<TabPlayer title="D - D U D - D U on Em" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+The player writes the missed strokes as longer notes, because the chord
+keeps ringing through them. Your hand still moves on them.
+
+### Combining it
+
+**4. Eighths with a change.** One bar of Em, one bar of Am, down-up all the
+way. Use the [last-strum trick](/skills/changing-chords): the final upstroke
+of each bar can be open strings. Start at 50%, aim for 100%.
 
 <TabPlayer
   title="Em and Am in eighths"
@@ -109,9 +131,48 @@ final upstroke of each bar can be open strings.
 (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |"
 />
 
-**3. Missing on purpose.** Play the `D-DUD-DU` pattern above with "Hear it",
-then on your own for two minutes without stopping. Say the counts as you go:
-"1, (miss), 2 & 3, (miss), 4 &".
+**5. A change on beat 3.** Two beats of Em, two beats of Am, in every bar.
+The change now falls in the middle of the bar, on a down-stroke. Start at
+50%, aim for 100%.
+
+<TabPlayer title="Em to Am halfway through the bar" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd txt 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
+
+**6. G to C with an open last strum.** The last upstroke of each bar hits
+open strings while your fingers are already moving. Start at 50%, aim for
+100%.
+
+<TabPlayer title="G and C, open strings on 4 &" speed={50} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |
+(3.5 2.4 0.3 1.2 0.1).8{bd txt 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
+
+<ChangeTimer from="G" to="C" scoreKey="changes:g-c" />
+
+**7. Quarters for the verse, eighths for the chorus.** Two bars of down-strums
+on Am and C, then two bars of down-ups on G and Em. Switch without the
+tempo moving. Start at 60%, aim for 100%.
+
+<TabPlayer title="Switching from quarters to eighths" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Verse: Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'Chorus: G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+### In a song
+
+**8. A four-chord loop.** `D-DUD-DU` through Em, C and two bars of G, the
+kind of loop many rock songs ride on. The last upstroke is open strings,
+ready for Em. Start at 60%, aim for 100%.
+
+<TabPlayer title="D - D U D - D U through Em, C, G" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
+
+**9. Two minutes without stopping.** Loop exercise 8 at 100% for two
+minutes. If you fluff a change, keep the hand swinging and catch the next
+beat 1.
 
 <Callout kind="check">
 You're done when:
@@ -119,5 +180,9 @@ You're done when:
   the "ands";
 - you can play exercise 1 at 100% speed (80 beats per minute) for a minute
   with even timing and lighter upstrokes;
-- you can play `D-DUD-DU` on Em for two minutes without your hand stopping.
+- you can play exercise 6 (G to C) at 100% for eight bars without the hand
+  stopping at the change;
+- you can play exercise 7, switching between quarters and eighths, at 100%
+  without speeding up when the eighths start;
+- you can loop exercise 8 for two minutes at 100% speed.
 </Callout>

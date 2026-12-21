@@ -4,7 +4,7 @@ title: "Major pentatonic"
 level: 5
 area: lead
 summary: "The sweeter pentatonic, and when to use it."
-requires: ["pentatonic-across-the-neck"]
+requires: ["pentatonic-across-the-neck", "string-bending"]
 outline: false
 videos:
   - { title: "JustinGuitar — Major Pentatonic Scale [IM-153]", url: "https://www.youtube.com/watch?v=kNJQsKIUYQE" }
@@ -96,8 +96,11 @@ more settled is usually the major one. The song's key is explained in
 
 ## Exercises
 
-**1. The major backing.** Loop this C – F – C – G backing. First, play just
-the C roots (low E fret 8, G string fret 5, high e fret 8) to hear home.
+### Building it
+
+**1. The major backing.** This player is your band: listen, then loop it and
+play over it. First, play just the C roots (low E fret 8, G string fret 5,
+high e fret 8) to hear home.
 
 <TabPlayer
   title="Backing: C – F – C – G"
@@ -116,12 +119,34 @@ to C, one coming down to C. Play them over the backing, ending on the C chord.
   tex="\tempo 80 . 5.3.8 7.3.8 5.2.8 8.2.8 5.1.8 8.1.8 8.1.4 | 8.1.8 5.1.8 8.2.8 5.2.8 7.3.8 5.3.8 5.3.4 |"
 />
 
-**3. Same notes, two moods.** Play the second lick over the C – F – C – G
+**3. Groups of four, C to C.** Four notes up from the low C, step back three,
+four more, until you reach the high C. Each group starts on a beat. Start at
+50%; aim for 100% (80 beats per minute).
+
+<TabPlayer
+  title="C major pentatonic in groups of four"
+  speed={50}
+  loop
+  tex="\tempo 80 . 8.6.8{txt 'Index at fret 5, root under little finger'} 5.5.8 7.5.8 5.4.8 5.5.8 7.5.8 5.4.8 7.4.8 | 7.5.8 5.4.8 7.4.8 5.3.8 5.4.8 7.4.8 5.3.8 7.3.8 | 7.4.8 5.3.8 7.3.8 5.2.8 5.3.8 7.3.8 5.2.8 8.2.8 | 7.3.8 5.2.8 8.2.8 5.1.8 5.2.8 8.2.8 5.1.8 8.1.8 |"
+/>
+
+**4. The two sweet bends.** Bend D up a whole step to E (G string fret 7), then
+G up to A (B string fret 8). Both bend one scale note up to the next. Check
+each bend against the fretted target. Start at 60%; aim for 100%.
+
+<TabPlayer
+  title="Major pentatonic bends: D to E, G to A"
+  speed={60}
+  loop
+  tex="\tempo 80 . 7.3{b (0 4 4)}.2 5.2.4 5.3.4 | 8.2{b (0 4 4)}.4 5.1.8 8.1.8 8.1.2 |"
+/>
+
+**5. Same notes, two moods.** Play the second lick over the C – F – C – G
 backing, then the descending lick from [box 1](/skills/minor-pentatonic-box-1)
 (ending on A) over the [Am – G backing](/skills/first-improvisation). Same
 box, different home: hear one sound major and the other minor.
 
-**4. G major in open position.** The same climbing lick, now in G major
+**6. G major in open position.** The same climbing lick, now in G major
 pentatonic with open strings. Then find it again at frets 12–15.
 
 <TabPlayer
@@ -131,7 +156,33 @@ pentatonic with open strings. Then find it again at frets 12–15.
   tex="\tempo 80 . 0.3.8 2.3.8 0.2.8 3.2.8 0.1.8 3.1.8 3.1.4 | 3.1.8 0.1.8 3.2.8 0.2.8 2.3.8 0.3.8 0.3.4 |"
 />
 
-**5. Improvise.** Solo over the C – F – C – G backing for three minutes in C
+### Combining it
+
+**7. Land on each chord.** Every bar starts on a note of the new chord: E over
+C, A over F, C over C, G over G. Then improvise, keeping only that rule. Start
+at 60%; aim for 100% (80 beats per minute).
+
+<TabPlayer
+  title="Chord tones on beat 1 over C – F – C – G"
+  speed={60}
+  loop
+  tex="\tempo 80 . 5.2.4 8.2.8 5.2.8 7.3.4 5.3.4 | 5.1.2 8.2.8 5.1.8 8.1.4 | 8.1.4 5.1.8 8.2.8 5.2.2 | 8.2.2 7.3.8 5.3.8 7.3.4 |"
+/>
+
+### In a song
+
+**8. A melodic solo.** Our own four bars over C – F – C – G: space, a bend up
+to F's 3rd, a run home to C, and a bend and release over G. Then keep its
+rhythm and change the notes. Start at 60%; aim for 100%.
+
+<TabPlayer
+  title="Four-bar melodic solo in C"
+  speed={60}
+  loop
+  tex="\tempo 80 . r.4 5.3.8 7.3.8 5.2.2 | 8.2{b (0 4 4)}.2 5.1.4 r.4 | 8.1.4 5.1.8 8.2.8 5.2.4 5.3.4 | 7.3{b (0 4 4 0)}.2 5.3.8 7.3.8 8.2.4 |"
+/>
+
+**9. Improvise.** Solo over the C – F – C – G backing for three minutes in C
 major pentatonic, landing phrases on C. Then try a song you know in a major
 key, such as [*Knockin' on Heaven's Door*](/songs/knockin-on-heavens-door)
 in G.
@@ -142,6 +193,10 @@ You're done when:
   pentatonic (C ↔ A minor, G ↔ E minor, D ↔ B minor);
 - given a major key, you can place box 1 correctly (root under the little
   finger) within five seconds;
+- you can play exercise 3 at 80 beats per minute, and both bends in exercise
+  4 in tune;
+- you can play exercise 7 with the backing at 80 beats per minute, landing
+  on the new chord every bar;
 - you can improvise over the C – F – C – G backing for three minutes so it
   sounds major, ending phrases on C;
 - you can hear whether a backing track wants the major or the minor

@@ -102,6 +102,8 @@ ideas from [muting strings you don't play](/skills/muting-unused-strings):
 Start at 60% speed and only go faster when every note is the same volume
 and nothing rings except the note you're playing.
 
+### Building it
+
 **1. One string at a time.** Up and back on each string of the shape: pick,
 hammer, hammer, then pick, pull, pull. One string per beat.
 
@@ -112,7 +114,19 @@ hammer, hammer, then pick, pull, pull. One string per beat.
   tex="\tempo 80 . :8{tu 3} 5.6{h} 7.6{h} 8.6 8.6{h} 7.6{h} 5.6 5.5{h} 7.5{h} 8.5 8.5{h} 7.5{h} 5.5 | 5.4{h} 7.4{h} 9.4 9.4{h} 7.4{h} 5.4 5.3{h} 7.3{h} 9.3 9.3{h} 7.3{h} 5.3 | 6.2{h} 8.2{h} 10.2 10.2{h} 8.2{h} 6.2 7.1{h} 8.1{h} 10.1 10.1{h} 8.1{h} 7.1 |"
 />
 
-**2. The full run.** Up all six strings and back down without a break.
+**2. Rolls: one pick, a whole bar.** On the G string, pick fret 5 once, then
+hammer and pull 7, 9, 7, 5… in sixteenths for the whole bar without picking
+again. This builds the strength to keep notes loud. Start at 50%, aim for
+100% (80 beats per minute).
+
+<TabPlayer
+  title="One-pick roll on the G string"
+  speed={50}
+  loop
+  tex="\tempo 80 . :16 5.3{h} 7.3{h} 9.3{h} 7.3{h} 5.3{h} 7.3{h} 9.3{h} 7.3{h} 5.3{h} 7.3{h} 9.3{h} 7.3{h} 5.3{h} 7.3{h} 9.3{h} 7.3 |"
+/>
+
+**3. The full run.** Up all six strings and back down without a break.
 Only six pick strokes each way. Aim for 100% (80 beats per minute), then
 push past it with the metronome.
 
@@ -123,7 +137,9 @@ push past it with the metronome.
   tex="\tempo 80 . :8{tu 3} 5.6{h} 7.6{h} 8.6 5.5{h} 7.5{h} 8.5 5.4{h} 7.4{h} 9.4 5.3{h} 7.3{h} 9.3 | 6.2{h} 8.2{h} 10.2 7.1{h} 8.1{h} 10.1 10.1{h} 8.1{h} 7.1 10.2{h} 8.2{h} 6.2 | 9.3{h} 7.3{h} 5.3 9.4{h} 7.4{h} 5.4 8.5{h} 7.5{h} 5.5 8.6{h} 7.6{h} 5.6 |"
 />
 
-**3. Pentatonic pull-offs and hammer-ons.** Box 1 of A minor pentatonic in
+### Across the neck
+
+**4. Pentatonic pull-offs and hammer-ons.** Box 1 of A minor pentatonic in
 sixteenth notes: two notes per string, picked once each. Pull off all the
 way down, then hammer all the way up.
 
@@ -134,7 +150,7 @@ way down, then hammer all the way up.
   tex="\tempo 80 . :16 8.1{h} 5.1 8.2{h} 5.2 7.3{h} 5.3 7.4{h} 5.4 7.5{h} 5.5 8.6{h}.8 5.6.4 | :16 5.6{h} 8.6 5.5{h} 7.5 5.4{h} 7.4 5.3{h} 7.3 5.2{h} 8.2 5.1{h}.8 8.1{h}.8 5.1.8 |"
 />
 
-**4. Slide up the neck.** On each string: pick, hammer on, then slide the
+**5. Slide up the neck.** On each string: pick, hammer on, then slide the
 same finger up to the third note, which carries your hand into the next
 position. Every note is from A minor pentatonic, and the run finishes on a
 high A. Shift the whole hand with each slide.
@@ -146,6 +162,17 @@ high A. Shift the whole hand with each slide.
   tex="\tempo 80 . :8{tu 3} 5.5{h} 7.5{sl} 10.5 7.4{h} 10.4{sl} 12.4 9.3{h} 12.3{sl} 14.3 13.2{h} 15.2{sl} 17.2 | :2 17.1{v} r |"
 />
 
+**6. Slide back down.** The same idea in reverse: from the high A, pick,
+pull off to your index finger, then slide that finger down into the next
+position on each string, ending on the low A at fret 5. Start at 50%, aim for 100%.
+
+<TabPlayer
+  title="Pentatonic run sliding down"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8{tu 3} 17.1{h} 15.1{sl} 12.1 15.2{h} 13.2{sl} 10.2 12.3{h} 9.3{sl} 7.3 10.4{h} 7.4{sl} 5.4 | 7.5{h} 5.5{sl} 3.5 :4 5.6{v} r r |"
+/>
+
 <Callout kind="tip">
 Once exercise 2 is smooth, try a **hammer-on from nowhere** when you change
 string going up: instead of picking the first note on the new string,
@@ -153,18 +180,37 @@ hammer it straight on with your index finger. It's harder to make loud, but
 it lets a whole run flow with a single pick stroke.
 </Callout>
 
-**5. Use it.** Over the C – F – C – G backing from the
+### Combining it
+
+**7. Picked line, legato burst.** Alternate-pick the eighth notes, then
+switch to a burst of sixteenths, picking once per string. The burst must
+not rush. Bar 2 goes back to picking. Start at 50%, aim for 100% (80 beats
+per minute).
+
+<TabPlayer
+  title="Alternate picking with a legato burst"
+  speed={50}
+  loop
+  tex="\tempo 80 . :8 5.3 7.3 5.2 8.2 :16 8.1{h} 5.1 8.2{h} 5.2 7.3{h} 5.3 7.4{h} 5.4 | :8 5.4 7.4 5.3 7.3 :2 5.2{v} |"
+/>
+
+**8. Use it.** Over the C – F – C – G backing from the
 [major pentatonic lesson](/skills/major-pentatonic), improvise with the
 three-notes-per-string shape. Mix short legato bursts with picked notes,
 and finish each phrase on a long note.
 
 <Callout kind="check">
 You're done when:
-- you can play exercise 2 up and down at 80 beats per minute, picking only
-  six times each way, with every note at the same volume;
+- you can play exercise 3 up and down at 80 beats per minute, picking only
+  six times each way, with every note at the same volume, and loop it for
+  two minutes without a break;
+- you can play the one-pick roll (exercise 2) for a whole bar with the last
+  notes as loud as the first;
 - nothing rings except the note you're playing, even when you stop suddenly;
-- you can play exercises 3 and 4 at full speed and land the slides on the
-  exact fret;
+- you can play the slide runs up and down the neck (exercises 5 and 6) at
+  full speed and land every slide on the exact fret;
+- you can switch from picking to a legato burst and back (exercise 7) at
+  80 beats per minute without rushing;
 - you can drop a short legato run into an improvised solo and come out of
   it in time.
 </Callout>

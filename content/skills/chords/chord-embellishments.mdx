@@ -4,7 +4,7 @@ title: "Chord embellishments"
 level: 5
 area: chords
 summary: "Sus, add9 and hammer-on decorations that make chords sparkle."
-requires: ["hammer-ons-and-pull-offs", "open-chord-d", "open-chord-a"]
+requires: ["hammer-ons-and-pull-offs", "open-chord-d", "open-chord-a", "strumming-through-changes"]
 outline: false
 ---
 
@@ -123,7 +123,20 @@ On D, the high e string goes 3 → 2 (pull-off, Dsus4 to D) or 0 → 2
 
 ## Exercises
 
-**1. D sparkle.** Strum D, then decorate on the high e string: pull off from
+### Building it
+
+**1. Just the flick.** Hold D and play only the high e string: hammer from
+open to fret 2, then pick fret 3 and pull off to 2. No strumming yet. Start
+at 50%; aim for 100% (70 beats per minute) with every note the same volume.
+
+<TabPlayer
+  title="The D decorations on their own"
+  speed={50}
+  loop
+  tex="\tempo 70 . 0.1{h}.8{txt 'Hold D'} 2.1.8 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 3.1{h}.8 2.1.8 |"
+/>
+
+**2. D sparkle.** Strum D, then decorate on the high e string: pull off from
 the 3rd fret to the 2nd, then hammer from open to the 2nd. Start at 60%;
 aim for 100% (80 beats per minute).
 
@@ -136,7 +149,7 @@ aim for 100% (80 beats per minute).
 (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd} |"
 />
 
-**2. A sparkle.** The same idea on A, decorating the B string.
+**3. A sparkle.** The same idea on A, decorating the B string.
 
 <TabPlayer
   title="A with sus decorations"
@@ -147,7 +160,7 @@ aim for 100% (80 beats per minute).
 (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 3.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 0.2 0.1).4{bd} |"
 />
 
-**3. D and A together.** One bar of each, with sus4 on the "and" of beat 2
+**4. D and A together.** One bar of each, with sus4 on the "and" of beat 2
 and sus2 on beat 4. This is the kind of rocking movement behind songs like
 *Free Fallin'*.
 
@@ -160,7 +173,7 @@ and sus2 on beat 4. This is the kind of rocking movement behind songs like
 (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 3.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 0.2 0.1).4{bd} |"
 />
 
-**4. The anchored family.** G, Cadd9, Em7 and Dsus4, one bar each. Keep
+**5. The anchored family.** G, Cadd9, Em7 and Dsus4, one bar each. Keep
 your ring and little fingers planted the whole time.
 
 <TabPlayer
@@ -176,7 +189,58 @@ your ring and little fingers planted the whole time.
 
 <ChangeTimer from="G" to="Cadd9" scoreKey="changes:g-cadd9" />
 
-**5. Decorate a song.** Take any song you strum with D or A in it. Wherever
+### Combining it
+
+**6. Sus inside the strum pattern.** The common pattern (D – D U – U D U) on
+D. Add your little finger for Dsus4 on the up-strum after beat 3, hold it on
+beat 4, and lift it for the last up-strum. Bar 2 does the same with Dsus2.
+Start at 50%; aim for 90 beats per minute.
+
+<TabPlayer
+  title="D – Dsus4, D – Dsus2 in the common pattern"
+  speed={50}
+  loop
+  tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 3.1).8{bu} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 0.1).8{bu} (0.4 2.3 3.2 0.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |"
+/>
+
+**7. Change, then decorate.** D for two beats, Cadd9 for two (your ring
+finger stays on the B string, fret 3), then G with a bass hammer-on: lift
+your index off the A string, pick it open on beat 3 and hammer back to fret
+2. Start at 50%; aim for 90 beats per minute.
+
+<TabPlayer
+  title="D – Cadd9 – G with a bass hammer-on"
+  speed={50}
+  loop
+  tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (3.5 2.4 0.3 3.2 3.1).4{bd} (3.5 2.4 0.3 3.2 3.1).8{bd} (3.5 2.4 0.3 3.2 3.1).8{bu} |
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} |"
+/>
+
+This is the kind of move a song like [*Sweet Home
+Alabama*](/songs/sweet-home-alabama) is built on: a quick change inside the
+bar, and a little hammer-on fill on the chord that lasts longest.
+
+### In a song
+
+**8. A decorated I – IV – V – I.** D – G – A – D in the common pattern, with
+Dsus4 in bar 1, plain G, Asus4 in bar 3 and Dsus2 in bar 4. Start at 50%;
+aim for 90 beats per minute, then loop it for two minutes.
+
+<TabPlayer
+  title="D – G – A – D with sus chords"
+  speed={50}
+  loop
+  tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 3.1).8{bu} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} r.8 (0.5 2.4 2.3 3.2 0.1).8{bu} (0.5 2.4 2.3 3.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 0.1).8{bu} (0.4 2.3 3.2 0.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |"
+/>
+
+**9. Decorate a song.** Take any song you strum with D or A in it. Wherever
 one of those chords lasts a whole bar, add a sus4 or sus2 flick near the end
 of the bar.
 
@@ -185,8 +249,12 @@ You're done when:
 - you can explain what sus2, sus4 and add9 change in a chord;
 - you can play Dsus2, Dsus4, Asus2 and Asus4 straight from D and A, moving
   only one finger;
-- you can play exercises 1 to 3 at 80 beats per minute with the hammer-ons
+- you can play exercises 2 to 4 at 80 beats per minute with the hammer-ons
   and pull-offs as loud as the strummed notes;
 - you can make at least 40 G → Cadd9 changes in a minute, with the anchor
-  fingers never lifting.
+  fingers never lifting;
+- you can play exercise 7 at 90 beats per minute with the change to Cadd9
+  exactly on beat 3 and no gap before the hammer-on;
+- you can loop exercise 8 for two minutes at 90 beats per minute without the
+  strum pattern stopping.
 </Callout>

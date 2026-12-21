@@ -86,11 +86,10 @@ useful two-note sound), so stick to one note at a time. Your
 [minor pentatonic](/skills/minor-pentatonic-box-1) notes are all here, just
 played with the slide over the fret wire instead of a finger.
 
-**1. Play in tune.** In standard tuning, play an open string, then the
-same note with the slide: fret 12 on the high e (an octave up), then fret 5
-on the B (the same E as the open high e), then fret 12 on the G and on the
-B (octaves again). Your slide note should be exactly in tune with the open
-string; then add vibrato.
+**1. Play in tune.** Play an open string, then the same note with the slide:
+high e fret 12 (an octave up), B fret 5 (the same E as the open high e), then
+fret 12 on the G and on the B. Match the open string exactly; then add
+vibrato.
 
 <TabPlayer
   title="Standard tuning: slide notes against open strings"
@@ -99,7 +98,19 @@ string; then add vibrato.
   tex="\tempo 60 . 0.1.2 12.1{v}.2 | 0.1.2 5.2{v}.2 | 0.3.2 12.3{v}.2 | 0.2.2 12.2{v}.2 |"
 />
 
-**2. A minor slide lick.** Our own lick in standard tuning, using the notes
+**2. Glide between targets.** On the G string: slide 5 up to 7, pick and
+slide 7 up to 9, then slide into 12 from below; pick 9 and glide down to 7.
+Land over each fret wire, then add vibrato. Start at 60%, aim for 100% (70
+beats per minute).
+
+<TabPlayer
+  title="Standard tuning: gliding between targets"
+  speed={60}
+  loop
+  tex="\tempo 70 . 5.3{sl}.4 7.3{v}.4 7.3{sl}.4 9.3{v}.4 | 12.3{sib v}.2 9.3{sl}.4 7.3{v}.4 |"
+/>
+
+**3. A minor slide lick.** Our own lick in standard tuning, using the notes
 of the A minor pentatonic around fret 5. Slide into the first note from
 below, slide between the frets marked, and give each long note vibrato.
 Start at 60%; aim for 80 beats per minute.
@@ -119,7 +130,7 @@ octave above the open strings, fret 5 is C and fret 7 is D. That's I, IV and
 V in G, so a whole [12-bar blues](/skills/twelve-bar-blues) is three
 positions.
 
-**3. Open G chords.** Tune to open G. Slide into fret 12 on the top three
+**4. Open G chords.** Tune to open G. Slide into fret 12 on the top three
 strings from a fret below, then add vibrato; then the same at fret 5 and
 fret 7, and end on the open strings. Pluck the open 5th string with your
 thumb for the bass on the G chord. Aim for 70 beats per minute.
@@ -131,6 +142,18 @@ thumb for the bass on the G chord. Aim for 70 beats per minute.
   tex="\tempo 70 \tuning (D4 B3 G3 D3 G2 D2) . (0.5 12.3{sib} 12.2{sib} 12.1{sib}).2 (12.3{v} 12.2{v} 12.1{v}).2 | (5.3{sib} 5.2{sib} 5.1{sib}).2 (5.3{v} 5.2{v} 5.1{v}).2 | (7.3{sib} 7.2{sib} 7.1{sib}).2 (7.3{v} 7.2{v} 7.1{v}).2 | (0.5 0.4 0.3 0.2 0.1).1{bd} |"
 />
 
+**5. Lick, then chord.** Still in open G. Bar 1: a single-note lick: slide
+into D, up to F and back, then B with vibrato. Bar 2: slide from fret 11
+into the G chord at fret 12. Only the strings you pick should sound. Start
+at 60%, aim for 100% (70 beats per minute).
+
+<TabPlayer
+  title="Open G (D G D G B D): single notes into a chord"
+  speed={60}
+  loop
+  tex="\tempo 70 \tuning (D4 B3 G3 D3 G2 D2) . 12.1{sib}.4 15.1{sl}.8 12.1.8 12.2{v}.2 | (11.3{sl} 11.2{sl} 11.1{sl}).4 (12.3{v} 12.2{v} 12.1{v}).2 r.4 |"
+/>
+
 ## In open D
 
 Open D (D A D F# A D) works the same way, with the chords at the same frets:
@@ -139,7 +162,7 @@ root (1st string), fifth (2nd) and third (3rd). Two frets below the root is
 the flat seventh (fret 10 on the 1st string), and three frets above it is
 the minor third (fret 15), the two "blue" notes of so many slide licks.
 
-**4. Open D lick.** Tune to open D. Our own lick around fret 12: slide into
+**6. Open D lick.** Tune to open D. Our own lick around fret 12: slide into
 the root, jump to the flat third and slide back down, then slide up from the
 flat seventh and finish on the chord. Aim for 70 beats per minute.
 
@@ -148,6 +171,18 @@ flat seventh and finish on the chord. Aim for 70 beats per minute.
   speed={60}
   loop
   tex="\tempo 70 \tuning (D4 A3 F#3 D3 A2 D2) . 12.1{sib}.4 12.2.8 12.1.8 15.1{sl}.8 12.1.8 12.2{v}.4 | 10.1{sl}.8 12.1.8 10.2.8 12.2.8 (12.3{v} 12.2{v} 12.1{v}).2 |"
+/>
+
+**7. Sliding chord riff.** Open D. Thumb the open low D twice, then slide
+F (fret 3) up to G (fret 5); in bar 2, C (fret 10) up to D (fret 12). Lift
+the slide off the strings for the bass notes. Start at 60%, aim for 100%
+(70 beats per minute).
+
+<TabPlayer
+  title="Open D (D A D F# A D): bass notes and sliding chords"
+  speed={60}
+  loop
+  tex="\tempo 70 \tuning (D4 A3 F#3 D3 A2 D2) . 0.6.8 0.6.8 (3.3{sl} 3.2{sl} 3.1{sl}).4 (5.3{v} 5.2{v} 5.1{v}).2 | 0.6.8 0.6.8 (10.3{sl} 10.2{sl} 10.1{sl}).4 (12.3{v} 12.2{v} 12.1{v}).2 |"
 />
 
 ## Common problems
@@ -169,10 +204,14 @@ flat seventh and finish on the chord. Aim for 70 beats per minute.
 You're done when:
 - your slide notes match the open strings in exercise 1, with and without
   vibrato;
+- you can glide between targets on one string (exercise 2) and land each
+  one in tune before the vibrato starts;
 - you can play the A minor lick at 80 beats per minute in tune, with no
   clanks and no unwanted strings ringing;
 - in open G you can slide into the G, C and D chords and keep each one in
-  tune with vibrato;
-- you can play the open D lick at 70 beats per minute, and make up your own
+  tune with vibrato, and go from a single-note lick into a chord in time
+  (exercise 5);
+- you can play the open D lick and the sliding chord riff at 70 beats per
+  minute, lifting the slide cleanly for the bass notes, and make up your own
   lick around fret 12 using the root, flat third and flat seventh.
 </Callout>

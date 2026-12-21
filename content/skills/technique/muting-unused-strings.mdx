@@ -4,7 +4,7 @@ title: "Muting strings you don't play"
 level: 3
 area: technique
 summary: "Use spare fingers and the picking hand to stop unwanted strings ringing."
-requires: ["barre-e-shape"]
+requires: ["barre-e-shape", "barre-a-shape", "power-chords", "common-strum-pattern"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to Mute Unwanted Notes When Playing Guitar", url: "https://www.youtube.com/watch?v=4SPgTAAiPw4" }
@@ -77,6 +77,8 @@ rhythm guitar its punch. The player alternates a G barre chord at fret 3
 
 ## Exercises
 
+### Building it
+
 **1. Strum everything.** Hold the B shape x2444x and strum all six strings.
 Only four strings should sound; the low E and high e stay dead. Then the
 same with Cm (x3554x): with no full barre, the high e is muted by the
@@ -93,13 +95,92 @@ underside of the middle finger, which frets the B string.
 and C5 (A string, fret 3) while strumming all six strings each time. Use the
 index underside for higher strings and the index tip for the low E.
 
-**3. Chord and "chk".** Play the dead-strum exercise above until the chord
+<TabPlayer
+  title="G5 and C5, strumming all six strings"
+  speed={60}
+  loop
+  tex="\tempo 80 .
+(3.6 5.5 5.4 x.3 x.2 x.1).4{bd} (3.6 5.5 5.4 x.3 x.2 x.1).4{bd} (3.6 5.5 5.4 x.3 x.2 x.1).4{bd} (3.6 5.5 5.4 x.3 x.2 x.1).4{bd} |
+(x.6 3.5 5.4 5.3 x.2 x.1).4{bd} (x.6 3.5 5.4 5.3 x.2 x.1).4{bd} (x.6 3.5 5.4 5.3 x.2 x.1).4{bd} (x.6 3.5 5.4 5.3 x.2 x.1).4{bd} |"
+/>
+
+**3. Strum all six through changes.** E minor, then the A-shape chords C
+(x3555x), D (x5777x) and B (x2444x), a bar each, all down-strokes. Every
+strum hits all six strings; your mutes choose what sounds. Start at 60%,
+aim for 100% (70 bpm).
+
+<TabPlayer
+  title="Em, C, D, B: all six strings every time"
+  speed={60}
+  loop
+  tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(x.6 3.5 5.4 5.3 5.2 x.1).4{bd txt 'A-shape at fret 3'} (x.6 3.5 5.4 5.3 5.2 x.1).4{bd} (x.6 3.5 5.4 5.3 5.2 x.1).4{bd} (x.6 3.5 5.4 5.3 5.2 x.1).4{bd} |
+(x.6 5.5 7.4 7.3 7.2 x.1).4{bd txt 'A-shape at fret 5'} (x.6 5.5 7.4 7.3 7.2 x.1).4{bd} (x.6 5.5 7.4 7.3 7.2 x.1).4{bd} (x.6 5.5 7.4 7.3 7.2 x.1).4{bd} |
+(x.6 2.5 4.4 4.3 4.2 x.1).4{bd txt 'A-shape at fret 2'} (x.6 2.5 4.4 4.3 4.2 x.1).4{bd} (x.6 2.5 4.4 4.3 4.2 x.1).4{bd} (x.6 2.5 4.4 4.3 4.2 x.1).4{bd} |"
+/>
+
+**4. Chord and "chk".** Play the dead-strum exercise above until the chord
 and the dead strums alternate without a gap.
+
+### Combining it
+
+**5. Dead strums between power chords.** Down-up eighths: two chord strokes,
+then two dead ones, through G5, C5, D5 and C5. Change chords during the
+dead strums. Start at 60%, aim for 100% (100 bpm).
+
+<TabPlayer
+  title="Power chords with dead strums"
+  speed={60}
+  loop
+  tex="\tempo 100 .
+(3.6 5.5 5.4 x.3 x.2 x.1).8{bd} (3.6 5.5 5.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 3.5 5.4 5.3 x.2 x.1).8{bd} (x.6 3.5 5.4 5.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} |
+(x.6 5.5 7.4 7.3 x.2 x.1).8{bd} (x.6 5.5 7.4 7.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 3.5 5.4 5.3 x.2 x.1).8{bd} (x.6 3.5 5.4 5.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} |"
+/>
+
+**6. Move during the dead strums.** The common pattern on barre chords G
+(E-shape, fret 3), C, D and C (A-shapes), but the last down-up of each bar
+is dead: relax the grip there and travel. Start at 60%, aim for 100% (80
+bpm).
+
+<TabPlayer
+  title="Barre chords with a dead down-up before each change"
+  speed={60}
+  loop
+  tex="\tempo 80 .
+(3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bu} (3.6 5.5 5.4 4.3 3.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} |
+(x.6 3.5 5.4 5.3 5.2 x.1).4{bd} (x.6 3.5 5.4 5.3 5.2 x.1).8{bd} (x.6 3.5 5.4 5.3 5.2 x.1).4{bu} (x.6 3.5 5.4 5.3 5.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} |
+(x.6 5.5 7.4 7.3 7.2 x.1).4{bd} (x.6 5.5 7.4 7.3 7.2 x.1).8{bd} (x.6 5.5 7.4 7.3 7.2 x.1).4{bu} (x.6 5.5 7.4 7.3 7.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} |
+(x.6 3.5 5.4 5.3 5.2 x.1).4{bd} (x.6 3.5 5.4 5.3 5.2 x.1).8{bd} (x.6 3.5 5.4 5.3 5.2 x.1).4{bu} (x.6 3.5 5.4 5.3 5.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} |"
+/>
+
+### In a song
+
+**7. A riff with dead strums.** Our own loop: A5, D5, C5, G5, a bar each.
+Chord strokes on 1, the "&" of 2, 4 and the "&" of 4; dead strums
+everywhere else. Start at 60%; aim to loop it for two minutes at 100%
+(100 bpm).
+
+<TabPlayer
+  title="Power-chord riff with dead strums"
+  speed={60}
+  loop
+  tex="\tempo 100 .
+(5.6 7.5 7.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (5.6 7.5 7.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (5.6 7.5 7.4 x.3 x.2 x.1).8{bd} (5.6 7.5 7.4 x.3 x.2 x.1).8{bu} |
+(x.6 5.5 7.4 7.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.6 5.5 7.4 7.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 5.5 7.4 7.3 x.2 x.1).8{bd} (x.6 5.5 7.4 7.3 x.2 x.1).8{bu} |
+(x.6 3.5 5.4 5.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.6 3.5 5.4 5.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 3.5 5.4 5.3 x.2 x.1).8{bd} (x.6 3.5 5.4 5.3 x.2 x.1).8{bu} |
+(3.6 5.5 5.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.6 5.5 5.4 x.3 x.2 x.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (3.6 5.5 5.4 x.3 x.2 x.1).8{bd} (3.6 5.5 5.4 x.3 x.2 x.1).8{bu} |"
+/>
 
 <Callout kind="check">
 You're done when:
 - strumming all six strings over x2444x, x3554x, G5 and C5, you hear only the
   notes of the chord, with no stray open strings;
+- you can play exercise 3 at 70 bpm with no open string ringing on any of
+  the four chords;
 - you can switch between a ringing chord and a dead strum on every beat at 80
-  beats per minute.
+  beats per minute;
+- you can play exercises 5 and 6 at full speed, changing chords during the
+  dead strums without a gap;
+- you can loop exercise 7 for two minutes at 100 bpm.
 </Callout>

@@ -4,7 +4,7 @@ title: "Strumming on the beat"
 level: 1
 area: rhythm
 summary: "Steady downstrokes on every beat, keeping time while chords change."
-requires: ["counting-beats", "open-chord-em"]
+requires: ["counting-beats", "open-chord-em", "open-chord-am"]
 outline: false
 videos:
   - { title: "JustinGuitar — 4/4 all-down rhythm (Beginner Course)", url: "https://www.youtube.com/watch?v=NNl9OpLQzmk" }
@@ -73,6 +73,8 @@ Listen for two things:
 
 ## Exercises
 
+### Building it
+
 **1. Em, four strums a bar.** Play along. Start at 60% speed and count out
 loud.
 
@@ -87,12 +89,24 @@ loud.
 
 **2. Accent beat 1.** Play the first strum of each bar a little louder than
 the other three. This helps you feel where each bar begins, which matters when
-chords change on beat 1.
+chords change on beat 1. Start at 60%, aim for 100%.
 
-**3. Changing chords on beat 1.** Two bars of Em, two bars of a chord you
-know (the player uses Am; if you only know Em so far, just keep strumming Em
-and practise lifting and replacing your fingers on beat 1 of bar 3). Don't
-stop the strum.
+<TabPlayer title="Beat 1 a little louder" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} |" />
+
+**3. Am on its own.** Am has five strings: start each strum on the A string
+and skip the low E. Start at 60%, aim for 100% with all five strings ringing.
+
+<TabPlayer title="Four strums on Am" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+
+### Combining it
+
+**4. Changing chords on beat 1.** Two bars of Em, two bars of
+[Am](/skills/open-chord-am). Don't stop the strum: if Am isn't ready on beat
+1, strum anyway. Start at 50%, aim for 100%.
 
 <TabPlayer
   title="Keep strumming through the change"
@@ -105,11 +119,50 @@ stop the strum.
 (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
 />
 
+**5. A change every bar.** One bar of Em, one bar of Am. You now have half
+as long to get ready. Start at 50%, aim for 100%.
+
+<TabPlayer title="Em and Am, a bar each" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+
+**6. Lift early on beat 4.** Strum three beats of the chord, then on beat 4
+lift your fingers and strum the open strings while they move. The new chord
+lands on beat 1. Start at 60%, aim for 100%.
+
+<TabPlayer title="Open strings on beat 4" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 0.5 0.4 0.3 0.2 0.1).4{bd txt 'Open strings'} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 0.5 0.4 0.3 0.2 0.1).4{bd txt 'Open strings'} |" />
+
+Time the change on its own too. Count how many clean Em → Am changes you can
+make in a minute.
+
+<ChangeTimer from="Em" to="Am" scoreKey="changes:em-am" />
+
+### In a song
+
+**7. A slow ballad loop.** Em, Am, Em, then one strum of Am held for the
+whole bar. Keep counting "2, 3, 4" through the held chord and come back in
+exactly on beat 1. Start at 70%, aim for 100%.
+
+<TabPlayer title="Ballad loop with a held ending" speed={70} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).1{bd txt 'Am, let it ring'} |" />
+
+**8. Two minutes without stopping.** Loop exercise 7 at 100% for two
+minutes. If a chord change goes wrong, keep strumming and fix it on the next
+beat 1.
+
 <Callout kind="check">
 You're done when:
 - you can strum Em four times a bar along with the player at 100% speed (80
   beats per minute) for a full minute, counting out loud, without drifting
   ahead or behind;
-- all six strings sound on every strum, at an even volume;
-- when a chord change is coming, your strumming hand keeps going.
+- all six strings sound on every Em strum (five on Am), at an even volume;
+- you can play exercise 5 (a change every bar) at 100% for eight bars with
+  the strum never stopping;
+- you can loop exercise 7 for two minutes at 100%, holding the last chord
+  for its full four beats.
 </Callout>

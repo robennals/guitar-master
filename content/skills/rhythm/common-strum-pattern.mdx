@@ -4,7 +4,7 @@ title: "The strum pattern that fits everything"
 level: 2
 area: rhythm
 summary: "D-DU-UDU: the pattern behind countless pop and rock songs."
-requires: ["strumming-eighth-notes"]
+requires: ["strumming-eighth-notes", "open-chord-g", "open-chord-c", "open-chord-d"]
 outline: false
 videos:
   - { title: "JustinGuitar — The most common strumming pattern of all time", url: "https://www.youtube.com/watch?v=6LmQCdt_ZhQ" }
@@ -48,6 +48,8 @@ Press "Hear it" and listen a few times before you play. Notice the little skip i
 
 ## Exercises
 
+### Building it
+
 **1. The pattern on one chord.** E minor, looped. Start at 60% speed, then raise the slider to 100% (70 bpm) once you can do ten loops without a stumble.
 
 <TabPlayer title="D - D U - U D U on E minor" speed={60} loop tex="\tempo 70 .
@@ -56,19 +58,61 @@ Press "Hear it" and listen a few times before you play. Notice the little skip i
 
 The player writes the gap strokes as longer notes, because the chord keeps ringing through them. Your hand still moves on them.
 
-**2. G to C, one bar each.** The two chords that open Love Me Do. Aim for 80 bpm.
+**2. Skeleton, then the full pattern.** One bar of just the downs on 1, 2 and 4, then one bar of the full pattern. The up-strokes slot in around a beat you already have. Start at 60%, aim for 100%.
+
+<TabPlayer title="Skeleton bar, full bar" speed={60} loop tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Skeleton'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Full pattern'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
+
+### Combining it
+
+**3. G to C, one bar each.** The two chords that open Love Me Do. Start at 70%, aim for 100% (80 bpm).
 
 <TabPlayer title="G and C with the pattern" speed={70} loop tex="\tempo 80 .
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
 (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
-**3. Four chords.** G, D, E minor and C, one bar each — the loop behind a great many pop songs (more in [the I–V–vi–IV progression](/skills/progression-i-v-vi-iv)). The player loops the pattern on G: play along and change chords yourself.
+**4. Four chords.** G, D, E minor and C, one bar each — the loop behind a great many pop songs (more in [the I–V–vi–IV progression](/skills/progression-i-v-vi-iv)). Change on beat 1 of every bar. Start at 60%, aim for 100% (80 bpm).
 
-<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={80} />
+<TabPlayer title="The pattern through G, D, Em, C" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 Use the timer to drill the G → C change on its own, then put it back into the pattern.
 
 <ChangeTimer from="G" to="C" scoreKey="changes:g-c-strum" />
+
+**5. Switching pattern for the chorus.** Two bars of the skeleton (downs on 1, 2 and 4) on G and C, then two bars of the full pattern on G and D. Keep the tempo when the up-strokes come in. Start at 60%, aim for 100%.
+
+<TabPlayer title="Skeleton verse, full-pattern chorus" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Verse: G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Chorus: G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+
+**6. Hold a chord and let it ring.** Three bars of the pattern on D, G and A, then one strum of A held for the whole bar, as songs do at the end of a phrase. Count "2 & 3 & 4 &" through it and come back in on beat 1. Start at 60%, aim for 100%.
+
+<TabPlayer title="Pattern, then a held chord" speed={60} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).1{bd txt 'Let it ring'} |" />
+
+Going deeper on changes inside the pattern — two chords in a bar, changes that land early — is the next lesson, [changing chords inside a strum pattern](/skills/strumming-through-changes).
+
+### In a song
+
+**7. A song-length loop.** G, C, G, D at 90 bpm. The last up-stroke of the D bar hits open strings so G is ready on beat 1. Start at 60%, aim for 100%.
+
+<TabPlayer title="G, C, G, D with the pattern" speed={60} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 0.3 0.2 0.1).8{bu txt 'Open'} |" />
+
+**8. Two minutes without stopping.** Loop exercise 7 at 80% or faster for two minutes. If a change slips, keep the hand moving and catch the next beat 1.
 
 <Callout kind="tip">
 If a song feels too fast for the full pattern, drop back to just the down-strokes on 1, 2 and 4 (**D - D - - - D -**). It's the same skeleton, and you can add the up-strokes back as you get comfortable.
@@ -78,6 +122,9 @@ If a song feels too fast for the full pattern, drop back to just the down-stroke
 You're done when:
 
 - you can loop the pattern on E minor for one minute at 70 bpm with the hand never stopping;
-- you can play exercise 2 (G → C) at 80 bpm for eight bars without missing a chord change;
+- you can play exercise 3 (G → C) at 80 bpm for eight bars without missing a chord change;
+- you can play exercise 4 (G, D, Em, C) at 80 bpm, four times round without stopping;
+- you can switch from the skeleton to the full pattern (exercise 5) and come back in after a held chord (exercise 6) without the tempo moving;
+- you can loop exercise 7 for two minutes;
 - you can say the pattern out loud while playing it: "one, two-and, and-four-and".
 </Callout>

@@ -4,7 +4,7 @@ title: "String skipping"
 level: 5
 area: technique
 summary: "Clean picking across non-adjacent strings, as in Sweet Child O' Mine."
-requires: ["alternate-picking", "muting-unused-strings"]
+requires: ["alternate-picking", "muting-unused-strings", "arpeggios-through-changes", "barre-a-shape"]
 outline: false
 ---
 
@@ -115,6 +115,64 @@ the [A-shape barre chord](/skills/barre-a-shape) at fret 3 (x35553) and pick the
 how the same skips sound with fretted notes, as in the Sweet Child O' Mine
 intro.
 
+<TabPlayer
+  title="The skip pattern on a C barre at fret 3"
+  speed={50}
+  loop
+  tex="\tempo 90 . :8 3.5{lr}.8{txt 'Hold C, A-shape barre at fret 3'} 5.3{lr} 3.1{lr} 5.3{lr} 5.2{lr} 5.3{lr} 3.1{lr} 5.3{lr} |"
+/>
+
+**5. Wider jumps.** Now skip *two* strings: low E to G, A to B, D to high e,
+then A to B again. Outside picking throughout: down on the thick string, up on
+the thin one. Look at the target string. Start at 50%, aim for 100% (80 bpm).
+
+<TabPlayer
+  title="Skipping two strings"
+  speed={50}
+  loop
+  tex="\tempo 80 . 0.6.8{sd} 0.3.8{su} 0.6.8{sd} 0.3.8{su} 0.5.8{sd} 0.2.8{su} 0.5.8{sd} 0.2.8{su} | 0.4.8{sd} 0.1.8{su} 0.4.8{sd} 0.1.8{su} 0.5.8{sd} 0.2.8{su} 0.5.8{sd} 0.2.8{su} |"
+/>
+
+### Combining it
+
+**6. The skip pattern through D, C, G.** Exercise 3's pattern over the chords
+of the *Sweet Child O' Mine* intro, in open position. The root string changes
+every bar (D, A, low E strings); change on the last note, root finger first.
+Start at 50%, aim for 100% (90 bpm).
+
+<TabPlayer
+  title="Skip pattern: D, C, G, G"
+  speed={50}
+  loop
+  tex="\tempo 90 . :8 0.4{lr}.8{txt 'Hold D'} 2.3{lr} 2.1{lr} 2.3{lr} 3.2{lr} 2.3{lr} 2.1{lr} 2.3{lr} | 3.5{lr}.8{txt 'Hold C'} 0.3{lr} 0.1{lr} 0.3{lr} 1.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} | 3.6{lr}.8{txt 'Hold G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} | 3.6{lr} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} |"
+/>
+
+**7. Up the neck through D, C, G.** The same pattern on barre chords: A-shape
+D at fret 5, A-shape C at fret 3, E-shape G at fret 3, then D again. Now every
+note is fretted, so the muting matters more, and the barre shifts must land on
+beat 1. Start at 50%, aim for 100% (90 bpm).
+
+<TabPlayer
+  title="Skip pattern on barre chords: D, C, G, D"
+  speed={50}
+  loop
+  tex="\tempo 90 . :8 5.5{lr}.8{txt 'Hold D, A-shape barre at fret 5'} 7.3{lr} 5.1{lr} 7.3{lr} 7.2{lr} 7.3{lr} 5.1{lr} 7.3{lr} | 3.5{lr}.8{txt 'Shift: C, A-shape barre at fret 3'} 5.3{lr} 3.1{lr} 5.3{lr} 5.2{lr} 5.3{lr} 3.1{lr} 5.3{lr} | 3.6{lr}.8{txt 'G, E-shape barre at fret 3'} 4.3{lr} 3.1{lr} 4.3{lr} 3.2{lr} 4.3{lr} 3.1{lr} 4.3{lr} | 5.5{lr}.8{txt 'Shift: D, A-shape barre at fret 5'} 7.3{lr} 5.1{lr} 7.3{lr} 7.2{lr} 7.3{lr} 5.1{lr} 7.3{lr} |"
+/>
+
+### In a song
+
+**8. A sixteenth-note skip loop.** Our own loop: the skip pattern in
+sixteenths, two beats per chord through Em, C, G and D. It sounds like a
+sparkling intro riff. Loop it for two minutes once it's clean. Start at 50%,
+aim for 100% (70 bpm).
+
+<TabPlayer
+  title="Sixteenth-note skips: Em, C, G, D (our own)"
+  speed={50}
+  loop
+  tex="\tempo 70 . :16 0.6{lr}.16{txt 'Hold Em'} 0.3{lr} 0.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} 3.5{lr}.16{txt 'Hold C'} 0.3{lr} 0.1{lr} 0.3{lr} 1.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} | 3.6{lr}.16{txt 'Hold G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} 0.4{lr}.16{txt 'Hold D'} 2.3{lr} 2.1{lr} 2.3{lr} 3.2{lr} 2.3{lr} 2.1{lr} 2.3{lr} |"
+/>
+
 <Callout kind="check">
 You're done when:
 - you can play exercise 1 at full speed (80 beats per minute) with no
@@ -122,5 +180,12 @@ You're done when:
 - you can play the octave line at 90 beats per minute with each note clean
   and the middle string silent;
 - you can play the skip pattern through C, Am, Em and G at full speed,
-  strictly alternate picked, with every note ringing.
+  strictly alternate picked, with every note ringing;
+- you can play exercise 5's two-string jumps at 80 beats per minute without
+  landing on the wrong string;
+- you can play the pattern through D, C and G both in open position
+  (exercise 6) and on barre chords (exercise 7) at 90 beats per minute, with
+  each change landing on beat 1;
+- you can loop the sixteenth-note loop (exercise 8) for two minutes at 70
+  beats per minute.
 </Callout>
