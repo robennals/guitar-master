@@ -212,6 +212,11 @@ silently breaks `\tempo` (the tests reject it).
   "Unrecognized property"; vibrato (`5.3.2{v}`) parses but becomes a
   whammy-bar wobble on the whole beat. The tests reject both.
   Only strum direction (`{bd}`, `{bu}`) goes after the duration.
+- **Other tunings:** `\tuning (E4 B3 G3 D3 A2 D2)` in the header (this is
+  drop D). List the **thinnest string first**; the other way round parses
+  but every note sounds wrong. Chord diagrams' "Hear it" always plays
+  standard tuning, so use tab players for other tunings, and name the
+  tuning in the title (printouts leave the tuning line off).
 - **Swing:** `\tf triplet8th` at the start of a bar plays pairs of eighths
   long-short until `\tf none`.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
