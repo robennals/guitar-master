@@ -12,19 +12,24 @@ export function loadAlphaTab(): Promise<AlphaTab> {
   return loading;
 }
 
-/** Creates an alphaTab player on an element, with the font and soundfont served from /alphatab. */
-export async function createApi(
-  element: HTMLElement,
-  opts: { showTab: boolean; /** False for printing: draw everything at once, with no player. */ playable?: boolean; scale?: number },
-): Promise<AlphaTabApi> {
+export interface PlayerOptions {
+  showTab: boolean;
+  /** False for printing: draw everything at once, with no player. */
+  playable?: boolean;
+  scale?: number;
+  /** Draw standard notation above the tab. */
+  notation?: boolean;
+}
+
+/** alphaTab settings for a player, or for tab drawn on paper. */
+export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
   const playable = opts.playable ?? true;
-  const at = await loadAlphaTab();
-  return new at.AlphaTabApi(element, {
+  return {
     // Workers and audio worklets are loaded by URL, which the Next.js bundler doesn't
     // copy; the main-thread renderer and script-processor audio need no extra files.
     core: { fontDirectory: '/alphatab/font/', includeNoteBounds: false, useWorkers: false, enableLazyLoading: playable },
     // Paper is tighter on space than the screen, so drop most of the blank margin around the tab.
-    display: { staveProfile: 'Tab', scale: opts.scale ?? 0.95, padding: playable ? [35, 35] : [10, 4] },
+    display: { staveProfile: opts.notation ? 'ScoreTab' : 'Tab', scale: opts.scale ?? 0.95, padding: playable ? [35, 35] : [10, 4] },
     // On paper, drop labels a beginner doesn't need: the tuning line and loudness marks.
     notation: {
       elements: new Map([
@@ -41,5 +46,11 @@ export async function createApi(
       enableElementHighlighting: opts.showTab,
       scrollMode: 'Off',
     },
-  });
+  } satisfies AlphaTabModule.json.SettingsJson;
+}
+
+/** Creates an alphaTab player on an element, with the font and soundfont served from /alphatab. */
+export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
+  const at = await loadAlphaTab();
+  return new at.AlphaTabApi(element, playerSettings(at, opts));
 }

@@ -11,13 +11,15 @@ interface Props {
   loop?: boolean;
   /** An ear-training exercise whose tab is the answer: printouts replace it with a pointer to the app. */
   listenOnly?: boolean;
+  /** Also draw standard notation above the tab, for lessons on reading music. */
+  notation?: boolean;
 }
 
 /**
  * Shows tab for an exercise and plays it, with a cursor moving through the
  * notes. Controls: play/pause, speed, loop, metronome and count-in.
  */
-export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
+export function TabPlayer({ tex, title, speed = 100, loop = false, notation = false }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<AlphaTabApi | null>(null);
   const texError = useMemo(() => checkTex(tex), [tex]);
@@ -36,7 +38,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
     // Each run draws into its own element, so a torn-down player can't wipe a newer one's drawing.
     const surface = document.createElement('div');
     host.current.appendChild(surface);
-    createApi(surface, { showTab: true }).then((a) => {
+    createApi(surface, { showTab: true, notation }).then((a) => {
       if (cancelled) return a.destroy();
       api.current = a;
       a.error.on((e) => setLoadError(e.message));
@@ -52,7 +54,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false }: Props) {
       api.current = null;
       surface.remove();
     };
-  }, [tex, texError]);
+  }, [tex, texError, notation]);
 
   useEffect(() => {
     const a = api.current;

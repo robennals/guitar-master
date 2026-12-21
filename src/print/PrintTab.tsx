@@ -8,13 +8,15 @@ interface Props {
   title?: string;
   /** Drawing size; the practice sheet draws tab larger than the explanation. */
   scale?: number;
+  /** Also draw standard notation above the tab. */
+  notation?: boolean;
 }
 
 /**
  * Tab drawn for paper: everything at once (not when scrolled into view), with
  * no player. Sets data-rendered once drawn, so the print button knows it's ready.
  */
-export function PrintTab({ tex, title, scale = 0.9 }: Props) {
+export function PrintTab({ tex, title, scale = 0.9, notation = false }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [rendered, setRendered] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -27,7 +29,7 @@ export function PrintTab({ tex, title, scale = 0.9 }: Props) {
     const surface = document.createElement('div');
     host.current.appendChild(surface);
     let destroy = () => {};
-    createApi(surface, { showTab: false, playable: false, scale }).then(
+    createApi(surface, { showTab: false, playable: false, scale, notation }).then(
       (api) => {
         if (cancelled) return api.destroy();
         destroy = () => api.destroy();
@@ -44,7 +46,7 @@ export function PrintTab({ tex, title, scale = 0.9 }: Props) {
       destroy();
       surface.remove();
     };
-  }, [tex, scale, error]);
+  }, [tex, scale, notation, error]);
 
   return (
     // An error counts as "rendered": the page shouldn't wait forever, and the message prints instead.
