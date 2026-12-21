@@ -221,6 +221,29 @@ silently breaks `\tempo` (the tests reject it).
   long-short until `\tf none`.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
 
+### Labelling how to think about the notes
+
+**Label a passage whenever the right way to play it isn't obvious from the
+numbers.** A label is a short italic line drawn above the tab, on paper too.
+Add it after the duration of the first note it applies to, in **single
+quotes** (double quotes would end the `tex="..."` attribute):
+`0.5{lr}.8{txt 'Hold Am'}`. With a `:8` default duration, give that note an
+explicit one: `3.6{lr}.8{txt 'Hold G'}`.
+
+Labels name one of the five kinds taught in
+[seeing the shape behind a tab](../content/skills/technique/seeing-the-shape-in-tab.mdx):
+
+- **A held chord, picked:** `Hold Am`.
+- **A held chord with a moving finger:** `Hold Am, index off`, then
+  `Index on` where it lands.
+- **A scale position:** `A minor pentatonic, index at fret 5`.
+- **A shape that moves:** `Power chord grip, moving`.
+- **A line that moves:** `Index at fret 1`, then `Shift: index to fret 5`
+  at each shift.
+
+Keep labels to a few words, one per idea, at the note where it starts. Don't
+label what the paragraph above already makes obvious in a simple exercise.
+
 Keep exercises short (1–4 bars, loopable) and give a sensible starting tempo.
 
 ## Checking your work

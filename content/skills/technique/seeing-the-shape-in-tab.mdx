@@ -1,0 +1,190 @@
+---
+id: seeing-the-shape-in-tab
+title: "Seeing the shape behind a tab"
+level: 5
+area: technique
+summary: "Tell at a glance whether a tab is a held chord, a chord with a moving finger, a scale position or a line that moves."
+requires: ["arpeggio-picking", "minor-pentatonic-box-1", "hammer-ons-and-pull-offs"]
+outline: false
+---
+
+Tab tells you which string and fret, one note at a time. It doesn't tell you
+how to *think* about those notes: whether to hold a chord and pick through it,
+or play each note with its own finger. By the end of this lesson you'll be
+able to look at a bar of tab and quickly decide which of five kinds of
+playing it is, and set your hand up for it before you play a note.
+
+<Callout kind="why">
+The same row of numbers can be easy or awkward depending on how you read it.
+The verse of *Californication* and the picking in *Creep* look like long
+strings of single notes. Read them as held chords and they're almost
+effortless, and they sound right because the notes ring into each other.
+Read a pentatonic lick as a chord and the notes smear together. Getting this
+right is most of the work of learning a new tab, and later it's how you'll
+work out parts by ear: you listen for "a chord, picked" or "a scale run"
+before you find the notes.
+</Callout>
+
+## The five kinds
+
+1. **A held chord, picked.** You fret a chord you know and pick its strings
+   one at a time. Let the notes ring.
+2. **A held chord with a moving finger.** The same, but one finger lifts off,
+   lands, or hammers on, usually on one string. This is where sus chords,
+   hammer-on decorations and "hidden lines" live.
+3. **A scale position.** Your hand sits in one place, usually spanning four
+   or five frets, one finger per fret. Each note gets its own finger, and
+   notes normally don't ring into each other.
+4. **A shape that moves.** A small grip (a power chord, two notes on two
+   strings) stays the same while your whole hand slides to new frets.
+5. **A line that moves.** A melody that travels further than one hand
+   position. You play it one note at a time and plan where your hand
+   shifts.
+
+## How to tell which one it is
+
+Look at one bar (or one chord's worth of notes) at a time.
+
+- **Squash it into one chord.** Imagine every note in the bar played at
+  once. If each string has only *one* fret number, and together they make a
+  chord you know, it's kind 1: hold that chord.
+- **One string disagrees.** If it's a chord you know except that one string
+  has two or three different frets, it's kind 2. Hold the chord and work out
+  which finger is free to move.
+- **Several strings each have two frets, all close together.** That's kind
+  3, a scale position. Find the lowest fret and put your index finger there.
+- **The same pattern of numbers, shifted.** If a group of notes repeats at
+  different frets, it's kind 4. Learn the grip once and move it.
+- **The notes spread over more than about five frets.** It's kind 5. Split
+  the line into chunks that each fit under your hand, and decide where the
+  shifts go. An open string, a rest or a slide is the easiest place to move.
+
+Two more clues help:
+
+- **The chord chart.** If the song's chord there is Am and the notes all
+  belong to Am, try holding Am first.
+- **The recording.** If the notes ring into each other, a chord is probably
+  being held. If each note stops as the next begins, it's probably a scale
+  or a line.
+
+## Labels in this app's tabs
+
+Many tabs in this app have a small label in italics above the
+notes, like *Hold Am* or *A minor pentatonic, index at fret 5*. The label
+sits on the first note it applies to and lasts until the next label. When you
+print a tab from somewhere else, pencil the same kind of labels on it as you
+work it out. They're what you'll look at when you come back to it a week
+later.
+
+## Hearing each kind
+
+**1. A held chord.** Fret Am, then pick. Nothing moves in the fretting hand.
+
+<TabPlayer
+  title="Kind 1: hold Am and pick"
+  speed={70}
+  loop
+  tex="\tempo 80 . 0.5{lr}.8{txt 'Hold Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |"
+/>
+
+**2. A held chord with a moving finger.** Hold D the whole time. In bar 2 the
+high e string changes: your little finger adds fret 3 (Dsus4), then lifts,
+then your middle finger lifts for the open string (Dsus2) and comes back.
+
+<TabPlayer
+  title="Kind 2: hold D, move one finger"
+  speed={70}
+  loop
+  tex="\tempo 80 . 0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 | 0.4{lr}.8 2.3{lr}.8 3.2{lr}.8 3.1{lr}.8{txt 'Little finger on'} 2.1{lr}.8 0.1{lr}.8{txt 'Middle finger off'} 2.1{lr}.8 3.2{lr}.8 |"
+/>
+
+**3. A scale position.** Index finger at fret 5, one finger per fret. Each
+note stops as the next one starts.
+
+<TabPlayer
+  title="Kind 3: A minor pentatonic, one finger per fret"
+  speed={70}
+  loop
+  tex="\tempo 80 . 5.4.8{txt 'A minor pentatonic, index at fret 5'} 7.4.8 5.3.8 7.3.8 5.2.8 8.2.8 5.1.8 8.1.8 | 5.1.8 8.2.8 5.2.8 7.3.8 5.3.8 7.4.8 5.4.4 |"
+/>
+
+**4. A shape that moves.** A two-note power chord: index on the low E string,
+ring finger two frets up on the A string. Keep the grip and slide your whole
+hand.
+
+<TabPlayer
+  title="Kind 4: one power chord grip, three places"
+  speed={70}
+  loop
+  tex="\tempo 90 . (0.6 2.5).4{txt 'Power chord grip, moving'} (3.6 5.5).4 (5.6 7.5).4 (3.6 5.5).4 |"
+/>
+
+**5. A line that moves.** This melody starts near the nut, jumps up
+to fret 5 for the high notes, then comes back. The labels mark the shifts.
+
+<TabPlayer
+  title="Kind 5: a melody with two shifts"
+  speed={70}
+  loop
+  tex="\tempo 80 . 1.2.8{txt 'Index at fret 1'} 0.1.8 1.1.8 3.1.8 1.1.4 0.1.4 | 5.1.8{txt 'Shift: index to fret 5'} 7.1.8 8.1.8 7.1.8 5.1.4 r.4 | 3.1.8{txt 'Back to fret 1'} 1.1.8 0.1.8 1.2.8 1.2.2 |"
+/>
+
+## Your turn: label these yourself
+
+These four have no labels. For each one, decide which kind it is and how
+you'd set your hand up, then play it. The answers are below.
+
+**A.**
+
+<TabPlayer title="Mystery A" speed={70} loop tex="\tempo 80 . 3.5{lr}.8 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |" />
+
+**B.**
+
+<TabPlayer title="Mystery B" speed={70} loop tex="\tempo 80 . 3.1.8 0.1.8 3.2.8 0.2.8 2.3.8 0.3.8 2.4.8 0.4.8 | 2.5.8 0.5.8 3.6.8 0.6.8 0.6.2 |" />
+
+**C.**
+
+<TabPlayer title="Mystery C" speed={70} loop tex="\tempo 80 . 0.5{lr}.8 2.4{lr}.8 2.3{lr}.8 2.2{lr}.8 3.2{lr}.8 2.2{lr}.8 0.2{lr}.8 2.2{lr}.8 |" />
+
+**D.**
+
+<TabPlayer title="Mystery D" speed={70} loop tex="\tempo 90 . (2.5 4.4).4 (4.5 6.4).4 (5.5 7.4).4 (4.5 6.4).4 |" />
+
+<Callout kind="tip">
+**Answers.**
+
+- **A** is kind 1. Squashed together it's x32010: hold C and let it ring.
+- **B** is kind 3. Every string has two frets (open and 2 or 3), and the
+  same string's notes come one after the other, so it can't be a held
+  chord. It's E minor pentatonic in the open position: middle finger for
+  fret 2, ring finger for fret 3.
+- **C** is kind 2. It's an A chord except the B string, which goes 2, 3, 2,
+  0. Fret A with first, middle and ring fingers, add your little finger for
+  fret 3 (Asus4), and lift the ring finger for the open B (Asus2).
+- **D** is kind 4. The same two-note grip on the A and D strings, moved to
+  frets 2, 4 and 5.
+</Callout>
+
+## Common problems
+
+- **Notes smear together in a scale run.** You're holding fingers down from
+  earlier notes. In a scale position, lift each finger as the next note
+  sounds.
+- **A picked chord sounds choppy and you can't keep up.** You're fretting
+  each note separately. Find the chord the notes make and hold it all.
+- **You run out of fingers.** You've probably picked the wrong hand
+  position. Look for a place to shift, or a chord shape that covers more of
+  the notes.
+- **You can't find a chord that fits.** Not everything is a chord. If two
+  notes on the same string come close together, it's more likely a scale or
+  a line.
+
+<Callout kind="check">
+You're done when:
+
+- you can name the kind of each of the five example tabs without reading the
+  labels;
+- you've labelled all four mystery tabs and checked your answers;
+- you can take a tab from a song you want to learn, pencil a label over each
+  bar, and play it at 70% with your hand set up before each bar starts.
+</Callout>
