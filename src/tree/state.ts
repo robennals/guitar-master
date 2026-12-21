@@ -20,9 +20,14 @@ export function skillStates(c: TreeContent, done: Set<string>): Map<string, Skil
   const states = new Map<string, SkillState>();
   for (const skill of c.skills.values()) {
     if (done.has(skill.id)) states.set(skill.id, 'done');
-    else states.set(skill.id, skill.requires.every((r) => done.has(r)) ? 'available' : 'locked');
+    else states.set(skill.id, missingPrerequisites(c, done, skill.id).length ? 'locked' : 'available');
   }
   return states;
+}
+
+/** The direct prerequisites of a skill that aren't done yet: what stands between the learner and unlocking it. */
+export function missingPrerequisites(c: TreeContent, done: Set<string>, skillId: string): string[] {
+  return (c.skills.get(skillId)?.requires ?? []).filter((r) => !done.has(r));
 }
 
 /** Returns one cycle as a path that starts and ends on the same id, or null if there is none. */

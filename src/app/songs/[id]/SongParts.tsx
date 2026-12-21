@@ -41,7 +41,7 @@ export function SongParts({ songId }: { songId: string }) {
             {partDone ? `✓ ${doneLabel} (undo)` : doneLabel}
           </button>
           {p.done < p.total && (
-            <Link className="min-h-11 rounded-lg border border-violet-300 px-3 py-2 text-sm text-violet-800" href={`/skills?target=${songId}:${part}&view=list`}>
+            <Link className="min-h-11 rounded-lg border border-violet-300 px-3 py-2 text-sm text-violet-800" href={`/skills?target=${songId}:${part}`}>
               Show my path
             </Link>
           )}

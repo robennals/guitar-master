@@ -44,7 +44,7 @@ export function HomeView() {
                   <span><Link className="font-medium hover:underline" href={`/songs/${song.id}`}>{song.title}</Link> — {label}</span>
                   <span className="flex items-center gap-3 text-sm">
                     {p.done}/{p.total} skills
-                    <Link className="text-violet-800 underline" href={`/skills?target=${t.songId}:${t.part}&view=list`}>Path</Link>
+                    <Link className="text-violet-800 underline" href={`/skills?target=${t.songId}:${t.part}`}>Path</Link>
                   </span>
                 </li>
               );

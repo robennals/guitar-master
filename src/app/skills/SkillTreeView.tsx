@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
 import { useCatalog } from '@/components/CatalogProvider';
-import { SkillGraph } from '@/components/SkillGraph';
 import { SkillRow } from '@/components/SkillBits';
 import { AREA_LABELS, AREAS, DEPTH_LABELS, isDepth } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
@@ -24,7 +23,6 @@ export function SkillTreeView() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const view = params.get('view') === 'list' ? 'list' : 'graph';
   const area = params.get('area');
   const target = parseTarget(params.get('target'));
 
@@ -71,19 +69,12 @@ export function SkillTreeView() {
         </div>
       )}
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <button type="button" className={chip(view === 'graph')} onClick={() => setParam('view', null)}>Tree</button>
-        <button type="button" className={chip(view === 'list')} onClick={() => setParam('view', 'list')}>List</button>
-        <span className="mx-2 h-6 w-px bg-stone-300" />
         <button type="button" className={chip(!area)} onClick={() => setParam('area', null)}>All areas</button>
         {AREAS.map((a) => (
           <button key={a} type="button" className={chip(area === a)} onClick={() => setParam('area', a)}>{AREA_LABELS[a]}</button>
         ))}
       </div>
-      {view === 'graph' ? (
-        <SkillGraph skills={shown} states={states} highlight={path ? new Set(path) : undefined} />
-      ) : (
-        <SkillList skills={shown} states={states} />
-      )}
+      <SkillList skills={shown} states={states} />
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findCycle, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
+import { findCycle, missingPrerequisites, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
 import { makeContent } from '../helpers/content';
 
 const c = makeContent({ a: [], b: ['a'], c: ['b'], d: ['a', 'b'] });
@@ -68,3 +68,15 @@ describe('songStates', () => {
     expect(songStates(songs, new Set(['s1:basic'])).get('s1')).toBe('done');
   });
 });
+
+describe('missingPrerequisites', () => {
+  test('lists only the direct prerequisites not done yet', () => {
+    expect(missingPrerequisites(c, new Set(['a']), 'd')).toEqual(['b']);
+    expect(missingPrerequisites(c, new Set(), 'c')).toEqual(['b']);
+  });
+  test('is empty once every prerequisite is done, and for unknown skills', () => {
+    expect(missingPrerequisites(c, new Set(['a', 'b']), 'd')).toEqual([]);
+    expect(missingPrerequisites(c, new Set(), 'nope')).toEqual([]);
+  });
+});
+
