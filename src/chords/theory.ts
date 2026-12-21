@@ -72,7 +72,7 @@ export interface Root {
   alias?: string;
 }
 
-function root(letter: string, accidental: -1 | 0 | 1, alias?: string): Root {
+export function root(letter: string, accidental: -1 | 0 | 1, alias?: string): Root {
   const pc = (NATURAL_PC[LETTERS.indexOf(letter)] + accidental + 12) % 12;
   const suffix = accidental === 1 ? '♯' : accidental === -1 ? '♭' : '';
   const slugSuffix = accidental === 1 ? '-sharp' : accidental === -1 ? '-flat' : '';

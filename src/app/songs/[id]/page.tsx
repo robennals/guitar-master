@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { loadContent } from '@/content/load';
 import { SongCover } from '@/components/SongCover';
 import { renderMdx } from '@/lib/mdx';
+import { numeralsText, sequencesForSong } from '@/sequences/book';
 import { SongParts } from './SongParts';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -13,6 +15,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const song = loadContent().songs.get(id);
   if (!song) notFound();
+  const sequences = sequencesForSong(id);
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
       <div className="mb-6 flex items-center gap-5 sm:gap-6">
@@ -31,6 +34,22 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
         )}
       </div>
       <SongParts songId={id} />
+      {sequences.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Chord sequences in this song</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {sequences.map(({ sequence, song: use }) => (
+              <li key={sequence.slug}>
+                <Link href={`/sequences/${sequence.slug}`} className="block h-full rounded-2xl border border-stone-200 bg-white p-4 shadow-sm transition hover:shadow-md">
+                  <span className="block font-semibold">{sequence.name}</span>
+                  <span className="block text-stone-700">{numeralsText(sequence)}</span>
+                  {use.note && <span className="mt-1 block text-sm text-stone-500">Here: {use.note}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {song.outline ? (
         <p className="mt-8 rounded-2xl border border-dashed border-stone-300 p-6 text-stone-600">Write-up coming soon.</p>
       ) : (

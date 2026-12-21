@@ -1,6 +1,6 @@
-/** Lower case, with accents removed, so "Beyoncé" and "beyonce" compare equal. */
+/** Lower case, with accents removed and apostrophes straightened, so "Beyoncé" and "beyonce" compare equal. */
 function fold(text: string): string {
-  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  return text.normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/’/g, "'").toLowerCase();
 }
 
 /** Whether every word of `query` appears in at least one of `fields`. A blank query matches everything. */

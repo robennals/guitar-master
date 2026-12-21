@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ChordBookView } from './ChordBookView';
 
 export const metadata = { title: 'Chord book · Guitar Master' };
@@ -8,7 +9,8 @@ export default function ChordsPage() {
       <h1 className="mb-2 font-display text-4xl font-semibold tracking-tight">Chord book</h1>
       <p className="mb-8 max-w-3xl text-lg text-stone-600">
         Look up any chord: every way to play it, easiest first, and the chords you can play instead — including
-        simpler ones while you&apos;re still learning.
+        simpler ones while you&apos;re still learning. To put them together, see
+        the <Link href="/sequences" className="font-medium text-amber-700 hover:underline">chord sequence book</Link>.
       </p>
       <ChordBookView />
     </main>

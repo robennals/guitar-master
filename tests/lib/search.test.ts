@@ -20,3 +20,8 @@ test('ignores accents', () => {
   expect(matchesSearch('beyonce', ['Halo', 'Beyoncé'])).toBe(true);
   expect(matchesSearch('café', ['Cafe song'])).toBe(true);
 });
+
+test('straight and curly apostrophes match each other', () => {
+  expect(matchesSearch("i'm yours", ['I’m Yours'])).toBe(true);
+  expect(matchesSearch('i’m yours', ["I'm Yours"])).toBe(true);
+});

@@ -60,13 +60,30 @@ export function strumToAlphaTex(pattern: string, spec: ChordSpec, tempo: number)
   const slots = pattern.trim().split('');
   if (slots.length !== 8 && slots.length !== 16) throw new Error(`Strum pattern "${pattern}" needs 8 or 16 slots`);
   const duration = slots.length === 8 ? 8 : 16;
+  return `\\tempo ${tempo} . ${slots.map((s) => strumBeat(s, spec, duration)).join(' ')} |`;
+}
+
+/** One slot of a strum pattern played on a chord. */
+function strumBeat(slot: string, spec: ChordSpec, duration: 8 | 16): string {
   const all = playedNotes(spec);
-  const top = all.slice(-4);
-  const beats = slots.map((s) => {
-    if (s === 'D') return `(${all.join(' ')}).${duration}{bd}`;
-    if (s === 'U') return `(${top.join(' ')}).${duration}{bu}`;
-    if (s === '-') return `r.${duration}`;
-    throw new Error(`Strum pattern "${pattern}" can only use D, U and -`);
-  });
-  return `\\tempo ${tempo} . ${beats.join(' ')} |`;
+  if (slot === 'D') return `(${all.join(' ')}).${duration}{bd}`;
+  if (slot === 'U') return `(${all.slice(-4).join(' ')}).${duration}{bu}`;
+  if (slot === '-') return `r.${duration}`;
+  throw new Error(`Strum pattern slot "${slot}" must be D, U or -`);
+}
+
+/** Eighth-note slots in each bar of `barsToAlphaTex`. */
+export const SLOTS_PER_BAR = 8;
+
+/** Which chord of a bar is sounding at an eighth-note slot, when the bar is shared equally between its chords. */
+export function chordAtSlot(slot: number, chordsInBar: number): number {
+  return Math.floor((slot * chordsInBar) / SLOTS_PER_BAR);
+}
+
+/** Bars of one or more chords each, strummed with an 8-slot pattern that repeats every bar. */
+export function barsToAlphaTex(bars: ChordSpec[][], pattern: string, tempo: number, swing = false): string {
+  const slots = pattern.split('');
+  if (slots.length !== SLOTS_PER_BAR) throw new Error(`Strum pattern "${pattern}" needs ${SLOTS_PER_BAR} slots`);
+  const tex = bars.map((bar) => slots.map((s, i) => strumBeat(s, bar[chordAtSlot(i, bar.length)], 8)).join(' '));
+  return `\\tempo ${tempo} . ${swing ? '\\tf triplet8th ' : ''}${tex.join(' | ')} |`;
 }
