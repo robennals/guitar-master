@@ -38,8 +38,8 @@ export function SignInForm() {
     router.refresh();
   }
 
-  const input = 'w-full rounded-lg border border-stone-300 px-3 py-3 text-lg';
-  const button = 'w-full rounded-lg bg-amber-600 px-4 py-3 font-semibold text-white disabled:opacity-50';
+  const input = 'w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-lg outline-none transition focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15';
+  const button = 'w-full rounded-full bg-amber-500 px-4 py-3 font-semibold text-stone-950 shadow-sm shadow-amber-500/30 transition hover:bg-amber-400 disabled:opacity-50';
 
   if (step === 'email') {
     return (

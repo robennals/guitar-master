@@ -1,6 +1,24 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* Inter for reading, Fraunces for headings; both loaded by next/font in layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lesson and song headings use the display face, like the rest of the app. */
+.prose :where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 /* The skill graph isn't editable, so hide React Flow's connection handles. */
 .react-flow__handle { opacity: 0; pointer-events: none; }
 
