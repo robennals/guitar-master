@@ -11,6 +11,11 @@ interface Props {
   fingers?: string;
   /** Fret of a barre across the strings it covers. */
   barre?: number;
+  /**
+   * Fret of a capo. Give `frets` as they sound with the capo on, with no
+   * finger on the strings the capo holds down.
+   */
+  capo?: number;
 }
 
 const W = 140;
@@ -28,7 +33,7 @@ const H = TOP + FRETS_SHOWN * FRET_GAP + 8;
  * "Hear it" strums the chord; clicking a string plays just that string.
  * Strings light up while they sound.
  */
-export function ChordDiagram({ name, frets, fingers, barre }: Props) {
+export function ChordDiagram({ name, frets, fingers, barre, capo }: Props) {
   const spec = parseChordSpec(frets, fingers);
   const x = (i: number) => LEFT + i * STRING_GAP;
   const y = (fret: number) => TOP + (fret - spec.baseFret + 0.5) * FRET_GAP;
@@ -96,6 +101,18 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
           {Array.from({ length: FRETS_SHOWN + 1 }, (_, i) => (
             <line key={`f${i}`} x1={LEFT} x2={LEFT + 5 * STRING_GAP} y1={TOP + i * FRET_GAP} y2={TOP + i * FRET_GAP} className="stroke-stone-400" />
           ))}
+          {capo && (
+            <rect
+              x={LEFT - 8}
+              y={y(capo) - 5}
+              width={5 * STRING_GAP + 16}
+              height={10}
+              rx={3}
+              className="fill-amber-700"
+            >
+              <title>{`Capo on fret ${capo}`}</title>
+            </rect>
+          )}
           {barreStrings.length > 1 && (
             <rect
               x={x(barreStrings[0]) - 7}
@@ -111,7 +128,7 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
               <text key={`m${i}`} x={x(i)} y={TOP - 9} textAnchor="middle" className="fill-stone-700 text-xs">×</text>
             ) : fret === 0 ? (
               <circle key={`m${i}`} cx={x(i)} cy={TOP - 13} r={4.5} className="fill-none stroke-stone-700" />
-            ) : (
+            ) : capo === fret && !spec.fingers[i] ? null : (
               <g key={`m${i}`}>
                 <circle cx={x(i)} cy={y(fret)} r={8} className="fill-stone-800" />
                 {spec.fingers[i] && (
