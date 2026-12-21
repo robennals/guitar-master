@@ -9,7 +9,7 @@ export function HearButton({ tex, label = 'Hear it', loop }: { tex: string; labe
     <button
       data-interactive
       type="button"
-      className="min-h-11 rounded-md border border-stone-300 px-3 py-2 text-sm hover:bg-stone-100 disabled:opacity-50"
+      className="min-h-11 rounded-full bg-white px-4 py-2 text-sm font-medium text-stone-700 ring-1 ring-stone-200 transition hover:bg-amber-50 hover:text-amber-800 hover:ring-amber-300 disabled:opacity-50"
       disabled={loading}
       onClick={async () => {
         setLoading(true);

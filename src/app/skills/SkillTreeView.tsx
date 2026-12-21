@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useMemo } from 'react';
+import { AreaIcon } from '@/components/areas';
 import { useCatalog } from '@/components/CatalogProvider';
 import { SkillRow } from '@/components/SkillBits';
 import { AREA_LABELS, AREAS, DEPTH_LABELS, isDepth } from '@/content/types';
@@ -49,30 +50,33 @@ export function SkillTreeView() {
       : song.arrangements.find((a) => a.id === target.partKey)?.title
     : undefined;
 
-  const chip = (active: boolean) => `rounded-full border px-3 py-1.5 text-sm ${active ? 'border-amber-600 bg-amber-50' : 'border-stone-300 bg-white'}`;
+  const chip = (active: boolean) =>
+    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${active ? 'bg-stone-900 text-white shadow-sm' : 'bg-white text-stone-600 ring-1 ring-stone-200 hover:text-stone-900 hover:ring-stone-300'}`;
 
   return (
     <div>
       {song && path && (
-        <div className="mb-4 rounded-xl border border-violet-300 bg-violet-50 p-4">
-          <p>
+        <div className="mb-6 rounded-2xl border border-violet-200 bg-violet-50 p-5">
+          <p className="text-violet-950">
             Path to <strong>{song.title}</strong> — {partLabel}:{' '}
             {path.length === 0 ? 'you have every skill it needs!' : `${path.length} skill${path.length === 1 ? '' : 's'} to go.`}{' '}
-            <button type="button" className="underline" onClick={() => setParam('target', null)}>Clear</button>
+            <button type="button" className="ml-1 rounded-full px-2 py-0.5 text-sm font-medium text-violet-700 hover:bg-violet-100" onClick={() => setParam('target', null)}>Clear</button>
           </p>
           {path.length > 0 && (
-            <ol className="mt-2 list-decimal pl-6 text-sm">
+            <ol className="mt-3 list-decimal space-y-1 pl-6 text-sm marker:text-violet-400">
               {path.map((id) => (
-                <li key={id}><Link className="underline" href={`/skills/${id}`}>{skills.get(id)?.title ?? id}</Link></li>
+                <li key={id}><Link className="font-medium text-violet-900 hover:underline" href={`/skills/${id}`}>{skills.get(id)?.title ?? id}</Link></li>
               ))}
             </ol>
           )}
         </div>
       )}
-      <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className="mb-8 flex flex-wrap items-center gap-2">
         <button type="button" className={chip(!area)} onClick={() => setParam('area', null)}>All areas</button>
         {AREAS.map((a) => (
-          <button key={a} type="button" className={chip(area === a)} onClick={() => setParam('area', a)}>{AREA_LABELS[a]}</button>
+          <button key={a} type="button" className={chip(area === a)} onClick={() => setParam('area', a)}>
+            <AreaIcon area={a} className="h-4 w-4" />{AREA_LABELS[a]}
+          </button>
         ))}
       </div>
       <SkillList skills={shown} states={states} />
@@ -84,17 +88,24 @@ export function SkillTreeView() {
 function SkillList({ skills, states }: { skills: SkillSummary[]; states: Map<string, SkillState> }) {
   const levels = [...new Set(skills.map((s) => s.level))];
   return (
-    <div className="space-y-8">
-      {levels.map((level) => (
+    <div className="space-y-10">
+      {levels.map((level) => {
+        const inLevel = skills.filter((s) => s.level === level);
+        const doneInLevel = inLevel.filter((s) => states.get(s.id) === 'done').length;
+        return (
         <section key={level}>
-          <h2 className="mb-2 text-xl font-semibold">Level {level}</h2>
-          <ul>
-            {skills.filter((s) => s.level === level).map((s) => (
+          <div className="mb-3 flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">Level {level}</h2>
+            <span className="text-sm tabular-nums text-stone-500">{doneInLevel} of {inLevel.length} done</span>
+          </div>
+          <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+            {inLevel.map((s) => (
               <SkillRow key={s.id} skill={s} state={states.get(s.id) ?? 'locked'} showArea />
             ))}
           </ul>
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }

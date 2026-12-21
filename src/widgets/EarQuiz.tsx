@@ -49,7 +49,7 @@ export function EarQuiz({ kind, options, rounds = 10, scoreKey }: Props) {
 
   const button = 'min-h-11 rounded-md border px-4 py-2';
   return (
-    <figure className="my-6 rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+    <figure className="my-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
       <div className="mb-3 flex items-center justify-between text-sm text-stone-600">
         <span>Ear quiz · round {Math.min(round + (picked ? 0 : 1), rounds)} of {rounds}</span>
         <span>Score {score}{best !== undefined && ` · best ${best}/${rounds}`}</span>

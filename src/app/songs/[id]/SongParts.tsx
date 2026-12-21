@@ -16,16 +16,16 @@ export function SongParts({ songId }: { songId: string }) {
     const p = songPartProgress(done, requires);
     const partDone = songDone.has(`${songId}:${part}`);
     return (
-      <li className={`rounded-xl border bg-white p-4 ${partDone ? 'border-green-400' : 'border-stone-200'}`}>
+      <li className={`rounded-2xl border bg-white p-5 shadow-sm ${partDone ? 'border-emerald-300' : 'border-stone-200'}`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-semibold">{title}</h3>
-          <span className="text-sm text-stone-600">{p.total ? `${p.done}/${p.total} skills done` : 'No extra skills needed'}</span>
+          <span className="text-sm tabular-nums text-stone-500">{p.total ? `${p.done}/${p.total} skills done` : 'No extra skills needed'}</span>
         </div>
         {requires.length > 0 && (
           <ul className="mt-2 flex flex-wrap gap-2 text-sm">
             {requires.map((id) => (
               <li key={id}>
-                <Link href={`/skills/${id}`} className={`inline-block rounded-full border px-2 py-0.5 ${done.has(id) ? 'border-green-300 bg-green-50 text-green-800' : 'border-stone-300'}`}>
+                <Link href={`/skills/${id}`} className={`inline-block rounded-full px-2.5 py-1 transition ${done.has(id) ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200' : 'bg-stone-50 text-stone-700 ring-1 ring-stone-200 hover:ring-stone-300'}`}>
                   {done.has(id) && '✓ '}{skills.get(id)?.title ?? id}
                 </Link>
               </li>
@@ -35,19 +35,19 @@ export function SongParts({ songId }: { songId: string }) {
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
-            className={`min-h-11 rounded-lg px-3 py-2 text-sm font-semibold ${partDone ? 'border border-green-400 bg-green-50 text-green-800' : 'border border-stone-300'}`}
+            className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold transition ${partDone ? 'border border-emerald-300 bg-emerald-50 text-emerald-800' : 'bg-stone-900 text-white hover:bg-stone-700'}`}
             onClick={() => apply({ kind: 'songPart', songId, part, done: !partDone })}
           >
             {partDone ? `✓ ${doneLabel} (undo)` : doneLabel}
           </button>
           {p.done < p.total && (
-            <Link className="min-h-11 rounded-lg border border-violet-300 px-3 py-2 text-sm text-violet-800" href={`/skills?target=${songId}:${part}`}>
+            <Link className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-violet-800 ring-1 ring-violet-200 transition hover:bg-violet-50" href={`/skills?target=${songId}:${part}`}>
               Show my path
             </Link>
           )}
           <button
             type="button"
-            className="min-h-11 rounded-lg px-3 py-2 text-sm text-stone-600 underline"
+            className="min-h-11 rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900"
             onClick={() => apply({ kind: 'target', songId, part, on: !isTarget(part) })}
           >
             {isTarget(part) ? 'Remove from my goals' : 'Make this a goal'}
@@ -61,7 +61,7 @@ export function SongParts({ songId }: { songId: string }) {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="mb-2 text-xl font-semibold">Ways to play it</h2>
+        <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Ways to play it</h2>
         <ol className="space-y-3">
           {song.arrangements.map((a) => (
             <Part key={a.id} part={a.id} title={a.title} requires={a.requires} doneLabel="I can play this" />
@@ -70,7 +70,7 @@ export function SongParts({ songId }: { songId: string }) {
       </section>
       {depths.length > 0 && (
         <section>
-          <h2 className="mb-2 text-xl font-semibold">Going deeper</h2>
+          <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Going deeper</h2>
           <ol className="space-y-3">
             {depths.map((d) => (
               <Part key={d} part={d} title={DEPTH_LABELS[d]} requires={song.depths[d]} doneLabel="I can do this" />
