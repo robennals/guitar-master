@@ -11,7 +11,8 @@ const AFTER_DURATION = /(?:\b(?:\d+|x)\.\d\.\d+|\)\.\d+)\{([^}]*)\}/g;
 
 function misplacedNoteEffect(tex: string): string | null {
   for (const m of tex.matchAll(AFTER_DURATION)) {
-    const words = m[1].replace(/\([^)]*\)/g, ' ').split(/\s+/);
+    // Drop bracketed arguments and quoted text ({txt 'Hold b...'}) so only effect names are left.
+    const words = m[1].replace(/\([^)]*\)|'[^']*'|"[^"]*"/g, ' ').split(/\s+/);
     const effect = words.find((w) => NOTE_EFFECTS.has(w));
     if (effect) return `"${m[0]}": put the note effect {${effect}} before the duration, e.g. 5.3{${effect}}.4`;
   }

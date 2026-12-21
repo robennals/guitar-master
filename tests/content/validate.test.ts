@@ -91,4 +91,7 @@ describe('checkTex', () => {
   test('accepts note effects before the duration and strums after it', () => {
     expect(checkTex('\\tempo 80 . 5.3{v}.2 7.3{b (0 4)}.4 (0.6{pm} 2.5{pm}).8{bd} r.8 |')).toBeNull();
   });
+  test('accepts text labels after the duration, even when a word in them looks like a note effect', () => {
+    expect(checkTex("\\tempo 80 . 0.4.8{txt 'Hold D, then b string'} 3.2.8 2.1.4 r.2 |")).toBeNull();
+  });
 });
