@@ -19,6 +19,19 @@ export interface PlayerOptions {
   scale?: number;
   /** Draw standard notation above the tab. */
   notation?: boolean;
+  /** The element to scroll so the cursor stays in view while playing. */
+  scrollElement?: HTMLElement;
+}
+
+/** How big tab is drawn inline in a lesson. */
+export const INLINE_SCALE = 0.95;
+
+/**
+ * How big full-screen tab starts out: as large as the screen allows while
+ * keeping a couple of bars to a line, so it reads from across a room.
+ */
+export function fullScreenScale(screenWidth: number): number {
+  return Math.round(Math.min(2.6, Math.max(1.2, screenWidth / 550)) * 10) / 10;
 }
 
 /** alphaTab settings for a player, or for tab drawn on paper. */
@@ -29,7 +42,7 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
     // copy; the main-thread renderer and script-processor audio need no extra files.
     core: { fontDirectory: '/alphatab/font/', includeNoteBounds: false, useWorkers: false, enableLazyLoading: playable },
     // Paper is tighter on space than the screen, so drop most of the blank margin around the tab.
-    display: { staveProfile: opts.notation ? 'ScoreTab' : 'Tab', scale: opts.scale ?? 0.95, padding: playable ? [35, 35] : [10, 4] },
+    display: { staveProfile: opts.notation ? 'ScoreTab' : 'Tab', scale: opts.scale ?? INLINE_SCALE, padding: playable ? [35, 35] : [10, 4] },
     // On paper, drop labels a beginner doesn't need: the tuning line and loudness marks.
     notation: {
       elements: new Map([
@@ -44,7 +57,8 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       enableCursor: opts.showTab,
       enableAnimatedBeatCursor: opts.showTab,
       enableElementHighlighting: opts.showTab,
-      scrollMode: 'Off',
+      // Only scrolls once the cursor leaves the element, so a player whose element never overflows stays put.
+      ...(opts.scrollElement ? { scrollMode: 'OffScreen', scrollElement: opts.scrollElement } : { scrollMode: 'Off' }),
     },
   } satisfies AlphaTabModule.json.SettingsJson;
 }

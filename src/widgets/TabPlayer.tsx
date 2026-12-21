@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Maximize2, Minimize2 } from 'lucide-react';
 import { checkTex } from '@/music/tex';
-import { createApi, type AlphaTabApi } from './alphatab';
+import { createApi, fullScreenScale, INLINE_SCALE, type AlphaTabApi } from './alphatab';
+import { useFullScreen } from './full-screen';
 
 interface Props {
   tex: string;
@@ -18,8 +20,13 @@ interface Props {
 /**
  * Shows tab for an exercise and plays it, with a cursor moving through the
  * notes. Controls: play/pause, speed, loop, metronome and count-in.
+ *
+ * Full screen fills the screen with big tab that scrolls along with the
+ * cursor, for reading from a tablet or laptop a few feet away while playing.
  */
 export function TabPlayer({ tex, title, speed = 100, loop = false, notation = false }: Props) {
+  const frame = useRef<HTMLElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const api = useRef<AlphaTabApi | null>(null);
   const texError = useMemo(() => checkTex(tex), [tex]);
@@ -31,6 +38,8 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const [looping, setLooping] = useState(loop);
   const [metronome, setMetronome] = useState(false);
   const [countIn, setCountIn] = useState(true);
+  const [fullScreen, setFullScreen] = useFullScreen(frame);
+  const [zoom, setZoom] = useState(INLINE_SCALE);
 
   useEffect(() => {
     if (error || !host.current) return;
@@ -38,7 +47,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     // Each run draws into its own element, so a torn-down player can't wipe a newer one's drawing.
     const surface = document.createElement('div');
     host.current.appendChild(surface);
-    createApi(surface, { showTab: true, notation }).then((a) => {
+    createApi(surface, { showTab: true, notation, scrollElement: scroller.current ?? undefined }).then((a) => {
       if (cancelled) return a.destroy();
       api.current = a;
       a.error.on((e) => setLoadError(e.message));
@@ -65,6 +74,20 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     a.countInVolume = countIn ? 1 : 0;
   }, [pct, looping, metronome, countIn, ready]);
 
+  const scale = fullScreen ? zoom : INLINE_SCALE;
+  useEffect(() => {
+    const a = api.current;
+    if (!a || a.settings.display.scale === scale) return;
+    a.settings.display.scale = scale;
+    a.updateSettings();
+    a.render();
+  }, [scale, ready]);
+
+  function openFullScreen() {
+    setZoom(fullScreenScale(window.innerWidth));
+    setFullScreen(true);
+  }
+
   if (error) {
     return (
       <div role="alert" className="my-4 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-800">
@@ -76,11 +99,26 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const toggle = 'rounded-md border px-3 py-2 text-sm min-h-11';
   const on = 'border-amber-600 bg-amber-50 text-amber-900';
   const off = 'border-stone-300 text-stone-600';
+  const frameStyle = fullScreen
+    ? 'fixed inset-0 z-50 flex flex-col bg-white p-3 sm:p-4'
+    : 'my-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm';
 
   return (
-    <figure className="my-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
-      {title && <figcaption className="mb-2 font-medium">{title}</figcaption>}
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+    <figure ref={frame} className={frameStyle}>
+      {fullScreen ? (
+        // The way out stays in one fixed place: iPhones have no Escape key or browser full screen to leave.
+        <div className="mb-2 flex items-center gap-2">
+          <figcaption className="min-w-0 flex-1 truncate font-medium">{title}</figcaption>
+          <button type="button" className={`${toggle} ${off} flex shrink-0 items-center gap-1.5`} onClick={() => setFullScreen(false)}>
+            <Minimize2 className="size-4" aria-hidden />
+            Exit full screen
+          </button>
+        </div>
+      ) : (
+        title && <figcaption className="mb-2 font-medium">{title}</figcaption>
+      )}
+      {/* Full screen keeps the controls to one row, scrolling sideways on a phone, to leave the screen to the tab. */}
+      <div className={`mb-3 flex items-center gap-2 ${fullScreen ? 'shrink-0 overflow-x-auto whitespace-nowrap [&>*]:shrink-0' : 'flex-wrap'}`}>
         <button
           type="button"
           className="min-h-11 min-w-24 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400 disabled:opacity-50"
@@ -106,8 +144,24 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
         <button type="button" className={`${toggle} ${countIn ? on : off}`} aria-pressed={countIn} onClick={() => setCountIn(!countIn)}>
           Count-in
         </button>
+        {fullScreen ? (
+          <div className="flex items-center gap-1" role="group" aria-label="Tab size">
+            <button type="button" className={`${toggle} ${off}`} aria-label="Smaller tab" onClick={() => setZoom((z) => Math.max(0.8, z - 0.2))}>
+              A−
+            </button>
+            <button type="button" className={`${toggle} ${off}`} aria-label="Bigger tab" onClick={() => setZoom((z) => Math.min(4, z + 0.2))}>
+              A+
+            </button>
+          </div>
+        ) : (
+          <button type="button" className={`${toggle} ${off} ml-auto flex items-center gap-1.5`} onClick={openFullScreen}>
+            <Maximize2 className="size-4" aria-hidden />
+            Full screen
+          </button>
+        )}
       </div>
-      <div className="overflow-x-auto">
+      {/* Inline this only scrolls sideways; full screen it also scrolls down, following the cursor. */}
+      <div ref={scroller} className={fullScreen ? 'min-h-0 flex-1 overflow-auto' : 'overflow-x-auto'}>
         <div ref={host} />
       </div>
     </figure>

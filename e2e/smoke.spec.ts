@@ -158,3 +158,34 @@ test('playing widgets highlight what they are playing', async ({ page }) => {
   await expect(em.getByRole('button', { name: 'Play the G string' })).toHaveAttribute('data-sounding', 'true', { timeout: 30_000 });
   await expect(em.locator('[data-sounding]')).toHaveCount(1);
 });
+
+test('a tab player goes full screen with bigger tab that follows the cursor, and back', async ({ page }) => {
+  // A short window, so the tab runs past the bottom and has to scroll while it plays.
+  await page.setViewportSize({ width: 390, height: 420 });
+  await page.goto('/songs/twist-and-shout');
+  const inline = page.locator('figure').filter({ hasText: 'The loop with down-up eighth notes' });
+  await inline.getByRole('button', { name: 'Full screen' }).click();
+
+  // It covers the whole window, above the site's header.
+  const full = page.locator('figure').filter({ has: page.getByRole('button', { name: 'Exit full screen' }) });
+  expect(await full.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 420 });
+  const tabHeight = () => full.locator('.at-surface').evaluate((el) => el.getBoundingClientRect().height);
+  await expect.poll(tabHeight).toBeGreaterThan(0);
+  const before = await tabHeight();
+  await full.getByRole('button', { name: 'Bigger tab' }).click();
+  await expect.poll(tabHeight).toBeGreaterThan(before);
+
+  // While it plays, the tab scrolls down to keep the cursor in view.
+  const tab = full.locator(':scope > div').last();
+  const scrolled = await tab.evaluate((el) => el.scrollTop);
+  await expect(full.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await full.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(() => tab.evaluate((el) => el.scrollTop), { timeout: 15_000 }).toBeGreaterThan(scrolled);
+  await full.getByRole('button', { name: 'Pause' }).click();
+
+  // Escape puts it back in the page, and the page scrolls again.
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveCount(0);
+  await expect(inline.getByRole('button', { name: 'Full screen' })).toBeVisible();
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+});
