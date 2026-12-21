@@ -49,6 +49,14 @@ export function notesOnFretboard(scale: string, root: string, fromFret: number, 
   return notes;
 }
 
+/** Notes written as string:fret pairs ("6:5,5:7", 6 = low E), named but with no interval (there's no root). */
+export function notesFromSpec(spec: string): FretNote[] {
+  return spec.split(',').map((pair) => {
+    const [string, fret] = pair.split(':').map(Number);
+    return { string, fret, interval: '', name: noteName(OPEN_STRINGS[string] + fret) };
+  });
+}
+
 /** "A minor pentatonic" → { root: 'A', scale: 'minor pentatonic' }. */
 export function parseScaleName(full: string): { root: string; scale: string } {
   const m = /^([A-G][#b]?)\s+(.+)$/.exec(full.trim());

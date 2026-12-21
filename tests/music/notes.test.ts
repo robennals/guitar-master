@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { notesOnFretboard, parseScaleName } from '@/music/notes';
+import { notesFromSpec, notesOnFretboard, parseScaleName } from '@/music/notes';
 
 describe('notesOnFretboard', () => {
   test('A minor pentatonic box 1', () => {
@@ -31,4 +31,12 @@ describe('notesOnFretboard', () => {
 test('parseScaleName splits root and scale', () => {
   expect(parseScaleName('A minor pentatonic')).toEqual({ root: 'A', scale: 'minor pentatonic' });
   expect(parseScaleName('F# major')).toEqual({ root: 'F#', scale: 'major' });
+});
+
+test('notes given as string:fret pairs are named', () => {
+  expect(notesFromSpec('6:3,5:0,3:1')).toEqual([
+    { string: 6, fret: 3, interval: '', name: 'G' },
+    { string: 5, fret: 0, interval: '', name: 'A' },
+    { string: 3, fret: 1, interval: '', name: 'G#' },
+  ]);
 });
