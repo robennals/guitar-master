@@ -7,6 +7,8 @@ export const OPEN_STRINGS: Record<number, number> = { 1: 64, 2: 59, 3: 55, 4: 50
 const SCALES: Record<string, { steps: number[]; labels: string[] }> = {
   major: { steps: [0, 2, 4, 5, 7, 9, 11], labels: ['1', '2', '3', '4', '5', '6', '7'] },
   minor: { steps: [0, 2, 3, 5, 7, 8, 10], labels: ['1', '2', 'b3', '4', '5', 'b6', 'b7'] },
+  dorian: { steps: [0, 2, 3, 5, 7, 9, 10], labels: ['1', '2', 'b3', '4', '5', '6', 'b7'] },
+  mixolydian: { steps: [0, 2, 4, 5, 7, 9, 10], labels: ['1', '2', '3', '4', '5', '6', 'b7'] },
   'minor pentatonic': { steps: [0, 3, 5, 7, 10], labels: ['1', 'b3', '4', '5', 'b7'] },
   'major pentatonic': { steps: [0, 2, 4, 7, 9], labels: ['1', '2', '3', '5', '6'] },
   blues: { steps: [0, 3, 5, 6, 7, 10], labels: ['1', 'b3', '4', 'b5', '5', 'b7'] },

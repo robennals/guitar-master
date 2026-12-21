@@ -13,6 +13,16 @@ describe('notesOnFretboard', () => {
     expect(notes).toContainEqual({ string: 5, fret: 3, interval: '1', name: 'C' });
     expect(notes).toContainEqual({ string: 1, fret: 0, interval: '3', name: 'E' });
   });
+  test('A Dorian and A Mixolydian differ only in their 3rd (C vs C#)', () => {
+    const dorian = notesOnFretboard('dorian', 'A', 4, 8);
+    const mixolydian = notesOnFretboard('mixolydian', 'A', 4, 8);
+    expect(dorian).toContainEqual({ string: 4, fret: 4, interval: '6', name: 'F#' });
+    expect(dorian).toContainEqual({ string: 3, fret: 5, interval: 'b3', name: 'C' });
+    expect(mixolydian).toContainEqual({ string: 3, fret: 6, interval: '3', name: 'C#' });
+    expect(mixolydian).toContainEqual({ string: 2, fret: 8, interval: 'b7', name: 'G' });
+    expect(dorian).toHaveLength(17);
+    expect(mixolydian).toHaveLength(16);
+  });
   test('unknown scale throws', () => {
     expect(() => notesOnFretboard('lydian dominant flat 13', 'C', 0, 3)).toThrow(/Unknown scale/);
   });
