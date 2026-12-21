@@ -8,6 +8,11 @@ describe('validateContent', () => {
     expect(validateContent(makeContent({ a: [], b: ['a'] }))).toEqual([]);
   });
 
+  test('rejects a skill that requires a later-level skill', () => {
+    const c = makeContent({ a: ['b'], b: [] }, [], { a: { level: 0 }, b: { level: 1 } });
+    expect(validateContent(c).join('\n')).toMatch(/later level/);
+  });
+
   test('reports missing prerequisite id', () => {
     const errors = validateContent(makeContent({ a: ['nope'] }));
     expect(errors).toHaveLength(1);

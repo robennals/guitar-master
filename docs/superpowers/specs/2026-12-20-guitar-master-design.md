@@ -84,8 +84,9 @@ Rob to give feedback on before going further.
   song's *core riff* (e.g. the first bar or two of a signature riff). The
   learner is still expected to go to the tab site for the full part.
 - **Rote "play these notes" teaching** with no explanation of why.
-- **Gating that blocks experienced learners.** Locked skills stay readable
-  and can be marked done directly; the tree guides, it doesn't jail.
+- **Gating that blocks experienced learners.** Locked skills stay readable;
+  the tree guides, it doesn't jail. (A locked skill can only be marked done
+  once its prerequisites are — an experienced learner ticks those off first.)
 - **A first round that's mostly plumbing.** The point of round one is real
   lessons Rob can use and react to.
 
@@ -133,8 +134,6 @@ refers to data.
   (local Postgres or a Neon dev branch; without a Resend key, the PIN is
   printed to the server log). Deploying to Vercel + Neon + Resend follows,
   using keys Rob provides; this must not block building the rest.
-- **Graph view** of the tree with React Flow + an automatic layout (dagre or
-  elk).
 - **Vitest** for logic and content validation; **Playwright** for a smoke test
   of the main flows.
 
@@ -233,11 +232,14 @@ synthesiser and soundfont where practical (one sound engine for the app).
 
 - **Home** — "continue where you left off", next available skills, current
   song targets.
-- **Skill tree** — graph of skills coloured by state (done / available /
-  locked / outline-only), filterable by area; also a list view grouped by
-  level. Choosing a song target (and depth) highlights the path to it.
-- **Skill page** — the lesson, prerequisite links, "Mark as done" button
-  (also works on locked skills, with a note that prerequisites aren't done).
+- **Skill tree** — a list of skills grouped by level, in an order you could
+  learn them in (a skill never comes before one it needs), coloured by state
+  (done / available / locked / outline-only), filterable by area. A
+  locked skill says "Locked" and lists the prerequisites still to do.
+  Choosing a song target (and depth) lists the path to it.
+- **Skill page** — the lesson, prerequisite links, "Mark as done" button.
+  On a locked skill the lesson is still readable, but the button is disabled
+  and the page lists the prerequisites to mark done first.
 - **Song tree / song list** — songs with progress per depth level.
 - **Song page** — analysis, the depth levels with their skill checklists,
   external tab and recording links, "set as my target".

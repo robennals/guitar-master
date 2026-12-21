@@ -4,15 +4,15 @@ import { useCatalog } from '@/components/CatalogProvider';
 import { SkillRow } from '@/components/SkillBits';
 import { DEPTHS, DEPTH_LABELS, type Depth } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
-import { requiredForPart, skillStates, songPartProgress, songStates } from '@/tree/state';
+import { learningOrder, requiredForPart, skillStates, songPartProgress, songStates } from '@/tree/state';
 
 export function HomeView() {
   const { skills, songs, tree } = useCatalog();
   const { done, songDone, snapshot } = useProgress();
   const states = skillStates(tree, done);
-  const next = [...skills.values()]
+  const next = learningOrder(tree, [...skills.values()])
+    .map((id) => skills.get(id)!)
     .filter((s) => states.get(s.id) === 'available' && !s.outline)
-    .sort((a, b) => a.level - b.level)
     .slice(0, 5);
   const songState = songStates(tree, songDone);
   const nextSongs = [...songs.values()].filter((s) => songState.get(s.id) === 'available' && !s.outline).sort((a, b) => a.level - b.level).slice(0, 3);
@@ -44,7 +44,7 @@ export function HomeView() {
                   <span><Link className="font-medium hover:underline" href={`/songs/${song.id}`}>{song.title}</Link> — {label}</span>
                   <span className="flex items-center gap-3 text-sm">
                     {p.done}/{p.total} skills
-                    <Link className="text-violet-800 underline" href={`/skills?target=${t.songId}:${t.part}&view=list`}>Path</Link>
+                    <Link className="text-violet-800 underline" href={`/skills?target=${t.songId}:${t.part}`}>Path</Link>
                   </span>
                 </li>
               );

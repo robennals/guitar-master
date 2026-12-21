@@ -6,8 +6,14 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   const email = `e2e-${Date.now()}@example.com`;
 
   // The skill tree lists skills.
-  await page.goto('/skills?view=list');
+  await page.goto('/skills');
   await expect(page.getByRole('link', { name: 'Holding the guitar' }).first()).toBeVisible();
+
+  // A skill whose prerequisites aren't done is locked: readable, but it can't be marked done yet.
+  await expect(page.getByRole('listitem').filter({ hasText: /^Reading tab/ }).getByText('Locked', { exact: true })).toBeVisible();
+  await page.goto('/skills/reading-tab');
+  await expect(page.getByText('🔒 Locked')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Locked' }).first()).toBeDisabled();
 
   // A guest can mark a skill done, and it survives a reload.
   await page.goto(SKILL);
@@ -16,6 +22,10 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
   await page.reload();
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
+
+  // That unlocks the skills that build on it.
+  await page.goto('/skills/reading-tab');
+  await expect(page.getByRole('button', { name: 'Mark as done' }).first()).toBeEnabled();
 
   // Sign in: a wrong PIN shows an error, the right one signs in and returns to the lesson.
   await page.goto(`/sign-in?next=${encodeURIComponent(SKILL)}`);
