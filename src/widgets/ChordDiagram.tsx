@@ -1,6 +1,7 @@
 'use client';
-import { chordToAlphaTex, parseChordSpec } from '@/music/chords';
+import { chordToAlphaTex, parseChordSpec, stringToAlphaTex } from '@/music/chords';
 import { HearButton } from './HearButton';
+import { playTex } from './synth';
 
 interface Props {
   name: string;
@@ -18,10 +19,14 @@ const TOP = 46;
 const STRING_GAP = 20;
 const FRET_GAP = 26;
 const FRETS_SHOWN = 4;
+const STRING_NAMES = ['low E', 'A', 'D', 'G', 'B', 'high E'];
 // Tall enough for the grid plus a little room; anything more is blank space.
 const H = TOP + FRETS_SHOWN * FRET_GAP + 8;
 
-/** A chord box: strings run top to bottom, low E on the left, like most chord charts. */
+/**
+ * A chord box: strings run top to bottom, low E on the left, like most chord charts.
+ * "Hear it" strums the chord; clicking a string plays just that string.
+ */
 export function ChordDiagram({ name, frets, fingers, barre }: Props) {
   const spec = parseChordSpec(frets, fingers);
   const x = (i: number) => LEFT + i * STRING_GAP;
@@ -36,47 +41,79 @@ export function ChordDiagram({ name, frets, fingers, barre }: Props) {
         <text x={LEFT + 2.5 * STRING_GAP} y={14} textAnchor="middle" className="fill-stone-900 text-sm font-semibold">
           {name}
         </text>
-        {spec.baseFret === 1 ? (
-          <rect x={LEFT - 1} y={TOP - 4} width={5 * STRING_GAP + 2} height={4} className="fill-stone-800" />
-        ) : (
-          <text x={LEFT - 6} y={TOP + FRET_GAP * 0.6} textAnchor="end" className="fill-stone-600 text-[10px]">
-            {spec.baseFret}fr
-          </text>
-        )}
-        {Array.from({ length: FRETS_SHOWN + 1 }, (_, i) => (
-          <line key={`f${i}`} x1={LEFT} x2={LEFT + 5 * STRING_GAP} y1={TOP + i * FRET_GAP} y2={TOP + i * FRET_GAP} className="stroke-stone-400" />
-        ))}
-        {spec.strings.map((_, i) => (
-          <line key={`s${i}`} x1={x(i)} x2={x(i)} y1={TOP} y2={TOP + FRETS_SHOWN * FRET_GAP} className="stroke-stone-500" />
-        ))}
-        {barreStrings.length > 1 && (
-          <rect
-            x={x(barreStrings[0]) - 7}
-            y={y(barre!) - 7}
-            width={x(barreStrings[barreStrings.length - 1]) - x(barreStrings[0]) + 14}
-            height={14}
-            rx={7}
-            className="fill-stone-800"
-          />
-        )}
-        {spec.strings.map((fret, i) =>
-          fret === 'x' ? (
-            <text key={`m${i}`} x={x(i)} y={TOP - 9} textAnchor="middle" className="fill-stone-700 text-xs">×</text>
-          ) : fret === 0 ? (
-            <circle key={`m${i}`} cx={x(i)} cy={TOP - 13} r={4.5} className="fill-none stroke-stone-700" />
-          ) : (
-            <g key={`m${i}`}>
-              <circle cx={x(i)} cy={y(fret)} r={8} className="fill-stone-800" />
-              {spec.fingers[i] && (
-                <text x={x(i)} y={y(fret) + 3.5} textAnchor="middle" className="fill-white text-[10px] font-semibold">
-                  {spec.fingers[i]}
-                </text>
-              )}
+        {spec.strings.map((_, i) => {
+          const tex = stringToAlphaTex(spec, i);
+          const line = (
+            <line x1={x(i)} x2={x(i)} y1={TOP} y2={TOP + FRETS_SHOWN * FRET_GAP} className="stroke-stone-500 group-hover:stroke-amber-600 group-hover:stroke-2 group-focus-visible:stroke-amber-600 group-focus-visible:stroke-2" />
+          );
+          if (!tex) return <g key={`s${i}`}>{line}</g>;
+          return (
+            <g
+              key={`s${i}`}
+              role="button"
+              tabIndex={0}
+              aria-label={`Play the ${STRING_NAMES[i]} string`}
+              className="group cursor-pointer outline-none"
+              onClick={() => void playTex(tex)}
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                void playTex(tex);
+              }}
+            >
+              <rect
+                x={x(i) - STRING_GAP / 2}
+                y={TOP - 22}
+                width={STRING_GAP}
+                height={FRETS_SHOWN * FRET_GAP + 22}
+                rx={4}
+                className="fill-transparent group-hover:fill-amber-100 group-focus-visible:fill-amber-100"
+              />
+              {line}
             </g>
-          ),
-        )}
+          );
+        })}
+        {/* The nut, frets and markers sit on top of the string hit areas but let clicks through to them. */}
+        <g className="pointer-events-none">
+          {spec.baseFret === 1 ? (
+            <rect x={LEFT - 1} y={TOP - 4} width={5 * STRING_GAP + 2} height={4} className="fill-stone-800" />
+          ) : (
+            <text x={LEFT - 6} y={TOP + FRET_GAP * 0.6} textAnchor="end" className="fill-stone-600 text-[10px]">
+              {spec.baseFret}fr
+            </text>
+          )}
+          {Array.from({ length: FRETS_SHOWN + 1 }, (_, i) => (
+            <line key={`f${i}`} x1={LEFT} x2={LEFT + 5 * STRING_GAP} y1={TOP + i * FRET_GAP} y2={TOP + i * FRET_GAP} className="stroke-stone-400" />
+          ))}
+          {barreStrings.length > 1 && (
+            <rect
+              x={x(barreStrings[0]) - 7}
+              y={y(barre!) - 7}
+              width={x(barreStrings[barreStrings.length - 1]) - x(barreStrings[0]) + 14}
+              height={14}
+              rx={7}
+              className="fill-stone-800"
+            />
+          )}
+          {spec.strings.map((fret, i) =>
+            fret === 'x' ? (
+              <text key={`m${i}`} x={x(i)} y={TOP - 9} textAnchor="middle" className="fill-stone-700 text-xs">×</text>
+            ) : fret === 0 ? (
+              <circle key={`m${i}`} cx={x(i)} cy={TOP - 13} r={4.5} className="fill-none stroke-stone-700" />
+            ) : (
+              <g key={`m${i}`}>
+                <circle cx={x(i)} cy={y(fret)} r={8} className="fill-stone-800" />
+                {spec.fingers[i] && (
+                  <text x={x(i)} y={y(fret) + 3.5} textAnchor="middle" className="fill-white text-[10px] font-semibold">
+                    {spec.fingers[i]}
+                  </text>
+                )}
+              </g>
+            ),
+          )}
+        </g>
       </svg>
-      <HearButton tex={chordToAlphaTex(spec, { strum: 'arpeggio' })} />
+      <HearButton tex={chordToAlphaTex(spec)} />
     </figure>
   );
 }
