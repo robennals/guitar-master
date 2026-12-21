@@ -40,11 +40,16 @@ function playedNotes(spec: ChordSpec): string[] {
   return spec.strings.flatMap((fret, i) => (fret === 'x' ? [] : [`${fret}.${6 - i}`]));
 }
 
-export function chordToAlphaTex(spec: ChordSpec, opts: { strum: 'down' | 'arpeggio'; tempo?: number }): string {
-  const notes = playedNotes(spec);
-  const head = `\\tempo ${opts.tempo ?? 80} .`;
-  if (opts.strum === 'down') return `${head} (${notes.join(' ')}).1{bd}`;
-  return `${head} ${notes.map((n) => `${n}.8`).join(' ')} (${notes.join(' ')}).4{bd}`;
+/** The whole chord strummed down once. */
+export function chordToAlphaTex(spec: ChordSpec, tempo = 80): string {
+  return `\\tempo ${tempo} . (${playedNotes(spec).join(' ')}).1{bd}`;
+}
+
+/** One string of the chord, by index (0 = low E). Muted strings have no note. */
+export function stringToAlphaTex(spec: ChordSpec, index: number, tempo = 80): string | null {
+  const fret = spec.strings[index];
+  if (fret === 'x') return null;
+  return `\\tempo ${tempo} . ${fret}.${6 - index}.2`;
 }
 
 /**

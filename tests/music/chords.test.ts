@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { chordToAlphaTex, parseChordSpec, strumToAlphaTex } from '@/music/chords';
+import { chordToAlphaTex, parseChordSpec, stringToAlphaTex, strumToAlphaTex } from '@/music/chords';
 import { checkTex } from '@/music/tex';
 
 describe('parseChordSpec', () => {
@@ -28,14 +28,21 @@ describe('parseChordSpec', () => {
 
 describe('chordToAlphaTex', () => {
   test('strummed chord is one beat with every played string', () => {
-    const tex = chordToAlphaTex(parseChordSpec('x32010'), { strum: 'down' });
+    const tex = chordToAlphaTex(parseChordSpec('x32010'));
     expect(tex).toContain('(3.5 2.4 0.3 1.2 0.1)');
     expect(checkTex(tex)).toBeNull();
   });
-  test('arpeggio plays strings one at a time', () => {
-    const tex = chordToAlphaTex(parseChordSpec('022000'), { strum: 'arpeggio' });
-    expect(tex).toContain('0.6.8 2.5.8 2.4.8');
-    expect(checkTex(tex)).toBeNull();
+});
+
+describe('stringToAlphaTex', () => {
+  test('plays one string at its fret', () => {
+    const spec = parseChordSpec('x32010');
+    expect(stringToAlphaTex(spec, 1)).toContain(' 3.5.2');
+    expect(stringToAlphaTex(spec, 5)).toContain(' 0.1.2');
+    expect(checkTex(stringToAlphaTex(spec, 2)!)).toBeNull();
+  });
+  test('muted strings have no note', () => {
+    expect(stringToAlphaTex(parseChordSpec('x32010'), 0)).toBeNull();
   });
 });
 
