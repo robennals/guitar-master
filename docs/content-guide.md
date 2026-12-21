@@ -259,6 +259,15 @@ silently breaks `\tempo` (the tests reject it).
   tuning in the title (printouts leave the tuning line off).
 - **Swing:** `\tf triplet8th` at the start of a bar plays pairs of eighths
   long-short until `\tf none`.
+- **Held over, not struck (ties):** write `-` instead of a fret to hold the
+  previous note on that string, e.g. `(-.4 -.3 -.2 -.1).4`. Use it for
+  pushed changes (the chord arrives on the "and" before the beat) and for
+  missed strums in swung patterns, which the player only swings when the
+  eighths are written out.
+- **A label on a strum:** put it in the same braces as the direction,
+  `(...).4{bd txt 'G'}`; two separate brace groups don't parse.
+- **Dynamics:** `{dy p}` … `{dy f}` after a duration sets the volume from
+  that beat on (`ppp` to `fff`), for quiet-verse / loud-chorus exercises.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
 
 ### Labelling how to think about the notes
