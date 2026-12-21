@@ -112,3 +112,29 @@ test('a looping hear button is a toggle that another snippet un-presses', async 
   await expect(loopButton).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('playing widgets highlight what they are playing', async ({ page }) => {
+  await page.goto('/dev/widgets');
+
+  // A strum pattern lights up one slot at a time, moving through the bar, and none once stopped.
+  const strum = page.locator('figure').filter({ has: page.getByLabel('Strum pattern D-DU-UDU') });
+  const slots = strum.getByLabel('Strum pattern D-DU-UDU').locator('> div');
+  const loopButton = strum.getByRole('button', { name: /Hear it \(loops\)/ });
+  await loopButton.scrollIntoViewIfNeeded();
+  await loopButton.click();
+  await expect(slots.nth(0)).toHaveAttribute('data-sounding', 'true', { timeout: 30_000 });
+  await expect(slots.nth(3)).toHaveAttribute('data-sounding', 'true');
+  await expect(strum.locator('[data-sounding]')).toHaveCount(1);
+  await loopButton.click();
+  await expect(strum.locator('[data-sounding]')).toHaveCount(0);
+
+  // A chord diagram lights up the strings it strums (all six for E minor), then goes dark when the sound ends.
+  const em = page.locator('figure').filter({ has: page.getByLabel('Em chord diagram') });
+  await em.getByRole('button', { name: '▶ Hear it' }).click();
+  await expect(em.locator('[data-sounding]')).toHaveCount(6, { timeout: 30_000 });
+  await expect(em.locator('[data-sounding]')).toHaveCount(0, { timeout: 10_000 });
+
+  // Clicking one string lights up just that string.
+  await em.getByRole('button', { name: 'Play the G string' }).click();
+  await expect(em.getByRole('button', { name: 'Play the G string' })).toHaveAttribute('data-sounding', 'true', { timeout: 30_000 });
+  await expect(em.locator('[data-sounding]')).toHaveCount(1);
+});

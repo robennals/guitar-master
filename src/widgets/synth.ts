@@ -1,5 +1,6 @@
 'use client';
-import { createApi, type AlphaTabApi } from './alphatab';
+import { useState, useSyncExternalStore } from 'react';
+import { createApi, loadAlphaTab, type AlphaTabApi } from './alphatab';
 
 let shared: Promise<AlphaTabApi> | undefined;
 
@@ -9,7 +10,15 @@ function sharedApi(): Promise<AlphaTabApi> {
     host.setAttribute('aria-hidden', 'true');
     host.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:200px;overflow:hidden;';
     document.body.appendChild(host);
-    return createApi(host, { showTab: false });
+    const { synth } = await loadAlphaTab();
+    const api = await createApi(host, { showTab: false });
+    api.playerPositionChanged.on((e) => {
+      if (api.score && api.playerState === synth.PlayerState.Playing) update(owner, beatAt(api.score, e.currentTick));
+    });
+    api.playerStateChanged.on((e) => {
+      if (e.state !== synth.PlayerState.Playing) update(owner, null);
+    });
+    return api;
   })();
   return shared;
 }
@@ -29,35 +38,90 @@ export function nextEvent(emitter: { on(fn: () => void): () => void }): Promise<
   });
 }
 
-/** Whoever last started the shared player (null once stopped), so a toggle button can tell when it lost the player. */
-let owner: object | null = null;
-const ownerListeners = new Set<(owner: object | null) => void>();
+/** One beat of a snippet as it sounds: its position in the snippet (0 = first), and the strings it plays (0 = low E, as in ChordSpec). */
+export interface SoundingBeat {
+  index: number;
+  strings: number[];
+}
 
-function setOwner(next: object | null): void {
-  owner = next;
-  for (const listener of ownerListeners) listener(next);
+/** The parts of an alphaTab score needed to tell which beat is sounding. */
+interface ScoreTiming {
+  tracks: { staves: { bars: { voices: { beats: BeatTiming[] }[] }[] }[] }[];
+}
+interface BeatTiming {
+  absolutePlaybackStart: number;
+  playbackDuration: number;
+  /** alphaTab numbers strings from 1 = the lowest. */
+  notes: { string: number }[];
+}
+
+/** The beat of a one-voice snippet that is sounding at `tick`, or null between or after its beats. */
+export function beatAt(score: ScoreTiming, tick: number): SoundingBeat | null {
+  let index = 0;
+  for (const bar of score.tracks[0]?.staves[0]?.bars ?? []) {
+    for (const beat of bar.voices[0]?.beats ?? []) {
+      if (tick >= beat.absolutePlaybackStart && tick < beat.absolutePlaybackStart + beat.playbackDuration) {
+        return { index, strings: beat.notes.map((n) => n.string - 1) };
+      }
+      index++;
+    }
+  }
+  return null;
+}
+
+/**
+ * Who last started the shared player (null once stopped) and which beat is sounding,
+ * so a widget can show it's the one playing and highlight what it plays.
+ */
+let owner: object | null = null;
+let sounding: SoundingBeat | null = null;
+const listeners = new Set<() => void>();
+
+function update(nextOwner: object | null, nextSounding: SoundingBeat | null): void {
+  if (nextOwner === owner && nextSounding?.index === sounding?.index) return;
+  owner = nextOwner;
+  sounding = nextSounding;
+  for (const listener of listeners) listener();
 }
 
 export function currentOwner(): object | null {
   return owner;
 }
 
-/** Calls `listener` whenever something starts or stops the shared player. Returns an unsubscribe function. */
-export function onOwnerChange(listener: (owner: object | null) => void): () => void {
-  ownerListeners.add(listener);
+/** Calls `listener` whenever the shared player changes hands, starts or stops, or moves to another beat. Returns an unsubscribe function. */
+export function onPlaybackChange(listener: () => void): () => void {
+  listeners.add(listener);
   return () => {
-    ownerListeners.delete(listener);
+    listeners.delete(listener);
   };
+}
+
+export interface SharedPlayer {
+  owner: object;
+  owns: boolean;
+  sounding: SoundingBeat | null;
+}
+
+/**
+ * Lets a widget play through the shared player and see what it is playing.
+ * Pass `owner` to `playTex`; `owns` is true from then until something else plays
+ * or it stops, and `sounding` is the beat playing right now (null between sounds).
+ */
+export function useSharedPlayer(): SharedPlayer {
+  const [me] = useState(() => ({}));
+  const owns = useSyncExternalStore(onPlaybackChange, () => owner === me, () => false);
+  const mine = useSyncExternalStore(onPlaybackChange, () => (owner === me ? sounding : null), () => null);
+  return { owner: me, owns, sounding: mine };
 }
 
 /**
  * Plays a snippet of alphaTex through one hidden, shared player. Used by
  * chord diagrams, strum patterns and ear quizzes. Call it from a click handler.
- * Pass `owner` to be able to tell, via `onOwnerChange`, when this playback is replaced or stopped.
+ * Pass `owner` (from `useSharedPlayer`) to see when this playback is replaced or stopped, and what it is playing.
  */
 export async function playTex(tex: string, opts: { loop?: boolean; owner?: object } = {}): Promise<void> {
   const me = opts.owner ?? {};
-  setOwner(me);
+  update(me, null);
   try {
     const api = await sharedApi();
     api.stop();
@@ -70,13 +134,13 @@ export async function playTex(tex: string, opts: { loop?: boolean; owner?: objec
     api.isLooping = opts.loop ?? false;
     api.play();
   } catch (e) {
-    if (owner === me) setOwner(null);
+    if (owner === me) update(null, null);
     throw e;
   }
 }
 
 export async function stopAll(): Promise<void> {
-  setOwner(null);
+  update(null, null);
   if (!shared) return;
   (await shared).stop();
 }
