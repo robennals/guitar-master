@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const SKILL = '/skills/holding-the-guitar';
 
@@ -188,4 +188,115 @@ test('a tab player goes full screen with bigger tab that follows the cursor, and
   await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveCount(0);
   await expect(inline.getByRole('button', { name: 'Full screen' })).toBeVisible();
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+});
+
+/**
+ * Stands in for the microphone: steady, guitar-like strings ringing at the
+ * given frequencies (sawtooth waves softened by a low-pass filter).
+ */
+function fakeMic(frequencies: number[]) {
+  navigator.mediaDevices.getUserMedia = async () => {
+    const ctx = new AudioContext();
+    const soften = ctx.createBiquadFilter();
+    soften.frequency.value = 1500;
+    const quiet = ctx.createGain();
+    quiet.gain.value = 0.2 / frequencies.length;
+    const out = ctx.createMediaStreamDestination();
+    soften.connect(quiet).connect(out);
+    for (const frequency of frequencies) {
+      const tone = ctx.createOscillator();
+      tone.type = 'sawtooth';
+      tone.frequency.value = frequency;
+      tone.connect(soften);
+      tone.start();
+    }
+    await ctx.resume();
+    return out.stream;
+  };
+}
+
+/** Starts a player in listen mode, without looping (so the marks stay up at the end) or a count-in (to save time). */
+async function listenAndPlay(page: Page, title: string) {
+  await page.goto('/skills/reading-tab');
+  const player = page.locator('figure').filter({ hasText: title });
+  await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
+  if ((await player.getByRole('button', { name: 'Loop' }).getAttribute('aria-pressed')) === 'true') {
+    await player.getByRole('button', { name: 'Loop' }).click();
+  }
+  await player.getByRole('button', { name: 'Count-in' }).click();
+  await player.getByRole('button', { name: 'Listen' }).click();
+  await expect(player.getByRole('button', { name: 'Listen' })).toHaveAttribute('aria-pressed', 'true');
+  // The first time, a sound check is offered; these tests skip it.
+  await player.getByRole('button', { name: 'Done' }).click();
+  await expect(player.getByText(/Listening — press Play/)).toBeVisible();
+  await player.getByRole('button', { name: 'Play' }).click();
+  return player;
+}
+
+test.describe('listen mode', () => {
+  test('grades each single note against what the microphone hears', async ({ page }) => {
+    // An open A string, ringing throughout.
+    await page.addInitScript(fakeMic, [110]);
+    // Four open low Es, then four open As.
+    const player = await listenAndPlay(page, 'Open low E, then open A');
+
+    // The As heard are right; the Es weren't played.
+    await expect(player.getByText('Last time: 4 right, 0 nearly, 4 missed.')).toBeVisible({ timeout: 30_000 });
+    await expect(player.locator('[data-grade="hit"]')).toHaveCount(4);
+    await expect(player.locator('[data-grade="miss"]')).toHaveCount(4);
+  });
+
+  test('hears the notes of a chord', async ({ page }) => {
+    // Open D and G strings ringing together.
+    await page.addInitScript(fakeMic, [146.83, 196]);
+    // Open D, E on the D string, open G, then open D and G together.
+    const player = await listenAndPlay(page, 'Two strings at once');
+
+    await expect(player.getByText(/Last time:/)).toBeVisible({ timeout: 30_000 });
+    const marks = player.locator('[data-grade]');
+    await expect(marks).toHaveCount(5);
+    // The D and G count even with the other string ringing over them, and the chord counts. The E was never played.
+    await expect(marks.nth(0)).toHaveAttribute('data-grade', 'hit');
+    await expect(marks.nth(1)).toHaveAttribute('data-grade', 'miss');
+    await expect(marks.nth(2)).toHaveAttribute('data-grade', 'hit');
+    await expect(marks.nth(3)).toHaveAttribute('data-grade', 'hit');
+    await expect(marks.nth(4)).toHaveAttribute('data-grade', 'hit');
+  });
+
+  test('a sound check tunes, sets strictness, and measures background noise', async ({ page }) => {
+    // An open A string 40 cents flat.
+    await page.addInitScript(fakeMic, [110 * 2 ** (-40 / 1200)]);
+    await page.goto('/skills/reading-tab');
+    const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
+    await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
+    await player.getByRole('button', { name: 'Listen' }).click();
+    const check = player.getByRole('region', { name: 'Sound check' });
+    await expect(check).toBeVisible();
+
+    // The tuner reads the A string as flat, and the try-it note is the open A.
+    await expect(check.getByText('-40 cents', { exact: true })).toBeVisible();
+    const result = check.locator('[data-try]');
+    await expect(result).toHaveText('Got it');
+
+    // Strict wants the note closer than 40 cents... until listening allows for the guitar's tuning.
+    await check.getByRole('radio', { name: 'strict' }).click();
+    await expect(result).toHaveText('Nearly');
+    await check.getByRole('button', { name: 'Allow for this tuning (-40 cents)' }).click();
+    await expect(check.getByText('Listening allows for a guitar tuned 40 cents flat.')).toBeVisible();
+    await expect(result).toHaveText('Got it');
+
+    // Measured as background noise, the steady tone stops counting as a note.
+    await check.getByRole('button', { name: 'Measure background noise' }).click();
+    await expect(check.getByRole('button', { name: 'Measure background noise' })).toBeEnabled({ timeout: 5000 });
+    await expect(result).toHaveText('Waiting for a note…');
+
+    // The settings last, and the sound check isn't offered again.
+    await check.getByRole('button', { name: 'Done' }).click();
+    await page.reload();
+    await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
+    await player.getByRole('button', { name: 'Listen' }).click();
+    await expect(player.getByText(/Listening — press Play/)).toBeVisible();
+    await player.getByRole('button', { name: 'Sound check' }).click();
+    await expect(page.getByRole('region', { name: 'Sound check' }).getByRole('radio', { name: 'strict' })).toHaveAttribute('aria-checked', 'true');
+  });
 });

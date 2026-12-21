@@ -65,7 +65,10 @@ Rob to give feedback on before going further.
   written up by Claude, from tabs Rob provides or ones found online. Upload
   and analysis can come later, once the tree exists for it to point into.
 - **No microphone listening.** The app doesn't check what you play. Ear
-  exercises play audio and you answer by tapping.
+  exercises play audio and you answer by tapping. (Added after the first
+  round: tab players have a **Listen** mode that mutes the tab, listens
+  through the microphone, and marks each note green, blue or red, after an optional sound
+  check of the room, tuning and strictness.)
 - **No lesson editor UI.** Lessons are edited in the repo.
 - **No full lessons beyond the first few levels.** The whole tree is outlined;
   only levels 0–3 get full lessons (see Scope).

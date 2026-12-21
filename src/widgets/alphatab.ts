@@ -38,9 +38,10 @@ export function fullScreenScale(screenWidth: number): number {
 export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
   const playable = opts.playable ?? true;
   return {
+    // Players record where each note is drawn, so listening mode can colour it.
     // Workers and audio worklets are loaded by URL, which the Next.js bundler doesn't
     // copy; the main-thread renderer and script-processor audio need no extra files.
-    core: { fontDirectory: '/alphatab/font/', includeNoteBounds: false, useWorkers: false, enableLazyLoading: playable },
+    core: { fontDirectory: '/alphatab/font/', includeNoteBounds: playable, useWorkers: false, enableLazyLoading: playable },
     // Paper is tighter on space than the screen, so drop most of the blank margin around the tab.
     display: { staveProfile: opts.notation ? 'ScoreTab' : 'Tab', scale: opts.scale ?? INLINE_SCALE, padding: playable ? [35, 35] : [10, 4] },
     // On paper, drop labels a beginner doesn't need: the tuning line and loudness marks.
@@ -67,4 +68,29 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
 export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
   const at = await loadAlphaTab();
   return new at.AlphaTabApi(element, playerSettings(at, opts));
+}
+
+/** Where one note is drawn, in pixels from the top left of the player's element. */
+export interface NoteBox {
+  /** alphaTab's id for the note. */
+  id: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Where every note is drawn. A note shows twice when standard notation is drawn above the tab. */
+export function noteBoxes(api: AlphaTabApi): NoteBox[] {
+  const boxes: NoteBox[] = [];
+  for (const system of api.renderer.boundsLookup?.staffSystems ?? []) {
+    for (const masterBar of system.bars) {
+      for (const bar of masterBar.bars) {
+        for (const beat of bar.beats) {
+          for (const { note, noteHeadBounds: b } of beat.notes ?? []) boxes.push({ id: note.id, x: b.x, y: b.y, w: b.w, h: b.h });
+        }
+      }
+    }
+  }
+  return boxes;
 }
