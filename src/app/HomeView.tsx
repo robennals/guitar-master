@@ -4,15 +4,15 @@ import { useCatalog } from '@/components/CatalogProvider';
 import { SkillRow } from '@/components/SkillBits';
 import { DEPTHS, DEPTH_LABELS, type Depth } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
-import { requiredForPart, skillStates, songPartProgress, songStates } from '@/tree/state';
+import { learningOrder, requiredForPart, skillStates, songPartProgress, songStates } from '@/tree/state';
 
 export function HomeView() {
   const { skills, songs, tree } = useCatalog();
   const { done, songDone, snapshot } = useProgress();
   const states = skillStates(tree, done);
-  const next = [...skills.values()]
+  const next = learningOrder(tree, [...skills.values()])
+    .map((id) => skills.get(id)!)
     .filter((s) => states.get(s.id) === 'available' && !s.outline)
-    .sort((a, b) => a.level - b.level)
     .slice(0, 5);
   const songState = songStates(tree, songDone);
   const nextSongs = [...songs.values()].filter((s) => songState.get(s.id) === 'available' && !s.outline).sort((a, b) => a.level - b.level).slice(0, 3);

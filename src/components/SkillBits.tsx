@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import type { SkillSummary } from '@/content/catalog';
+import { AREA_LABELS } from '@/content/types';
 import { missingPrerequisites, type SkillState } from '@/tree/state';
 import { useCatalog } from '@/components/CatalogProvider';
 import { useProgress } from '@/progress/ProgressProvider';
@@ -17,7 +18,7 @@ export function SkillLinks({ ids }: { ids: string[] }) {
 }
 
 /** A skill as a row in a list: title, summary, state; locked skills also say what to learn first. */
-export function SkillRow({ skill, state }: { skill: SkillSummary; state: SkillState }) {
+export function SkillRow({ skill, state, showArea = false }: { skill: SkillSummary; state: SkillState; showArea?: boolean }) {
   const { tree } = useCatalog();
   const { done } = useProgress();
   const missing = state === 'locked' ? missingPrerequisites(tree, done, skill.id) : [];
@@ -28,6 +29,7 @@ export function SkillRow({ skill, state }: { skill: SkillSummary; state: SkillSt
         <Link href={`/skills/${skill.id}`} className={`font-medium hover:underline ${state === 'locked' ? 'text-stone-500' : ''}`}>
           {skill.title}
         </Link>
+        {showArea && <span className="ml-2 text-xs uppercase tracking-wide text-stone-500">{AREA_LABELS[skill.area]}</span>}
         {state === 'locked' && <span className="ml-2 rounded-full border border-stone-300 bg-stone-100 px-2 py-0.5 text-xs text-stone-600">Locked</span>}
         {skill.outline && <span className="ml-2 text-xs text-stone-500">(lesson coming soon)</span>}
         <span className="block text-sm text-stone-600">{skill.summary}</span>

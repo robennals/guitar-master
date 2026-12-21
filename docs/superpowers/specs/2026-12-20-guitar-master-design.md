@@ -232,8 +232,9 @@ synthesiser and soundfont where practical (one sound engine for the app).
 
 - **Home** — "continue where you left off", next available skills, current
   song targets.
-- **Skill tree** — a list of skills grouped by level and area, coloured by
-  state (done / available / locked / outline-only), filterable by area. A
+- **Skill tree** — a list of skills grouped by level, in an order you could
+  learn them in (a skill never comes before one it needs), coloured by state
+  (done / available / locked / outline-only), filterable by area. A
   locked skill says "Locked" and lists the prerequisites still to do.
   Choosing a song target (and depth) lists the path to it.
 - **Skill page** — the lesson, prerequisite links, "Mark as done" button.

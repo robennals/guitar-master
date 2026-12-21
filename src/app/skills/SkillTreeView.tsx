@@ -7,7 +7,7 @@ import { SkillRow } from '@/components/SkillBits';
 import { AREA_LABELS, AREAS, DEPTH_LABELS, isDepth } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import type { SkillSummary } from '@/content/catalog';
-import { pathToTarget, skillStates, type SkillState, type SongPart } from '@/tree/state';
+import { learningOrder, pathToTarget, skillStates, type SkillState, type SongPart } from '@/tree/state';
 
 function parseTarget(target: string | null): { songId: string; part: SongPart; partKey: string } | null {
   if (!target) return null;
@@ -32,7 +32,8 @@ export function SkillTreeView() {
     const t = parseTarget(targetParam);
     return t ? pathToTarget(tree, done, t.songId, t.part) : null;
   }, [tree, done, targetParam]);
-  const shown = [...skills.values()].filter((s) => !area || s.area === area);
+  const order = useMemo(() => learningOrder(tree, [...skills.values()]), [tree, skills]);
+  const shown = order.map((id) => skills.get(id)!).filter((s) => !area || s.area === area);
 
   const setParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
@@ -79,23 +80,19 @@ export function SkillTreeView() {
   );
 }
 
+/** Skills under a heading per level, already in learning order. */
 function SkillList({ skills, states }: { skills: SkillSummary[]; states: Map<string, SkillState> }) {
-  const levels = [...new Set(skills.map((s) => s.level))].sort((a, b) => a - b);
+  const levels = [...new Set(skills.map((s) => s.level))];
   return (
     <div className="space-y-8">
       {levels.map((level) => (
         <section key={level}>
           <h2 className="mb-2 text-xl font-semibold">Level {level}</h2>
-          {AREAS.map((area) => {
-            const inArea = skills.filter((s) => s.level === level && s.area === area);
-            if (!inArea.length) return null;
-            return (
-              <div key={area} className="mb-3">
-                <h3 className="px-3 text-sm font-semibold uppercase tracking-wide text-stone-500">{AREA_LABELS[area]}</h3>
-                <ul>{inArea.map((s) => <SkillRow key={s.id} skill={s} state={states.get(s.id) ?? 'locked'} />)}</ul>
-              </div>
-            );
-          })}
+          <ul>
+            {skills.filter((s) => s.level === level).map((s) => (
+              <SkillRow key={s.id} skill={s} state={states.get(s.id) ?? 'locked'} showArea />
+            ))}
+          </ul>
         </section>
       ))}
     </div>

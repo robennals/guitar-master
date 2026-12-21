@@ -1,4 +1,4 @@
-import type { Arrangement, Depth } from '@/content/types';
+import { AREAS, type Area, type Arrangement, type Depth } from '@/content/types';
 
 /** Just the parts of the content the tree rules need, so client pages can pass summaries. */
 export interface TreeContent {
@@ -70,6 +70,15 @@ export function topoOrder(c: TreeContent, ids: string[]): string[] {
   }
   ids.forEach(visit);
   return order;
+}
+
+/**
+ * Every skill in a sensible order to learn them: by level, then area, then
+ * content order — except that each skill's prerequisites always come before it.
+ */
+export function learningOrder(c: TreeContent, skills: { id: string; level: number; area: Area }[]): string[] {
+  const byPlace = [...skills].sort((a, b) => a.level - b.level || AREAS.indexOf(a.area) - AREAS.indexOf(b.area));
+  return topoOrder(c, byPlace.map((s) => s.id));
 }
 
 export function requiredForPart(c: TreeContent, songId: string, part: SongPart): string[] {

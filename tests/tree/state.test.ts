@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findCycle, missingPrerequisites, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
+import { findCycle, learningOrder, missingPrerequisites, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
 import { makeContent } from '../helpers/content';
 
 const c = makeContent({ a: [], b: ['a'], c: ['b'], d: ['a', 'b'] });
@@ -80,3 +80,19 @@ describe('missingPrerequisites', () => {
   });
 });
 
+
+describe('learningOrder', () => {
+  test('puts a prerequisite before a skill that needs it, even from a later area', () => {
+    // At the same level, chords come before technique, but this chord needs a technique skill.
+    const c = makeContent({ chord: ['tech'], tech: [], early: [] }, [], {
+      chord: { level: 1, area: 'chords' }, tech: { level: 1, area: 'technique' }, early: { level: 0, area: 'theory' },
+    });
+    expect(learningOrder(c, [...c.skills.values()])).toEqual(['early', 'tech', 'chord']);
+  });
+  test('without dependencies, orders by level, then area, then content order', () => {
+    const c = makeContent({ b: [], a: [], z: [] }, [], {
+      b: { level: 1, area: 'chords' }, a: { level: 1, area: 'foundations' }, z: { level: 0, area: 'theory' },
+    });
+    expect(learningOrder(c, [...c.skills.values()])).toEqual(['z', 'a', 'b']);
+  });
+});
