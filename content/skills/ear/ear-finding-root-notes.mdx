@@ -5,5 +5,152 @@ level: 4
 area: ear
 summary: "Hear the bass movement and find each chord's root on the low strings."
 requires: ["ear-i-iv-v", "notes-on-low-strings"]
-outline: true
+outline: false
 ---
+
+In this lesson you'll learn to listen *down* to the bass, hum it, and find
+that note on the low E or A string. Since the bass usually plays each chord's
+**root** (the note the chord is named after), that gives you the first half
+of every chord name. Add "major or minor?" and you have the whole chord.
+
+<Callout kind="why">
+Finding roots is the most reliable way to work out a song's chords. Naming I,
+IV and V by feel works for simple songs, but as soon as a song uses a chord
+from outside those three (the B in *Creep*, the F♯ bass in *A Horse with No
+Name*), you need to find the actual note. It also tells you the key, it's how
+you'll [work out whole songs](/skills/transcribing-a-song), and the root notes
+you find are exactly where you'd put a barre or [power chord](/skills/power-chords).
+</Callout>
+
+## Step 1: hear the bass
+
+The bass is the lowest sound in the mix, often felt more than heard.
+
+1. **Listen low.** Ignore the singer and the strummed chords. Focus on the
+   deep notes that move when the chord changes.
+2. **Hum it.** Hum along with the bass, even if your voice is an octave
+   higher. If you can hum it, you can find it.
+3. **Notice how far it moves.** Up or down? A small step, or a big jump? You
+   practised exactly this in [hearing intervals](/skills/ear-intervals).
+
+## Step 2: find the home note
+
+Before anything else, find the key's home note (the root of the I chord).
+
+1. Hum the note the song feels like it wants to end on.
+2. On the low E string, pick notes and slide up or down until one **matches**
+   your humming. When two notes almost match, you'll hear a wobble or "beat";
+   when they match exactly, the wobble disappears and they blend into one.
+3. Name the note using your landmarks: fret 3 is G, fret 5 is A, and so on.
+
+## Step 3: the root map
+
+Once you know where I is, the other common roots sit in fixed places around
+it. With the home root on the low E string at any fret:
+
+- **IV** is on the A string, **same fret**.
+- **V** is on the A string, **two frets higher**.
+- **vi** is on the low E string, **three frets lower**.
+
+This works in every key. Here it is in G (home root at fret 3): G, C, D and E.
+
+<Fretboard notes="6:3,5:3,5:5,6:0" from={0} to={5} labels="names" />
+
+**1. Play the root map.** In G, then the same shape moved up to A (fret 5).
+Name each note out loud as you play.
+
+<TabPlayer
+  title="Root map: I, IV, V, vi in G, then in A"
+  speed={70}
+  loop
+  tex="\tempo 80 . 3.6.2 3.6.2 | 3.5.2 3.5.2 | 5.5.2 5.5.2 | 0.6.2 0.6.2 | 5.6.2 5.6.2 | 5.5.2 5.5.2 | 7.5.2 7.5.2 | 2.6.2 2.6.2 |"
+/>
+
+## Step 4: major or minor?
+
+You've got the root. Now listen to the chord on top of it: bright (major) or
+dark (minor)? In a major key, the chords on I, IV and V are usually major and
+the vi is usually minor. When a song breaks that pattern, you've found
+something interesting, like *Creep*'s minor iv.
+
+## Quiz: listen to the lowest note
+
+Each round plays the I chord, then IV, V or vi in a random key. Hum the
+lowest note of each chord, and listen to the colour of the second: IV and V
+are major, vi is minor. The quiz may play a root an octave away from where it
+sits on your root map; the note name is the same.
+
+<EarQuiz kind="chord-change" options={["IV", "V", "vi"]} rounds={10} scoreKey="ear:roots-iv-v-vi" />
+
+## Mystery progressions
+
+Don't look at the tab. For each, hum the bass, find every root on the low
+strings, decide major or minor, and write down the chord names. Then check.
+
+<TabPlayer
+  title="Mystery A (bass notes only)"
+  listenOnly
+  tex="\tempo 80 . 5.6.2 5.6.2 | 5.5.2 5.5.2 | 7.5.2 7.5.2 | 5.6.1 |"
+/>
+
+<TabPlayer
+  title="Mystery B"
+  listenOnly
+  tex="\tempo 80 . (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |"
+/>
+
+<TabPlayer
+  title="Mystery C"
+  listenOnly
+  tex="\tempo 80 . (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |"
+/>
+
+<TabPlayer
+  title="Mystery D"
+  listenOnly
+  tex="\tempo 80 . (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (2.5 4.4 4.3 3.2 2.1).2{bd} (2.5 4.4 4.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd} (0.5 2.4 2.3 2.2 0.1).2{bd} |"
+/>
+
+<details>
+<summary>Answers</summary>
+
+- **A:** A – D – E – A. In A: I – IV – V – I.
+- **B:** C – Am – F – G. In C: I – vi – IV – V. (F's lowest note here is on
+  the D string, but its root is still F.)
+- **C:** Em – C – G – D. The *Zombie* loop: vi – IV – I – V in G. The bass
+  falls E, C, G, then rises to D.
+- **D:** D – G – Bm – A. In D: I – IV – vi – V.
+</details>
+
+## On real songs
+
+- ***A Horse with No Name*:** the bass rocks between E and F♯, two frets
+  apart on the low E string. Find both.
+- ***Creep*:** four chords, but the last two share a root. If the bass
+  stays put and the colour darkens, that's the minor iv.
+- ***Let It Be*:** in the chorus the bass steps down three notes, then
+  lands on home. Find each one.
+- ***Knockin' on Heaven's Door*:** two short loops. Find the root that
+  changes between them.
+
+## Common problems
+
+- **You can't hear the bass at all.** Use headphones or earbuds, or turn
+  the bass up on your speaker. Start with songs where a bass guitar plays
+  simple long notes.
+- **You find the right note an octave off.** That's fine: the name is what
+  matters. Play it on whichever string is comfortable.
+- **The bass doesn't play the root.** Sometimes it walks between roots, or
+  sits on another chord note. Take the note it lands on at the start of the
+  bar and check whether a chord built on it sounds right.
+- **Two notes sound almost the same.** Listen for the wobble. If they beat
+  against each other, you're a fret off.
+
+<Callout kind="check">
+You're done when:
+- you can play the root map in G and A without looking it up;
+- you score 9 out of 10 or better on the quiz;
+- you name all four mystery progressions correctly before looking;
+- you can find the two bass notes of *A Horse with No Name* and the four
+  roots of *Creep* by listening to the recordings.
+</Callout>
