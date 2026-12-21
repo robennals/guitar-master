@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="gm-pick" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 30c-5-4.2-11-10.6-11-17.2C5 7 10 3 16 3s11 4 11 9.8C27 19.4 21 25.8 16 30Z" fill="url(#gm-pick)"/>
+  <path d="M8 11.5h16M7.5 15.5h17M9 19.5h14" stroke="white" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
