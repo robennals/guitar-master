@@ -1,9 +1,13 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Maximize2, Minimize2 } from 'lucide-react';
+import { Maximize2, Mic, Minimize2, SlidersHorizontal } from 'lucide-react';
 import { checkTex } from '@/music/tex';
-import { createApi, fullScreenScale, INLINE_SCALE, type AlphaTabApi } from './alphatab';
+import type { Grade } from '@/music/listen';
+import { createApi, fullScreenScale, INLINE_SCALE, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
 import { useFullScreen } from './full-screen';
+import { ListenSession, openMicrophone, type ListenResults } from './listen-session';
+import { getListenSettings } from './listen-settings';
+import { SoundCheck } from './SoundCheck';
 
 interface Props {
   tex: string;
@@ -20,6 +24,11 @@ interface Props {
 /**
  * Shows tab for an exercise and plays it, with a cursor moving through the
  * notes. Controls: play/pause, speed, loop, metronome and count-in.
+ *
+ * Listen mode mutes the player and listens through the microphone instead:
+ * the learner plays along with the cursor and each note lights up green
+ * (got it), blue (nearly, or not clearly heard) or red (missed). A sound
+ * check, offered the first time, fits listening to the room and guitar.
  *
  * Full screen fills the screen with big tab that scrolls along with the
  * cursor, for reading from a tablet or laptop a few feet away while playing.
@@ -40,6 +49,12 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const [countIn, setCountIn] = useState(true);
   const [fullScreen, setFullScreen] = useFullScreen(frame);
   const [zoom, setZoom] = useState(INLINE_SCALE);
+  const session = useRef<ListenSession | null>(null);
+  const [listening, setListening] = useState(false);
+  const [listenError, setListenError] = useState<string | null>(null);
+  const [results, setResults] = useState<ListenResults | null>(null);
+  const [boxes, setBoxes] = useState<NoteBox[]>([]);
+  const [soundCheck, setSoundCheck] = useState(false);
 
   useEffect(() => {
     if (error || !host.current) return;
@@ -52,13 +67,19 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       api.current = a;
       a.error.on((e) => setLoadError(e.message));
       a.playerReady.on(() => setReady(true));
-      a.playerStateChanged.on((e) => setPlaying(e.state === 1));
+      a.playerStateChanged.on((e) => {
+        setPlaying(e.state === 1);
+        // Playing the tab is the end of a sound check.
+        if (e.state === 1) setSoundCheck(false);
+      });
+      a.postRenderFinished.on(() => setBoxes(noteBoxes(a)));
       a.tex(tex);
     }, (e: unknown) => {
       if (!cancelled) setLoadError(`the player failed to load (${e instanceof Error ? e.message : String(e)})`);
     });
     return () => {
       cancelled = true;
+      stopListening();
       api.current?.destroy();
       api.current = null;
       surface.remove();
@@ -82,6 +103,47 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     a.updateSettings();
     a.render();
   }, [scale, ready]);
+
+  function stopListening() {
+    session.current?.close();
+    session.current = null;
+    setListening(false);
+    setSoundCheck(false);
+    setResults(null);
+  }
+
+  function openSoundCheck() {
+    // The sound check listens for single notes, so the tab mustn't be running.
+    api.current?.stop();
+    setSoundCheck(true);
+  }
+
+  async function toggleListening() {
+    const a = api.current;
+    if (!a?.score) return;
+    if (session.current) {
+      stopListening();
+      a.changeTrackMute(a.score.tracks, false);
+      return;
+    }
+    setListenError(null);
+    a.stop();
+    try {
+      const mic = await openMicrophone();
+      // The player was torn down (new tab, or the page left) while the browser asked for the microphone.
+      if (api.current !== a) return mic.close();
+      session.current = new ListenSession(a, mic, setResults);
+    } catch (e) {
+      const denied = e instanceof DOMException && e.name === 'NotAllowedError';
+      setListenError(denied ? 'the microphone is blocked — allow it in your browser’s site settings' : e instanceof Error ? e.message : String(e));
+      return;
+    }
+    a.changeTrackMute(a.score.tracks, true);
+    // With the notes silent, the click is what keeps you in time.
+    setMetronome(true);
+    setListening(true);
+    if (!getListenSettings().checked) openSoundCheck();
+  }
 
   function openFullScreen() {
     setZoom(fullScreenScale(window.innerWidth));
@@ -144,6 +206,23 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
         <button type="button" className={`${toggle} ${countIn ? on : off}`} aria-pressed={countIn} onClick={() => setCountIn(!countIn)}>
           Count-in
         </button>
+        <button
+          type="button"
+          className={`${toggle} ${listening ? on : off} flex items-center gap-1.5`}
+          aria-pressed={listening}
+          disabled={!ready}
+          title="Mute the tab and listen to you play it"
+          onClick={() => void toggleListening()}
+        >
+          <Mic className="size-4" aria-hidden />
+          Listen
+        </button>
+        {listening && !soundCheck && (
+          <button type="button" className={`${toggle} ${off} flex items-center gap-1.5`} onClick={openSoundCheck}>
+            <SlidersHorizontal className="size-4" aria-hidden />
+            Sound check
+          </button>
+        )}
         {fullScreen ? (
           <div className="flex items-center gap-1" role="group" aria-label="Tab size">
             <button type="button" className={`${toggle} ${off}`} aria-label="Smaller tab" onClick={() => setZoom((z) => Math.max(0.8, z - 0.2))}>
@@ -160,10 +239,67 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
           </button>
         )}
       </div>
+      {listenError && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          Couldn&apos;t listen: {listenError}
+        </p>
+      )}
+      {soundCheck && session.current && <SoundCheck mic={session.current.mic} onClose={() => setSoundCheck(false)} />}
+      {listening && !soundCheck && <ListenStatus results={results} />}
       {/* Inline this only scrolls sideways; full screen it also scrolls down, following the cursor. */}
       <div ref={scroller} className={fullScreen ? 'min-h-0 flex-1 overflow-auto' : 'overflow-x-auto'}>
-        <div ref={host} />
+        <div className="relative">
+          <div ref={host} />
+          {results && <GradeMarks boxes={boxes} results={results} />}
+        </div>
       </div>
     </figure>
+  );
+}
+
+const GRADE_STYLE: Record<Grade, string> = {
+  hit: 'border-green-600 bg-green-500/35',
+  close: 'border-blue-600 bg-blue-400/35',
+  miss: 'border-red-600 bg-red-500/35',
+};
+
+/** Coloured rings over each graded note, drawn on top of alphaTab's drawing. Last run's grades show faded. */
+function GradeMarks({ boxes, results }: { boxes: NoteBox[]; results: ListenResults }) {
+  return (
+    <div className="pointer-events-none absolute inset-0" aria-hidden>
+      {boxes.map((b, i) => {
+        const current = results.grades.get(b.id);
+        const grade = current ?? results.previous.get(b.id);
+        if (!grade) return null;
+        const pad = 3;
+        return (
+          <div
+            key={`${b.id}-${i}`}
+            data-grade={current}
+            className={`absolute rounded-md border-2 ${GRADE_STYLE[grade]} ${current ? '' : 'opacity-35'}`}
+            style={{ left: b.x - pad, top: b.y - pad, width: b.w + 2 * pad, height: b.h + 2 * pad }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function ListenStatus({ results }: { results: ListenResults | null }) {
+  const last = results?.lastRun;
+  return (
+    <p className="mb-2 text-sm text-stone-700" aria-live="polite">
+      Listening — press Play and play along with the cursor.{' '}
+      <span className="whitespace-nowrap">
+        <span className="font-medium text-green-700">Green</span>: got it,{' '}
+        <span className="font-medium text-blue-700">blue</span>: nearly,{' '}
+        <span className="font-medium text-red-700">red</span>: missed.
+      </span>
+      {last && (
+        <span className="ml-1 font-medium">
+          Last time: {last.hit} right, {last.close} nearly, {last.miss} missed.
+        </span>
+      )}
+    </p>
   );
 }

@@ -1,0 +1,180 @@
+'use client';
+import { silenceFor } from '@/music/calibrate';
+import { expectedNotes, Grader, STRICTNESS, type Grade } from '@/music/listen';
+import { hear, type Hearing } from '@/music/pitch';
+import type { AlphaTabApi } from './alphatab';
+import { getListenSettings } from './listen-settings';
+
+/** Samples analysed per frame: about 170 ms, enough to tell neighbouring low notes apart in a chord. */
+const FRAME_SIZE = 8192;
+/** How far behind "now" the analysed audio is centred: most of the frame, plus the microphone's own delay. */
+const AUDIO_DELAY_MS = 90;
+/** Analysing every animation frame is wasted effort; this often is plenty. */
+const FRAME_INTERVAL_MS = 30;
+/** How far past alphaTab's last position report to guess where the cursor is. Its reports come every 50–100 ms. */
+const MAX_EXTRAPOLATE_MS = 250;
+/** alphaTab's ticks in a quarter note. */
+const TICKS_PER_QUARTER = 960;
+
+export interface Microphone {
+  sampleRate: number;
+  /** Copies the most recent `FRAME_SIZE` samples into `into`. */
+  read(into: Float32Array<ArrayBuffer>): void;
+  close(): void;
+}
+
+/**
+ * Asks for the microphone, with the browser's voice-call processing turned
+ * off: echo cancellation and noise suppression treat a held guitar note as
+ * noise to remove. Call from a click handler, so Safari lets audio start.
+ */
+export async function openMicrophone(): Promise<Microphone> {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    throw new Error('this browser can’t use the microphone here (it needs a secure https page)');
+  }
+  // Made before the permission prompt, while the click still counts as the user starting audio.
+  const context = new AudioContext();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+    });
+    await context.resume();
+    const analyser = context.createAnalyser();
+    analyser.fftSize = FRAME_SIZE;
+    context.createMediaStreamSource(stream).connect(analyser);
+    return {
+      sampleRate: context.sampleRate,
+      read: (into) => analyser.getFloatTimeDomainData(into),
+      close: () => {
+        for (const track of stream.getTracks()) track.stop();
+        void context.close();
+      },
+    };
+  } catch (e) {
+    void context.close();
+    throw e;
+  }
+}
+
+/** Analyses what the microphone hears right now, allowing for the room and guitar the sound check measured. */
+export function hearNow(mic: Microphone, frame: Float32Array<ArrayBuffer>): Hearing {
+  const { noiseRms, tuningCents } = getListenSettings();
+  mic.read(frame);
+  return hear(frame, mic.sampleRate, { silence: noiseRms === null ? undefined : silenceFor(noiseRms), tuningCents });
+}
+
+/** A buffer the size `Microphone.read` fills. */
+export function newFrame(): Float32Array<ArrayBuffer> {
+  return new Float32Array(FRAME_SIZE);
+}
+
+export interface ListenResults {
+  grades: ReadonlyMap<number, Grade>;
+  /** Grades from the run before, for notes this run hasn't reached yet, so looping keeps showing how each note went. */
+  previous: ReadonlyMap<number, Grade>;
+  /** The tally of the last finished run through the tab, if any. */
+  lastRun: Record<Grade, number> | null;
+}
+
+/**
+ * Listens to the learner play along with a muted alphaTab player, grading
+ * each note against what the cursor was on when it was heard.
+ *
+ * A run starts when playback starts from earlier than where the last run
+ * got to (from the top, or each time a loop goes round), so each run is
+ * graded fresh; the last run's grades stay on show until this run reaches them.
+ */
+export class ListenSession {
+  private readonly grader: Grader;
+  private readonly frame = newFrame();
+  private readonly unsubscribe: (() => void)[] = [];
+  private lastRun: Record<Grade, number> | null = null;
+  private previous = new Map<number, Grade>();
+  /** Where the cursor was at alphaTab's last report, and when (performance.now()). */
+  private lastTick = 0;
+  private lastAt = 0;
+  private ticksPerMs = 0;
+  /** The furthest tick this run has reached. */
+  private furthest = -1;
+  /** True once the main part (not the count-in) is playing. */
+  private running = false;
+  private rafId = 0;
+  private lastFrameAt = 0;
+
+  constructor(
+    private readonly api: AlphaTabApi,
+    readonly mic: Microphone,
+    private readonly onChange: (results: ListenResults) => void,
+  ) {
+    this.grader = new Grader(api.score ? expectedNotes(api.score) : []);
+    this.unsubscribe.push(
+      api.playerPositionChanged.on((e) => this.onPosition(e.currentTick, e.isSeek, e.modifiedTempo)),
+      api.playerStateChanged.on((e) => this.onState(e.state === 1)),
+      api.playerFinished.on(() => this.finishRun()),
+    );
+    this.emit();
+  }
+
+  /** Stops listening and lets go of the microphone. */
+  close(): void {
+    cancelAnimationFrame(this.rafId);
+    for (const off of this.unsubscribe) off();
+    this.mic.close();
+  }
+
+  private emit(): void {
+    this.onChange({ grades: new Map(this.grader.grades), previous: this.previous, lastRun: this.lastRun });
+  }
+
+  private onState(playing: boolean): void {
+    cancelAnimationFrame(this.rafId);
+    // The count-in sends no positions, so wait for the first real one before listening.
+    this.running = false;
+    if (playing) this.rafId = requestAnimationFrame(this.tick);
+  }
+
+  private onPosition(tick: number, isSeek: boolean, tempo: number): void {
+    const now = performance.now();
+    if (!isSeek && this.running && tick > this.lastTick && now - this.lastAt > 10) {
+      this.ticksPerMs = (tick - this.lastTick) / (now - this.lastAt);
+    } else if (this.ticksPerMs === 0) {
+      this.ticksPerMs = (tempo * TICKS_PER_QUARTER) / 60000;
+    }
+    if (!isSeek && this.api.playerState === 1) {
+      // Starting again from earlier (a loop going round, or Play after Stop) is a new run.
+      if (tick < this.furthest - TICKS_PER_QUARTER / 4) this.startRun();
+      this.running = true;
+      this.furthest = Math.max(this.furthest, tick);
+    }
+    this.lastTick = tick;
+    this.lastAt = now;
+  }
+
+  private startRun(): void {
+    this.previous = new Map(this.grader.grades);
+    this.grader.reset();
+    this.furthest = -1;
+    this.emit();
+  }
+
+  /** Grades what's left of a run that reached the end, and remembers its tally. */
+  private finishRun(): void {
+    this.grader.settle(Infinity, 0);
+    this.lastRun = this.grader.tally();
+    this.emit();
+  }
+
+  private readonly tick = (now: number): void => {
+    this.rafId = requestAnimationFrame(this.tick);
+    if (!this.running || now - this.lastFrameAt < FRAME_INTERVAL_MS) return;
+    this.lastFrameAt = now;
+    const sinceReport = Math.min(now - AUDIO_DELAY_MS - this.lastAt, MAX_EXTRAPOLATE_MS);
+    const cursor = this.lastTick + sinceReport * this.ticksPerMs;
+    // Read every frame, so a strictness chosen mid-run applies at once.
+    this.grader.rules = STRICTNESS[getListenSettings().strictness];
+    const slack = this.grader.rules.slackMs * this.ticksPerMs;
+    const heard = this.grader.hear(cursor, slack, hearNow(this.mic, this.frame));
+    const settled = this.grader.settle(cursor, slack);
+    if (heard || settled) this.emit();
+  };
+}
