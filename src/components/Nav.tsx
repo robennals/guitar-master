@@ -9,6 +9,7 @@ const LINKS = [
   { href: '/skills', label: 'Skills' },
   { href: '/songs', label: 'Songs' },
   { href: '/chords', label: 'Chords' },
+  { href: '/sequences', label: 'Sequences' },
 ];
 
 /** The app's mark: a guitar pick with three strings across it. */

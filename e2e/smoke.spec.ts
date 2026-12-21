@@ -300,3 +300,24 @@ test.describe('listen mode', () => {
     await expect(page.getByRole('region', { name: 'Sound check' }).getByRole('radio', { name: 'strict' })).toHaveAttribute('aria-checked', 'true');
   });
 });
+
+test('the chord sequence book filters by style, transposes, and lights up the chord it plays', async ({ page }) => {
+  await page.goto('/sequences');
+  await page.getByRole('button', { name: 'Blues', exact: true }).click();
+  await expect(page).toHaveURL(/style=blues/);
+  await expect(page.getByRole('link', { name: /^The 12-bar blues/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^The pop loop/ })).toHaveCount(0);
+
+  await page.goto('/sequences/pop-loop');
+  const player = page.getByRole('region', { name: 'Play the sequence' });
+  await expect(player.getByRole('listitem')).toHaveText(['GI', 'DV', 'Emvi', 'CIV']);
+  await player.getByLabel('Key').selectOption('C');
+  await expect(player.getByRole('listitem')).toHaveText(['CI', 'GV', 'Amvi', 'FIV']);
+
+  await player.getByRole('button', { name: /Hear it/ }).click();
+  await expect(player.locator('[data-sounding]')).toHaveText('CI', { timeout: 30_000 });
+  await expect(player.locator('[data-sounding]')).toHaveText('GV', { timeout: 10_000 });
+  // Changing key stops the old one.
+  await player.getByLabel('Key').selectOption('D');
+  await expect(player.locator('[data-sounding]')).toHaveCount(0);
+});

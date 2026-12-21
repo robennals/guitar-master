@@ -11,6 +11,10 @@ dialog) as an explanation plus a practice sheet for a music stand. See
 The [chord book](docs/chord-book.md) looks up any chord: every way to play it,
 and the chords — including simpler ones — that can stand in for it.
 
+The [chord sequence book](docs/chord-sequence-book.md) lists common chord
+sequences by musical style, with the songs that use them, how they feel, and
+which others go with them.
+
 ## Running locally
 
 1. **Install:** `pnpm install` (also copies alphaTab's font and soundfont into `public/alphatab`).
