@@ -304,15 +304,19 @@ test.describe('listen mode', () => {
   });
 });
 
-test('the chord sequence book filters by style, transposes, and lights up the chord it plays', async ({ page }) => {
-  await page.goto('/sequences');
+test('the chord progressions page filters by style, transposes, and lights up the chord it plays', async ({ page }) => {
+  await page.goto('/progressions');
   await page.getByRole('button', { name: 'Blues', exact: true }).click();
   await expect(page).toHaveURL(/style=blues/);
   await expect(page.getByRole('link', { name: /^The 12-bar blues/ })).toBeVisible();
   await expect(page.getByRole('link', { name: /^The pop loop/ })).toHaveCount(0);
 
+  // The page's old address still works, and keeps the style.
+  await page.goto('/sequences?style=jazz');
+  await expect(page).toHaveURL(/\/progressions\?style=jazz$/);
   await page.goto('/sequences/pop-loop');
-  const player = page.getByRole('region', { name: 'Play the sequence' });
+  await expect(page).toHaveURL(/\/progressions\/pop-loop$/);
+  const player = page.getByRole('region', { name: 'Play the progression' });
   await expect(player.getByRole('listitem')).toHaveText(['GI', 'DV', 'Emvi', 'CIV']);
   await player.getByLabel('Key').selectOption('C');
   await expect(player.getByRole('listitem')).toHaveText(['CI', 'GV', 'Amvi', 'FIV']);
@@ -339,7 +343,7 @@ async function expectTopBarFits(page: Page) {
 }
 
 test('the top bar fits at every width, collapsing to a menu', async ({ page }) => {
-  await page.goto('/sequences');
+  await page.goto('/progressions');
   const nav = page.getByRole('navigation', { name: 'Main' });
   await expect(nav.getByRole('link', { name: 'Sign in' })).toBeVisible();
   await expectTopBarFits(page);
@@ -350,7 +354,7 @@ test('the top bar fits at every width, collapsing to a menu', async ({ page }) =
   const menuButton = nav.getByRole('button', { name: 'Menu' });
   const menu = page.locator('#nav-menu');
   await menuButton.click();
-  await expect(menu.getByRole('link', { name: 'Sequences' })).toHaveAttribute('aria-current', 'page');
+  await expect(menu.getByRole('link', { name: 'Progressions' })).toHaveAttribute('aria-current', 'page');
 
   // Escape or a tap elsewhere closes it, and so does choosing a page.
   await page.keyboard.press('Escape');
@@ -358,7 +362,7 @@ test('the top bar fits at every width, collapsing to a menu', async ({ page }) =
   await menuButton.click();
   await page.mouse.click(4, 700);
   await expect(menu).toBeHidden();
-  await page.goto('/sequences');
+  await page.goto('/progressions');
   await menuButton.click();
   await menu.getByRole('link', { name: 'Songs' }).click();
   await expect(page).toHaveURL(/\/songs$/);

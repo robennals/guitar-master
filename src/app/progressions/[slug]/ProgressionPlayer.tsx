@@ -3,18 +3,18 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { entryFor } from '@/chords/book';
 import { barsToAlphaTex, chordAtSlot, parseChordSpec, SLOTS_PER_BAR } from '@/music/chords';
-import type { Sequence } from '@/sequences/book';
-import { chartInKey, keyName, keyNamed, KEYS, type SequenceChord } from '@/sequences/numerals';
+import type { Progression } from '@/progressions/book';
+import { chartInKey, keyName, keyNamed, KEYS, type ProgressionChord } from '@/progressions/numerals';
 import { ChordDiagram } from '@/widgets/ChordDiagram';
 import { HearButton } from '@/widgets/HearButton';
 import { stopAll, useSharedPlayer } from '@/widgets/synth';
 
-const easiestShape = (c: SequenceChord) => entryFor(c.chord.root.pc, c.chord.quality.id).voicings[0];
+const easiestShape = (c: ProgressionChord) => entryFor(c.chord.root.pc, c.chord.quality.id).voicings[0];
 
-/** A sequence's bars in a key of your choice, playable on a loop with the sounding chord lit up, and a shape for each chord. */
-export function SequencePlayer({ sequence }: { sequence: Sequence }) {
-  const { mode, chart, tempo, strum, swing } = sequence;
-  const [key, setKey] = useState(() => keyNamed(sequence.key, mode));
+/** A progression's bars in a key of your choice, playable on a loop with the sounding chord lit up, and a shape for each chord. */
+export function ProgressionPlayer({ progression }: { progression: Progression }) {
+  const { mode, chart, tempo, strum, swing } = progression;
+  const [key, setKey] = useState(() => keyNamed(progression.key, mode));
   const player = useSharedPlayer();
   const bars = chartInKey(chart, key, mode);
   const tex = barsToAlphaTex(bars.map((bar) => bar.map((c) => parseChordSpec(easiestShape(c).frets))), strum, tempo, swing);
@@ -28,7 +28,7 @@ export function SequencePlayer({ sequence }: { sequence: Sequence }) {
 
   return (
     <>
-      <section className="mb-12 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" aria-label="Play the sequence">
+      <section className="mb-12 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm" aria-label="Play the progression">
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {bars.map((bar, b) => (
             <li key={b} aria-label={`Bar ${b + 1}`} className="flex gap-1 rounded-xl bg-stone-50 p-1 ring-1 ring-stone-200">

@@ -11,7 +11,7 @@ const LINKS = [
   { href: '/skills', label: 'Skills' },
   { href: '/songs', label: 'Songs' },
   { href: '/chords', label: 'Chords' },
-  { href: '/sequences', label: 'Sequences' },
+  { href: '/progressions', label: 'Progressions' },
 ];
 
 const GUEST_NOTE = 'Guest — progress saved in this browser.';
