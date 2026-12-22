@@ -18,7 +18,7 @@ export const KEYS: Record<Mode, Root[]> = {
   minor: [root('C', 0), root('C', 1), root('D', 0), root('E', -1), root('E', 0), root('F', 0), root('F', 1), root('G', 0), root('G', 1), root('A', 0), root('B', -1), root('B', 0)],
 };
 
-export interface SequenceChord {
+export interface ProgressionChord {
   numeral: string;
   /** Spelled for the key it's in, e.g. "D♭" in F minor. */
   symbol: string;
@@ -27,7 +27,7 @@ export interface SequenceChord {
 }
 
 /** The chord a numeral such as "♭VII", "ii7" or "iiø7" stands for in a key. */
-export function numeralToChord(numeral: string, key: Root, mode: Mode): SequenceChord {
+export function numeralToChord(numeral: string, key: Root, mode: Mode): ProgressionChord {
   const m = /^(♭?)([IV]+|[iv]+)(.*)$/.exec(numeral);
   const degree = m ? DEGREES.indexOf(m[2].toUpperCase()) : -1;
   const qualityId = m && (m[2] === m[2].toUpperCase() ? UPPER_SUFFIXES : LOWER_SUFFIXES)[m[3]];
@@ -46,7 +46,7 @@ export function parseChart(chart: string): string[][] {
   return chart.split('|').map((bar) => bar.trim().split(/\s+/));
 }
 
-/** The key a sequence is written in, e.g. "G" or "C♯". */
+/** The key a progression is written in, e.g. "G" or "C♯". */
 export function keyNamed(name: string, mode: Mode): Root {
   const key = KEYS[mode].find((k) => k.name === name);
   if (!key) throw new Error(`No ${mode} key called "${name}"`);
@@ -54,7 +54,7 @@ export function keyNamed(name: string, mode: Mode): Root {
 }
 
 /** A chart's bars as chords in a key. */
-export function chartInKey(chart: string, key: Root, mode: Mode): SequenceChord[][] {
+export function chartInKey(chart: string, key: Root, mode: Mode): ProgressionChord[][] {
   return parseChart(chart).map((bar) => bar.map((n) => numeralToChord(n, key, mode)));
 }
 

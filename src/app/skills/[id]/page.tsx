@@ -4,7 +4,7 @@ import { AREA_STYLES, AreaBadge } from '@/components/areas';
 import { AREA_LABELS } from '@/content/types';
 import { loadContent } from '@/content/load';
 import { renderMdx } from '@/lib/mdx';
-import { sequencesForLesson } from '@/sequences/book';
+import { progressionsForLesson } from '@/progressions/book';
 import { SkillStatus } from './SkillStatus';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -67,7 +67,7 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
       </article>
       <aside className="space-y-4 text-sm lg:sticky lg:top-24 lg:self-start">
         <SidebarList title="Unlocks" items={usedBy.map((s) => ({ href: `/skills/${s.id}`, label: s.title }))} />
-        <SidebarList title="Chord sequences" items={sequencesForLesson(id).map((s) => ({ href: `/sequences/${s.slug}`, label: s.name }))} />
+        <SidebarList title="Chord progressions" items={progressionsForLesson(id).map((s) => ({ href: `/progressions/${s.slug}`, label: s.name }))} />
         <SidebarList title="Used in songs" items={songs.map((s) => ({ href: `/songs/${s.id}`, label: `${s.title} — ${s.artist}` }))} />
       </aside>
     </main>

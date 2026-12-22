@@ -6,7 +6,7 @@ export function isStyle(value: string): value is StyleId {
   return STYLE_IDS.some((s) => s === value);
 }
 
-/** Each style's name and what its chord sequences tend to have in common. */
+/** Each style's name and what its chord progressions tend to have in common. */
 export const STYLES: Record<StyleId, { label: string; blurb: string }> = {
   pop: { label: 'Pop', blurb: 'Short loops, usually four chords, that mix major and minor and roll round without ever quite stopping. The melody and the arrangement do the changing.' },
   rock: { label: 'Rock', blurb: 'Mostly major chords, often including ♭VII and ♭III from outside the key. They swagger where V would pull.' },
@@ -19,7 +19,7 @@ export const STYLES: Record<StyleId, { label: string; blurb: string }> = {
   latin: { label: 'Latin & flamenco', blurb: 'Minor keys with a major V, basslines that walk down, and long two-chord vamps to solo over.' },
 };
 
-export interface SequenceSong {
+export interface ProgressionSong {
   title: string;
   artist: string;
   /** The song's id, if it has a page here. */
@@ -28,12 +28,12 @@ export interface SequenceSong {
   note?: string;
 }
 
-export interface SequenceLink {
+export interface ProgressionLink {
   slug: string;
   why: string;
 }
 
-export interface Sequence {
+export interface Progression {
   slug: string;
   name: string;
   /** Roman numerals: `|` between bars, spaces between chords that share a bar equally. */
@@ -52,11 +52,11 @@ export interface Sequence {
   why: string;
   /** One way to vary it or put it to use. */
   tryThis: string;
-  songs: SequenceSong[];
-  /** Sequences that work in another section of the same song. */
-  pairsWith: SequenceLink[];
-  /** Sequences that share most of its chords or its trick. */
-  similar: SequenceLink[];
+  songs: ProgressionSong[];
+  /** Progressions that work in another section of the same song. */
+  pairsWith: ProgressionLink[];
+  /** Progressions that share most of its chords or its trick. */
+  similar: ProgressionLink[];
   /** Skill ids. */
   lessons: string[];
 }
@@ -67,7 +67,7 @@ const TWO_CHORD_STRUM = 'D-DUD-DU';
 const STEADY_STRUM = 'D-D-D-D-';
 const DRIVING_STRUM = 'DDDDDDDD';
 
-export const SEQUENCES: Sequence[] = [
+export const PROGRESSIONS: Progression[] = [
   {
     slug: 'pop-loop', name: 'The pop loop', chart: 'I | V | vi | IV', mode: 'major', key: 'G', tempo: 92, strum: POP_STRUM,
     styles: ['pop', 'rock', 'folk'],
@@ -174,7 +174,7 @@ export const SEQUENCES: Sequence[] = [
     ],
     similar: [
       { slug: 'pop-loop', why: 'The Canon’s first three chords, cut down to a short loop.' },
-      { slug: 'falling-inner-line', why: 'Another sequence held together by a line walking down.' },
+      { slug: 'falling-inner-line', why: 'Another progression held together by a line walking down.' },
     ],
     lessons: ['ear-common-progressions', 'chords-in-a-key', 'arpeggio-picking'],
   },
@@ -492,7 +492,7 @@ export const SEQUENCES: Sequence[] = [
       { slug: 'step-down-home', why: 'A section that begins on vi balances all this brightness.' },
     ],
     similar: [
-      { slug: 'creep-changes', why: 'Another sequence with one major chord that should be minor.' },
+      { slug: 'creep-changes', why: 'Another progression with one major chord that should be minor.' },
       { slug: 'ragtime', why: 'The same II, resolving to V as it’s expected to.' },
     ],
     lessons: ['secondary-dominants', 'borrowed-chords', 'chords-in-a-key'],
@@ -578,7 +578,7 @@ export const SEQUENCES: Sequence[] = [
       { slug: 'hero-climb', why: 'Uses ♭VII to climb where this uses it to fall.' },
     ],
     similar: [
-      { slug: 'blues-rock-climb', why: 'Another all-major rock sequence with a borrowed chord.' },
+      { slug: 'blues-rock-climb', why: 'Another all-major rock progression with a borrowed chord.' },
       { slug: 'falling-home', why: 'Also arrives home through IV.' },
     ],
     lessons: ['more-borrowed-chords', 'modes-dorian-mixolydian', 'mixing-major-and-minor-pentatonic'],
@@ -727,7 +727,7 @@ export const SEQUENCES: Sequence[] = [
     similar: [
       { slug: 'watchtower', why: 'Shares its first three chords.' },
       { slug: 'dark-drop', why: 'Skips the VII and drops straight to VI and V.' },
-      { slug: 'house-climb', why: 'Another dramatic minor sequence that turns on a major V.' },
+      { slug: 'house-climb', why: 'Another dramatic minor progression that turns on a major V.' },
     ],
     lessons: ['ear-finding-root-notes', 'minor-pentatonic-box-1', 'chord-tone-soloing'],
   },
@@ -794,21 +794,21 @@ export const SEQUENCES: Sequence[] = [
   },
 ];
 
-const BY_SLUG = new Map(SEQUENCES.map((s) => [s.slug, s]));
+const BY_SLUG = new Map(PROGRESSIONS.map((s) => [s.slug, s]));
 
-export function sequenceBySlug(slug: string): Sequence | undefined {
+export function progressionBySlug(slug: string): Progression | undefined {
   return BY_SLUG.get(slug);
 }
 
 /** The numerals on one line: "I – V – vi – IV". */
-export function numeralsText(s: Sequence): string {
+export function numeralsText(s: Progression): string {
   return parseChart(s.chart).flat().join(' – ');
 }
 
-export function sequencesForLesson(skillId: string): Sequence[] {
-  return SEQUENCES.filter((s) => s.lessons.includes(skillId));
+export function progressionsForLesson(skillId: string): Progression[] {
+  return PROGRESSIONS.filter((s) => s.lessons.includes(skillId));
 }
 
-export function sequencesForSong(songId: string): { sequence: Sequence; song: SequenceSong }[] {
-  return SEQUENCES.flatMap((sequence) => sequence.songs.filter((s) => s.id === songId).map((song) => ({ sequence, song })));
+export function progressionsForSong(songId: string): { progression: Progression; song: ProgressionSong }[] {
+  return PROGRESSIONS.flatMap((progression) => progression.songs.filter((s) => s.id === songId).map((song) => ({ progression, song })));
 }

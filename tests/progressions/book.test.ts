@@ -3,9 +3,9 @@ import { entryFor } from '@/chords/book';
 import { loadContent } from '@/content/load';
 import { barsToAlphaTex, parseChordSpec } from '@/music/chords';
 import { checkTex } from '@/music/tex';
-import { isStyle, numeralsText, SEQUENCES, sequenceBySlug, sequencesForLesson, sequencesForSong, STYLE_IDS } from '@/sequences/book';
-import { SEQUENCE_GUIDE } from '@/sequences/guide';
-import { chartInKey, keyNamed, KEYS, numeralToChord, type Mode } from '@/sequences/numerals';
+import { isStyle, numeralsText, PROGRESSIONS, progressionBySlug, progressionsForLesson, progressionsForSong, STYLE_IDS } from '@/progressions/book';
+import { PROGRESSION_GUIDE } from '@/progressions/guide';
+import { chartInKey, keyNamed, KEYS, numeralToChord, type Mode } from '@/progressions/numerals';
 
 const symbols = (chart: string, key: string, mode: Mode) => chartInKey(chart, keyNamed(key, mode), mode).flat().map((c) => c.symbol).join(' ');
 
@@ -30,14 +30,14 @@ describe('chords from numerals', () => {
   });
 });
 
-describe('every sequence', () => {
+describe('every progression', () => {
   const { skills, songs } = loadContent();
 
   test('has its own slug', () => {
-    expect(new Set(SEQUENCES.map((s) => s.slug)).size).toBe(SEQUENCES.length);
+    expect(new Set(PROGRESSIONS.map((s) => s.slug)).size).toBe(PROGRESSIONS.length);
   });
 
-  for (const s of SEQUENCES) {
+  for (const s of PROGRESSIONS) {
     test(`${s.slug} is playable in every key`, () => {
       expect(KEYS[s.mode].map((k) => k.name)).toContain(s.key);
       for (const key of KEYS[s.mode]) {
@@ -48,7 +48,7 @@ describe('every sequence', () => {
 
     test(`${s.slug} links to things that exist`, () => {
       const related = [...s.pairsWith, ...s.similar].map((l) => l.slug);
-      expect(related.filter((slug) => !sequenceBySlug(slug) || slug === s.slug)).toEqual([]);
+      expect(related.filter((slug) => !progressionBySlug(slug) || slug === s.slug)).toEqual([]);
       expect(s.lessons.filter((id) => !skills.has(id))).toEqual([]);
       for (const song of s.songs) {
         if (!song.id) continue;
@@ -64,16 +64,16 @@ describe('every sequence', () => {
 
   test('songs that have a page here link to it', () => {
     const byTitle = new Map([...songs.values()].map((s) => [`${s.title} ${s.artist}`.replace(/’/g, "'"), s.id]));
-    const missing = SEQUENCES.flatMap((s) => s.songs).filter((s) => !s.id && byTitle.has(`${s.title} ${s.artist}`.replace(/’/g, "'")));
+    const missing = PROGRESSIONS.flatMap((s) => s.songs).filter((s) => !s.id && byTitle.has(`${s.title} ${s.artist}`.replace(/’/g, "'")));
     expect(missing).toEqual([]);
   });
 
-  test('every style has several sequences', () => {
-    for (const style of STYLE_IDS) expect(SEQUENCES.filter((s) => s.styles.includes(style)).length, style).toBeGreaterThan(3);
+  test('every style has several progressions', () => {
+    for (const style of STYLE_IDS) expect(PROGRESSIONS.filter((s) => s.styles.includes(style)).length, style).toBeGreaterThan(3);
   });
 
   test('the guide links to lessons that exist', () => {
-    expect(SEQUENCE_GUIDE.flatMap((t) => t.lessons).filter((id) => !skills.has(id))).toEqual([]);
+    expect(PROGRESSION_GUIDE.flatMap((t) => t.lessons).filter((id) => !skills.has(id))).toEqual([]);
   });
 });
 
@@ -85,18 +85,18 @@ test('chords sharing a bar change halfway through it', () => {
   expect(beats[4]).toContain('0.6');
 });
 
-test('lessons and songs can list the sequences that mention them', () => {
-  expect(sequencesForLesson('ear-minor-iv').map((s) => s.slug)).toEqual(['farewell-iv', 'creep-changes']);
-  // Sultans of Swing uses one sequence in its verse and another in its solo.
-  expect(sequencesForSong('sultans-of-swing').map((u) => `${u.sequence.slug}: ${u.song.note}`)).toEqual([
+test('lessons and songs can list the progressions that mention them', () => {
+  expect(progressionsForLesson('ear-minor-iv').map((s) => s.slug)).toEqual(['farewell-iv', 'creep-changes']);
+  // Sultans of Swing uses one progression in its verse and another in its solo.
+  expect(progressionsForSong('sultans-of-swing').map((u) => `${u.progression.slug}: ${u.song.note}`)).toEqual([
     'watchtower: the instrumental tag and outro solo',
     'andalusian: first half of the verse',
   ]);
-  expect(sequencesForSong('eruption')).toEqual([]);
+  expect(progressionsForSong('eruption')).toEqual([]);
 });
 
 test('writes a chart as one line of numerals', () => {
-  expect(numeralsText(sequenceBySlug('soul-steps')!)).toBe('I – ii – iii – IV – V – V');
+  expect(numeralsText(progressionBySlug('soul-steps')!)).toBe('I – ii – iii – IV – V – V');
 });
 
 test('only known styles count as styles', () => {

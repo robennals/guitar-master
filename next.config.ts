@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ['127.0.0.1'],
   // Lesson files are read from disk at build/render time.
   outputFileTracingIncludes: { '/**': ['./content/**/*'] },
+  // Chord progressions were first published at /sequences.
+  redirects: () => [{ source: '/sequences/:path*', destination: '/progressions/:path*', permanent: true }],
 };
 
 export default nextConfig;
