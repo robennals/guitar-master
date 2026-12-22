@@ -95,6 +95,31 @@ test('tab players load from 127.0.0.1 and broken tab shows an error box', async 
   await expect(page.getByText("This exercise couldn't be read")).toBeVisible();
 });
 
+test('choosing a guitar changes the sound mid-play, on every player, and is remembered', async ({ page }) => {
+  await page.goto('/dev/widgets');
+  const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  const guitar = player.getByLabel('Guitar');
+  await expect(guitar).toHaveValue('steel');
+  await player.getByRole('button', { name: 'Loop' }).click();
+  await player.getByRole('button', { name: 'Play' }).click({ timeout: 30_000 });
+  await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible();
+
+  // It downloads the new guitar and starts again on it, count-in first.
+  const download = page.waitForResponse((r) => r.url().endsWith('/guitar-sounds/nylon.sf3') && r.ok());
+  await guitar.selectOption('nylon');
+  await download;
+  const cursor = player.locator('.at-cursor-beat');
+  const place = () => cursor.evaluate((el) => el.getBoundingClientRect().x);
+  await page.waitForTimeout(500);
+  const before = await place();
+  await expect.poll(place, { timeout: 10_000 }).not.toBe(before);
+  await player.getByRole('button', { name: 'Pause' }).click();
+
+  await expect(page.locator('figure').filter({ hasText: 'With how-to-think labels' }).getByLabel('Guitar')).toHaveValue('nylon');
+  await page.reload();
+  await expect(guitar).toHaveValue('nylon');
+});
+
 test('lesson prints as explanation plus practice sheet', async ({ page }) => {
   await page.goto('/skills/holding-the-guitar');
   await page.getByRole('link', { name: 'Print / PDF' }).click();

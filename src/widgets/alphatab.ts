@@ -54,7 +54,6 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
     player: {
       playerMode: playable ? 'EnabledSynthesizer' : 'Disabled',
       outputMode: 'WebAudioScriptProcessor',
-      soundFont: '/alphatab/soundfont/sonivox.sf2',
       enableCursor: opts.showTab,
       enableAnimatedBeatCursor: opts.showTab,
       enableElementHighlighting: opts.showTab,
@@ -64,7 +63,7 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
   } satisfies AlphaTabModule.json.SettingsJson;
 }
 
-/** Creates an alphaTab player on an element, with the font and soundfont served from /alphatab. */
+/** Creates an alphaTab player on an element. It's silent until `giveSound` gives it a guitar. */
 export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
   const at = await loadAlphaTab();
   return new at.AlphaTabApi(element, playerSettings(at, opts));

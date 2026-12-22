@@ -15,9 +15,11 @@ The [chord progressions](docs/chord-progressions.md) pages list common
 progressions by musical style, with the songs that use them, how they feel, and
 which others go with them.
 
+Tab plays on a choice of recorded [guitar sounds](docs/guitar-sounds.md).
+
 ## Running locally
 
-1. **Install:** `pnpm install` (also copies alphaTab's font and soundfont into `public/alphatab`).
+1. **Install:** `pnpm install` (also copies alphaTab's music font into `public/alphatab`).
 2. **Database:** with Postgres running locally, `createdb guitar_master`.
 3. **Settings:** `cp .env.example .env.local` and set `BETTER_AUTH_SECRET` (`openssl rand -base64 32`).
 4. **Tables:** `pnpm db:migrate`.

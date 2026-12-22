@@ -4,6 +4,8 @@ import { Maximize2, Mic, Minimize2, SlidersHorizontal } from 'lucide-react';
 import { checkTex } from '@/music/tex';
 import type { Grade } from '@/music/listen';
 import { createApi, fullScreenScale, INLINE_SCALE, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
+import { downloadSound, giveSound, guitarSound, type GuitarSound } from './guitar-sounds';
+import { GuitarSoundSelect } from './GuitarSoundSelect';
 import { useFullScreen } from './full-screen';
 import { ListenSession, openMicrophone, type ListenResults } from './listen-session';
 import { getListenSettings } from './listen-settings';
@@ -23,7 +25,8 @@ interface Props {
 
 /**
  * Shows tab for an exercise and plays it, with a cursor moving through the
- * notes. Controls: play/pause, speed, loop, metronome and count-in.
+ * notes. Controls: play/pause, speed, loop, metronome, count-in and which
+ * guitar it plays on.
  *
  * Listen mode mutes the player and listens through the microphone instead:
  * the learner plays along with the cursor and each note lights up green
@@ -41,7 +44,12 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const texError = useMemo(() => checkTex(tex), [tex]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const error = texError ?? loadError;
-  const [ready, setReady] = useState(false);
+  const [tabReady, setTabReady] = useState(false);
+  const chosenSound = guitarSound.use();
+  /** The latest guitar to finish downloading; the player gets it when it next plays. */
+  const [guitar, setGuitar] = useState<{ sound: GuitarSound; recordings: Uint8Array } | null>(null);
+  const [soundError, setSoundError] = useState<string | null>(null);
+  const ready = tabReady && guitar !== null;
   const [playing, setPlaying] = useState(false);
   const [pct, setPct] = useState(speed);
   const [looping, setLooping] = useState(loop);
@@ -66,7 +74,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       if (cancelled) return a.destroy();
       api.current = a;
       a.error.on((e) => setLoadError(e.message));
-      a.playerReady.on(() => setReady(true));
+      a.midiLoaded.on(() => setTabReady(true));
       a.playerStateChanged.on((e) => {
         setPlaying(e.state === 1);
         // Playing the tab is the end of a sound check.
@@ -95,6 +103,22 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     a.countInVolume = countIn ? 1 : 0;
   }, [pct, looping, metronome, countIn, ready]);
 
+  useEffect(() => {
+    let cancelled = false;
+    setSoundError(null);
+    downloadSound(chosenSound).then((recordings) => {
+      if (cancelled) return;
+      setGuitar({ sound: chosenSound, recordings });
+      const a = api.current;
+      if (a?.playerState === 1) giveSound(a, chosenSound, recordings);
+    }, (e: unknown) => {
+      if (!cancelled) setSoundError(e instanceof Error ? e.message : String(e));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [chosenSound]);
+
   const scale = fullScreen ? zoom : INLINE_SCALE;
   useEffect(() => {
     const a = api.current;
@@ -103,6 +127,13 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     a.updateSettings();
     a.render();
   }, [scale, ready]);
+
+  function playPause() {
+    const a = api.current;
+    if (!a || !guitar) return;
+    giveSound(a, guitar.sound, guitar.recordings);
+    a.playPause();
+  }
 
   function stopListening() {
     session.current?.close();
@@ -185,7 +216,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
           type="button"
           className="min-h-11 min-w-24 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400 disabled:opacity-50"
           disabled={!ready}
-          onClick={() => api.current?.playPause()}
+          onClick={playPause}
         >
           {!ready ? 'Loading sound…' : playing ? 'Pause' : 'Play'}
         </button>
@@ -206,6 +237,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
         <button type="button" className={`${toggle} ${countIn ? on : off}`} aria-pressed={countIn} onClick={() => setCountIn(!countIn)}>
           Count-in
         </button>
+        <GuitarSoundSelect className={`${toggle} ${off} bg-white`} />
         <button
           type="button"
           className={`${toggle} ${listening ? on : off} flex items-center gap-1.5`}
@@ -239,6 +271,11 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
           </button>
         )}
       </div>
+      {soundError && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          Couldn&apos;t load this guitar: {soundError}
+        </p>
+      )}
       {listenError && (
         <p role="alert" className="mb-2 text-sm text-red-800">
           Couldn&apos;t listen: {listenError}

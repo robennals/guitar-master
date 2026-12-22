@@ -1,6 +1,6 @@
 'use client';
-import { useSyncExternalStore } from 'react';
 import { z } from 'zod';
+import { savedSetting } from './saved-setting';
 
 /**
  * What a sound check learned, and how strict the learner wants grading,
@@ -19,43 +19,16 @@ const SettingsSchema = z.object({
 });
 export type ListenSettings = z.infer<typeof SettingsSchema>;
 
-const KEY = 'guitar-master:listen-settings';
-const DEFAULTS: ListenSettings = { strictness: 'normal', tuningCents: 0, noiseRms: null, checked: false };
+const listenSettings = savedSetting<ListenSettings>('guitar-master:listen-settings', SettingsSchema, {
+  strictness: 'normal',
+  tuningCents: 0,
+  noiseRms: null,
+  checked: false,
+});
 
-let current: ListenSettings | null = null;
-const listeners = new Set<() => void>();
-
-function load(): ListenSettings {
-  try {
-    const parsed = SettingsSchema.safeParse(JSON.parse(localStorage.getItem(KEY) ?? 'null'));
-    return parsed.success ? parsed.data : DEFAULTS;
-  } catch {
-    return DEFAULTS;
-  }
-}
-
-export function getListenSettings(): ListenSettings {
-  current ??= load();
-  return current;
-}
+export const getListenSettings = listenSettings.get;
+export const useListenSettings = listenSettings.use;
 
 export function updateListenSettings(change: Partial<ListenSettings>): void {
-  current = { ...getListenSettings(), ...change };
-  try {
-    localStorage.setItem(KEY, JSON.stringify(current));
-  } catch {
-    // Private browsing can refuse storage; the settings still last until the page closes.
-  }
-  for (const listener of listeners) listener();
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-export function useListenSettings(): ListenSettings {
-  return useSyncExternalStore(subscribe, getListenSettings, () => DEFAULTS);
+  listenSettings.set({ ...listenSettings.get(), ...change });
 }
