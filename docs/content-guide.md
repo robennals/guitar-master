@@ -186,7 +186,7 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: printouts send the learner to the app instead of showing it), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in. |
+| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: printouts send the learner to the app instead of showing it), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab with a moving cursor, speed slider, loop, metronome, count-in, and a choice of guitar. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
 | `<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />` | `scale` ("<root> <major \| minor \| dorian \| mixolydian \| minor pentatonic \| major pentatonic \| blues>") **or** `notes="6:3,5:2"` (string:fret, 6 = low E), `from`, `to`, `labels` ("intervals" \| "names" \| "none") | Scales, note locations, chord tones. |

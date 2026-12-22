@@ -1,6 +1,7 @@
 'use client';
 import { useState, useSyncExternalStore } from 'react';
 import { createApi, loadAlphaTab, type AlphaTabApi } from './alphatab';
+import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
 
 let shared: Promise<AlphaTabApi> | undefined;
 
@@ -17,6 +18,13 @@ function sharedApi(): Promise<AlphaTabApi> {
     });
     api.playerStateChanged.on((e) => {
       if (e.state !== synth.PlayerState.Playing) update(owner, null);
+    });
+    // Choosing another guitar changes what's playing now; otherwise the next snippet picks it up.
+    guitarSound.subscribe(async () => {
+      const sound = guitarSound.get();
+      // If it can't be downloaded, keep the old guitar; the next snippet tries again.
+      const recordings = await downloadSound(sound).catch(() => null);
+      if (recordings && sound === guitarSound.get() && api.playerState === synth.PlayerState.Playing) giveSound(api, sound, recordings);
     });
     return api;
   })();
@@ -128,8 +136,12 @@ export async function playTex(tex: string, opts: { loop?: boolean; owner?: objec
     const midiReady = nextEvent(api.midiLoaded);
     api.tex(tex);
     await midiReady;
-    if (!api.isReadyForPlayback) await nextEvent(api.playerReady);
+    const sound = guitarSound.get();
+    const recordings = await downloadSound(sound);
     // Stopped, or replaced by another snippet, while the sound was loading.
+    if (owner !== me) return;
+    giveSound(api, sound, recordings);
+    if (!api.isReadyForPlayback) await nextEvent(api.playerReady);
     if (owner !== me) return;
     api.isLooping = opts.loop ?? false;
     api.play();

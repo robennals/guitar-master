@@ -6,6 +6,7 @@ import { barsToAlphaTex, chordAtSlot, parseChordSpec, SLOTS_PER_BAR } from '@/mu
 import type { Progression } from '@/progressions/book';
 import { chartInKey, keyName, keyNamed, KEYS, type ProgressionChord } from '@/progressions/numerals';
 import { ChordDiagram } from '@/widgets/ChordDiagram';
+import { GuitarSoundSelect } from '@/widgets/GuitarSoundSelect';
 import { HearButton } from '@/widgets/HearButton';
 import { stopAll, useSharedPlayer } from '@/widgets/synth';
 
@@ -60,6 +61,7 @@ export function ProgressionPlayer({ progression }: { progression: Progression })
               {KEYS[mode].map((k) => <option key={k.name} value={k.name}>{keyName(k, mode)}</option>)}
             </select>
           </label>
+          <GuitarSoundSelect className="min-h-11 rounded-full bg-white px-3 py-2 ring-1 ring-stone-200" />
           <span className="text-sm text-stone-500">{tempo} bpm{swing ? ', swung' : ''} · each box is one bar</span>
         </div>
       </section>
