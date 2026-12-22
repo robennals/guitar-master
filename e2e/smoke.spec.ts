@@ -24,7 +24,9 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
 
   // That unlocks the skills that build on it.
-  await page.goto('/skills/fretting-a-clean-note');
+  // The lesson suggests the first of them as the next one.
+  await page.getByRole('link', { name: 'Next lesson: Tuning the guitar' }).first().click();
+  await expect(page).toHaveURL(/\/skills\/tuning-the-guitar$/);
   await expect(page.getByRole('button', { name: 'Mark as done' }).first()).toBeEnabled();
 
   // Sign in: a wrong PIN shows an error, the right one signs in and returns to the lesson.
@@ -187,31 +189,54 @@ test('playing widgets highlight what they are playing', async ({ page }) => {
   await expect(em.locator('[data-sounding]')).toHaveCount(1);
 });
 
-test('a tab player goes full screen with bigger tab that follows the cursor, and back', async ({ page }) => {
-  // A short window, so the tab runs past the bottom and has to scroll while it plays.
-  await page.setViewportSize({ width: 390, height: 420 });
+test('pausing during the count-in does not stop the tab playing again', async ({ page }) => {
+  await page.goto('/skills/reading-tab');
+  const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
+  const play = player.getByRole('button', { name: 'Play', exact: true });
+  await play.click({ timeout: 30_000 });
+  await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible({ timeout: 15_000 });
+  await page.waitForTimeout(1000);
+  await player.getByRole('button', { name: 'Pause' }).click();
+  await play.click();
+  const place = () => player.locator('.at-cursor-beat').evaluate((el) => el.getBoundingClientRect().x);
+  // The cursor settles on the first note for the count-in, then has to move several notes along.
+  await page.waitForTimeout(1000);
+  const start = await place();
+  await expect.poll(place, { timeout: 15_000 }).toBeGreaterThan(start + 100);
+});
+
+test('a tab player goes full screen with bigger tab that scrolls past the cursor, and back', async ({ page }) => {
+  // A phone on its side.
+  await page.setViewportSize({ width: 740, height: 330 });
   await page.goto('/songs/twist-and-shout');
   const inline = page.locator('figure').filter({ hasText: 'The loop with down-up eighth notes' });
   await inline.getByRole('button', { name: 'Full screen' }).click();
 
   // It covers the whole window, above the site's header.
   const full = page.locator('figure').filter({ has: page.getByRole('button', { name: 'Exit full screen' }) });
-  expect(await full.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 420 });
+  expect(await full.boundingBox()).toEqual({ x: 0, y: 0, width: 740, height: 330 });
   const tabHeight = () => full.locator('.at-surface').evaluate((el) => el.getBoundingClientRect().height);
   await expect.poll(tabHeight).toBeGreaterThan(0);
   const before = await tabHeight();
   await full.getByRole('button', { name: 'Bigger tab' }).click();
   await expect.poll(tabHeight).toBeGreaterThan(before);
 
-  // While it plays, the tab scrolls down to keep the cursor in view.
-  const tab = full.locator(':scope > div').last();
-  const scrolled = await tab.evaluate((el) => el.scrollTop);
+  // While it plays, the tab scrolls sideways, with the cursor held near the left so the next notes are in view.
+  const tab = full.locator('.overflow-x-auto', { has: page.locator('.at-surface') });
   await expect(full.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
   await full.getByRole('button', { name: 'Play', exact: true }).click();
-  await expect.poll(() => tab.evaluate((el) => el.scrollTop), { timeout: 15_000 }).toBeGreaterThan(scrolled);
+  await expect.poll(() => tab.evaluate((el) => el.scrollLeft), { timeout: 15_000 }).toBeGreaterThan(50);
+  expect(await full.locator('.at-cursor-beat').evaluate((el) => el.getBoundingClientRect().x)).toBeLessThan(740 / 2);
   await full.getByRole('button', { name: 'Pause' }).click();
 
-  // Escape puts it back in the page, and the page scrolls again.
+  // The exit button works, on screen and clear of the top edge, where Safari takes taps for itself.
+  const exit = page.getByRole('button', { name: 'Exit full screen' });
+  expect((await exit.boundingBox())!.y).toBeGreaterThan(330 / 2);
+  await exit.click();
+  await expect(exit).toHaveCount(0);
+  await inline.getByRole('button', { name: 'Full screen' }).click();
+
+  // Escape puts it back in the page too, and the page scrolls again.
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveCount(0);
   await expect(inline.getByRole('button', { name: 'Full screen' })).toBeVisible();

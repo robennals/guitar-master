@@ -38,6 +38,11 @@ export function downloadSound(sound: GuitarSound): Promise<Uint8Array> {
 /** The guitar each player has been given. */
 const playerSounds = new WeakMap<AlphaTabApi, GuitarSound>();
 
+/** Call when a player's audio is replaced, so `giveSound` gives it its guitar again. */
+export function forgetSound(api: AlphaTabApi): void {
+  playerSounds.delete(api);
+}
+
 /**
  * Gives a player a guitar, unless it has it already. If it was playing, it starts again from the top.
  *

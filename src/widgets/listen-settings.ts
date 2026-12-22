@@ -1,5 +1,6 @@
 'use client';
 import { z } from 'zod';
+import { silenceFor } from '@/music/calibrate';
 import { savedSetting } from './saved-setting';
 
 /**
@@ -14,6 +15,8 @@ const SettingsSchema = z.object({
   tuningCents: z.number(),
   /** The room's background noise (RMS), or null if never measured. */
   noiseRms: z.number().nullable(),
+  /** How much quieter playing to pick up than usual, in decibels. Settings saved before this existed don't have it. */
+  sensitivityDb: z.number().default(0),
   /** Whether a sound check has been done (or skipped), so it isn't offered again on every Listen. */
   checked: z.boolean(),
 });
@@ -23,11 +26,17 @@ const listenSettings = savedSetting<ListenSettings>('guitar-master:listen-settin
   strictness: 'normal',
   tuningCents: 0,
   noiseRms: null,
+  sensitivityDb: 0,
   checked: false,
 });
 
 export const getListenSettings = listenSettings.get;
 export const useListenSettings = listenSettings.use;
+
+/** The loudness below which audio counts as silence, with these settings. */
+export function silenceLevel({ noiseRms, sensitivityDb }: ListenSettings): number {
+  return silenceFor(noiseRms, sensitivityDb);
+}
 
 export function updateListenSettings(change: Partial<ListenSettings>): void {
   listenSettings.set({ ...listenSettings.get(), ...change });

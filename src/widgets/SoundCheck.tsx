@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { checkTuning, noiseLevel, openStringNear, silenceFor, tunerReading } from '@/music/calibrate';
+import { checkTuning, noiseLevel, openStringNear, SENSITIVITY_RANGE, tunerReading } from '@/music/calibrate';
 import { judge, STRICTNESS, type ExpectedNote, type Match, type Strictness } from '@/music/listen';
-import { detectPitch, rms, SILENCE_RMS, type DetectedPitch } from '@/music/pitch';
-import { getListenSettings, updateListenSettings, useListenSettings } from './listen-settings';
+import { detectPitch, rms, type DetectedPitch } from '@/music/pitch';
+import { getListenSettings, silenceLevel, updateListenSettings, useListenSettings } from './listen-settings';
 import { hearNow, newFrame, type Microphone } from './listen-session';
 
 /** How often the sound check updates what it shows. */
@@ -44,6 +44,7 @@ interface Props {
 /**
  * Fits listening to the learner's room, microphone and guitar:
  * - **Background noise:** measures it, so hum and chatter don't count as notes.
+ * - **Sensitivity:** how quiet a note can be and still be heard, for playing softly.
  * - **Tuning:** a tuner, and a check of each open string. A guitar a little
  *   flat or sharp overall is allowed for; a string out of tune with the
  *   others is pointed out to fix.
@@ -72,8 +73,7 @@ export function SoundCheck({ mic, onClose }: Props) {
       const level = rms(frame);
       noiseReadings.current?.push(level);
       // The tuner shows concert pitch, not pitch relative to the guitar's tuning, so it reads the raw pitch.
-      const { noiseRms } = getListenSettings();
-      const raw = detectPitch(frame.subarray(frame.length - 4096), mic.sampleRate, noiseRms === null ? SILENCE_RMS : silenceFor(noiseRms));
+      const raw = detectPitch(frame.subarray(frame.length - 4096), mic.sampleRate, silenceLevel(getListenSettings()));
       const pitch = raw && raw.clarity >= 0.9 ? raw : null;
       const open = pitch && openStringNear(pitch.midi);
       if (open) {
@@ -105,7 +105,7 @@ export function SoundCheck({ mic, onClose }: Props) {
   }
 
   const tuning = checkTuning(strings);
-  const silence = settings.noiseRms === null ? SILENCE_RMS : silenceFor(settings.noiseRms);
+  const silence = silenceLevel(settings);
   const reading = live.pitch && tunerReading(live.pitch.midi);
   const button = 'rounded-md border border-stone-300 px-3 py-2 text-sm min-h-11 disabled:opacity-50';
 
@@ -128,7 +128,8 @@ export function SoundCheck({ mic, onClose }: Props) {
       <div>
         <h4 className="mb-1 font-medium">1. Microphone and background noise</h4>
         <p className="mb-2 text-stone-600">
-          Stay quiet and measure the background noise. Then pluck a string: the bar should jump well past the line.
+          Stay quiet and measure the background noise. Then pluck a string as quietly as you mean to play: the bar should
+          jump past the line and turn green. If it doesn&apos;t, turn up the sensitivity.
         </p>
         <LevelMeter level={live.level} silence={silence} />
         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -139,6 +140,16 @@ export function SoundCheck({ mic, onClose }: Props) {
             {settings.noiseRms === null ? 'Not measured yet.' : NOISE_VERDICT[noiseLevel(settings.noiseRms)]}
           </span>
         </div>
+        <label className="mt-2 flex flex-wrap items-center gap-2">
+          Sensitivity
+          <input
+            type="range"
+            {...SENSITIVITY_RANGE}
+            value={settings.sensitivityDb}
+            onChange={(e) => updateListenSettings({ sensitivityDb: Number(e.target.value) })}
+          />
+          <span className="text-stone-600">Higher hears quieter playing, but also more of the room.</span>
+        </label>
       </div>
 
       <div>
@@ -219,7 +230,7 @@ export function SoundCheck({ mic, onClose }: Props) {
 
 const NOISE_VERDICT: Record<ReturnType<typeof noiseLevel>, string> = {
   quiet: 'Quiet room — good.',
-  some: 'Some background noise. Quiet notes may not be heard; play firmly.',
+  some: 'Some background noise. If quiet notes aren’t heard, turn up the sensitivity.',
   noisy: 'A noisy room. Listening will miss quiet notes; get closer to the microphone or turn other sound off.',
 };
 

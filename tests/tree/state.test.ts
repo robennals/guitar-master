@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findCycle, learningOrder, missingPrerequisites, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
+import { findCycle, learningOrder, missingPrerequisites, nextLessons, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
 import { makeContent } from '../helpers/content';
 
 const c = makeContent({ a: [], b: ['a'], c: ['b'], d: ['a', 'b'] });
@@ -80,6 +80,17 @@ describe('missingPrerequisites', () => {
   });
 });
 
+describe('nextLessons', () => {
+  const c = makeContent({ first: [], second: ['first'], third: ['second'], other: [], unwritten: [] }, [], {
+    first: { level: 0 }, second: { level: 0 }, third: { level: 1 }, other: { level: 1 }, unwritten: { level: 0, outline: true },
+  });
+  const ids = (done: string[]) => nextLessons(c, c.skills, new Set(done)).map((s) => s.id);
+  test('lists lessons that are ready, in learning order, leaving out done, locked and unwritten ones', () => {
+    expect(ids([])).toEqual(['first', 'other']);
+    expect(ids(['first'])).toEqual(['second', 'other']);
+    expect(ids(['first', 'second', 'third', 'other'])).toEqual([]);
+  });
+});
 
 describe('learningOrder', () => {
   test('puts a prerequisite before a skill that needs it, even from a later area', () => {

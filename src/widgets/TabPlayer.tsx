@@ -1,14 +1,16 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Maximize2, Mic, Minimize2, SlidersHorizontal } from 'lucide-react';
+import { Maximize2, Mic, Minimize2, RotateCw, SlidersHorizontal } from 'lucide-react';
 import { checkTex } from '@/music/tex';
 import type { Grade } from '@/music/listen';
 import { createApi, fullScreenScale, INLINE_SCALE, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
-import { downloadSound, giveSound, guitarSound, type GuitarSound } from './guitar-sounds';
+import { followCursor } from './follow-cursor';
+import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
 import { GuitarSoundSelect } from './GuitarSoundSelect';
 import { useFullScreen } from './full-screen';
 import { ListenSession, openMicrophone, type ListenResults } from './listen-session';
 import { getListenSettings } from './listen-settings';
+import { playPause, releaseAudio, type Guitar } from './playback';
 import { SoundCheck } from './SoundCheck';
 
 interface Props {
@@ -24,8 +26,8 @@ interface Props {
 }
 
 /**
- * Shows tab for an exercise and plays it, with a cursor moving through the
- * notes. Controls: play/pause, speed, loop, metronome, count-in and which
+ * Shows tab for an exercise as one line and plays it, scrolling so the notes
+ * coming up are always in view. Controls: play/pause, speed, loop, metronome, count-in and which
  * guitar it plays on.
  *
  * Listen mode mutes the player and listens through the microphone instead:
@@ -33,8 +35,8 @@ interface Props {
  * (got it), blue (nearly, or not clearly heard) or red (missed). A sound
  * check, offered the first time, fits listening to the room and guitar.
  *
- * Full screen fills the screen with big tab that scrolls along with the
- * cursor, for reading from a tablet or laptop a few feet away while playing.
+ * Full screen fills the screen with big tab, for reading from a phone, tablet
+ * or laptop a few feet away while playing.
  */
 export function TabPlayer({ tex, title, speed = 100, loop = false, notation = false }: Props) {
   const frame = useRef<HTMLElement>(null);
@@ -47,7 +49,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const [tabReady, setTabReady] = useState(false);
   const chosenSound = guitarSound.use();
   /** The latest guitar to finish downloading; the player gets it when it next plays. */
-  const [guitar, setGuitar] = useState<{ sound: GuitarSound; recordings: Uint8Array } | null>(null);
+  const [guitar, setGuitar] = useState<Guitar | null>(null);
   const [soundError, setSoundError] = useState<string | null>(null);
   const ready = tabReady && guitar !== null;
   const [playing, setPlaying] = useState(false);
@@ -67,20 +69,24 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   useEffect(() => {
     if (error || !host.current) return;
     let cancelled = false;
+    let stopFollowing = () => {};
     // Each run draws into its own element, so a torn-down player can't wipe a newer one's drawing.
     const surface = document.createElement('div');
     host.current.appendChild(surface);
-    createApi(surface, { showTab: true, notation, scrollElement: scroller.current ?? undefined }).then((a) => {
+    createApi(surface, { showTab: true, notation, audioLater: true }).then((a) => {
       if (cancelled) return a.destroy();
       api.current = a;
       a.error.on((e) => setLoadError(e.message));
-      a.midiLoaded.on(() => setTabReady(true));
       a.playerStateChanged.on((e) => {
         setPlaying(e.state === 1);
         // Playing the tab is the end of a sound check.
         if (e.state === 1) setSoundCheck(false);
       });
-      a.postRenderFinished.on(() => setBoxes(noteBoxes(a)));
+      a.postRenderFinished.on(() => {
+        setBoxes(noteBoxes(a));
+        setTabReady(true);
+      });
+      if (scroller.current) stopFollowing = followCursor(a, scroller.current);
       a.tex(tex);
     }, (e: unknown) => {
       if (!cancelled) setLoadError(`the player failed to load (${e instanceof Error ? e.message : String(e)})`);
@@ -88,7 +94,11 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     return () => {
       cancelled = true;
       stopListening();
-      api.current?.destroy();
+      stopFollowing();
+      if (api.current) {
+        releaseAudio(api.current);
+        api.current.destroy();
+      }
       api.current = null;
       surface.remove();
     };
@@ -128,11 +138,16 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     a.render();
   }, [scale, ready]);
 
-  function playPause() {
-    const a = api.current;
-    if (!a || !guitar) return;
-    giveSound(a, guitar.sound, guitar.recordings);
-    a.playPause();
+  function togglePlaying() {
+    if (!api.current || !guitar) return;
+    void playPause(api.current, guitar, {
+      // While listening, the learner makes the notes, so the tab is silent.
+      muted: session.current !== null,
+      onTaken: () => {
+        setPlaying(false);
+        stopListening();
+      },
+    });
   }
 
   function stopListening() {
@@ -169,7 +184,6 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       setListenError(denied ? 'the microphone is blocked — allow it in your browser’s site settings' : e instanceof Error ? e.message : String(e));
       return;
     }
-    a.changeTrackMute(a.score.tracks, true);
     // With the notes silent, the click is what keeps you in time.
     setMetronome(true);
     setListening(true);
@@ -177,7 +191,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   }
 
   function openFullScreen() {
-    setZoom(fullScreenScale(window.innerWidth));
+    setZoom(fullScreenScale(window.innerWidth, window.innerHeight));
     setFullScreen(true);
   }
 
@@ -193,101 +207,115 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const on = 'border-amber-600 bg-amber-50 text-amber-900';
   const off = 'border-stone-300 text-stone-600';
   const frameStyle = fullScreen
-    ? 'fixed inset-0 z-50 flex flex-col bg-white p-3 sm:p-4'
+    ? // Not `inset-0`: on a phone that reaches behind the browser's own bars. On a short screen (a phone on its side)
+      // the controls go at the bottom, because Safari takes taps along the top edge to bring its bars back.
+      'fixed inset-x-0 top-0 z-50 flex h-dvh flex-col bg-white p-3 sm:p-4 short:flex-col-reverse short:pt-1 short:pb-4'
     : 'my-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm';
 
   return (
     <figure ref={frame} className={frameStyle}>
-      {fullScreen ? (
-        // The way out stays in one fixed place: iPhones have no Escape key or browser full screen to leave.
-        <div className="mb-2 flex items-center gap-2">
-          <figcaption className="min-w-0 flex-1 truncate font-medium">{title}</figcaption>
-          <button type="button" className={`${toggle} ${off} flex shrink-0 items-center gap-1.5`} onClick={() => setFullScreen(false)}>
+      <div className={fullScreen ? 'flex shrink-0 flex-wrap items-center gap-x-2 short:mt-1 short:flex-nowrap' : ''}>
+        {title && <figcaption className={`mb-2 font-medium ${fullScreen ? 'min-w-0 flex-1 truncate short:hidden' : ''}`}>{title}</figcaption>}
+        {fullScreen && (
+          // The way out stays in one fixed place: iPhones have no Escape key or browser full screen to leave.
+          <button
+            type="button"
+            className={`${toggle} ${off} mb-2 ml-auto flex shrink-0 items-center gap-1.5 bg-white short:order-last short:mb-0`}
+            aria-label="Exit full screen"
+            onClick={() => setFullScreen(false)}
+          >
             <Minimize2 className="size-4" aria-hidden />
-            Exit full screen
+            <span className="short:hidden">Exit full screen</span>
+            <span className="hidden short:inline">Exit</span>
           </button>
+        )}
+        {/* Full screen keeps the controls to one row, scrolling sideways on a phone, to leave the screen to the tab. */}
+        <div className={`mb-3 flex items-center gap-2 ${fullScreen ? 'w-full min-w-0 overflow-x-auto whitespace-nowrap short:mb-0 short:w-auto short:flex-1 [&>*]:shrink-0' : 'flex-wrap'}`}>
+          <button
+            type="button"
+            className="min-h-11 min-w-24 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400 disabled:opacity-50"
+            disabled={!ready}
+            onClick={togglePlaying}
+          >
+            {!ready ? 'Loading sound…' : playing ? 'Pause' : 'Play'}
+          </button>
+          <button type="button" className={toggle} onClick={() => api.current?.stop()} disabled={!ready}>
+            Stop
+          </button>
+          <label className="flex items-center gap-2 text-sm text-stone-700">
+            Speed
+            <input type="range" min={40} max={200} step={5} value={pct} onChange={(e) => setPct(Number(e.target.value))} />
+            <span className="w-12 tabular-nums">{pct}%</span>
+          </label>
+          <button type="button" className={`${toggle} ${looping ? on : off}`} aria-pressed={looping} onClick={() => setLooping(!looping)}>
+            Loop
+          </button>
+          <button type="button" className={`${toggle} ${metronome ? on : off}`} aria-pressed={metronome} onClick={() => setMetronome(!metronome)}>
+            Metronome
+          </button>
+          <button type="button" className={`${toggle} ${countIn ? on : off}`} aria-pressed={countIn} onClick={() => setCountIn(!countIn)}>
+            Count-in
+          </button>
+          <GuitarSoundSelect className={`${toggle} ${off} bg-white`} />
+          <button
+            type="button"
+            className={`${toggle} ${listening ? on : off} flex items-center gap-1.5`}
+            aria-pressed={listening}
+            disabled={!ready}
+            title="Mute the tab and listen to you play it"
+            onClick={() => void toggleListening()}
+          >
+            <Mic className="size-4" aria-hidden />
+            Listen
+          </button>
+          {listening && !soundCheck && (
+            <button type="button" className={`${toggle} ${off} flex items-center gap-1.5`} onClick={openSoundCheck}>
+              <SlidersHorizontal className="size-4" aria-hidden />
+              Sound check
+            </button>
+          )}
+          {fullScreen ? (
+            <div className="flex items-center gap-1" role="group" aria-label="Tab size">
+              <button type="button" className={`${toggle} ${off}`} aria-label="Smaller tab" onClick={() => setZoom((z) => Math.max(0.8, z - 0.2))}>
+                A−
+              </button>
+              <button type="button" className={`${toggle} ${off}`} aria-label="Bigger tab" onClick={() => setZoom((z) => Math.min(4, z + 0.2))}>
+                A+
+              </button>
+            </div>
+          ) : (
+            <button type="button" className={`${toggle} ${off} ml-auto flex items-center gap-1.5`} onClick={openFullScreen}>
+              <Maximize2 className="size-4" aria-hidden />
+              Full screen
+            </button>
+          )}
         </div>
-      ) : (
-        title && <figcaption className="mb-2 font-medium">{title}</figcaption>
-      )}
-      {/* Full screen keeps the controls to one row, scrolling sideways on a phone, to leave the screen to the tab. */}
-      <div className={`mb-3 flex items-center gap-2 ${fullScreen ? 'shrink-0 overflow-x-auto whitespace-nowrap [&>*]:shrink-0' : 'flex-wrap'}`}>
-        <button
-          type="button"
-          className="min-h-11 min-w-24 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400 disabled:opacity-50"
-          disabled={!ready}
-          onClick={playPause}
-        >
-          {!ready ? 'Loading sound…' : playing ? 'Pause' : 'Play'}
-        </button>
-        <button type="button" className={toggle} onClick={() => api.current?.stop()} disabled={!ready}>
-          Stop
-        </button>
-        <label className="flex items-center gap-2 text-sm text-stone-700">
-          Speed
-          <input type="range" min={40} max={200} step={5} value={pct} onChange={(e) => setPct(Number(e.target.value))} />
-          <span className="w-12 tabular-nums">{pct}%</span>
-        </label>
-        <button type="button" className={`${toggle} ${looping ? on : off}`} aria-pressed={looping} onClick={() => setLooping(!looping)}>
-          Loop
-        </button>
-        <button type="button" className={`${toggle} ${metronome ? on : off}`} aria-pressed={metronome} onClick={() => setMetronome(!metronome)}>
-          Metronome
-        </button>
-        <button type="button" className={`${toggle} ${countIn ? on : off}`} aria-pressed={countIn} onClick={() => setCountIn(!countIn)}>
-          Count-in
-        </button>
-        <GuitarSoundSelect className={`${toggle} ${off} bg-white`} />
-        <button
-          type="button"
-          className={`${toggle} ${listening ? on : off} flex items-center gap-1.5`}
-          aria-pressed={listening}
-          disabled={!ready}
-          title="Mute the tab and listen to you play it"
-          onClick={() => void toggleListening()}
-        >
-          <Mic className="size-4" aria-hidden />
-          Listen
-        </button>
-        {listening && !soundCheck && (
-          <button type="button" className={`${toggle} ${off} flex items-center gap-1.5`} onClick={openSoundCheck}>
-            <SlidersHorizontal className="size-4" aria-hidden />
-            Sound check
-          </button>
-        )}
-        {fullScreen ? (
-          <div className="flex items-center gap-1" role="group" aria-label="Tab size">
-            <button type="button" className={`${toggle} ${off}`} aria-label="Smaller tab" onClick={() => setZoom((z) => Math.max(0.8, z - 0.2))}>
-              A−
-            </button>
-            <button type="button" className={`${toggle} ${off}`} aria-label="Bigger tab" onClick={() => setZoom((z) => Math.min(4, z + 0.2))}>
-              A+
-            </button>
-          </div>
-        ) : (
-          <button type="button" className={`${toggle} ${off} ml-auto flex items-center gap-1.5`} onClick={openFullScreen}>
-            <Maximize2 className="size-4" aria-hidden />
-            Full screen
-          </button>
-        )}
       </div>
-      {soundError && (
-        <p role="alert" className="mb-2 text-sm text-red-800">
-          Couldn&apos;t load this guitar: {soundError}
-        </p>
-      )}
-      {listenError && (
-        <p role="alert" className="mb-2 text-sm text-red-800">
-          Couldn&apos;t listen: {listenError}
-        </p>
-      )}
-      {soundCheck && session.current && <SoundCheck mic={session.current.mic} onClose={() => setSoundCheck(false)} />}
-      {listening && !soundCheck && <ListenStatus results={results} />}
-      {/* Inline this only scrolls sideways; full screen it also scrolls down, following the cursor. */}
-      <div ref={scroller} className={fullScreen ? 'min-h-0 flex-1 overflow-auto' : 'overflow-x-auto'}>
-        <div className="relative">
-          <div ref={host} />
-          {results && <GradeMarks boxes={boxes} results={results} />}
+      {/* Everything but the controls scrolls in full screen, so a small screen can reach all of it. */}
+      <div className={fullScreen ? 'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain' : ''}>
+        {soundError && (
+          <p role="alert" className="mb-2 text-sm text-red-800">
+            Couldn&apos;t load this guitar: {soundError}
+          </p>
+        )}
+        {listenError && (
+          <p role="alert" className="mb-2 text-sm text-red-800">
+            Couldn&apos;t listen: {listenError}
+          </p>
+        )}
+        {soundCheck && session.current && <SoundCheck mic={session.current.mic} onClose={() => setSoundCheck(false)} />}
+        {listening && !soundCheck && <ListenStatus results={results} />}
+        {fullScreen && (
+          <p className="mb-2 hidden items-center gap-2 text-sm text-stone-600 max-sm:portrait:flex">
+            <RotateCw className="size-4 shrink-0" aria-hidden />
+            Turn your phone sideways to see more of the tab at once.
+          </p>
+        )}
+        <div ref={scroller} className={`overflow-x-auto ${fullScreen ? 'my-auto shrink-0' : ''}`}>
+          <div className="relative">
+            <div ref={host} />
+            {results && <GradeMarks boxes={boxes} results={results} />}
+          </div>
         </div>
       </div>
     </figure>

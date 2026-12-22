@@ -29,7 +29,7 @@ export function rms(samples: Float32Array): number {
 
 /**
  * Below this loudness, audio counts as silence: quiet enough for a guitar a
- * metre or two from a laptop. A sound check raises it in a noisy room.
+ * metre or two from a laptop. A sound check fits it to the room and the player.
  */
 export const SILENCE_RMS = 0.004;
 
