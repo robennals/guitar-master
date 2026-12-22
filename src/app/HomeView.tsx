@@ -8,16 +8,12 @@ import { SongCover } from '@/components/SongCover';
 import type { SkillSummary } from '@/content/catalog';
 import { AREAS, AREA_LABELS, DEPTH_LABELS, isDepth } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
-import { learningOrder, requiredForPart, skillStates, songPartProgress, songStates } from '@/tree/state';
+import { nextLessons, requiredForPart, songPartProgress, songStates } from '@/tree/state';
 
 export function HomeView() {
   const { skills, songs, tree } = useCatalog();
   const { done, songDone, snapshot } = useProgress();
-  const states = skillStates(tree, done);
-  const next = learningOrder(tree, [...skills.values()])
-    .map((id) => skills.get(id)!)
-    .filter((s) => states.get(s.id) === 'available' && !s.outline)
-    .slice(0, 5);
+  const next = nextLessons(tree, skills, done).slice(0, 5);
   const songState = songStates(tree, songDone);
   const nextSongs = [...songs.values()].filter((s) => songState.get(s.id) === 'available' && !s.outline).sort((a, b) => a.level - b.level).slice(0, 3);
   const songsPlayed = [...songState.values()].filter((s) => s === 'done').length;

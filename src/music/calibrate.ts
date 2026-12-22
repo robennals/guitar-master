@@ -5,13 +5,22 @@ import { SILENCE_RMS } from './pitch';
  * Sound check: fitting listening to the learner's room, microphone and guitar.
  */
 
+/** However quiet the room, audio below this loudness counts as silence: it's the microphone's own hiss. */
+const QUIETEST_RMS = 0.001;
+
+/** How far the learner can turn listening's sensitivity down or up, in decibels. */
+export const SENSITIVITY_RANGE = { min: -12, max: 24, step: 3 };
+
 /**
- * The loudness below which audio counts as silence, given the room's
- * background noise (an RMS level measured while nobody plays). A few times
- * the noise, so steady hum and chatter don't count as notes.
+ * The loudness below which audio counts as silence. In a room whose
+ * background noise (an RMS level) was measured while nobody played, it's a few
+ * times that, so steady hum and chatter don't count as notes, while a quiet
+ * room lets quiet playing through. The learner's `sensitivityDb` then lowers
+ * it (or, if negative, raises it).
  */
-export function silenceFor(noiseRms: number): number {
-  return Math.max(SILENCE_RMS, noiseRms * 3);
+export function silenceFor(noiseRms: number | null, sensitivityDb = 0): number {
+  const measured = noiseRms === null ? SILENCE_RMS : Math.max(QUIETEST_RMS, noiseRms * 3);
+  return measured * 10 ** (-sensitivityDb / 20);
 }
 
 /** How noisy a room is, from its background noise (RMS). */

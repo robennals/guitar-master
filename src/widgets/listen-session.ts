@@ -1,9 +1,8 @@
 'use client';
-import { silenceFor } from '@/music/calibrate';
 import { expectedNotes, Grader, STRICTNESS, type Grade } from '@/music/listen';
 import { hear, type Hearing } from '@/music/pitch';
 import type { AlphaTabApi } from './alphatab';
-import { getListenSettings } from './listen-settings';
+import { getListenSettings, silenceLevel } from './listen-settings';
 
 /** Samples analysed per frame: about 170 ms, enough to tell neighbouring low notes apart in a chord. */
 const FRAME_SIZE = 8192;
@@ -84,9 +83,9 @@ function keepAwake(context: AudioContext): () => void {
 
 /** Analyses what the microphone hears right now, allowing for the room and guitar the sound check measured. */
 export function hearNow(mic: Microphone, frame: Float32Array<ArrayBuffer>): Hearing {
-  const { noiseRms, tuningCents } = getListenSettings();
+  const settings = getListenSettings();
   mic.read(frame);
-  return hear(frame, mic.sampleRate, { silence: noiseRms === null ? undefined : silenceFor(noiseRms), tuningCents });
+  return hear(frame, mic.sampleRate, { silence: silenceLevel(settings), tuningCents: settings.tuningCents });
 }
 
 /** A buffer the size `Microphone.read` fills. */

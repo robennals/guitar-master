@@ -2,9 +2,17 @@ import { describe, expect, test } from 'vitest';
 import { checkTuning, noiseLevel, openStringNear, silenceFor, tunerReading } from '@/music/calibrate';
 import { SILENCE_RMS } from '@/music/pitch';
 
-test('silence is a few times the background noise, but never below the quiet-room level', () => {
-  expect(silenceFor(0)).toBe(SILENCE_RMS);
+test('silence is a few times the background noise, so a quiet room lets quiet playing through', () => {
+  expect(silenceFor(null)).toBe(SILENCE_RMS);
   expect(silenceFor(0.01)).toBeCloseTo(0.03);
+  expect(silenceFor(0.0005)).toBeCloseTo(0.0015);
+  // Never so low that the microphone's own hiss counts.
+  expect(silenceFor(0)).toBe(0.001);
+});
+
+test('turning sensitivity up lets quieter playing count, and down asks for louder', () => {
+  expect(silenceFor(null, 20)).toBeCloseTo(SILENCE_RMS / 10);
+  expect(silenceFor(0.01, -20)).toBeCloseTo(0.3);
 });
 
 test('rooms are graded by their background noise', () => {

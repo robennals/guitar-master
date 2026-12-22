@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
+import { ChevronRight } from 'lucide-react';
 import { useCatalog } from '@/components/CatalogProvider';
 import { MarkDoneButton, SkillLinks } from '@/components/SkillBits';
 import { useProgress } from '@/progress/ProgressProvider';
-import { missingPrerequisites } from '@/tree/state';
+import { missingPrerequisites, nextLessons } from '@/tree/state';
 
-/** Prerequisites with their state, plus the mark-done button (locked until the prerequisites are done). */
+/** Prerequisites with their state, plus the mark-done button (locked until the prerequisites are done) and, once done, the next lesson. */
 export function SkillStatus({ skillId, compact = false }: { skillId: string; compact?: boolean }) {
   const { skills, tree } = useCatalog();
   const { done } = useProgress();
@@ -16,9 +17,13 @@ export function SkillStatus({ skillId, compact = false }: { skillId: string; com
     return (
       <div className="flex flex-wrap items-center gap-3">
         <MarkDoneButton skillId={skillId} />
-        <span className="text-stone-600">
-          {missing.length > 0 ? <>To unlock this, first mark done: <SkillLinks ids={missing} /></> : 'Mastered this? Marking it done unlocks what comes next.'}
-        </span>
+        {done.has(skillId) ? (
+          <NextLesson />
+        ) : (
+          <span className="text-stone-600">
+            {missing.length > 0 ? <>To unlock this, first mark done: <SkillLinks ids={missing} /></> : 'Mastered this? Marking it done unlocks what comes next.'}
+          </span>
+        )}
       </div>
     );
   }
@@ -47,7 +52,27 @@ export function SkillStatus({ skillId, compact = false }: { skillId: string; com
           ))}
         </p>
       )}
-      <MarkDoneButton skillId={skillId} />
+      <div className="flex flex-wrap items-center gap-3">
+        <MarkDoneButton skillId={skillId} />
+        {done.has(skillId) && <NextLesson />}
+      </div>
     </div>
+  );
+}
+
+/** A button to the lesson to do next: the same one the home page puts first. */
+function NextLesson() {
+  const { skills, tree } = useCatalog();
+  const { done } = useProgress();
+  const next = nextLessons(tree, skills, done).at(0);
+  if (!next) return null;
+  return (
+    <Link
+      href={`/skills/${next.id}`}
+      className="inline-flex min-h-11 items-center gap-1 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 shadow-sm shadow-amber-500/30 transition hover:bg-amber-400"
+    >
+      Next lesson: {next.title}
+      <ChevronRight className="size-5 shrink-0" aria-hidden />
+    </Link>
   );
 }

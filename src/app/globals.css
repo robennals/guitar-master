@@ -2,6 +2,9 @@
 @plugin '@tailwindcss/typography';
 
 /* Inter for reading, Fraunces for headings; both loaded by next/font in layout.tsx. */
+/* A screen with little height: a phone on its side. */
+@custom-variant short (@media (max-height: 500px));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;

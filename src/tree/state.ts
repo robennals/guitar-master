@@ -81,6 +81,14 @@ export function learningOrder(c: TreeContent, skills: { id: string; level: numbe
   return topoOrder(c, byPlace.map((s) => s.id));
 }
 
+/** The lessons to do next, in the order to learn them: those written, not done, and with every prerequisite done. */
+export function nextLessons<S extends { id: string; level: number; area: Area; outline: boolean }>(c: TreeContent, skills: Map<string, S>, done: Set<string>): S[] {
+  const states = skillStates(c, done);
+  return learningOrder(c, [...skills.values()])
+    .map((id) => skills.get(id)!)
+    .filter((s) => states.get(s.id) === 'available' && !s.outline);
+}
+
 export function requiredForPart(c: TreeContent, songId: string, part: SongPart): string[] {
   const song = c.songs.get(songId);
   if (!song) return [];
