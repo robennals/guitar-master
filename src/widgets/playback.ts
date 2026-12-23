@@ -17,8 +17,6 @@ interface LivePlayer {
   onTaken: () => void;
   /** Its new audio is still being set up. */
   starting: boolean;
-  /** Playing, but still counting in. */
-  countingIn: boolean;
   /** Where in the tab playback has got to. */
   tick: number;
   unsubscribe: (() => void)[];
@@ -34,6 +32,8 @@ export interface Guitar {
 interface PlayOptions {
   /** Move the cursor without sounding the notes. */
   muted: boolean;
+  /** Moves the player to where it should start, given where it had got to. Called once it has audio. */
+  moveTo(tick: number): void;
   /** Called if another player takes over, which stops this one. */
   onTaken(): void;
 }
@@ -44,7 +44,7 @@ interface PlayOptions {
  * browsers only let audio start while they're handling the tap.
  */
 export async function playPause(api: AlphaTabApi, guitar: Guitar, opts: PlayOptions): Promise<void> {
-  if (api.playerState === 1) return pause(api);
+  if (api.playerState === 1) return api.pause();
   if (live?.api === api && live.starting) return;
   playInSilentMode();
   const tick = live?.api === api ? live.tick : 0;
@@ -58,18 +58,10 @@ export async function playPause(api: AlphaTabApi, guitar: Guitar, opts: PlayOpti
     player.starting = false;
     // Another player was started, or the page was left, in the meantime.
     if (live !== player) return;
-    if (tick > 0) api.tickPosition = tick;
   }
+  opts.moveTo(tick);
   if (api.score) api.changeTrackMute(api.score.tracks, opts.muted);
   api.play();
-}
-
-function pause(api: AlphaTabApi): void {
-  if (live?.api !== api || !live.countingIn) return api.pause();
-  // Paused during a count-in, alphaTab never gets past the next one: silence, with the cursor stuck. Stopping resets it.
-  const { tick } = live;
-  api.stop();
-  api.tickPosition = tick;
 }
 
 /** Takes a player's audio away. Its tab stays on show, and `playPause` gives it new audio. */
@@ -89,15 +81,10 @@ function makeLive(api: AlphaTabApi, onTaken: () => void): LivePlayer {
   setPlayerMode(api, 'EnabledSynthesizer');
   // New audio starts without a guitar.
   forgetSound(api);
-  const player: LivePlayer = { api, onTaken, starting: false, countingIn: false, tick: 0, unsubscribe: [] };
+  const player: LivePlayer = { api, onTaken, starting: false, tick: 0, unsubscribe: [] };
   player.unsubscribe.push(
-    api.playerStateChanged.on((e) => {
-      player.countingIn = e.state === 1 && api.countInVolume > 0;
-    }),
-    // Not sent during the count-in.
     api.playerPositionChanged.on((e) => {
       player.tick = e.currentTick;
-      if (!e.isSeek) player.countingIn = false;
     }),
   );
   live = player;

@@ -2,6 +2,7 @@
 import { expectedNotes, Grader, STRICTNESS, type Grade } from '@/music/listen';
 import { hear, type Hearing } from '@/music/pitch';
 import type { AlphaTabApi } from './alphatab';
+import { countInTicks } from './count-in';
 import { getListenSettings, silenceLevel } from './listen-settings';
 import { allowMicrophone } from './phone-audio';
 
@@ -109,8 +110,9 @@ export interface ListenResults {
  * Listens to the learner play along with a muted alphaTab player, grading
  * each note against what the cursor was on when it was heard.
  *
- * A run starts when playback starts from earlier than where the last run
- * got to (from the top, or each time a loop goes round), so each run is
+ * A run starts when playback starts from the top, each time a loop goes
+ * round, or when the learner goes back to an earlier note. Carrying on after a
+ * pause goes back a bar to get ready, but that's the same run. Each run is
  * graded fresh; the last run's grades stay on show until this run reaches them.
  */
 export class ListenSession {
@@ -125,7 +127,11 @@ export class ListenSession {
   private ticksPerMs = 0;
   /** The furthest tick this run has reached. */
   private furthest = -1;
-  /** True once the main part (not the count-in) is playing. */
+  /** Whether playing on starts a new run. */
+  private runOver = false;
+  /** Where the notes start, after the count-in bar, which is also how far a pause goes back. */
+  private readonly musicStart: number;
+  /** True once the tab is playing. */
   private running = false;
   private rafId = 0;
   private lastFrameAt = 0;
@@ -135,6 +141,7 @@ export class ListenSession {
     readonly mic: Microphone,
     private readonly onChange: (results: ListenResults) => void,
   ) {
+    this.musicStart = api.score ? countInTicks(api.score) : 0;
     this.grader = new Grader(api.score ? expectedNotes(api.score) : []);
     this.unsubscribe.push(
       api.playerPositionChanged.on((e) => this.onPosition(e.currentTick, e.isSeek, e.modifiedTempo)),
@@ -157,7 +164,7 @@ export class ListenSession {
 
   private onState(playing: boolean): void {
     cancelAnimationFrame(this.rafId);
-    // The count-in sends no positions, so wait for the first real one before listening.
+    // Wait for the first real one before listening.
     this.running = false;
     if (playing) this.rafId = requestAnimationFrame(this.tick);
   }
@@ -169,9 +176,9 @@ export class ListenSession {
     } else if (this.ticksPerMs === 0) {
       this.ticksPerMs = (tempo * TICKS_PER_QUARTER) / 60000;
     }
+    if (isSeek && tick <= this.musicStart) this.runOver = true;
     if (!isSeek && this.api.playerState === 1) {
-      // Starting again from earlier (a loop going round, or Play after Stop) is a new run.
-      if (tick < this.furthest - TICKS_PER_QUARTER / 4) this.startRun();
+      if (this.runOver || tick < this.furthest - this.musicStart - TICKS_PER_QUARTER / 4) this.startRun();
       this.running = true;
       this.furthest = Math.max(this.furthest, tick);
     }
@@ -183,6 +190,7 @@ export class ListenSession {
     this.previous = new Map(this.grader.grades);
     this.grader.reset();
     this.furthest = -1;
+    this.runOver = false;
     this.emit();
   }
 
@@ -190,6 +198,7 @@ export class ListenSession {
   private finishRun(): void {
     this.grader.settle(Infinity, 0);
     this.lastRun = this.grader.tally();
+    this.runOver = true;
     this.emit();
   }
 

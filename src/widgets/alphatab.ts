@@ -1,5 +1,7 @@
 'use client';
 import type * as AlphaTabModule from '@coderline/alphatab';
+import { addClicks, blankCountInBar, withCountInBar } from './count-in';
+import { spaceByTime } from './time-spacing';
 
 export type AlphaTab = typeof AlphaTabModule;
 export type AlphaTabApi = AlphaTabModule.AlphaTabApi;
@@ -19,6 +21,8 @@ export interface PlayerOptions {
   scale?: number;
   /** Draw standard notation above the tab. */
   notation?: boolean;
+  /** Draw loudness marks. See `changesLoudness`. */
+  loudness?: boolean;
   /** Don't set up audio yet: `playPause` (playback.ts) does, when Play is tapped. */
   audioLater?: boolean;
 }
@@ -33,6 +37,19 @@ export const INLINE_SCALE = 0.95;
  */
 export function fullScreenScale(screenWidth: number, screenHeight: number): number {
   return Math.round(Math.min(2.6, Math.max(1.2, Math.min(screenWidth / 550, screenHeight / 240))) * 10) / 10;
+}
+
+/**
+ * How big tab is drawn on a lesson card: enough to read from a guitar's
+ * length away, but no bigger, so that more of what's coming is in view.
+ */
+export function cardScale(width: number, height: number): number {
+  return Math.round(Math.min(1.4, Math.max(0.8, Math.min(width / 550, height / 195))) * 100) / 100;
+}
+
+/** Whether a piece of tab sets how loud its notes are (`dy`). Without that, alphaTab marks every piece *f*. */
+export function changesLoudness(tex: string): boolean {
+  return /\bdy\b/.test(tex);
 }
 
 /** alphaTab settings for a player, or for tab drawn on paper. */
@@ -50,12 +67,14 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       staveProfile: opts.notation ? 'ScoreTab' : 'Tab',
       scale: opts.scale ?? INLINE_SCALE,
       padding: playable ? [35, 35] : [10, 4],
+      // A note twice as long is drawn twice as wide, to go with `spaceByTime`. Paper keeps alphaTab's tighter default.
+      spacingRatio: playable ? 2 : Math.SQRT2,
     },
-    // On paper, drop labels a beginner doesn't need: the tuning line and loudness marks.
+    // Drop labels a beginner doesn't need: the tuning line on paper, and a loudness mark when everything is equally loud.
     notation: {
       elements: new Map([
         [at.NotationElement.GuitarTuning, playable],
-        [at.NotationElement.EffectDynamics, playable],
+        [at.NotationElement.EffectDynamics, opts.loudness ?? false],
       ]),
     },
     player: {
@@ -64,7 +83,7 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       enableCursor: opts.showTab,
       enableAnimatedBeatCursor: opts.showTab,
       enableElementHighlighting: opts.showTab,
-      // `followCursor` scrolls instead: alphaTab's own scrolling jumps a bar at a time.
+      // `runCursor` scrolls instead: alphaTab's own scrolling jumps a bar at a time.
       scrollMode: 'Off',
     },
   } satisfies AlphaTabModule.json.SettingsJson;
@@ -74,9 +93,20 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
 export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
   const at = await loadAlphaTab();
   const api = new at.AlphaTabApi(element, playerSettings(at, opts));
-  // For `watchCountIn`: report each metronome click, heard or not.
-  api.midiEventsPlayedFilter = [at.midi.MidiEventType.AlphaTabMetronome];
   return api;
+}
+
+/** Loads tab into a player that shows it, with an empty bar in front to count in on. */
+export async function loadTab(api: AlphaTabApi, tex: string): Promise<void> {
+  const at = await loadAlphaTab();
+  api.scoreLoaded.on((score) => {
+    blankCountInBar(at, score, api.settings);
+    spaceByTime(score);
+  });
+  api.midiLoad.on((midi) => {
+    if (api.score) addClicks(at, midi, api.score);
+  });
+  api.tex(withCountInBar(tex));
 }
 
 /** Where one note is drawn, in pixels from the top left of the player's element. */
