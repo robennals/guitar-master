@@ -205,6 +205,23 @@ test('pausing during the count-in does not stop the tab playing again', async ({
   await expect.poll(place, { timeout: 15_000 }).toBeGreaterThan(start + 100);
 });
 
+test('the count-in crosses an empty bar before the tab, and only then plays the first note', async ({ page }) => {
+  await page.goto('/dev/widgets');
+  const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  await player.getByRole('button', { name: 'Play', exact: true }).click({ timeout: 30_000 });
+  await expect(player.locator('[data-counting]')).toHaveText('1');
+  await expect(player.locator('[data-counting]')).toHaveText('3');
+  const cursor = player.locator('.at-cursor-beat');
+  await expect(cursor).toBeHidden();
+  // The count-in's cursor is left of where the tab starts.
+  const x = (selector: string) => player.locator(selector).evaluate((el) => el.getBoundingClientRect().x);
+  expect(await x('[data-count-cursor]')).toBeLessThan(await x('.at-cursor-bar'));
+
+  await expect(player.locator('[data-count-cursor]')).toHaveCount(0, { timeout: 10_000 });
+  await expect(cursor).toBeVisible();
+  await player.getByRole('button', { name: 'Pause' }).click();
+});
+
 test('a tab player goes full screen with bigger tab that scrolls past the cursor, and back', async ({ page }) => {
   // A phone on its side.
   await page.setViewportSize({ width: 740, height: 330 });

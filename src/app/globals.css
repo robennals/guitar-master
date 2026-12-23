@@ -35,7 +35,11 @@ html {
   background: rgb(217 119 6 / 0.85);
   width: 3px;
 }
-.at-highlight * {
+/* During the count-in, alphaTab already shows the first note as playing. The count-in bar has its own cursor. */
+[data-counting-in] .at-cursors {
+  visibility: hidden;
+}
+.at-highlight:not([data-counting-in] *) * {
   /* Notes as they sound. */
   fill: #b45309;
   stroke: #b45309;

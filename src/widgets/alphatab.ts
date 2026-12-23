@@ -73,7 +73,10 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
 /** Creates an alphaTab player on an element. It's silent until `giveSound` gives it a guitar. */
 export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
   const at = await loadAlphaTab();
-  return new at.AlphaTabApi(element, playerSettings(at, opts));
+  const api = new at.AlphaTabApi(element, playerSettings(at, opts));
+  // For `watchCountIn`: report each metronome click, heard or not.
+  api.midiEventsPlayedFilter = [at.midi.MidiEventType.AlphaTabMetronome];
+  return api;
 }
 
 /** Where one note is drawn, in pixels from the top left of the player's element. */

@@ -7,7 +7,7 @@ const CURSOR_AT = 0.3;
 /**
  * Scrolls one-line tab steadily past the playback cursor while it plays.
  * Until the cursor reaches its place, and once the end of the tab is in view,
- * the cursor moves instead. Returns a function that stops following.
+ * the cursor moves instead. During a count-in, it follows the count-in's cursor. Returns a function that stops following.
  */
 export function followCursor(api: AlphaTabApi, scroller: HTMLElement): () => void {
   let frame = 0;
@@ -15,7 +15,7 @@ export function followCursor(api: AlphaTabApi, scroller: HTMLElement): () => voi
     // Another player can take this one's audio, which stops it without an event.
     if (api.playerState !== 1) return;
     frame = requestAnimationFrame(follow);
-    const cursor = scroller.querySelector('.at-cursor-beat');
+    const cursor = scroller.querySelector('[data-count-cursor]') ?? scroller.querySelector('.at-cursor-beat');
     if (!cursor) return;
     const { left, width } = scroller.getBoundingClientRect();
     scroller.scrollLeft += cursor.getBoundingClientRect().left - left - width * CURSOR_AT;

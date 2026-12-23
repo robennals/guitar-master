@@ -4,6 +4,8 @@ import { Maximize2, Mic, Minimize2, RotateCw, SlidersHorizontal } from 'lucide-r
 import { checkTex } from '@/music/tex';
 import type { Grade } from '@/music/listen';
 import { createApi, fullScreenScale, INLINE_SCALE, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
+import { countInBar, watchCountIn, type CountInBar, type CountInClick } from './count-in';
+import { COUNT_IN_WIDTH, CountInStaff } from './CountInStaff';
 import { followCursor } from './follow-cursor';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
 import { GuitarSoundSelect } from './GuitarSoundSelect';
@@ -57,6 +59,10 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const [looping, setLooping] = useState(loop);
   const [metronome, setMetronome] = useState(false);
   const [countIn, setCountIn] = useState(true);
+  /** The empty bar before the start of the tab. */
+  const [leadIn, setLeadIn] = useState<CountInBar | null>(null);
+  /** Set during a count-in, with its bar (which is mid-tab if that's where playing starts) and latest click. */
+  const [counting, setCounting] = useState<{ bar: CountInBar | null; click: CountInClick | null } | null>(null);
   const [fullScreen, setFullScreen] = useFullScreen(frame);
   const [zoom, setZoom] = useState(INLINE_SCALE);
   const session = useRef<ListenSession | null>(null);
@@ -70,6 +76,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     if (error || !host.current) return;
     let cancelled = false;
     let stopFollowing = () => {};
+    let stopWatching = () => {};
     // Each run draws into its own element, so a torn-down player can't wipe a newer one's drawing.
     const surface = document.createElement('div');
     host.current.appendChild(surface);
@@ -84,7 +91,13 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       });
       a.postRenderFinished.on(() => {
         setBoxes(noteBoxes(a));
+        setLeadIn(countInBar(a, 0));
         setTabReady(true);
+      });
+      stopWatching = watchCountIn(a, {
+        onStart: (bar) => setCounting({ bar, click: null }),
+        onClick: (click) => setCounting((c) => c && { ...c, click }),
+        onEnd: () => setCounting(null),
       });
       if (scroller.current) stopFollowing = followCursor(a, scroller.current);
       a.tex(tex);
@@ -95,6 +108,8 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       cancelled = true;
       stopListening();
       stopFollowing();
+      stopWatching();
+      setCounting(null);
       if (api.current) {
         releaseAudio(api.current);
         api.current.destroy();
@@ -203,6 +218,8 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     );
   }
 
+  const countInWidth = COUNT_IN_WIDTH * (scale / INLINE_SCALE);
+  const countInAt = counting?.bar ?? (countIn ? leadIn : null);
   const toggle = 'rounded-md border px-3 py-2 text-sm min-h-11';
   const on = 'border-amber-600 bg-amber-50 text-amber-900';
   const off = 'border-stone-300 text-stone-600';
@@ -312,8 +329,10 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
           </p>
         )}
         <div ref={scroller} className={`overflow-x-auto ${fullScreen ? 'my-auto shrink-0' : ''}`}>
-          <div className="relative">
+          {/* The margin is room for the count-in's empty bar. */}
+          <div className="relative" data-counting-in={counting ? true : undefined} style={{ marginLeft: countIn && leadIn ? Math.max(0, countInWidth - leadIn.endX) : 0 }}>
             <div ref={host} />
+            {countInAt && <CountInStaff bar={countInAt} width={countInWidth} counting={counting !== null} click={counting?.click ?? null} />}
             {results && <GradeMarks boxes={boxes} results={results} />}
           </div>
         </div>
