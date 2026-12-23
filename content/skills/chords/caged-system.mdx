@@ -8,120 +8,85 @@ requires: ["moving-chord-shapes", "chords-in-a-key", "common-strum-pattern"]
 outline: false
 ---
 
-You already move the E and A shapes up the neck as barre chords. In this
-lesson you'll find that the other open shapes, C, G and D, move too, and
-that all five link together in a fixed order: **C, A, G, E, D**. By the end
-you'll be able to play one chord in five places, from the nut to the 12th
-fret, and see the whole neck as a map instead of a wall of frets.
+<Explain title="Five shapes, one chord">
 
-<Callout kind="why">
-CAGED is how experienced players find their way around the neck. It lets
-you play a chord higher up to get a brighter sound, or to stay near where a
-solo or riff sits, as on *Under the Bridge* or in Hendrix-style playing. It
-lets two guitarists play the same chord in different places so they don't
-clash. And it's the foundation for [triads up the neck](/skills/triads-up-the-neck),
-and later for [chord-tone soloing](/skills/chord-tone-soloing), where you
-target the notes of each chord as you improvise.
-</Callout>
+E and A aren't the only open shapes that move. C, G and D do too. So one chord can be played in five places up the neck.
 
-## Any open shape can move
+The shapes always come in the same order: **C, A, G, E, D**. This is where they fall for a C chord.
 
-In [moving shapes to any key](/skills/moving-chord-shapes) the barre took
-the place of the nut: slide an E shape up three frets and your first finger
-does the job the nut did, turning E into G. The same trick works for the C,
-G and D shapes. They're just harder to barre, so you'll often play only
-part of them.
+| Shape | Where |
+|---|---|
+| C | open |
+| A | barre at fret 3 |
+| G | barre at fret 5 |
+| E | barre at fret 8 |
+| D | fret 10 |
 
-Each shape has its **root** (the note it's named after) in known places.
-Find the root you want, put the shape around it, and you have the chord.
+</Explain>
 
-## Five C chords
+<Exercise title="C, A and G shapes">
 
-Here is C major in all five shapes, from the bottom of the neck to the top.
-In each diagram, the first finger (or the barre) is standing in for the
-nut.
+Three C chords. The full G shape is a huge stretch, so play only its top four strings.
 
 <ChordRow>
-  <ChordDiagram name="C (C shape, open)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="C (A shape, fret 3)" frets="x35553" fingers="013331" barre={3} />
-  <ChordDiagram name="C (G shape, fret 5)" frets="875558" fingers="321114" barre={5} />
-  <ChordDiagram name="C (E shape, fret 8)" frets="8-10-10-9-8-8" fingers="1-3-4-2-1-1" barre={8} />
-  <ChordDiagram name="C (D shape, fret 10)" frets="x-x-10-12-13-12" fingers="x-x-1-2-4-3" />
+  <ChordDiagram name="C (C shape)" frets="x32010" fingers="032010" />
+  <ChordDiagram name="C (A shape)" frets="x35553" fingers="013331" barre={3} />
+  <ChordDiagram name="C (G shape)" frets="xx5558" fingers="001114" barre={5} />
 </ChordRow>
 
-1. **C shape**, open: the C chord you know. Root on the A string, 3rd fret.
-2. **A shape**, barre at fret 3: the A-shape barre chord. Root on the A
-   string, 3rd fret again, and on the G string, 5th fret.
-3. **G shape**, around frets 5 to 8: an open G shape moved up five frets.
-   Root on the G string, 5th fret, and on both E strings, 8th fret. The full
-   shape is a big stretch; most players use just the top four strings
-   (x x 5 5 5 8).
-4. **E shape**, barre at fret 8: the E-shape barre chord. Root on the low E
-   string, 8th fret, and the D string, 10th fret.
-5. **D shape**, around frets 10 to 13: an open D shape moved up ten frets.
-   Root on the D string, 10th fret, and the B string, 13th fret.
+<TabPlayer title="C: the C, A and G shapes" speed={60} loop tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).2{bd txt 'C shape'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.5 5.4 5.3 5.2 3.1).2{bd txt 'A shape'} (3.5 5.4 5.3 5.2 3.1).2{bd} |
+(5.4 5.3 5.2 8.1).2{bd txt 'G shape'} (5.4 5.3 5.2 8.1).2{bd} |
+(3.5 5.4 5.3 5.2 3.1).2{bd txt 'A shape'} (3.5 5.4 5.3 5.2 3.1).2{bd} |" />
 
-After that the C shape comes round again, an octave up at fret 12, and the
-cycle repeats.
+<More title="See the open G in it?">
 
-## How they link
+Open G has three open strings in the middle and fret 3 on the high E. Here the barre at fret 5 replaces the nut, and your little finger is three frets above it.
 
-Look at the roots: **each shape shares a root with the next one**. Here are
-all the C roots from the nut to fret 13:
+</More>
+
+</Exercise>
+
+<Exercise title="On to E and D">
+
+Carry on up from the G shape. The D shape is open D's triangle, with your index on the D string where the open string was.
+
+<ChordRow>
+  <ChordDiagram name="C (G shape)" frets="xx5558" fingers="001114" barre={5} />
+  <ChordDiagram name="C (E shape)" frets="8-10-10-9-8-8" fingers="1-3-4-2-1-1" barre={8} />
+  <ChordDiagram name="C (D shape)" frets="x-x-10-12-13-12" fingers="x-x-1-2-4-3" />
+</ChordRow>
+
+<TabPlayer title="C: the G, E and D shapes" speed={60} loop tex="\tempo 70 .
+(5.4 5.3 5.2 8.1).2{bd txt 'G shape'} (5.4 5.3 5.2 8.1).2{bd} |
+(8.6 10.5 10.4 9.3 8.2 8.1).2{bd txt 'E shape'} (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} |
+(10.4 12.3 13.2 12.1).2{bd txt 'D shape'} (10.4 12.3 13.2 12.1).2{bd} |
+(8.6 10.5 10.4 9.3 8.2 8.1).2{bd txt 'E shape'} (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} |" />
+
+</Exercise>
+
+<Explain title="Neighbours share a root">
+
+These are all the C notes up to fret 13. Each joins two shapes:
+
+- A string: C and A
+- G string: A and G
+- Both E strings: G and E
+- D string: E and D
+- B string, fret 13: D, and the C shape again
+
+So the shapes cover the neck with no gaps, and the order never changes.
 
 <Fretboard notes="2:1,5:3,3:5,6:8,1:8,4:10,2:13" from={0} to={13} labels="names" />
 
-| Shapes | Shared root |
-|---|---|
-| C → A | A string, fret 3 |
-| A → G | G string, fret 5 |
-| G → E | low E string, fret 8 |
-| E → D | D string, fret 10 |
-| D → C | B string, fret 13 |
+</Explain>
 
-That's why they tile the neck with no gaps: the top end of one shape
-overlaps the bottom end of the next. And because it's a cycle, the order is
-always **C, A, G, E, D**, then C again. Only the starting point changes.
+<Exercise title="Climb the whole neck">
 
-## Any chord, five ways
+All five, up and back down. Say each shape's name as you play it, and find its root before you strum.
 
-For any chord, find which open shape gives it, then follow the cycle up.
-
-- **G:** G shape open, then E shape at fret 3, D shape at fret 5, C shape
-  at fret 7, A shape at fret 10.
-- **D:** D shape open, then C shape at fret 2, A shape at fret 5, G shape
-  at fret 7, E shape at fret 10.
-- **A:** A shape open, then G shape at fret 2, E shape at fret 5, D shape at
-  fret 7, C shape at fret 9.
-
-Minor chords work the same way with the minor shapes (Am, Em and Dm move
-easily; Cm and Gm shapes are rarely used whole), but get the major cycle
-solid first.
-
-## Common problems
-
-- **Muddy G and D shapes.** You don't need every string. Play the top four
-  strings of the G shape and the top four of the D shape; the root is still
-  in there.
-- **Losing track of the root.** Before playing each shape, put one finger on
-  its root and say the note. The shape grows out of that finger.
-- **The C shape higher up feels awkward.** It's the hardest to move. Leave
-  out the low notes and keep the top three strings (the open C's B and e
-  strings plus the G string) with the root on the B string.
-
-## Exercises
-
-### Building it
-
-**1. Climb the neck.** C major in all five shapes, two strums each, from the
-open C up to the D shape and back. Say the shape name as you play it.
-Start at 60%: the goal is the order, not speed.
-
-<TabPlayer
-  title="C in five shapes, up and down"
-  speed={60}
-  loop
-  tex="\tempo 70 .
+<TabPlayer title="C in five shapes, up and down" speed={60} loop tex="\tempo 70 .
 (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
 (3.5 5.4 5.3 5.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} |
 (5.4 5.3 5.2 8.1).2{bd} (5.4 5.3 5.2 8.1).2{bd} |
@@ -129,24 +94,61 @@ Start at 60%: the goal is the order, not speed.
 (10.4 12.3 13.2 12.1).2{bd} (10.4 12.3 13.2 12.1).2{bd} |
 (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} |
 (5.4 5.3 5.2 8.1).2{bd} (5.4 5.3 5.2 8.1).2{bd} |
-(3.5 5.4 5.3 5.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} |"
-/>
+(3.5 5.4 5.3 5.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} |" />
 
-**2. G in five shapes.** G shape open, E shape at fret 3, D shape at fret 5,
-C shape at fret 7 (index barring the top three strings), A shape at fret 10.
-Find the root before each strum. Start at 60%; aim for 100% (70 beats per
-minute).
+</Exercise>
 
-<TabPlayer
-  title="G in five shapes"
-  speed={60}
-  loop
-  tex="\tempo 70 . (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} | (5.4 7.3 8.2 7.1).2{bd} (5.4 7.3 8.2 7.1).2{bd} | (10.5 9.4 7.3 8.2 7.1).2{bd} (10.5 9.4 7.3 8.2 7.1).2{bd} | (10.5 12.4 12.3 12.2 10.1).2{bd} (10.5 12.4 12.3 12.2 10.1).2{bd} |"
-/>
+<Explain title="Start where the open shape is">
 
-**3. Stay in one place.** I, IV and V in C, all within frets 3 to 6, using
-three different shapes on the top four strings: C (A shape), F (D shape)
-and G (E shape). Your hand barely moves.
+For any chord, find the open shape that gives it, then follow the cycle up from there. G starts on the G shape, then E, D, C, A.
+
+The numbers are frets: where your index, standing in for the nut, goes.
+
+| Chord | C | A | G | E | D |
+|---|---|---|---|---|---|
+| G | 7 | 10 | open | 3 | 5 |
+| D | 2 | 5 | 7 | 10 | open |
+| A | 9 | open | 2 | 5 | 7 |
+
+</Explain>
+
+<Exercise title="G in five places">
+
+The order is G, E, D, C, A. The C shape is new up here: your index lies across the top three strings at fret 7.
+
+<ChordRow>
+  <ChordDiagram name="G (D shape)" frets="xx5787" fingers="001243" />
+  <ChordDiagram name="G (C shape)" frets="x-10-9-7-8-7" fingers="0-4-3-1-2-1" barre={7} />
+</ChordRow>
+
+<TabPlayer title="G in five shapes" speed={60} loop tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
+(5.4 7.3 8.2 7.1).2{bd} (5.4 7.3 8.2 7.1).2{bd} |
+(10.5 9.4 7.3 8.2 7.1).2{bd} (10.5 9.4 7.3 8.2 7.1).2{bd} |
+(10.5 12.4 12.3 12.2 10.1).2{bd} (10.5 12.4 12.3 12.2 10.1).2{bd} |" />
+
+<More title="If the C shape is too much">
+
+It's the hardest one to move. Play only the top three strings. The root is still there, on the B string.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Find A and D yourself">
+
+Work these out from the roots, with no tab.
+
+1. Play A in five places: the A shape, then G, E, D, C.
+2. Play D in five places: the D shape, then C, A, G, E.
+3. Before each one, put a finger on its root and say the note.
+
+</Exercise>
+
+<Exercise title="Stay in one place">
+
+Three chords from three shapes, all within frets 3 to 6. Your hand barely moves.
 
 <ChordRow>
   <ChordDiagram name="C (A shape)" frets="xx5553" fingers="002341" />
@@ -154,88 +156,83 @@ and G (E shape). Your hand barely moves.
   <ChordDiagram name="G (E shape)" frets="xx5433" fingers="003211" />
 </ChordRow>
 
-<TabPlayer
-  title="C – F – G – C within frets 3 to 6"
-  speed={60}
-  loop
-  tex="\tempo 80 .
+<TabPlayer title="C – F – G – C within frets 3 to 6" speed={60} loop tex="\tempo 80 .
 (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} |
 (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} |
 (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} |
-(5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} |"
-/>
+(5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} |" />
 
-**4. The same, two frets up.** Exercise 3 moved up two frets is I, IV and V
-in D: D (A shape), G (D shape) and A (E shape), around fret 5. Start at 60%;
-aim for 100% (80 beats per minute).
+</Exercise>
 
-<TabPlayer
-  title="D – G – A – D around fret 5"
-  speed={60}
-  loop
-  tex="\tempo 80 . (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).4{bd} | (5.4 7.3 8.2 7.1).4{bd} (5.4 7.3 8.2 7.1).4{bd} (5.4 7.3 8.2 7.1).4{bd} (5.4 7.3 8.2 7.1).4{bd} | (7.4 6.3 5.2 5.1).4{bd} (7.4 6.3 5.2 5.1).4{bd} (7.4 6.3 5.2 5.1).4{bd} (7.4 6.3 5.2 5.1).4{bd} | (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).4{bd} |"
-/>
+<Exercise title="Add a minor chord">
 
-**5. Your turn.** Play A in all five shapes using the list above, then D.
-Find the root first each time.
+The same corner of the neck, with Am from the E-minor shape at fret 5.
 
-### Combining it
+<ChordRow>
+  <ChordDiagram name="C (A shape)" frets="xx5553" fingers="002341" />
+  <ChordDiagram name="Am (Em shape)" frets="xx7555" fingers="003111" />
+  <ChordDiagram name="F (D shape)" frets="xx3565" fingers="001243" />
+  <ChordDiagram name="G (E shape)" frets="xx5433" fingers="003211" />
+</ChordRow>
 
-**6. A minor chord in the mix.** C – Am – F – G between frets 3 and 7: C (A
-shape), Am (E minor shape, fret 5, top four strings), F (D shape), G (E
-shape). Four strums each. Start at 60%; aim for 100% (80 beats per minute).
+<TabPlayer title="C – Am – F – G in one spot" speed={60} loop tex="\tempo 80 .
+(5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} |
+(7.4 5.3 5.2 5.1).4{bd} (7.4 5.3 5.2 5.1).4{bd} (7.4 5.3 5.2 5.1).4{bd} (7.4 5.3 5.2 5.1).4{bd} |
+(3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} |
+(5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} |" />
 
-<ChordDiagram name="Am (Em shape)" frets="xx7555" fingers="003111" />
+<More title="Minor chords in CAGED">
 
-<TabPlayer
-  title="C – Am – F – G in one spot"
-  speed={60}
-  loop
-  tex="\tempo 80 . (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} (5.4 5.3 5.2 3.1).4{bd} | (7.4 5.3 5.2 5.1).4{bd} (7.4 5.3 5.2 5.1).4{bd} (7.4 5.3 5.2 5.1).4{bd} (7.4 5.3 5.2 5.1).4{bd} | (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} (3.4 5.3 6.2 5.1).4{bd} | (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} |"
-/>
+The cycle is the same for minor. The Am, Em and Dm shapes move easily. The Cm and Gm shapes are awkward, so they're rarely played whole.
 
-**7. Low, then high.** C – F – G – C near the nut (open C, E-shape barres),
-then the same chords at frets 8 to 12 (E shape and A shape). Two strums a
-chord; the jump comes at bar 3. Start at 50%; aim for 100% (80 beats per
-minute).
+</More>
 
-<TabPlayer
-  title="C – F – G – C, low then high"
-  speed={50}
-  loop
-  tex="\tempo 80 . (3.5 2.4 0.3 1.2 0.1).2{bd} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} (8.5 10.4 10.3 10.2 8.1).2{bd} | (10.5 12.4 12.3 12.2 10.1).2{bd} (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} |"
-/>
+</Exercise>
 
-This is how a second guitarist plays the same song without doubling the
-first: same chords, a different part of the neck.
+<Exercise title="Low, then high">
 
-### In a song
+C, F, G, C near the nut, then the same chords from fret 8 up. The jump comes at bar 3.
 
-**8. A loop around fret 7.** D – A – Bm – G in D, with a strum on the beat
-and off-beat up-strums. D (A shape), A (E shape), Bm (E minor shape, fret
-7), G (D shape). Start at 60%; aim for 100% (90 beats per minute), then loop
-it for two minutes.
+<TabPlayer title="C – F – G – C, low then high" speed={50} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).2{bd} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(8.6 10.5 10.4 9.3 8.2 8.1).2{bd} (8.5 10.4 10.3 10.2 8.1).2{bd} |
+(10.5 12.4 12.3 12.2 10.1).2{bd} (8.6 10.5 10.4 9.3 8.2 8.1).2{bd} |" />
 
-<TabPlayer
-  title="D – A – Bm – G around fret 7"
-  speed={60}
-  loop
-  tex="\tempo 90 .
+<More title="When you'd use it">
+
+Two guitarists can share a song this way: one plays low, one plays high, and they don't get in each other's way.
+
+</More>
+
+</Exercise>
+
+<Exercise title="A loop around fret 7">
+
+Four shapes in one spot, with a rhythm that skips beat 3 and comes back in on the "and".
+
+<ChordRow>
+  <ChordDiagram name="D (A shape)" frets="xx7775" fingers="002341" />
+  <ChordDiagram name="A (E shape)" frets="xx7655" fingers="003211" />
+  <ChordDiagram name="Bm (Em shape)" frets="xx9777" fingers="003111" />
+  <ChordDiagram name="G (D shape)" frets="xx5787" fingers="001243" />
+</ChordRow>
+
+<TabPlayer title="D – A – Bm – G around fret 7" speed={60} loop tex="\tempo 90 .
 (7.4 7.3 7.2 5.1).4{bd} (7.4 7.3 7.2 5.1).8{bd} (7.4 7.3 7.2 5.1).8{bu} r.8 (7.4 7.3 7.2 5.1).8{bu} (7.4 7.3 7.2 5.1).4{bd} |
 (7.4 6.3 5.2 5.1).4{bd} (7.4 6.3 5.2 5.1).8{bd} (7.4 6.3 5.2 5.1).8{bu} r.8 (7.4 6.3 5.2 5.1).8{bu} (7.4 6.3 5.2 5.1).4{bd} |
 (9.4 7.3 7.2 7.1).4{bd} (9.4 7.3 7.2 7.1).8{bd} (9.4 7.3 7.2 7.1).8{bu} r.8 (9.4 7.3 7.2 7.1).8{bu} (9.4 7.3 7.2 7.1).4{bd} |
-(5.4 7.3 8.2 7.1).4{bd} (5.4 7.3 8.2 7.1).8{bd} (5.4 7.3 8.2 7.1).8{bu} r.8 (5.4 7.3 8.2 7.1).8{bu} (5.4 7.3 8.2 7.1).4{bd} |"
-/>
+(5.4 7.3 8.2 7.1).4{bd} (5.4 7.3 8.2 7.1).8{bd} (5.4 7.3 8.2 7.1).8{bu} r.8 (5.4 7.3 8.2 7.1).8{bu} (5.4 7.3 8.2 7.1).4{bd} |" />
 
-<Callout kind="check">
-You're done when:
-- you can say the CAGED order and which string each shape has its root on;
-- you can play C, G and A in all five shapes, finding each one within five
-  seconds;
-- you can play exercises 3 and 4 at 80 beats per minute without stopping;
-- you can play exercise 7 at 80 beats per minute with no gap at the jump up
-  the neck;
-- you can loop exercise 8 for two minutes at 90 beats per minute;
-- given any chord and a fret area (say, D around fret 7), you can name the
-  shape that lives there.
-</Callout>
+</Exercise>
+
+<Done>
+
+- Say the CAGED order, and which string joins each shape to the next
+- Play C, G and A in all five shapes, finding each within five seconds
+- Play "Stay in one place" at 100% without stopping
+- Play "Low, then high" at 100% with no gap at the jump
+- Keep "A loop around fret 7" going for two minutes at 100%
+- Name the shape for D around fret 7
+
+</Done>

@@ -1,0 +1,213 @@
+'use client';
+import { ChevronDown, X } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useCatalog } from '@/components/CatalogProvider';
+import { SkillLinks } from '@/components/SkillBits';
+import { useProgress } from '@/progress/ProgressProvider';
+import { missingPrerequisites } from '@/tree/state';
+import { CardSlotProvider } from './card-slot';
+import { lastCards } from './last-card';
+
+/** A lesson card with its MDX already rendered. */
+export type DeckCard =
+  | { kind: 'explain'; title: string; text: ReactNode; visual: ReactNode }
+  | { kind: 'exercise'; title: string; text: ReactNode; stage: ReactNode; chords: ReactNode; notes: { title: string; body: ReactNode }[] };
+
+interface Props {
+  skillId: string;
+  title: string;
+  cards: DeckCard[];
+  /** The last card: the checklist, and what comes next. */
+  ending: ReactNode;
+  /** Shown under the list of cards when the lesson's title is tapped. */
+  about: ReactNode;
+}
+
+const PILL = 'min-h-11 rounded-full px-5 font-semibold whitespace-nowrap transition';
+
+/** Whether a key press belongs to the control it was made on (a slider, a menu, a text box) rather than to the deck. */
+function usesArrowKeys(target: EventTarget | null): boolean {
+  return target instanceof HTMLElement && target.closest('input, select, textarea, [role="radio"], [contenteditable]') !== null;
+}
+
+/** A lesson as cards that each fill the screen: exercises, with short explanations between them. */
+export function LessonDeck({ skillId, title, cards, ending, about }: Props) {
+  const saved = lastCards.use()[skillId] ?? 0;
+  const at = Math.min(saved, cards.length);
+  const card = cards.at(at);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  const [listOpen, setListOpen] = useState(false);
+
+  function go(to: number) {
+    if (to < 0 || to > cards.length) return;
+    lastCards.set({ ...lastCards.get(), [skillId]: to });
+    setListOpen(false);
+  }
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setListOpen(false);
+      if (e.altKey || e.ctrlKey || e.metaKey || usesArrowKeys(e.target)) return;
+      if (e.key === 'ArrowRight') go(at + 1);
+      if (e.key === 'ArrowLeft') go(at - 1);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  });
+
+  return (
+    <main className="relative flex h-dvh flex-col overflow-hidden">
+      <header className="flex shrink-0 items-center gap-3 px-4 pt-2 sm:px-6 short:pt-0">
+        <Link href="/skills" aria-label="Back to all skills" className="-ml-2 flex size-11 shrink-0 items-center justify-center rounded-full text-stone-600 hover:bg-stone-200/60">
+          <X className="size-5" aria-hidden />
+        </Link>
+        <h1 className="min-w-0 shrink-0 max-sm:max-w-[45%]">
+          <button type="button" aria-expanded={listOpen} className="flex min-h-11 max-w-full items-center gap-1 text-sm font-medium text-stone-700" onClick={() => setListOpen(!listOpen)}>
+            <span className="truncate">{title}</span>
+            <ChevronDown className="size-4 shrink-0" aria-hidden />
+          </button>
+        </h1>
+        <Progress cards={cards} at={at} onGo={go} />
+      </header>
+
+      {/* Remounted for each card, so leaving one stops whatever it was playing. */}
+      <CardSlotProvider value={slot} key={at}>
+        {at === 0 && <LockedNote skillId={skillId} />}
+        {!card ? (
+          <section aria-label="End of the lesson" className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-10">{ending}</section>
+        ) : card.kind === 'explain' ? (
+          <Explanation card={card} />
+        ) : (
+          <Exercise card={card} />
+        )}
+        <footer className="flex shrink-0 items-center gap-2 px-4 py-3 sm:px-6 max-sm:portrait:flex-wrap short:py-1.5">
+          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 max-sm:portrait:basis-full" />
+          {at > 0 && (
+            <button type="button" className={`${PILL} text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100`} onClick={() => go(at - 1)}>
+              Back
+            </button>
+          )}
+          {card && (
+            <button type="button" className={`${PILL} bg-stone-900 text-white hover:bg-stone-700 max-sm:portrait:flex-1`} onClick={() => go(at + 1)}>
+              Next
+            </button>
+          )}
+        </footer>
+      </CardSlotProvider>
+
+      {listOpen && (
+        <nav aria-label="Cards in this lesson" className="absolute inset-x-0 top-14 bottom-0 z-30 overflow-y-auto bg-[#faf8f5] px-4 pb-8 sm:px-10 short:top-11">
+          <ol className="gap-x-10 sm:columns-2">
+            {[...cards.map((c) => ({ title: c.title, isExercise: c.kind === 'exercise' })), { title: 'Can you do this?', isExercise: false }].map((c, i) => (
+              <li key={c.title} className="break-inside-avoid">
+                <button
+                  type="button"
+                  aria-current={i === at ? 'step' : undefined}
+                  className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left hover:bg-stone-200/50 ${i === at ? 'bg-amber-100' : ''}`}
+                  onClick={() => go(i)}
+                >
+                  <Marker isExercise={c.isExercise} state={i < at ? 'past' : i === at ? 'here' : 'ahead'} className={c.isExercise ? 'w-6' : ''} />
+                  {c.title}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 border-t border-stone-200 pt-5">{about}</div>
+        </nav>
+      )}
+    </main>
+  );
+}
+
+type MarkerState = 'past' | 'here' | 'ahead';
+const MARKER_COLOUR: Record<MarkerState, string> = { past: 'bg-amber-600', here: 'bg-stone-900', ahead: 'bg-stone-300' };
+
+/** A bar for an exercise, a dot for an explanation. */
+function Marker({ isExercise, state, className = '' }: { isExercise: boolean; state: MarkerState; className?: string }) {
+  return <span aria-hidden className={`block shrink-0 rounded-full ${isExercise ? 'h-1.5' : 'size-2.5'} ${MARKER_COLOUR[state]} ${className}`} />;
+}
+
+function Progress({ cards, at, onGo }: { cards: DeckCard[]; at: number; onGo: (to: number) => void }) {
+  return (
+    <div className="flex min-w-0 flex-1 items-center gap-1">
+      {[...cards, null].map((c, i) => {
+        const isExercise = c?.kind === 'exercise';
+        return (
+          <button
+            key={i}
+            type="button"
+            aria-label={c ? `${isExercise ? 'Exercise' : 'Explanation'}: ${c.title}` : 'Can you do this?'}
+            aria-current={i === at ? 'step' : undefined}
+            title={c?.title ?? 'Can you do this?'}
+            className={`py-4 ${isExercise ? 'min-w-1 flex-1' : 'shrink-0'}`}
+            onClick={() => onGo(i)}
+          >
+            <Marker isExercise={isExercise} state={i < at ? 'past' : i === at ? 'here' : 'ahead'} className={isExercise ? 'w-full' : ''} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function LockedNote({ skillId }: { skillId: string }) {
+  const { tree } = useCatalog();
+  const { done } = useProgress();
+  const missing = done.has(skillId) ? [] : missingPrerequisites(tree, done, skillId);
+  if (!missing.length) return null;
+  return (
+    <p className="mx-4 shrink-0 rounded-xl bg-stone-200/60 px-4 py-2 text-sm text-stone-700 sm:mx-6 short:py-1">
+      This lesson uses things taught in: <SkillLinks ids={missing} />
+    </p>
+  );
+}
+
+const TITLE = 'font-display font-semibold tracking-tight text-balance';
+
+function Explanation({ card }: { card: Extract<DeckCard, { kind: 'explain' }> }) {
+  return (
+    <section
+      aria-label={card.title}
+      className={`mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-center gap-x-12 gap-y-4 overflow-y-auto px-6 sm:px-10 short:gap-x-8 short:px-6 ${card.visual ? 'landscape:grid-cols-[5fr_6fr] portrait:content-center' : 'max-w-3xl'}`}
+    >
+      <div>
+        <h2 className={`${TITLE} mb-4 text-4xl max-sm:text-3xl short:mb-1 short:text-xl`}>{card.title}</h2>
+        <div className="card-text text-lg leading-relaxed short:text-[0.95rem] short:leading-snug">{card.text}</div>
+      </div>
+      {card.visual && <div className="card-visual flex min-w-0 flex-col items-center justify-center gap-4">{card.visual}</div>}
+    </section>
+  );
+}
+
+function Exercise({ card }: { card: Extract<DeckCard, { kind: 'exercise' }> }) {
+  const [notesOpen, setNotesOpen] = useState(false);
+  return (
+    <section aria-label={card.title} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 sm:px-6">
+      <div className="relative z-20 flex min-h-20 shrink-0 items-center gap-x-5 gap-y-1 max-sm:portrait:flex-wrap max-sm:portrait:py-2 short:min-h-12">
+        <h2 className={`${TITLE} text-2xl max-sm:portrait:w-full landscape:max-w-[40%] short:text-lg`}>{card.title}</h2>
+        <div className="card-text min-w-0 flex-1 short:text-sm">{card.text}</div>
+        {card.notes.length > 0 && (
+          <button type="button" aria-expanded={notesOpen} className="min-h-11 shrink-0 rounded-full bg-white px-4 text-sm font-medium ring-1 ring-stone-300 hover:bg-stone-100 short:min-h-9" onClick={() => setNotesOpen(!notesOpen)}>
+            {notesOpen ? 'Close' : 'More'}
+          </button>
+        )}
+        {card.chords && <div className="card-chords flex shrink-0 gap-1 max-sm:portrait:w-full max-sm:portrait:shrink short:hidden">{card.chords}</div>}
+        {notesOpen && (
+          <div className="absolute inset-x-0 top-full flex gap-8 rounded-2xl border border-stone-200 bg-white p-5 shadow-xl portrait:flex-col portrait:gap-4 short:gap-5 short:p-3">
+            {card.notes.map((n) => (
+              <div key={n.title} className="card-text min-w-0 flex-1 text-[0.95rem] leading-normal short:text-sm">
+                <h3 className="mb-1 font-semibold">{n.title}</h3>
+                {n.body}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {/* Playing something means the notes have been read. */}
+      <div className="card-stage flex min-h-36 flex-1 flex-col overflow-auto rounded-2xl border border-stone-200 bg-white" onPointerDown={() => setNotesOpen(false)}>
+        {card.stage}
+      </div>
+    </section>
+  );
+}

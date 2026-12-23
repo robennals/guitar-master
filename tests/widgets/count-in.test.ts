@@ -1,49 +1,39 @@
-import { expect, test, vi } from 'vitest';
-import type { AlphaTabApi } from '@/widgets/alphatab';
-import { watchCountIn } from '@/widgets/count-in';
+import * as alphaTab from '@coderline/alphatab';
+import { expect, test } from 'vitest';
+import { addClicks, blankCountInBar, countInBeats, countInTicks, endTick, playFrom, withCountInBar } from '@/widgets/count-in';
 
-function fakePlayer(countInVolume: number) {
-  let state: (e: { state: number }) => void = () => {};
-  let midi: (e: { events: object[] }) => void = () => {};
-  const api = {
-    countInVolume,
-    playbackSpeed: 0.5,
-    tickPosition: 0,
-    tickCache: null,
-    playerStateChanged: { on: (fn: typeof state) => ((state = fn), () => {}) },
-    midiEventsPlayed: { on: (fn: typeof midi) => ((midi = fn), () => {}) },
-  } as unknown as AlphaTabApi;
-  const listener = { onStart: vi.fn(), onClick: vi.fn(), onEnd: vi.fn() };
-  watchCountIn(api, listener);
-  const click = (beat: number) => ({ metronomeNumerator: beat, metronomeDurationInMilliseconds: 500 });
-  return { listener, click, setState: (s: number) => state({ state: s }), play: (...events: object[]) => midi({ events }) };
+function read(tex: string) {
+  const settings = new alphaTab.Settings();
+  const importer = new alphaTab.importer.AlphaTexImporter();
+  importer.initFromString(tex, settings);
+  return { score: importer.readScore(), settings };
 }
 
-test('reports the clicks between the two times alphaTab says it is playing', () => {
-  const { listener, click, setState, play } = fakePlayer(1);
-  setState(1);
-  expect(listener.onStart).toHaveBeenCalledTimes(1);
-  play(click(1), click(0));
-  // The latest, at the speed it's playing.
-  expect(listener.onClick.mock.calls).toEqual([[{ beat: 1, ms: 1000 }]]);
-  setState(1);
-  expect(listener.onEnd).toHaveBeenCalledTimes(1);
-  // The metronome during the tab isn't a count-in.
-  play(click(0));
-  expect(listener.onClick).toHaveBeenCalledTimes(1);
+test('the empty bar comes before the notes, in the same time signature, and is left out of the numbering', () => {
+  const { score, settings } = read(withCountInBar('\\tempo 80 \\ts 3 4 . 0.3.2 0.3.4 | 1.2.2{d}'));
+  blankCountInBar(alphaTab, score, settings);
+  expect(score.masterBars.map((b) => b.barNumberText)).toEqual(['', '1', '2']);
+  expect(score.tracks[0].staves[0].bars[0].isEmpty).toBe(true);
+  expect(countInTicks(score)).toBe(3 * 960);
+  expect(endTick(score)).toBe(9 * 960);
+  expect(countInBeats(score)).toEqual([0, 960, 1920]);
 });
 
-test('pausing ends a count-in, and playing again starts another', () => {
-  const { listener, setState } = fakePlayer(1);
-  setState(1);
-  setState(0);
-  expect(listener.onEnd).toHaveBeenCalledTimes(1);
-  setState(1);
-  expect(listener.onStart).toHaveBeenCalledTimes(2);
+test('tab with no settings of its own can have a count-in bar too', () => {
+  expect(read(withCountInBar('0.6.1 | 0.6.1')).score.masterBars).toHaveLength(3);
 });
 
-test('with the count-in off, there is nothing to report', () => {
-  const { listener, setState } = fakePlayer(0);
-  setState(1);
-  expect(listener.onStart).not.toHaveBeenCalled();
+test('each beat of the empty bar clicks, and none after it', () => {
+  const { score } = read(withCountInBar('\\tempo 80 . 0.6.1'));
+  const midi = new alphaTab.midi.MidiFile();
+  addClicks(alphaTab, midi, score);
+  expect(midi.events.filter((e) => e instanceof alphaTab.midi.NoteOnEvent).map((e) => e.tick)).toEqual([0, 960, 1920, 2880]);
+});
+
+test('playing starts a bar early with the count-in on, and never in the empty bar with it off', () => {
+  const bar = 3840;
+  expect(playFrom(bar, true, bar)).toBe(0);
+  expect(playFrom(10_000, true, bar)).toBe(10_000 - bar);
+  expect(playFrom(0, false, bar)).toBe(bar);
+  expect(playFrom(10_000, false, bar)).toBe(10_000);
 });

@@ -8,86 +8,154 @@ requires: ["why-major-and-minor-sound-different"]
 outline: false
 ---
 
-When musicians say a song is "in G", they mean something precise: the song uses a family of seven notes, and one of them, G, feels like **home**. After this lesson you'll know what that family is (the **major scale**), how to build it from any starting note, and how to find the home note of a song you're listening to.
+<Exercise title="Stop short, then finish">
 
-<Callout kind="why">
-Keys are the map for everything that comes after this. Once you know a song's key you can predict which chords it will use ([chords in a key](/skills/chords-in-a-key)), recognise famous progressions like [I–IV–V](/skills/progression-i-iv-v), pick which notes to improvise with, write your own songs that "sound right", and work songs out by ear. Love Me Do is in G, Twist and Shout is in D, Let It Be is in C: by the end of this level you'll know what that tells you about each one.
-</Callout>
+Bars 1 and 2 stop one note early. Bars 3 and 4 go all the way. Listen to the difference.
 
-## Home: the tonic
+<TabPlayer title="Seven notes, then eight" speed={80} loop tex="\tempo 80 .
+3.5.4 0.4.4 2.4.4 3.4.4 |
+0.3.4 2.3.4 0.2.2 |
+3.5.4 0.4.4 2.4.4 3.4.4 |
+0.3.4 2.3.4 0.2.4 1.2.4 |" />
 
-Hum the last note of almost any song. It nearly always feels **finished**, like a full stop. That note is the song's home note, called the **tonic**. The key is named after it. A song "in G" keeps returning to G, and ends there because nowhere else feels like rest.
+</Exercise>
 
-You can feel this pull for yourself. Play this scale and listen to the last two notes: the second-to-last note *aches* to move up to the last one.
+<Explain title="Home">
 
-<TabPlayer title="C major scale — feel the pull to the last note" speed={100} tex="\tempo 70 . 3.5.4 0.4.4 2.4.4 3.4.4 | 0.3.4 2.3.4 0.2.4 1.2.4 |" />
+The last note felt finished because it's **home**. Musicians call it the **tonic**.
 
-Now try the same thing but stop on the 7th note. Unfinished, isn't it?
+A **key** is a family of seven notes with one of them as home. Here the notes are C D E F G A B and home is C, so this is the **key of C**. Played in order, they're the **C major scale**.
 
-<TabPlayer title="Stop one note short" speed={100} tex="\tempo 70 . 3.5.4 0.4.4 2.4.4 3.4.4 | 0.3.4 2.3.4 0.2.2 |" />
+<Fretboard notes="5:3,4:0,4:2,4:3,3:0,3:2,2:0,2:1" from={0} to={4} labels="names" />
 
-## The major scale
+</Explain>
 
-The seven notes you just played, **C D E F G A B**, are the **C major scale**. A key is the major scale that starts on the tonic (minor keys use a related scale; more on that later).
+<Exercise title="Chords have a home too">
 
-What makes a scale *major* is the pattern of gaps between its notes. Remember from [the musical alphabet](/skills/the-musical-alphabet) that one fret is a **half step** and two frets is a **whole step**. The major scale always follows:
+Bar 2 ends on E, and bar 4 ends on A. Which ending sounds finished?
 
-**whole – whole – half – whole – whole – whole – half**
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
 
-(Often written **W W H W W W H**.) In C, the two half steps fall between E–F and B–C, the two places in the musical alphabet with no sharp or flat between them, so C major has no sharps or flats at all. That's why it's the "white notes" on a piano.
+<TabPlayer title="Two endings" speed={80} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).2{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd txt 'E'} |
+(0.5 2.4 2.3 2.2 0.1).2{bd txt 'A'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd txt 'E'} |
+(0.5 2.4 2.3 2.2 0.1).1{bd txt 'A'} |" />
 
-Laid out along one string (here the A string, string 5, from fret 3), the pattern is easy to see: two frets for each whole step, one fret for each half step.
+<More title="Check">
 
-<Fretboard notes="5:3,5:5,5:7,5:8,5:10,5:12,5:14,5:15" from={3} to={15} labels="names" />
+A does. This is in the key of A, so A is home, and E leaves you waiting to go back there.
 
-On guitar you'd normally play it across the strings instead, near the nut, as in the players above:
+</More>
 
-<Fretboard scale="C major" from={0} to={3} labels="names" />
+</Exercise>
 
-## Building a key from any note
+<Exercise title="Climb one string">
 
-Start on any note and follow W W H W W W H. Starting on G:
+Play a major scale up the A string. Say "whole" when you move two frets and "half" when you move one.
 
-**G** –W– **A** –W– **B** –H– **C** –W– **D** –W– **E** –W– **F♯** –H– **G**
+<TabPlayer title="A major scale on one string" speed={60} loop tex="\tempo 80 .
+0.5.4 2.5.4 4.5.4 5.5.4 |
+7.5.4 9.5.4 11.5.4 12.5.4 |" />
 
-To keep the pattern, the 7th note has to be F♯ rather than F. So **the key of G has one sharp: F♯.** Do the same from D and you get two sharps (F♯ and C♯). Every major key has its own set of sharps or flats, but the *pattern*, and so the sound, is always the same, just higher or lower.
+</Exercise>
 
-Play G major. It sounds exactly like the C major scale, only lower: the same tune of steps.
+<Explain title="The major scale pattern">
 
-<TabPlayer title="G major scale" speed={100} loop tex="\tempo 70 . 3.6.4 0.5.4 2.5.4 3.5.4 | 0.4.4 2.4.4 4.4.4 0.3.4 |" />
+You just said:
 
-## Finding the key of a song
+**whole, whole, half, whole, whole, whole, half**
 
-You don't need to know any scales to make a good first guess:
+Those steps, often written **W W H W W W H**, make a major scale from any note. From A, they need three sharps. From C, the two half steps land on E–F and B–C, so C has no sharps at all.
 
-1. **Listen to the very last chord.** Songs usually end on the tonic chord.
-2. **Look at the first chord.** Very often it's the tonic too.
-3. **Find the chord that feels like rest.** Strum along; the chord where the music sighs and settles is home.
-4. **Check that the other chords fit** ([chords in a key](/skills/chords-in-a-key) shows how).
+<Fretboard notes="5:0,5:2,5:4,5:5,5:7,5:9,5:11,5:12" from={0} to={12} labels="names" />
 
-Love Me Do, for example, starts on G, keeps coming back to G and ends on G: it's in G.
+</Explain>
 
-## Common confusions
+<Exercise title="The same tune from G">
 
-- **"In the key of C" doesn't mean every note is from C major.** Songs borrow outside notes for colour (that's a later lesson). The key is the home base, not a prison.
-- **The first chord isn't always the tonic.** Some songs start away from home on purpose. Trust the "rest" feeling over the first chord.
-- **Major key vs major chord.** A key is a whole family of notes and chords. A major *chord* is three notes. A song in a major key still uses minor chords; you'll see which ones next.
+Say the note names as you climb. One of them has to be sharp to keep the pattern.
 
-## Exercises
+<TabPlayer title="G major scale" speed={70} loop tex="\tempo 80 .
+3.6.4 0.5.4 2.5.4 3.5.4 |
+0.4.4 2.4.4 4.4.4 0.3.4 |" />
 
-**1. Sing the tonic.** Play the G major scale above. Then put on any song you know and hum one long note that feels like "home" while it plays. Check it against the song's last note.
+<More title="Check">
 
-**2. Build D major.** On paper, start on D and follow W W H W W W H. You should get two sharps (F♯ and C♯). Then play it, starting on the open D string (string 4):
+G A B C D E F♯ G. From E, a whole step up is F♯. A plain F would be only a half step.
 
-<TabPlayer title="D major scale" speed={100} loop tex="\tempo 70 . 0.4.4 2.4.4 4.4.4 0.3.4 | 2.3.4 4.3.4 2.2.4 3.2.4 |" />
+</More>
 
-**3. Name the key.** For three songs you know the chords of, guess the key from the first and last chord.
+</Exercise>
 
-<Callout kind="check">
-You're done when:
+<Exercise title="Work out D major">
 
-- you can say what a tonic is and hear it when a song ends;
-- you can recite the major scale pattern (W W H W W W H) and use it to write out G major and D major;
-- you can play the C and G major scales above from memory;
-- you can name the key of Love Me Do (G) and Let It Be (C) and explain how you'd guess it.
-</Callout>
+Name the notes from D using the pattern. Then play the scale and see if you were right.
+
+<TabPlayer title="D major scale" speed={70} loop tex="\tempo 80 .
+0.4.4 2.4.4 4.4.4 0.3.4 |
+2.3.4 4.3.4 2.2.4 3.2.4 |" />
+
+<More title="Check">
+
+D E F♯ G A B C♯ D. This key has two sharps, F♯ and C♯.
+
+</More>
+
+</Exercise>
+
+<Explain title="What a key tells you">
+
+"In G" means these seven notes, with G as home. Songs do step outside their key for colour, but they come back.
+
+A song can also have a **minor** chord as home. That's a minor key, and it uses a different scale.
+
+| Key | Its seven notes |
+|---|---|
+| **C** | C D E F G A B |
+| **G** | G A B C D E F♯ |
+| **D** | D E F♯ G A B C♯ |
+| **A** | A B C♯ D E F♯ G♯ |
+
+</Explain>
+
+<Exercise title="Question and answer">
+
+A small tune in G. Hum a long G while you play. Bar 2 leaves you hanging, and bar 4 comes home.
+
+<TabPlayer title="A tune that comes home to G" speed={70} loop tex="\tempo 80 .
+3.6.4 0.5.4 2.5.4 0.4.4 |
+2.5.2 0.5.2 |
+3.6.4 0.5.4 2.5.4 0.4.4 |
+0.5.2 3.6.2 |" />
+
+</Exercise>
+
+<Exercise title="Find a song's key">
+
+Do this with three songs you like.
+
+1. Play the end of the song and hum the note that feels finished.
+2. Look up its chords. The last one is usually home, and often the first one is too.
+3. Does your note match that chord's name? Then that's the key.
+
+<More title="If they disagree">
+
+Trust the chord that feels like rest. Some songs start away from home on purpose, and some fade out before they get back.
+
+</More>
+
+</Exercise>
+
+<Done>
+
+- Hear when a tune or a chord progression has come home
+- Say the major scale pattern: W W H W W W H
+- Write out G major and D major from the pattern
+- Play the C and G major scales from memory
+- Name the key of three songs
+
+</Done>

@@ -4,25 +4,27 @@ title: "Reading a chord sheet"
 level: 1
 area: foundations
 summary: "Read the chord sheets on tab sites: chords over lyrics, bar charts, repeats, and chord names you don't know yet."
-requires: ["reading-chord-diagrams", "reading-tab", "strumming-quarter-notes", "changing-chords"]
+requires: ["open-chord-em", "reading-tab", "strumming-quarter-notes", "changing-chords"]
 outline: false
 ---
 
-A **chord sheet** is how most songs are written down for strumming. It's the
-lyrics, with the name of each chord written above the word where it starts.
-Sites like Ultimate Guitar have one for almost every song, and every song in
-this app links to some. After this lesson you'll be able to read one: where
-each chord starts, how long it lasts, what the shorthand means, and what to
-do about chord names you haven't learned yet.
+<Explain title="Chords over the words">
 
-<Callout kind="why">
-A chord sheet is the quickest way into a new song. The chords for *Knockin'
-on Heaven's Door* or *Zombie* fit on one screen. But chord sheets are written
-by players for players, in a shorthand nobody explains. Learn that shorthand
-once and every chord sheet you open will make sense.
-</Callout>
+A **chord sheet** is a song's words with chord names above them. Each chord starts on the word or syllable right under it. Keep strumming it until the next name.
 
-## Chords over the words
+The sheet doesn't say how long a chord lasts. Listen to the record. Most changes land on beat 1.
+
+| You see | It means |
+|---|---|
+| `[Verse]` `[Chorus]` | the section of the song |
+| a line of chords, no words | often the intro, a bar each |
+| `(words in brackets)` | usually backing vocals |
+
+</Explain>
+
+<Exercise title="Play a verse">
+
+Give each chord one bar of four strums. Say the words in time, changing chord on the word underneath.
 
 ```
 [Verse]
@@ -32,58 +34,90 @@ Em                Am
   counting every star
 ```
 
-- **Each chord starts on the word or syllable under it.** Change chord as
-  you sing that word. You keep strumming that chord until the next name.
-- **Square brackets name the section:** `[Intro]`, `[Verse]`, `[Chorus]`,
-  `[Bridge]`, `[Solo]`, `[Outro]`. Songs repeat sections, so once you know
-  the verse, you know every verse.
-- **The sheet doesn't show the rhythm.** It says *which* chord, not *how
-  long*. Listen to the record. Most changes land on beat 1 of a bar.
-- **Lines with chords and no words** (often the intro) usually mean one
-  bar per chord, but check with the record.
+<More title="If you lose the words">
 
-## Bar charts
+Hum, or say only the word each chord lands on. Keep the strum going whatever happens.
 
-Some sheets write the chords in **bars**, like the bar lines in tab:
+</More>
+
+<More title="On a phone">
+
+Turn it sideways. When long lines wrap, the chords slide away from their words.
+
+</More>
+
+</Exercise>
+
+<Explain title="Bar charts">
+
+Some sheets write the chords in bars, with bar lines like the ones in tab. This does show how long each chord lasts.
+
+**N.C.** means "no chord". Lay your strumming hand on the strings to silence them, and come back in on the next chord.
+
+| You see | It means |
+|---|---|
+| `\| Em \|` | a bar of Em |
+| `\| Am Em \|` | two beats of each |
+| `\| Am / / / \|` | each `/` is one more beat of Am |
+| `%` | play the last bar again |
+| `N.C.` | silence |
+
+</Explain>
+
+<Exercise title="Play the chart">
+
+`| Em | % | Am Em | Am / / / | N.C. | Em |`
+
+Strum on every beat, reading the chart instead of the tab.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Em, %, Am Em, Am / / /, N.C., Em" speed={70} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+r.1 |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Explain title="A chord in six characters">
+
+Sheets often write a chord's shape as six characters, one for each string, **low E first**.
+
+A number is the fret to press, **0** is open and **x** means don't play that string. So Em is `022000` and C is `x32010`. It doesn't say which fingers to use.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+</Explain>
+
+<Exercise title="From text to shape">
+
+Work these out one string at a time, using any fingers that reach.
+
+1. Make `x02210`. Which chord is it?
+2. Make `022100`. How is it different from Em?
+3. Say how you'd play `xx0232`. Which strings do you leave out?
+4. Write `320003` as a chord chart on paper.
+
+<More title="Answers">
+
+1 is Am. 2 is E: it's Em with fret 1 added on the G string. 3 is D: leave out low E and A. 4 is G: low E fret 3, A fret 2, high E fret 3, and the rest open.
+
+</More>
+
+<More title="If it's written as a column">
+
+Some sheets stack the numbers like tab, with low E at the bottom. Read it from the bottom up. This is C again:
 
 ```
-| Em | Em | Am Em | Am / / / | % | N.C. |
-```
-
-- **`| Em |`** is one bar (four beats) of Em.
-- **`| Am Em |`**: two chords share the bar, so two beats each.
-- **`/`** is one beat of the chord before it. `Am / / /` is Am for four
-  beats. Some sheets write the chord again instead: `Am Am Am Am`.
-- **`%`** means "play the bar before again".
-- **`N.C.`** means **no chord**: stop strumming, let it go quiet (the singer
-  or drums carry it), and come back in on the next chord.
-
-## Repeats and other shorthand
-
-- **`x2`, `2x`, `(x4)`, `Repeat 4x`** after a line or section: play it that
-  many times in total.
-- **`|:` and `:|`** around some bars: play the bars between them twice.
-- **`1 + 2 + 3 + 4 +`** under a line is the count. `+` is the "and"
-  halfway between beats: say "1 and 2 and 3 and 4 and".
-- **`*` or `**`** beside a chord points to a note at the bottom of the page,
-  often an easier or fancier way to play it.
-- **Words in round brackets** are usually backing vocals, or something
-  optional.
-- **`Capo 2`** at the top means put a [capo](/skills/capo-basics) (a clamp
-  that presses all six strings down) at fret 2 and play the shapes as written.
-- **A tuning line** like `Tuning: Eb Ab Db Gb Bb Eb` (or "half step down")
-  means the guitar is tuned lower than normal. See [tuning the
-  guitar](/skills/tuning-the-guitar). If it says `Standard` or `E A D G B E`,
-  you don't need to change anything.
-
-## Chord shapes written as text
-
-Sheets often list the shapes they use. You already know `x32010` from
-[reading chord diagrams](/skills/reading-chord-diagrams). Some write a shape
-as a column of tab instead, low E at the bottom:
-
-```
-   C
 e|-0-
 B|-1-
 G|-0-
@@ -92,96 +126,101 @@ A|-3-
 E|-x-
 ```
 
-That's the same C as `x32010`: read it from the bottom up.
+</More>
 
-## Chord names you don't know yet
+</Exercise>
 
-Chord names follow a pattern. The capital letter is the **root**, the note
-the chord is built on. A ♯ (sharp, often typed `#`) or ♭ (flat, typed `b`)
-after it is part of the note's name: `F#m` is F sharp minor. Everything
-after that changes the chord's flavour:
+<Explain title="Chord names you don't know">
 
-| You see | It means | Taught in |
-|---|---|---|
-| `G` | major | the open chord lessons |
-| `Gm` | minor | the open chord lessons |
-| `G7` | seventh: major with one extra note | [open seventh chords](/skills/open-seventh-chords) |
-| `Gmaj7`, `GM7` | major seventh: a softer, dreamy extra note | [seventh chords](/skills/seventh-chords-theory) |
-| `Gm7` | minor seventh | [seventh chords](/skills/seventh-chords-theory) |
-| `Gsus2`, `Gsus4` | "suspended": one note of the chord moved up or down | [chord embellishments](/skills/chord-embellishments) |
-| `Gadd9`, `Gadd2`, `G6`, `G9` | the chord with an extra note added | [chord embellishments](/skills/chord-embellishments), [extended chords](/skills/extended-chords) |
-| `G5` | a power chord: just the root and one other note | [power chords](/skills/power-chords) |
-| `G/B` | a **slash chord**: play G, with B as the lowest note | the song page, when a song needs one |
+The capital letter is the note the chord is built on, its **root**. A `#` (sharp) or `b` (flat) is part of that name. What follows is the flavour.
 
-**Until you've learned a chord, play the plain version.** Keep the letter,
-and the `m` if it means minor. Drop the rest. Play the chord before the
-slash.
+| You see | It means |
+|---|---|
+| `G`, `Gm` | major, minor |
+| `G7`, `Gm7`, `Gmaj7` | a [seventh](/skills/seventh-chords-theory): one note added |
+| `Gsus4`, `Gadd9` | [a note swapped or added](/skills/chord-embellishments) |
+| `G5` | a [power chord](/skills/power-chords) |
+| `G/B` | G, with B as the lowest note |
 
-- `Cadd9` → C, `Dsus4` → D, `Em7` → Em, `A7sus4` → A, `D/F#` → D.
-- Watch for `maj`: `Cmaj7` is C major, *not* C minor. `Am7` and `AmMaj7` are
-  both Am.
-- `dim` (or `°`) and `aug` (or `+`) are different chords, not decorations.
-  Check the song page for those.
+</Explain>
 
-The plain chord sounds simpler but never wrong, and you can swap in the real
-one when you learn it. Every song page in this app shows the shapes its tabs
-use.
+<Explain title="Play the plain version">
 
-## The rest of the page
+Until you know a chord, keep its letter, and the `m` if it's minor. Drop the rest, and anything after a slash. It'll sound simpler, but it'll fit.
 
-Ultimate Guitar adds a few things around the sheet:
+Don't mistake `maj` for minor. And `dim` (`°`) and `aug` (`+`) are different chords, so look those up.
 
-- **Chord boxes at the top** show *one* way to play each chord, often a
-  harder one (a full barre F, for example). Use the shape you learned, or the
-  one on the song page.
-- **The strumming pattern box** is one user's guess, often with fast
-  sixteenth notes. Use the strum on this app's song page instead.
-- **Little bits of tab** for a riff or intro sometimes sit in the middle of
-  a sheet. Skip them until the song page has an arrangement for that part.
+| Sheet says | Play |
+|---|---|
+| `Cadd9` | C |
+| `Em7` | Em |
+| `Cmaj7` | C |
+| `D/F#` | D |
 
-## Common problems
+</Explain>
 
-- **Changing chord on the wrong word.** Line the chord up with the exact
-  syllable under it. On a phone, turn it sideways so lines don't wrap and
-  push the chords out of place.
-- **Not knowing how long a chord lasts.** Listen and count. Write it out as
-  bars (`| Em | Am |`) if it helps.
-- **Stopping at a chord you don't know.** Play the plain version and keep
-  going.
+<Exercise title="Which plain chord?">
 
-## Exercise: play a bar chart
+Say what you'd play for each of these.
 
-Read this chart, then play it along with the player. Strum down on every
-beat, and stop for the whole N.C. bar: lay your strumming hand on the
-strings so nothing rings.
+1. `Dsus4`
+2. `Am7`
+3. `A7sus4`
+4. `Gmaj7`
+5. `F#m7`
+6. `C/G`
 
-```
-| Em | % | Am Em | Am / / / | N.C. | Em |
-```
+<More title="Answers">
 
-<TabPlayer
-  title="Em, %, Am Em, Am / / /, N.C., Em"
-  speed={70}
-  loop
-  tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-r.1 |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |"
-/>
+D, Am, A, G, F♯m and C.
 
-Then open the chord sheet for [Knockin' on Heaven's
-Door](/songs/knockin-on-heavens-door) and find each section label, and the
-first chord of each line.
+</More>
 
-<Callout kind="check">
-You're done when:
+</Exercise>
 
-- you can play the bar chart above with the player at 100%, silent through
-  the N.C. bar;
-- you can say what `x2`, `%`, `/`, `N.C.` and `|: :|` mean;
-- you can say which plain chord to play for `Cadd9`, `Dsus4`, `Em7`, `Cmaj7`
-  and `D/F#`.
-</Callout>
+<Explain title="Around the edges of the page">
+
+Read the top first. Look for a tuning, a capo or a list of shapes.
+
+The chord boxes on tab sites show just one way to play each chord, often a hard one. Use the shape you know. The strumming pattern is one person's guess, so trust the record.
+
+| You see | It means |
+|---|---|
+| `Capo 2` | clamp a [capo](/skills/capo-basics) at fret 2, then play the shapes as written |
+| `Standard` | normal tuning |
+| `*` by a chord | there's a note about it at the bottom |
+
+</Explain>
+
+<Exercise title="Read a real one">
+
+Pick a song you like from [the songs here](/songs) and open one of its chord sheets.
+
+1. Find the tuning, and the capo if there is one.
+2. Find each section's label.
+3. Say the plain version of every chord.
+4. Play the record and point to each chord name as it changes.
+
+<More title="If you get lost">
+
+Count bars as you listen, and write the verse out as a bar chart. Songs repeat, so one verse usually gives you all of them.
+
+</More>
+
+<More title="Bits of tab in the middle">
+
+Those are riffs or intros. Skip them for now and keep to the chords.
+
+</More>
+
+</Exercise>
+
+<Done>
+
+- Play "Play the chart" at 100%, silent all through the N.C. bar
+- Say what `%`, `/` and `N.C.` mean in a bar chart
+- Make a chord shape from six characters, and write one down from a chart
+- Say the plain version of `Cadd9`, `Dsus4`, `Em7`, `Cmaj7` and `D/F#`
+- Follow a real chord sheet while the record plays
+
+</Done>

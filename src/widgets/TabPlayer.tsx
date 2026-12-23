@@ -1,12 +1,14 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Maximize2, Mic, Minimize2, RotateCw, SlidersHorizontal } from 'lucide-react';
 import { checkTex } from '@/music/tex';
 import type { Grade } from '@/music/listen';
-import { createApi, fullScreenScale, INLINE_SCALE, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
-import { countInBar, watchCountIn, type CountInBar, type CountInClick } from './count-in';
-import { COUNT_IN_WIDTH, CountInStaff } from './CountInStaff';
-import { followCursor } from './follow-cursor';
+import { useCardSlot } from '@/lesson/card-slot';
+import { CardTabControls } from './CardTabControls';
+import { cardScale, changesLoudness, createApi, fullScreenScale, INLINE_SCALE, loadTab, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
+import { countInBeats, countInTicks, endTick, playFrom } from './count-in';
+import { CountInNumbers } from './CountInNumbers';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
 import { GuitarSoundSelect } from './GuitarSoundSelect';
 import { useFullScreen } from './full-screen';
@@ -14,6 +16,8 @@ import { ListenSession, openMicrophone, type ListenResults } from './listen-sess
 import { getListenSettings } from './listen-settings';
 import { playPause, releaseAudio, type Guitar } from './playback';
 import { SoundCheck } from './SoundCheck';
+import { cursorPath, runCursor, type CursorPath, type RunningCursor } from './steady-cursor';
+import { tabZoom } from './tab-zoom';
 
 interface Props {
   tex: string;
@@ -21,8 +25,10 @@ interface Props {
   /** Starting speed as a percentage of the written tempo. */
   speed?: number;
   loop?: boolean;
-  /** An ear-training exercise whose tab is the answer: printouts replace it with a pointer to the app. */
+  /** An ear-training exercise whose tab is the answer: it's covered until the learner asks, and printouts leave it out. */
   listenOnly?: boolean;
+  /** Chords to improvise over: there's nothing to play along with note for note, so Listen isn't offered. */
+  backing?: boolean;
   /** Also draw standard notation above the tab, for lessons on reading music. */
   notation?: boolean;
 }
@@ -37,13 +43,17 @@ interface Props {
  * (got it), blue (nearly, or not clearly heard) or red (missed). A sound
  * check, offered the first time, fits listening to the room and guitar.
  *
- * Full screen fills the screen with big tab, for reading from a phone, tablet
+ * On a lesson card the tab has the screen to itself, sized to fit, and its
+ * controls go in the bar at the bottom.
+ *
+ * Elsewhere, full screen fills the screen with big tab, for reading from a phone, tablet
  * or laptop a few feet away while playing.
  */
-export function TabPlayer({ tex, title, speed = 100, loop = false, notation = false }: Props) {
+export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = false, backing = false, notation = false }: Props) {
   const frame = useRef<HTMLElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
+  const cursor = useRef<HTMLDivElement>(null);
   const api = useRef<AlphaTabApi | null>(null);
   const texError = useMemo(() => checkTex(tex), [tex]);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -57,12 +67,18 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const [playing, setPlaying] = useState(false);
   const [pct, setPct] = useState(speed);
   const [looping, setLooping] = useState(loop);
+  const [covered, setCovered] = useState(listenOnly);
+  // Listen grades what's played against the tab, so it needs one to follow.
+  const canListen = !backing && !covered;
   const [metronome, setMetronome] = useState(false);
   const [countIn, setCountIn] = useState(true);
-  /** The empty bar before the start of the tab. */
-  const [leadIn, setLeadIn] = useState<CountInBar | null>(null);
-  /** Set during a count-in, with its bar (which is mid-tab if that's where playing starts) and latest click. */
-  const [counting, setCounting] = useState<{ bar: CountInBar | null; click: CountInClick | null } | null>(null);
+  /** Where the notes are drawn, for the cursor to follow. */
+  const [path, setPath] = useState<CursorPath | null>(null);
+  const latestPath = useRef<CursorPath | null>(null);
+  /** The beat of the count-in being clicked, from 0. */
+  const [countInBeat, setCountInBeat] = useState<number | null>(null);
+  const runningCursor = useRef<RunningCursor | null>(null);
+  const latestCountIn = useRef(countIn);
   const [fullScreen, setFullScreen] = useFullScreen(frame);
   const [zoom, setZoom] = useState(INLINE_SCALE);
   const session = useRef<ListenSession | null>(null);
@@ -71,16 +87,28 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const [results, setResults] = useState<ListenResults | null>(null);
   const [boxes, setBoxes] = useState<NoteBox[]>([]);
   const [soundCheck, setSoundCheck] = useState(false);
+  const cardSlot = useCardSlot();
+  const onCard = cardSlot !== undefined;
+  const cardZoom = tabZoom.use();
+  /** How big tab fits the card, before the learner's zoom. Null until measured. */
+  const [fitted, setFitted] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = frame.current;
+    if (!onCard || !el) return;
+    const observer = new ResizeObserver(() => setFitted(cardScale(el.clientWidth, el.clientHeight)));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [onCard]);
 
   useEffect(() => {
     if (error || !host.current) return;
     let cancelled = false;
-    let stopFollowing = () => {};
-    let stopWatching = () => {};
+    let stopCursor = () => {};
     // Each run draws into its own element, so a torn-down player can't wipe a newer one's drawing.
     const surface = document.createElement('div');
     host.current.appendChild(surface);
-    createApi(surface, { showTab: true, notation, audioLater: true }).then((a) => {
+    createApi(surface, { showTab: true, notation, loudness: changesLoudness(tex), audioLater: true }).then((a) => {
       if (cancelled) return a.destroy();
       api.current = a;
       a.error.on((e) => setLoadError(e.message));
@@ -91,25 +119,38 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       });
       a.postRenderFinished.on(() => {
         setBoxes(noteBoxes(a));
-        setLeadIn(countInBar(a, 0));
+        latestPath.current = cursorPath(a);
+        setPath(latestPath.current);
         setTabReady(true);
       });
-      stopWatching = watchCountIn(a, {
-        onStart: (bar) => setCounting({ bar, click: null }),
-        onClick: (click) => setCounting((c) => c && { ...c, click }),
-        onEnd: () => setCounting(null),
-      });
-      if (scroller.current) stopFollowing = followCursor(a, scroller.current);
-      a.tex(tex);
+      if (scroller.current && cursor.current) {
+        const running = runCursor(a, {
+          cursor: cursor.current,
+          scroller: scroller.current,
+          path: () => latestPath.current,
+          // Before the first note, wait where Play starts, so the cursor doesn't jump there.
+          restAt: (tick) => {
+            const musicStart = a.score ? countInTicks(a.score) : 0;
+            // alphaTab's ticks can be a hair out, from being turned into milliseconds and back.
+            return tick > musicStart + 1 ? tick : latestCountIn.current ? 0 : musicStart;
+          },
+          onMove: (tick, moving) => {
+            const beat = moving && a.score ? countInBeats(a.score).findLastIndex((start) => start <= tick) : -1;
+            setCountInBeat(beat >= 0 && a.score && tick < countInTicks(a.score) ? beat : null);
+          },
+        });
+        runningCursor.current = running;
+        stopCursor = running.stop;
+      }
+      void loadTab(a, tex);
     }, (e: unknown) => {
       if (!cancelled) setLoadError(`the player failed to load (${e instanceof Error ? e.message : String(e)})`);
     });
     return () => {
       cancelled = true;
       stopListening();
-      stopFollowing();
-      stopWatching();
-      setCounting(null);
+      stopCursor();
+      setCountInBeat(null);
       if (api.current) {
         releaseAudio(api.current);
         api.current.destroy();
@@ -125,8 +166,12 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     a.playbackSpeed = pct / 100;
     a.isLooping = looping;
     a.metronomeVolume = metronome ? 1 : 0;
-    a.countInVolume = countIn ? 1 : 0;
-  }, [pct, looping, metronome, countIn, ready]);
+  }, [pct, looping, metronome, ready]);
+
+  useEffect(() => {
+    latestCountIn.current = countIn;
+    runningCursor.current?.redraw();
+  }, [path, countIn]);
 
   useEffect(() => {
     let cancelled = false;
@@ -135,7 +180,12 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       if (cancelled) return;
       setGuitar({ sound: chosenSound, recordings });
       const a = api.current;
-      if (a?.playerState === 1) giveSound(a, chosenSound, recordings);
+      if (a?.playerState !== 1) return;
+      // Start again from the top, with the count-in.
+      a.stop();
+      giveSound(a, chosenSound, recordings);
+      moveTo(0);
+      a.play();
     }, (e: unknown) => {
       if (!cancelled) setSoundError(e instanceof Error ? e.message : String(e));
     });
@@ -144,7 +194,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     };
   }, [chosenSound]);
 
-  const scale = fullScreen ? zoom : INLINE_SCALE;
+  const scale = onCard ? Math.round((fitted ?? INLINE_SCALE) * cardZoom * 100) / 100 : fullScreen ? zoom : INLINE_SCALE;
   useEffect(() => {
     const a = api.current;
     if (!a || a.settings.display.scale === scale) return;
@@ -158,11 +208,24 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     void playPause(api.current, guitar, {
       // While listening, the learner makes the notes, so the tab is silent.
       muted: session.current !== null,
+      moveTo: (tick) => moveTo(tick),
       onTaken: () => {
         setPlaying(false);
         stopListening();
       },
     });
+  }
+
+  /** Gets the player ready to carry on from `tick`. */
+  function moveTo(tick: number) {
+    const a = api.current;
+    if (!a?.score) return;
+    const musicStart = countInTicks(a.score);
+    // Loops and stops at the start of the notes, not the count-in.
+    if (!a.playbackRange) a.playbackRange = { startTick: musicStart, endTick: endTick(a.score) };
+    const from = playFrom(tick, countIn, musicStart);
+    a.tickPosition = from;
+    runningCursor.current?.place(from);
   }
 
   function stopListening() {
@@ -218,15 +281,80 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
     );
   }
 
-  const countInWidth = COUNT_IN_WIDTH * (scale / INLINE_SCALE);
-  const countInAt = counting?.bar ?? (countIn ? leadIn : null);
+  const alerts = (
+    <>
+      {soundError && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          Couldn&apos;t load this guitar: {soundError}
+        </p>
+      )}
+      {listenError && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          Couldn&apos;t listen: {listenError}
+        </p>
+      )}
+      {soundCheck && session.current && <SoundCheck mic={session.current.mic} onClose={() => setSoundCheck(false)} />}
+      {listening && !soundCheck && <ListenStatus results={results} />}
+    </>
+  );
+  const score = api.current?.score;
+  const tab = (
+    <div className={`relative ${onCard || fullScreen ? 'my-auto shrink-0' : ''}`}>
+      {covered && (
+        <div className="absolute inset-0 flex items-center justify-center">
+          <button type="button" className="min-h-11 rounded-full bg-white px-5 font-medium text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100" onClick={() => setCovered(false)}>
+            Show the tab
+          </button>
+        </div>
+      )}
+      {/* Hidden rather than removed, because the player plays what's drawn. */}
+      <div ref={scroller} className={`overflow-x-auto ${covered ? 'invisible' : ''}`}>
+        <div className="relative">
+          <div ref={host} />
+          {countIn && path && score && <CountInNumbers path={path} beats={countInBeats(score)} current={countInBeat} />}
+          <div ref={cursor} data-cursor aria-hidden className="pointer-events-none absolute left-0 w-[3px] bg-amber-600/85" style={path ? { top: path.y, height: path.h } : undefined} />
+          {results && <GradeMarks boxes={boxes} results={results} />}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (onCard) {
+    return (
+      <figure ref={frame} data-tab aria-label={title} className="flex size-full min-h-0 flex-col overflow-y-auto px-4 pt-2">
+        {alerts}
+        {tab}
+        {cardSlot &&
+          createPortal(
+            <CardTabControls
+              ready={ready}
+              playing={playing}
+              onPlayPause={togglePlaying}
+              onRestart={() => api.current?.stop()}
+              speed={pct}
+              onSpeed={setPct}
+              listening={listening}
+              onListen={canListen ? () => void toggleListening() : undefined}
+              onSoundCheck={openSoundCheck}
+              toggles={[
+                { label: 'Loop', on: looping, set: setLooping },
+                { label: 'Metronome', on: metronome, set: setMetronome },
+                { label: 'Count-in', on: countIn, set: setCountIn },
+              ]}
+            />,
+            cardSlot,
+          )}
+      </figure>
+    );
+  }
+
   const toggle = 'rounded-md border px-3 py-2 text-sm min-h-11';
   const on = 'border-amber-600 bg-amber-50 text-amber-900';
   const off = 'border-stone-300 text-stone-600';
   const frameStyle = fullScreen
     ? // Not `inset-0`: on a phone that reaches behind the browser's own bars. On a short screen (a phone on its side)
       // the controls go at the bottom, because Safari takes taps along the top edge to bring its bars back.
-      'fixed inset-x-0 top-0 z-50 m-0 flex h-dvh flex-col bg-white p-3 sm:p-4 short:flex-col-reverse short:pt-1 short:pb-4'
+      'fixed inset-x-0 top-0 z-50 m-0! flex h-dvh flex-col bg-white p-3 sm:p-4 short:flex-col-reverse short:pt-1 short:pb-4'
     : 'my-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm';
 
   return (
@@ -274,17 +402,19 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
             Count-in
           </button>
           <GuitarSoundSelect className={`${toggle} ${off} bg-white`} />
-          <button
-            type="button"
-            className={`${toggle} ${listening ? on : off} flex items-center gap-1.5`}
-            aria-pressed={listening}
-            disabled={!ready}
-            title="Mute the tab and listen to you play it"
-            onClick={() => void toggleListening()}
-          >
-            <Mic className="size-4" aria-hidden />
-            Listen
-          </button>
+          {canListen && (
+            <button
+              type="button"
+              className={`${toggle} ${listening ? on : off} flex items-center gap-1.5`}
+              aria-pressed={listening}
+              disabled={!ready}
+              title="Mute the tab and listen to you play it"
+              onClick={() => void toggleListening()}
+            >
+              <Mic className="size-4" aria-hidden />
+              Listen
+            </button>
+          )}
           {listening && !soundCheck && (
             <button type="button" className={`${toggle} ${off} flex items-center gap-1.5`} onClick={openSoundCheck}>
               <SlidersHorizontal className="size-4" aria-hidden />
@@ -310,32 +440,14 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
       </div>
       {/* Everything but the controls scrolls in full screen, so a small screen can reach all of it. */}
       <div className={fullScreen ? 'flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain' : ''}>
-        {soundError && (
-          <p role="alert" className="mb-2 text-sm text-red-800">
-            Couldn&apos;t load this guitar: {soundError}
-          </p>
-        )}
-        {listenError && (
-          <p role="alert" className="mb-2 text-sm text-red-800">
-            Couldn&apos;t listen: {listenError}
-          </p>
-        )}
-        {soundCheck && session.current && <SoundCheck mic={session.current.mic} onClose={() => setSoundCheck(false)} />}
-        {listening && !soundCheck && <ListenStatus results={results} />}
+        {alerts}
         {fullScreen && (
           <p className="mb-2 hidden items-center gap-2 text-sm text-stone-600 max-sm:portrait:flex">
             <RotateCw className="size-4 shrink-0" aria-hidden />
             Turn your phone sideways to see more of the tab at once.
           </p>
         )}
-        <div ref={scroller} className={`overflow-x-auto ${fullScreen ? 'my-auto shrink-0' : ''}`}>
-          {/* The margin is room for the count-in's empty bar. */}
-          <div className="relative" data-counting-in={counting ? true : undefined} style={{ marginLeft: countIn && leadIn ? Math.max(0, countInWidth - leadIn.endX) : 0 }}>
-            <div ref={host} />
-            {countInAt && <CountInStaff bar={countInAt} width={countInWidth} counting={counting !== null} click={counting?.click ?? null} />}
-            {results && <GradeMarks boxes={boxes} results={results} />}
-          </div>
-        </div>
+        {tab}
       </div>
     </figure>
   );

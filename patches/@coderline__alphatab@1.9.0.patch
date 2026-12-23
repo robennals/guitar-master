@@ -1,0 +1,69 @@
+diff --git a/dist/alphaTab.core.mjs b/dist/alphaTab.core.mjs
+index c02bd31c8de1f087c8f0071c57e21b661e3a05ae..405d9ed92c6daff452fcdcbc2a9454b6821231bc 100644
+--- a/dist/alphaTab.core.mjs
++++ b/dist/alphaTab.core.mjs
+@@ -40445,8 +40445,7 @@ class MidiFileSequencer {
+ 	mainSeek(timePosition) {
+ 		timePosition *= this.playbackSpeed;
+ 		if (this.mainPlaybackRange) {
+-			if (timePosition < this._mainState.playbackRangeStartTime) timePosition = this._mainState.playbackRangeStartTime;
+-			else if (timePosition > this._mainState.playbackRangeEndTime) timePosition = this._mainState.playbackRangeEndTime;
++			if (timePosition > this._mainState.playbackRangeEndTime) timePosition = this._mainState.playbackRangeEndTime;
+ 		}
+ 		if (timePosition > this._mainState.currentTime) this._mainSilentProcess(timePosition - this._mainState.currentTime);
+ 		else if (timePosition < this._mainState.currentTime) {
+@@ -58534,7 +58533,8 @@ class MultiVoiceContainerGlyph extends Glyph {
+ 	}
+ 	_scaleToForce(force) {
+ 		this.width = this.renderer.layoutingInfo.calculateVoiceWidth(force);
+-		if (this._isCenteredFullBar()) {
++		const noteOffset = this.renderer.bar.noteOffset;
++		if (!noteOffset && this._isCenteredFullBar()) {
+ 			const target = (this.width - this.renderer.layoutingInfo.preBeatTrailingSpace) / 2;
+ 			for (const beatGlyphs of this.beatGlyphs) {
+ 				if (beatGlyphs.length === 0) continue;
+@@ -58547,7 +58547,7 @@ class MultiVoiceContainerGlyph extends Glyph {
+ 			return;
+ 		}
+ 		const layoutingInfo = this.renderer.layoutingInfo;
+-		const positions = layoutingInfo.buildOnTimePositions(force);
++		const positions = noteOffset ? this._positionsFrom(noteOffset) : layoutingInfo.buildOnTimePositions(force);
+ 		for (const beatGlyphs of this.beatGlyphs) for (let i = 0, j = beatGlyphs.length; i < j; i++) {
+ 			const currentBeatGlyph = beatGlyphs[i];
+ 			switch (currentBeatGlyph.graceType) {
+@@ -58597,6 +58597,11 @@ class MultiVoiceContainerGlyph extends Glyph {
+ 			}
+ 		}
+ 	}
++	_positionsFrom(noteOffset) {
++		const positions = [];
++		for (const beatGlyphs of this.beatGlyphs) for (const b of beatGlyphs) if (b.graceType === 0) positions[b.spring.index] = noteOffset(b.beat) - this.x;
++		return positions;
++	}
+ 	_emitBeatContainerSkyline(beatContainer) {
+ 		const renderer = this.renderer;
+ 		const rendererBottom = renderer.height;
+@@ -66587,7 +66592,7 @@ class TabBrushGlyph extends Glyph {
+ 	}
+ 	paint(cx, cy, canvas) {
+ 		const tabBarRenderer = this.renderer;
+-		const startY = cy + this.x + tabBarRenderer.getNoteY(this._beat.maxStringNote, 1);
++		const startY = cy + this.y + tabBarRenderer.getNoteY(this._beat.maxStringNote, 1);
+ 		const endY = cy + this.y + tabBarRenderer.getNoteY(this._beat.minStringNote, 3);
+ 		const arrowX = cx + this.x + this.width / 2;
+ 		const arrowSize = this.renderer.smuflMetrics.glyphWidths.get(60284);
+diff --git a/dist/alphaTab.d.ts b/dist/alphaTab.d.ts
+index 2afd5a486007291121472a4efc8673abafa6ca9b..c4a5a7e88efa858c569cefc19b54840c4cb67262 100644
+--- a/dist/alphaTab.d.ts
++++ b/dist/alphaTab.d.ts
+@@ -4524,6 +4524,10 @@ declare class Bar {
+      * An absolute width of the bar to use when displaying in single track display scenarios.
+      */
+     displayWidth: number;
++    /**
++     * Patched in: where to draw each beat, from the start of the bar and before scaling, instead of spacing beats by their duration.
++     */
++    noteOffset?: (beat: Beat) => number;
+     /**
+      * The sustain pedal markers within this bar.
+      */

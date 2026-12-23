@@ -2,9 +2,10 @@
 
 **Summary:** every skill and song is one MDX file under `content/`: YAML
 frontmatter that places it in the tree, then a body of Markdown plus
-interactive widgets. Lessons teach one skill from scratch, always explain
-*why*, and always include something to play. Song pages analyse a song and
-teach its core ideas, but never reproduce its full tab or lyrics. Run
+interactive widgets. A lesson teaches one skill as a run of **cards** that each
+fill the screen: mostly exercises, with short explanations between them. Song
+pages analyse a song and teach its core ideas, but never reproduce its full tab
+or lyrics. Run
 `heavy run -- pnpm test` after every change: it checks every link between
 files and parses every tab snippet.
 
@@ -16,15 +17,15 @@ files and parses every tab snippet.
   every term, symbol, chord and technique must be explained in place or taught
   by a lesson in `requires` (or one those require). That includes chords in
   exercises, note names, Roman numerals, and `StrumPattern` arrows, which
-  [strumming on the beat](../content/skills/rhythm/strumming-quarter-notes.mdx)
+  [keeping the strum going](../content/skills/rhythm/strumming-quarter-notes.mdx)
   explains (the tests check that one).
 - **People doing the lessons in order.** "Next lesson" buttons follow level,
   then area, then file name, with prerequisites always first. When you add a
   lesson or change a `level`, check where it lands on `/skills`. Refer to other
   lessons by link, not as "the next lesson": the order can change.
-- **People who want to understand, not just copy.** Every lesson says why
-  the skill matters and how it connects to songs, improvising, writing and
-  playing by ear.
+- **People with a guitar in their hands.** They learn by playing, so get to
+  something to play within a card or two, and never go more than two
+  explanations without an exercise. Say *why* briefly, where it helps.
 - **Voice:** warm, plain English, short sentences, second person ("you").
   Explain a term the first time it appears. No filler, no hype.
 
@@ -36,51 +37,113 @@ technique, lead, ear, theory, creativity.
 ```yaml
 ---
 id: open-chord-em            # lowercase-with-dashes, never change once used (progress is stored by id)
-title: "E minor"
+title: "Your first chord: E minor"
 level: 1                     # 0 = absolute basics; higher = later
 area: chords
-summary: "Your first chord: two fingers, all six strings."
-requires: ["reading-chord-diagrams", "fretting-a-clean-note"]
+summary: "Read a chord chart, put two fingers down, and strum in time."
+requires: ["fretting-a-clean-note", "counting-beats"]
 outline: false               # true = in the tree but no lesson yet (body must then be empty)
 videos:                      # optional: 0–2 genuinely good external lessons, URLs checked
   - { title: "JustinGuitar — E minor chord", url: "https://www.youtube.com/watch?v=..." }
 ---
 ```
 
-### Lesson shape
+### Lesson cards
 
-Keep lessons focused: one skill, roughly 400–900 words plus widgets.
+A lesson's body is only `<Explain>` and `<Exercise>` cards, ending with one
+`<Done>`. [open-chord-em](../content/skills/chords/open-chord-em.mdx) is the
+model. The tests check the format and the limits below, which are what fits on a
+phone held sideways.
 
-1. **Opening paragraph** — what you'll be able to do after this lesson.
-2. **`<Callout kind="why">`** — why this skill matters, naming real songs or
-   later skills it unlocks.
-3. **How to do it** — numbered steps with diagrams (`ChordDiagram`,
-   `Fretboard`, `TabPlayer`). Describe what the hands do and what it should
-   sound like.
-4. **Common problems** — buzzing, muted strings, losing the beat… and the fix
-   for each.
-5. **Exercises** — at least one interactive widget the learner plays along
-   with. Start slow and build up; say what tempo to aim for.
-6. **`<Callout kind="check">`** — "You're done when…": concrete, self-checkable
-   criteria, e.g. "you can switch Em → C 30 times in a minute with every string
-   ringing".
+```mdx
+<Explain title="Space is time">
 
-Use `##` headings for sections. Don't repeat the title as a heading (the page
-shows it).
+A strum that lasts one beat is a **quarter note**. One that rings for two beats is a **half note**.
+
+<Beats label="Quarter notes" pattern="1 1 1 1" />
+
+</Explain>
+
+<Exercise title="Four strums a bar">
+
+Strum on every beat. Count "1, 2, 3, 4" out loud.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="Em, four strums a bar" speed={60} loop tex="..." />
+
+<More title="If you speed up">
+
+Nearly everyone does. Counting out loud fixes it.
+
+</More>
+
+</Exercise>
+
+<Done>
+
+- Play "Four strums a bar" at 100% without stopping
+
+</Done>
+```
+
+- **`<Explain title>`** is one idea in at most **60 words**, beside a picture:
+  any widget or table in it. Most should have one. Never explain what an exercise
+  could show.
+- **`<Exercise title>`** is one thing to do. Its paragraphs are the instruction,
+  shown in a line above it: at most **40 words**, usually one or two short
+  sentences. Below that, the exercise fills the screen: one `TabPlayer`,
+  `CleanStrums`, `ChangeTimer`, `EarQuiz`, `StrumPattern`, `Fretboard`, a
+  `ChordRow`, or a short list of steps for something done away from the app.
+- **Chords beside tab:** put the shapes an exercise uses in it, as a
+  `ChordDiagram` or a `ChordRow`, and they show small beside the instruction.
+  Nothing else can share a card with a `TabPlayer`.
+- **`<More title>`** is a note behind the exercise's More button, for help only
+  some people need or a short why. At most **3 notes of 45 words**. Most
+  exercises need none.
+- **`<Done>`** is a checklist of three to six things to be able to do, at most
+  **90 words**. Name exercises by their titles.
+- **Titles** are at most 40 characters, different within a lesson, and say what
+  happens ("Lift off on beat 4"), not "Exercise 3". Capitals as in a sentence.
+- **Six to fourteen cards** is about right.
+- **Order:** start with something to play if the learner can do it without being
+  told more. Teach an idea just before the exercise that uses it. Each exercise
+  should ask for something the last one didn't; drop ones that only repeat the
+  same movement. Finish with one that puts the lesson together.
+
+### Say it once
+
+Nothing is explained twice. If an earlier lesson (in `requires`, or one those
+require) taught it, use it without comment, or link to it if someone might have
+forgotten. In particular:
+
+| Taught in | Don't explain again |
+|---|---|
+| [fretting-a-clean-note](../content/skills/technique/fretting-a-clean-note.mdx) | Pressing close behind the fret, how hard to press, a buzzing note, sore fingers, one finger per fret |
+| [picking-single-strings](../content/skills/technique/picking-single-strings.mdx) | Holding the pick, hitting only one string |
+| [open-chord-em](../content/skills/chords/open-chord-em.mdx) | Reading chord charts, dead or buzzing strings in a chord, how to strum, which way tab's arrows point, quarter and half notes, a bass note then a strum, lifting off for the last strum |
+| [strumming-quarter-notes](../content/skills/rhythm/strumming-quarter-notes.mdx) | Louder beat 1, `StrumPattern` arrows, never stopping the strum for a change |
+| [changing-chords](../content/skills/technique/changing-chords.mdx) | Moving fingers together, anchor and guide fingers, changing early, how one-minute changes work |
+| [strumming-eighth-notes](../content/skills/rhythm/strumming-eighth-notes.mdx) | Eighth notes, "and", down-up strumming, keeping the arm moving through a miss |
+
+- **Not which finger goes where.** After open-chord-em the chart says it. Only
+  mention a finger when there's something the chart can't show: which one stays
+  down, which one is hardest, a choice of fingerings.
+- **Not general practice advice.** "Start slow", "aim for 100%", "loop it" and
+  "count out loud" are left out: the player opens at the `speed` you give it and
+  the checklist says how fast is fast enough.
+- **Not the app's songs.** Mention a song only if it does something unusual that
+  this lesson is about. The app already lists the songs that use each skill.
 
 ### Keeping text and diagrams together
 
-- **Text must match the diagram.** When the text says which finger goes
-  where, it must agree with the diagram's `fingers` string by string. A finger
-  number repeated across strings (`013331`) means one finger lies flat across
-  them; don't describe that as three separate fingers.
+- **Text must match the diagram** wherever it mentions a finger, string or fret. A
+  finger number repeated across strings (`013331`) means one finger lies flat
+  across them.
 - **Say when there's more than one common fingering.** If players genuinely
   use several (open A, open G, the A-shape barre…), name them briefly and
   give each one the text describes in detail its own diagram.
-- **Put text next to the thing it describes.** Each chord, shape or exercise
-  gets its own heading (when there are several) with its diagram and its
-  text together. Don't show a row of different shapes and explain them
-  separately further down; split the row instead.
+- **Put text on the same card as the thing it describes.**
 
 ## Song files
 
@@ -195,49 +258,28 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: printouts send the learner to the app instead of showing it), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with a speed slider, loop, metronome, count-in, and a choice of guitar. |
+| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
+| `<CleanStrums name="Em" frets="022000" fingers="023000" count={10} />` | as `ChordDiagram`, and `count` (default 10) | "Strum it cleanly ten times". Listens and counts the strums where the whole chord rang, naming the string it didn't hear; or the learner counts. Good early in a new chord's lesson. |
+| `<Beats label="Half notes" pattern="2 2" />` | `pattern`: lengths in beats, adding up to whole bars; `r1` is a silent beat, `>1` a louder one; `label`; `beats` in a bar (default 4) | A picture of how long notes last. Stack two to compare. |
+| `<Picture name="strum-direction" />` | `guitar-parts`, `finger-numbers`, `behind-the-fret`, `chord-chart`, `strum-direction`, `tab-lines` | Drawings, in `src/widgets/Pictures.tsx`. |
 | `<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />` | `scale` ("<root> <major \| minor \| dorian \| mixolydian \| minor pentatonic \| major pentatonic \| blues>") **or** `notes="6:3,5:2"` (string:fret, 6 = low E), `from`, `to`, `labels` ("intervals" \| "names" \| "none") | Scales, note locations, chord tones. |
 | `<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={80} />` | `pattern`: 8 slots (eighths) or 16 (sixteenths) of `D`, `U`, `-`; `frets` (chord shape, default Em); `tempo` | Strum patterns, with a looping "Hear it". |
 | `<EarQuiz kind="chord-quality" options={["major", "minor"]} rounds={10} scoreKey="ear:major-minor" />` | `kind`: "chord-quality" (options from: major, minor, dominant 7, major 7, minor 7), "interval" (minor 2nd … octave, e.g. "perfect 5th"), "chord-change" (I, ii, iii, IV, V, vi — plays I then the answer); `rounds`; `scoreKey` (unique, saved as the learner's best) | Ear training. |
-| `<ChangeTimer from="Em" to="C" scoreKey="changes:em-c" />` | `from`, `to`, `scoreKey`, `seconds` (default 60) | One-minute chord changes; best count saved. |
+| `<ChangeTimer from="Em" to="C" scoreKey="changes:em-c" />` | `from`, `to`, `scoreKey`, `seconds` (default 60) | One-minute chord changes; best count saved. Can listen and count the clean changes itself, when the [chord book](chord-book.md) has both chords. |
 | `<YouTube id="VIDEO_ID" title="..." />` | `id` (the `v=` part of the URL), `title` | Embedding one excellent external video. |
-| `<Callout kind="why">…</Callout>` | `kind`: "why" \| "tip" \| "warning" \| "check" | Why it matters / tips / warnings / "You're done when…". |
-| `<PracticeSheet>…</PracticeSheet>` | — | Overrides the printed practice sheet (see below). Shows nothing in the lesson. |
+| `<Callout kind="why">…</Callout>` | `kind`: "why" \| "tip" \| "warning" \| "check" | Song pages only. Lessons use cards. |
 
 ## Printouts
 
-Every written lesson has a **Print / PDF** button. The printout has two parts:
+Every written lesson has a **Print / PDF** link in the list of cards (tap the
+lesson's title). It's one sideways page per exercise: the explanations before it at the
+top, then the exercise with its More notes, then a last page with the checklist.
+Quizzes, timers and videos become a one-line pointer to the app, and
+`CleanStrums` becomes boxes to tick.
 
-- **Explanation:** the whole lesson, with a "Use the app for" box at the top
-  listing every player, ear quiz, timer and video (including the lesson's
-  recommended `videos`), plus a QR code to the lesson. Quizzes, timers and videos become a one-line pointer to the app.
-- **Practice sheet:** a new page for the music stand. It's built
-  automatically from the lesson:
-  - first, the `Callout kind="check"` checklist
-  - then every top-level `TabPlayer`, `ChordRow`, `ChordDiagram`,
-    `StrumPattern` and `Fretboard`, in order, under the headings they sat
-    under
-  - with the paragraph just before each one, if it's short (an instruction,
-    up to 280 characters)
-
-  Widgets nested inside a callout are left off. So are `listenOnly` players.
-
-Write lessons so the automatic sheet reads well: put a one- or two-sentence
-instruction ("**2. Strum along.** Four down-strums per bar, start at 50%.")
-right before each exercise. If the automatic sheet is still wrong for a
-lesson, write the sheet yourself. The checklist is still added at the top:
-
-```mdx
-<PracticeSheet>
-
-## Warm-up
-
-<TabPlayer title="Open strings" tex="..." />
-
-</PracticeSheet>
-```
+Keep to two explanations in a row at most, or the page overflows.
 
 ## alphaTex (the tab format)
 

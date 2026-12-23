@@ -25,83 +25,199 @@ html {
 /* The skill graph isn't editable, so hide React Flow's connection handles. */
 .react-flow__handle { opacity: 0; pointer-events: none; }
 
-/* alphaTab draws its playback cursors as empty elements and leaves the look to the page. */
-.at-cursor-bar {
-  /* The bar being played. */
-  background: rgb(245 158 11 / 0.15);
+/* `runCursor` moves a cursor of ours: alphaTab's own changes speed from note to note. */
+.at-cursors {
+  display: none;
 }
-.at-cursor-beat {
-  /* The note being played. */
-  background: rgb(217 119 6 / 0.85);
-  width: 3px;
-}
-/* During the count-in, alphaTab already shows the first note as playing. The count-in bar has its own cursor. */
-[data-counting-in] .at-cursors {
-  visibility: hidden;
-}
-.at-highlight:not([data-counting-in] *) * {
+.at-highlight * {
   /* Notes as they sound. */
   fill: #b45309;
   stroke: #b45309;
 }
 
-/* Printable lessons (/skills/<id>/print). */
+/* The words on a lesson card. */
+.card-text > * + * {
+  margin-top: 0.6em;
+}
+.card-text a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.card-text ul,
+.card-stage > ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.card-text ol,
+.card-stage > ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.card-text li + li {
+  margin-top: 0.3em;
+}
+
+.card-visual,
+.card-stage,
+.print-layout {
+  & table {
+    border-collapse: collapse;
+  }
+  & :is(th, td) {
+    border-bottom: 1px solid var(--color-stone-200);
+    padding: 0.45em 0.9em;
+    text-align: left;
+  }
+  & th {
+    font-weight: 600;
+  }
+}
+
+/* What fills an exercise card, when it isn't tab (which fills it by itself): centred, without a box of its own. */
+.card-stage > :not([data-tab]) {
+  margin: auto;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.card-stage > figure,
+.card-visual > figure {
+  border: 0;
+  box-shadow: none;
+}
+/* Quizzes and timers. */
+.card-stage > figure:not([data-tab]) {
+  min-width: min(30rem, 100%);
+  font-size: 1.125rem;
+}
+.card-stage > :is(ul, ol) {
+  max-width: 42rem;
+  padding-block: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+.card-stage > svg {
+  padding: 1rem;
+}
+
+/* Typed tab and chord sheets, as on websites. */
+.card-text pre,
+.card-visual pre,
+.card-stage > pre {
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+.card-stage > pre {
+  padding: 1rem;
+  font-size: min(1.1rem, 4.2dvh);
+}
+
+/* Chord shapes are the picture on these cards, so they're drawn large. */
+:is(.card-visual, .card-stage) {
+  --chord-height: 270px;
+  & [data-chord] > svg {
+    height: min(var(--chord-height), 42dvh);
+    width: auto;
+  }
+  & > div:has([data-chord]) {
+    justify-content: center;
+    --chord-height: 200px;
+  }
+}
+/* …and small where they're only a reminder beside the tab. */
+.card-chords {
+  & [data-chord] > svg {
+    height: 88px;
+    width: auto;
+  }
+  & button {
+    display: none;
+  }
+  & > div {
+    margin: 0;
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  :is(.card-visual, .card-stage) {
+    --chord-height: 170px;
+    & > div:has([data-chord]) {
+      --chord-height: 140px;
+      gap: 0.5rem;
+    }
+  }
+  .card-chords {
+    overflow-x: auto;
+    & [data-chord] > svg {
+      height: 72px;
+    }
+  }
+}
+@media (max-height: 500px) {
+  :is(.card-visual, .card-stage) {
+    --chord-height: 34dvh;
+    & > div:has([data-chord]) {
+      --chord-height: 28dvh;
+      margin-block: auto;
+      gap: 0.5rem;
+    }
+    & table {
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+    & :is(th, td) {
+      padding: 0.2em 0.6em;
+    }
+    & > figure {
+      margin-block: 0;
+    }
+  }
+  .card-text pre,
+  .card-visual pre {
+    font-size: 0.7rem;
+  }
+  .card-text li + li {
+    margin-top: 0.1em;
+  }
+  .card-stage > :is(ul, ol) {
+    font-size: 1rem;
+    line-height: 1.45;
+    padding-block: 0.5rem;
+  }
+}
+
+/* Printable lessons (/skills/<id>/print): a sideways page for each exercise. */
 @page {
-  margin: 16mm 14mm;
+  margin: 14mm;
+}
+@page lesson {
+  size: landscape;
+  margin: 10mm;
 }
 .print-layout [data-interactive] {
   display: none;
 }
-.print-layout .practice-sheet {
-  break-before: page;
-}
-.print-layout .app-box svg {
-  width: 100%;
-  height: 100%;
+/* Explanations share the page with their exercise, so their pictures stay small. */
+.print-explanation svg {
+  max-height: 120px;
 }
 @media print {
   body {
     background: white;
   }
-  .print-layout figure,
-  .print-layout aside {
+  .print-page {
+    page: lesson;
+    zoom: var(--sheet-zoom);
+  }
+  .print-page + .print-page {
+    break-before: page;
+  }
+  .print-layout :is(figure, .print-explanation) {
     break-inside: avoid;
     box-shadow: none;
   }
-  .print-layout h2,
-  .print-layout h3 {
+  .print-layout :is(h2, h3) {
     break-after: avoid;
   }
-}
-/* The practice sheet is read from a music stand: compact spacing, larger type. */
-.print-layout .practice-body {
-  font-size: 1.05rem;
-  line-height: 1.45;
-}
-.print-layout .practice-body ul {
-  margin-top: 0.25rem;
-  margin-bottom: 0.25rem;
-}
-.print-layout .practice-body > * {
-  margin-top: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-.print-layout .practice-body h2 {
-  margin-top: 1rem;
-}
-.print-layout .practice-body figure,
-.print-layout .practice-body aside {
-  margin-top: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-.print-layout .practice-body aside p,
-.print-layout .practice-body aside li {
-  margin-top: 0.15rem;
-  margin-bottom: 0.15rem;
-}
-.print-layout .practice-body h2 {
-  font-size: 1.35rem;
-}
-.print-layout .practice-body h3 {
-  font-size: 1.15rem;
 }

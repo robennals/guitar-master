@@ -2,9 +2,11 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { AREA_LABELS } from '@/content/types';
 import { loadContent } from '@/content/load';
+import { readLesson } from '@/lesson/cards';
 import { renderMdx } from '@/lib/mdx';
-import { appOnlyItems, practiceSheetSource, type AppItem } from '@/print/lesson-parts';
-import { practiceComponents, printComponents } from '@/print/print-components';
+import { printPages } from '@/print/pages';
+import { printComponents } from '@/print/print-components';
+import { PrintSheet } from '@/print/PrintSheet';
 import { PrintToolbar } from '@/print/PrintToolbar';
 import { qrSvg } from '@/print/qr';
 
@@ -13,14 +15,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: skill ? `${skill.title} (printable) · Guitar Master` : 'Guitar Master' };
 }
 
-const APP_ITEM_VERBS: Record<AppItem['kind'], string> = {
-  listen: 'Listen and play along',
-  ear: 'Ear training',
-  timer: 'Time yourself',
-  video: 'Watch',
-};
+const render = (source: string) => (source ? renderMdx(source, printComponents) : null);
 
-/** A lesson laid out for paper: the explanation, then a practice sheet on a new page. */
+/** A lesson laid out for paper: a sideways page for each exercise, then the checklist. */
 export default async function PrintableLesson({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const skill = loadContent().skills.get(id);
@@ -28,52 +25,70 @@ export default async function PrintableLesson({ params }: { params: Promise<{ id
 
   const h = await headers();
   const lessonUrl = `${h.get('x-forwarded-proto') ?? 'http'}://${h.get('host')}/skills/${id}`;
-  const appItems = appOnlyItems(skill.body, skill.videos);
-  const heading = `${AREA_LABELS[skill.area]} · Level ${skill.level}`;
+  const lesson = readLesson(skill.body);
+  const pages = printPages(lesson);
+  const qr = await qrSvg(lessonUrl);
 
   return (
-    <main className="print-layout mx-auto max-w-3xl px-4 py-8 print:max-w-none print:p-0">
+    <main className="print-layout mx-auto max-w-5xl px-4 py-8 print:max-w-none print:p-0">
       <PrintToolbar lessonHref={`/skills/${id}`} />
-
-      <header className="mb-6">
-        <p className="text-sm text-stone-500">{heading}</p>
-        <h1 className="text-3xl font-semibold">{skill.title}</h1>
-        <p className="mt-1 text-lg text-stone-600">{skill.summary}</p>
-      </header>
-      <section className="app-box mb-8 flex break-inside-avoid gap-6 rounded-xl border-2 border-stone-300 p-5">
-        <div className="flex-1">
-          <h2 className="mb-2 text-xl font-semibold">Use the app for</h2>
-          {appItems.length ? (
-            <ul className="list-disc space-y-1 pl-5">
-              {appItems.map((item, i) => (
-                <li key={i}><span className="font-medium">{APP_ITEM_VERBS[item.kind]}:</span> {item.label}</li>
-              ))}
-            </ul>
-          ) : (
-            <p>Nothing: this lesson works entirely on paper.</p>
-          )}
-          <p className="mt-3 text-sm text-stone-600">Scan the code to open this lesson on your phone, or go to {lessonUrl}</p>
-        </div>
-        <div
-          role="img"
-          aria-label="QR code linking to this lesson"
-          className="h-28 w-28 shrink-0"
-          dangerouslySetInnerHTML={{ __html: await qrSvg(lessonUrl) }}
-        />
-      </section>
-      <div className="prose prose-stone prose-code:before:content-none prose-code:after:content-none max-w-none">
-        {await renderMdx(skill.body, printComponents)}
+      <div className="overflow-x-auto print:overflow-visible">
+        {pages.map(async ({ explanations, exercise }, i) => (
+          <PrintSheet key={exercise?.title ?? 'checklist'}>
+            <header className="mb-4 flex items-start justify-between gap-6 border-b border-stone-300 pb-2 text-sm text-stone-600">
+              {i === 0 ? (
+                <>
+                  <div>
+                    <p>{AREA_LABELS[skill.area]} · Level {skill.level}</p>
+                    <h1 className="font-display text-3xl font-semibold text-stone-900">{skill.title}</h1>
+                    <p>To play along, scan the code or go to {lessonUrl}</p>
+                  </div>
+                  <div role="img" aria-label="QR code linking to this lesson" className="size-20 shrink-0 [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: qr }} />
+                </>
+              ) : (
+                <p>{skill.title}</p>
+              )}
+              {i > 0 && <p>{i + 1} of {pages.length}</p>}
+            </header>
+            {explanations.map(async (card) => (
+              <section key={card.title} className={`print-explanation mb-4 grid items-center gap-8 border-l-4 text-[0.95rem] border-amber-500 pl-4 ${card.visual ? 'grid-cols-[3fr_2fr]' : ''}`}>
+                <div className="card-text">
+                  <h2 className="font-semibold">{card.title}</h2>
+                  {await render(card.text)}
+                </div>
+                {card.visual && <div className="min-w-0">{await render(card.visual)}</div>}
+              </section>
+            ))}
+            {exercise ? (
+              <>
+                <div className="mb-3 flex items-center gap-8">
+                  <div className="card-text flex-1">
+                    <h2 className="font-display text-2xl font-semibold">{exercise.title}</h2>
+                    {await render(exercise.text)}
+                  </div>
+                  {exercise.chords && <div className="card-chords flex shrink-0 gap-2">{await render(exercise.chords)}</div>}
+                </div>
+                <div className="card-text">{await render(exercise.stage)}</div>
+                {exercise.notes.length > 0 && (
+                  <div className="mt-4 flex gap-8 text-sm">
+                    {exercise.notes.map(async (n) => (
+                      <div key={n.title} className="card-text flex-1">
+                        <h3 className="font-semibold">{n.title}</h3>
+                        {await render(n.source)}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="card-text text-lg">
+                <h2 className="mb-2 font-display text-2xl font-semibold">Can you do this?</h2>
+                {await render(lesson.done)}
+              </div>
+            )}
+          </PrintSheet>
+        ))}
       </div>
-
-
-      <section className="practice-sheet mt-12 border-t-4 border-stone-800 pt-6 print:mt-0 print:border-t-0 print:pt-0">
-        <p className="text-sm text-stone-500">{heading}</p>
-        <h2 className="text-3xl font-semibold">Practice sheet</h2>
-        <p className="mb-4 text-lg">{skill.title}</p>
-        <div className="practice-body prose prose-stone max-w-none">
-          {await renderMdx(practiceSheetSource(skill.body), practiceComponents)}
-        </div>
-      </section>
     </main>
   );
 }

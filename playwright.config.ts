@@ -5,7 +5,11 @@ const PORT = 3108;
 export default defineConfig({
   testDir: 'e2e',
   timeout: 60_000,
-  use: { baseURL: `http://localhost:${PORT}` },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    // Plays sound to a stand-in for the speakers, which keeps time even when the computer's own are asleep, as tab needs.
+    launchOptions: { args: ['--disable-audio-output'] },
+  },
   webServer: {
     command: `pnpm dev --port ${PORT}`,
     url: `http://localhost:${PORT}`,

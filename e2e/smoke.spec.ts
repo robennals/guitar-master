@@ -2,6 +2,13 @@ import { expect, test, type Page } from '@playwright/test';
 
 const SKILL = '/skills/holding-the-guitar';
 
+/** Goes to a lesson's last card, where it's marked done. */
+async function openLastCard(page: Page, lesson: string) {
+  await page.goto(lesson);
+  await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Can you do this?' })).toBeVisible();
+}
+
 test('guest progress, sign-in merge, and account progress', async ({ page, request }) => {
   const email = `e2e-${Date.now()}@example.com`;
 
@@ -11,13 +18,15 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
 
   // A skill whose prerequisites aren't done is locked: readable, but it can't be marked done yet.
   await expect(page.getByRole('listitem').filter({ hasText: /^Reading tab/ }).getByText('Locked', { exact: true })).toBeVisible();
-  await page.goto('/skills/reading-tab');
-  await expect(page.getByText('🔒 Locked')).toBeVisible();
+  await openLastCard(page, '/skills/reading-tab');
   await expect(page.getByRole('button', { name: 'Locked' }).first()).toBeDisabled();
 
   // A guest can mark a skill done, and it survives a reload.
-  await page.goto(SKILL);
+  await page.goto('/skills');
   await expect(page.getByText('Guest — progress saved in this browser').first()).toBeVisible();
+  await openLastCard(page, SKILL);
+  // What comes next isn't offered until then.
+  await expect(page.getByRole('link', { name: /Tuning the guitar/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Mark as done' }).first().click();
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
   await page.reload();
@@ -27,6 +36,7 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   // The lesson suggests the first of them as the next one.
   await page.getByRole('link', { name: 'Next lesson: Tuning the guitar' }).first().click();
   await expect(page).toHaveURL(/\/skills\/tuning-the-guitar$/);
+  await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Mark as done' }).first()).toBeEnabled();
 
   // Sign in: a wrong PIN shows an error, the right one signs in and returns to the lesson.
@@ -42,15 +52,17 @@ test('guest progress, sign-in merge, and account progress', async ({ page, reque
   await page.getByLabel('6-digit code').fill(pin);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(new RegExp(`${SKILL}$`));
+  await page.goto('/skills');
   await expect(page.getByText(email).first()).toBeVisible();
   const { width, height } = page.viewportSize()!;
   await expectTopBarFits(page);
   await page.setViewportSize({ width, height });
 
   // Guest progress was merged into the account: still done with local storage cleared.
+  await openLastCard(page, SKILL);
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
   await page.evaluate(() => localStorage.clear());
-  await page.reload();
+  await openLastCard(page, SKILL);
   await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
 });
 
@@ -90,7 +102,7 @@ test('tab players load from 127.0.0.1 and broken tab shows an error box', async 
   await expect(player.getByRole('button', { name: 'Play' })).toBeVisible({ timeout: 30_000 });
   // While it plays, the cursor showing the current note must actually be visible.
   await player.getByRole('button', { name: 'Play' }).click();
-  const cursor = player.locator('.at-cursor-beat');
+  const cursor = player.locator('[data-cursor]');
   await expect(cursor).toBeAttached();
   expect(await cursor.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
   await player.getByRole('button', { name: 'Pause' }).click();
@@ -110,7 +122,7 @@ test('choosing a guitar changes the sound mid-play, on every player, and is reme
   const download = page.waitForResponse((r) => r.url().endsWith('/guitar-sounds/nylon.sf3') && r.ok());
   await guitar.selectOption('nylon');
   await download;
-  const cursor = player.locator('.at-cursor-beat');
+  const cursor = player.locator('[data-cursor]');
   const place = () => cursor.evaluate((el) => el.getBoundingClientRect().x);
   await page.waitForTimeout(500);
   const before = await place();
@@ -122,8 +134,51 @@ test('choosing a guitar changes the sound mid-play, on every player, and is reme
   await expect(guitar).toHaveValue('nylon');
 });
 
-test('lesson prints as explanation plus practice sheet', async ({ page }) => {
-  await page.goto('/skills/holding-the-guitar');
+test('a lesson is a run of cards, and comes back to the one it was left on', async ({ page }) => {
+  await page.goto('/skills/open-chord-em');
+  await expect(page.getByRole('heading', { name: 'Your first chord', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('heading', { name: 'One string at a time' })).toBeVisible();
+
+  // Extra help opens over the exercise.
+  await page.getByRole('button', { name: 'More', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'If a string buzzes' })).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+
+  // The size control redraws the tab bigger, here and on later cards.
+  const tabHeight = () => page.locator('.at-surface').evaluate((el) => el.getBoundingClientRect().height);
+  await expect.poll(tabHeight, { timeout: 30_000 }).toBeGreaterThan(0);
+  const before = await tabHeight();
+  await page.getByRole('button', { name: 'Bigger tab' }).click();
+  await expect.poll(tabHeight).toBeGreaterThan(before);
+
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'One string at a time' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Size' })).toContainText('110%');
+
+  // The list of cards goes straight to one.
+  await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
+  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'Leave a gap' }).click();
+  await expect(page.getByRole('heading', { name: 'Leave a gap' })).toBeVisible();
+});
+
+test('every card of a lesson fits the screen on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 340 });
+  await page.goto('/skills/open-chord-em');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  while (await next.isVisible()) {
+    const section = page.locator('main > section');
+    const spill = await section.evaluate((el) => ({ card: el.getAttribute('aria-label'), by: el.scrollHeight - el.clientHeight, sideways: document.documentElement.scrollWidth - window.innerWidth }));
+    expect(spill.by, `"${spill.card}" is too tall`).toBeLessThanOrEqual(0);
+    expect(spill.sideways, `"${spill.card}" is too wide`).toBeLessThanOrEqual(0);
+    await next.click();
+  }
+});
+
+test('a lesson prints as a page for each exercise', async ({ page }) => {
+  await page.goto('/skills/open-chord-em');
+  await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
   await page.getByRole('link', { name: 'Print / PDF' }).click();
   await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeEnabled({ timeout: 30_000 });
 
@@ -133,13 +188,21 @@ test('lesson prints as explanation plus practice sheet', async ({ page }) => {
   await expect(page.locator('[data-print-tab][data-rendered]')).toHaveCount(await tabs.count());
   await expect(page.locator('[data-print-tab] svg').first()).toBeAttached();
 
-  await expect(page.getByRole('heading', { name: 'Practice sheet' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Use the app for' })).toBeVisible();
+  // An exercise has its explanation and its extra help on the same page.
+  const strums = page.locator('.print-page').filter({ has: page.getByRole('heading', { name: 'Ten clean strums' }) });
+  await expect(strums.getByRole('heading', { name: 'How to strum' })).toBeVisible();
+  await expect(strums.getByRole('heading', { name: 'Why lift off?' })).toBeVisible();
+  await expect(page.locator('.print-page').last().getByRole('heading', { name: 'Can you do this?' })).toBeVisible();
   await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Play' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveCount(0);
 
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeHidden();
+
+  // The first page is too tall at full size (two explanations and extra help), but still takes one sheet.
+  await page.emulateMedia({ media: null });
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+  expect(pdf.match(/\/Type \/Page\b/g)).toHaveLength(await page.locator('.print-page').count());
 });
 
 test('a looping hear button is a toggle that another snippet un-presses', async ({ page }) => {
@@ -178,7 +241,7 @@ test('playing widgets highlight what they are playing', async ({ page }) => {
   await expect(strum.locator('[data-sounding]')).toHaveCount(0);
 
   // A chord diagram lights up the strings it strums (all six for E minor), then goes dark when the sound ends.
-  const em = page.locator('figure').filter({ has: page.getByLabel('Em chord diagram') });
+  const em = page.locator('figure').filter({ has: page.getByLabel('Em chord diagram') }).first();
   await em.getByRole('button', { name: '▶ Hear it' }).click();
   await expect(em.locator('[data-sounding]')).toHaveCount(6, { timeout: 30_000 });
   await expect(em.locator('[data-sounding]')).toHaveCount(0, { timeout: 10_000 });
@@ -190,7 +253,7 @@ test('playing widgets highlight what they are playing', async ({ page }) => {
 });
 
 test('pausing during the count-in does not stop the tab playing again', async ({ page }) => {
-  await page.goto('/skills/reading-tab');
+  await page.goto('/dev/widgets');
   const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
   const play = player.getByRole('button', { name: 'Play', exact: true });
   await play.click({ timeout: 30_000 });
@@ -198,28 +261,86 @@ test('pausing during the count-in does not stop the tab playing again', async ({
   await page.waitForTimeout(1000);
   await player.getByRole('button', { name: 'Pause' }).click();
   await play.click();
-  const place = () => player.locator('.at-cursor-beat').evaluate((el) => el.getBoundingClientRect().x);
-  // The cursor settles on the first note for the count-in, then has to move several notes along.
+  const place = () => player.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x);
+  // It carries on through the count-in and into the notes.
   await page.waitForTimeout(1000);
   const start = await place();
   await expect.poll(place, { timeout: 15_000 }).toBeGreaterThan(start + 100);
 });
 
-test('the count-in crosses an empty bar before the tab, and only then plays the first note', async ({ page }) => {
+test('the cursor crosses the count-in and the tab at one steady speed', async ({ page }) => {
   await page.goto('/dev/widgets');
   const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
   await player.getByRole('button', { name: 'Play', exact: true }).click({ timeout: 30_000 });
   await expect(player.locator('[data-counting]')).toHaveText('1');
-  await expect(player.locator('[data-counting]')).toHaveText('3');
-  const cursor = player.locator('.at-cursor-beat');
-  await expect(cursor).toBeHidden();
-  // The count-in's cursor is left of where the tab starts.
-  const x = (selector: string) => player.locator(selector).evaluate((el) => el.getBoundingClientRect().x);
-  expect(await x('[data-count-cursor]')).toBeLessThan(await x('.at-cursor-bar'));
-
-  await expect(player.locator('[data-count-cursor]')).toHaveCount(0, { timeout: 10_000 });
-  await expect(cursor).toBeVisible();
+  // Where the cursor is on the tab, however far that has scrolled, on every frame through the count-in and most of the two bars.
+  const places = await player.locator('[data-cursor]').evaluate(async (cursor) => {
+    const seen: { ms: number; x: number }[] = [];
+    const start = performance.now();
+    while (performance.now() - start < 6500) {
+      const ms = await new Promise<number>(requestAnimationFrame);
+      seen.push({ ms, x: cursor.getBoundingClientRect().x - cursor.parentElement!.getBoundingClientRect().x });
+    }
+    return seen;
+  });
   await player.getByRole('button', { name: 'Pause' }).click();
+  await expect(player.locator('[data-counting]')).toHaveCount(0);
+
+  // Stopping puts the cursor where it started, ready to count in again.
+  await player.getByRole('button', { name: 'Stop' }).click();
+  await expect.poll(() => player.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x - el.parentElement!.getBoundingClientRect().x)).toBeCloseTo(places[0].x, 0);
+
+  // A quarter of a second at a time, it always covers the same distance.
+  const moving = places.slice(places.findIndex(({ x }) => x > places[0].x));
+  const speeds: number[] = [];
+  let from = moving[0];
+  for (const to of moving) {
+    if (to.ms - from.ms < 250) continue;
+    speeds.push((to.x - from.x) / (to.ms - from.ms));
+    from = to;
+  }
+  const average = speeds.reduce((sum, v) => sum + v, 0) / speeds.length;
+  expect(speeds.length).toBeGreaterThan(20);
+  expect(average).toBeGreaterThan(0.05);
+  for (const speed of speeds) expect(Math.abs(speed / average - 1)).toBeLessThan(0.05);
+});
+
+test('the count-in clicks on every beat, and the notes follow without a gap', async ({ page }) => {
+  // Keeps a copy of everything the player sounds.
+  await page.addInitScript(() => {
+    const heard: { samples: number[]; rate: number } = { samples: [], rate: 0 };
+    Object.assign(window, { heard });
+    const create = AudioContext.prototype.createScriptProcessor;
+    AudioContext.prototype.createScriptProcessor = function (...args) {
+      const node = create.apply(this, args);
+      heard.rate = this.sampleRate;
+      Object.defineProperty(node, 'onaudioprocess', {
+        set(play: (e: AudioProcessingEvent) => void) {
+          node.addEventListener('audioprocess', (e) => {
+            play(e);
+            for (const v of e.outputBuffer.getChannelData(0)) heard.samples.push(v);
+          });
+        },
+      });
+      return node;
+    };
+  });
+  await page.goto('/dev/widgets');
+  const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  await player.getByRole('button', { name: 'Play', exact: true }).click({ timeout: 30_000 });
+  await expect(player.locator('[data-counting]')).toHaveText('1');
+  await expect(player.locator('[data-counting]')).toHaveCount(0, { timeout: 10_000 });
+  await page.waitForTimeout(500);
+
+  // How loud it is just after each beat, at 90 beats a minute: four clicks, then the first note.
+  const loudness = await page.evaluate(() => {
+    const { samples, rate } = (window as unknown as { heard: { samples: number[]; rate: number } }).heard;
+    return [0, 1, 2, 3, 4].map((beat) => {
+      const start = Math.round((beat * 60 * rate) / 90);
+      return Math.max(...samples.slice(start, start + Math.round(rate * 0.1)).map(Math.abs));
+    });
+  });
+  for (const peak of loudness) expect(peak).toBeGreaterThan(0.02);
 });
 
 test('a tab player goes full screen with bigger tab that scrolls past the cursor, and back', async ({ page }) => {
@@ -243,7 +364,7 @@ test('a tab player goes full screen with bigger tab that scrolls past the cursor
   await expect(full.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
   await full.getByRole('button', { name: 'Play', exact: true }).click();
   await expect.poll(() => tab.evaluate((el) => el.scrollLeft), { timeout: 15_000 }).toBeGreaterThan(50);
-  expect(await full.locator('.at-cursor-beat').evaluate((el) => el.getBoundingClientRect().x)).toBeLessThan(740 / 2);
+  expect(await full.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x)).toBeLessThan(740 / 2);
   await full.getByRole('button', { name: 'Pause' }).click();
 
   // The exit button works, on screen and clear of the top edge, where Safari takes taps for itself.
@@ -287,7 +408,7 @@ function fakeMic(frequencies: number[]) {
 
 /** Starts a player in listen mode, without looping (so the marks stay up at the end) or a count-in (to save time). */
 async function listenAndPlay(page: Page, title: string) {
-  await page.goto('/skills/reading-tab');
+  await page.goto('/dev/widgets');
   const player = page.locator('figure').filter({ hasText: title });
   await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
   if ((await player.getByRole('button', { name: 'Loop' }).getAttribute('aria-pressed')) === 'true') {
@@ -336,7 +457,7 @@ test.describe('listen mode', () => {
   test('a sound check tunes, sets strictness, and measures background noise', async ({ page }) => {
     // An open A string 40 cents flat.
     await page.addInitScript(fakeMic, [110 * 2 ** (-40 / 1200)]);
-    await page.goto('/skills/reading-tab');
+    await page.goto('/dev/widgets');
     const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
     await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
     await player.getByRole('button', { name: 'Listen' }).click();
@@ -369,6 +490,79 @@ test.describe('listen mode', () => {
     await player.getByRole('button', { name: 'Sound check' }).click();
     await expect(page.getByRole('region', { name: 'Sound check' }).getByRole('radio', { name: 'strict' })).toHaveAttribute('aria-checked', 'true');
   });
+});
+
+/**
+ * Runs in the page: a microphone that hears two chords (as frequencies) strummed in turn, each dying away.
+ * It hands over samples itself rather than playing them through the browser, so it needs no sound device.
+ */
+function fakeChords({ chords, everyMs }: { chords: [number[], number[]]; everyMs: number }) {
+  const sampleRate = 48000;
+  navigator.mediaDevices.getUserMedia = async () => new MediaStream();
+  class ChordContext {
+    sampleRate = sampleRate;
+    state = 'running';
+    async resume() {}
+    async close() {}
+    createMediaStreamSource() {
+      return { connect() {} };
+    }
+    createAnalyser() {
+      return {
+        getFloatTimeDomainData(into: Float32Array) {
+          const strum = performance.now() / everyMs;
+          const playing = chords[Math.floor(strum) % 2];
+          const loudness = 0.03 * Math.exp(-(strum % 1));
+          for (let i = 0; i < into.length; i++) {
+            into[i] = 0;
+            for (const f of playing) for (let h = 1; h <= 6; h++) into[i] += (loudness / h) * Math.sin((2 * Math.PI * f * h * i) / sampleRate + f * h);
+          }
+        },
+      };
+    }
+  }
+  Object.assign(window, { AudioContext: ChordContext });
+}
+
+const EM = [82.41, 123.47, 164.81, 196, 246.94, 329.63];
+const EM_WITHOUT_G = EM.filter((f) => f !== 196);
+const C = [130.81, 164.81, 196, 261.63, 329.63];
+
+test('counting strums listens, counts only clean ones, and says what was missing', async ({ page }) => {
+  await page.addInitScript(fakeChords, { chords: [EM, EM_WITHOUT_G], everyMs: 1000 } satisfies Parameters<typeof fakeChords>[0]);
+  await page.clock.install();
+  await page.goto('/dev/widgets');
+  const strums = page.locator('figure.clean-strums');
+  await strums.getByRole('button', { name: 'Listen and count' }).click();
+  await expect(strums.getByText(/^Listening/)).toBeVisible();
+  // Step until a strum with a dead string has just been judged.
+  await expect(async () => {
+    await page.clock.runFor(100);
+    await expect(strums.getByText('Not counted: I didn’t hear the G string.')).toBeVisible({ timeout: 50 });
+  }).toPass({ intervals: [0] });
+  // Every other strum is clean: three of them within six.
+  await page.clock.runFor(6000);
+  await expect(strums.getByText('That’s 3.')).toBeVisible();
+  await expect(strums.getByText('of 3 clean strums')).toBeVisible();
+});
+
+test('one-minute changes listens, starts on the first chord, and counts clean changes', async ({ page }) => {
+  await page.addInitScript(fakeChords, { chords: [EM, C], everyMs: 500 } satisfies Parameters<typeof fakeChords>[0]);
+  // The test moves time on itself, so a slow computer can't change the count.
+  await page.clock.install();
+  // The gallery's timer runs for 5 seconds.
+  await page.goto('/dev/widgets');
+  const timer = page.locator('figure').filter({ hasText: 'One-minute changes' });
+  await timer.getByRole('button', { name: 'Listen and count for me' }).click();
+  await expect(timer.getByRole('button', { name: 'Cancel' })).toBeVisible();
+  await page.clock.runFor(7000);
+  const answer = timer.getByRole('textbox');
+  await expect(answer).toBeVisible();
+  // A change every half second for 5 seconds, give or take one at each end.
+  expect(Number(await answer.inputValue())).toBeGreaterThanOrEqual(8);
+  expect(Number(await answer.inputValue())).toBeLessThanOrEqual(11);
+  await timer.getByRole('button', { name: 'Save' }).click();
+  await expect(timer.getByText(/^Saved/)).toBeVisible();
 });
 
 test('the chord progressions page filters by style, transposes, and lights up the chord it plays', async ({ page }) => {

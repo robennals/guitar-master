@@ -1,5 +1,5 @@
 'use client';
-import { chordToAlphaTex, parseChordSpec, stringToAlphaTex } from '@/music/chords';
+import { STRING_NAMES, chordToAlphaTex, parseChordSpec, stringToAlphaTex } from '@/music/chords';
 import { HearButton } from './HearButton';
 import { playTex, useSharedPlayer } from './synth';
 
@@ -24,7 +24,6 @@ const TOP = 46;
 const STRING_GAP = 20;
 const FRET_GAP = 26;
 const FRETS_SHOWN = 4;
-const STRING_NAMES = ['low E', 'A', 'D', 'G', 'B', 'high E'];
 // Tall enough for the grid plus a little room; anything more is blank space.
 const H = TOP + FRETS_SHOWN * FRET_GAP + 8;
 
@@ -44,7 +43,7 @@ export function ChordDiagram({ name, frets, fingers, barre, capo }: Props) {
   const play = (tex: string) => void playTex(tex, { owner: player.owner });
 
   return (
-    <figure className="inline-flex flex-col items-center gap-1 align-top">
+    <figure data-chord className="inline-flex flex-col items-center gap-1 align-top">
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name} chord diagram`}>
         <text x={LEFT + 2.5 * STRING_GAP} y={14} textAnchor="middle" className="fill-stone-900 text-sm font-semibold">
           {name}

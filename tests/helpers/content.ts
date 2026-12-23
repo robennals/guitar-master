@@ -1,5 +1,8 @@
 import type { Content, SkillMeta, SongMeta } from '@/content/types';
 
+/** The smallest lesson that's allowed. */
+export const LESSON = '<Exercise title="Play">\n\nPlay it.\n\n</Exercise>\n\n<Done>\n\n- Play it\n\n</Done>';
+
 /** Builds an in-memory Content from a compact description: { skillId: [prereqs] }. */
 export function makeContent(
   skills: Record<string, string[]>,
@@ -10,7 +13,7 @@ export function makeContent(
   for (const [id, requires] of Object.entries(skills)) {
     skillMap.set(id, {
       id, title: id, level: 0, area: 'foundations', summary: id, requires,
-      outline: false, videos: [], filePath: `${id}.mdx`, body: 'x', ...extra[id],
+      outline: false, videos: [], filePath: `${id}.mdx`, body: LESSON, ...extra[id],
     });
   }
   const songMap = new Map<string, SongMeta>();
