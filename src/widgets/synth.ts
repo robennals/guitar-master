@@ -2,10 +2,32 @@
 import { useState, useSyncExternalStore } from 'react';
 import { createApi, loadAlphaTab, type AlphaTabApi } from './alphatab';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
+import { playInSilentMode } from './phone-audio';
 
 let shared: Promise<AlphaTabApi> | undefined;
+let audio: AudioContext | undefined;
 
-function sharedApi(): Promise<AlphaTabApi> {
+/**
+ * Makes or wakes the shared player's audio. Call it while handling a tap,
+ * before anything that waits: iPhones keep audio silent if it's started later,
+ * as alphaTab's own would be on the first tap, once it had downloaded.
+ */
+function startAudio(): AudioContext {
+  playInSilentMode();
+  audio ??= new AudioContext();
+  if (audio.state !== 'running') void audio.resume().catch(() => {});
+  return audio;
+}
+
+/** Has a player use audio we started, in place of its own. */
+function replaceAudio(api: AlphaTabApi, context: AudioContext): void {
+  const output = api.player?.output;
+  if (!output || !('context' in output)) return;
+  if (output.context instanceof AudioContext) void output.context.close();
+  output.context = context;
+}
+
+function sharedApi(context: AudioContext): Promise<AlphaTabApi> {
   shared ??= (async () => {
     const host = document.createElement('div');
     host.setAttribute('aria-hidden', 'true');
@@ -13,6 +35,7 @@ function sharedApi(): Promise<AlphaTabApi> {
     document.body.appendChild(host);
     const { synth } = await loadAlphaTab();
     const api = await createApi(host, { showTab: false });
+    replaceAudio(api, context);
     api.playerPositionChanged.on((e) => {
       if (api.score && api.playerState === synth.PlayerState.Playing) update(owner, beatAt(api.score, e.currentTick));
     });
@@ -128,10 +151,11 @@ export function useSharedPlayer(): SharedPlayer {
  * Pass `owner` (from `useSharedPlayer`) to see when this playback is replaced or stopped, and what it is playing.
  */
 export async function playTex(tex: string, opts: { loop?: boolean; owner?: object } = {}): Promise<void> {
+  const context = startAudio();
   const me = opts.owner ?? {};
   update(me, null);
   try {
-    const api = await sharedApi();
+    const api = await sharedApi(context);
     api.stop();
     const midiReady = nextEvent(api.midiLoaded);
     api.tex(tex);

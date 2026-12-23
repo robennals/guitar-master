@@ -1,6 +1,7 @@
 'use client';
 import type { AlphaTabApi } from './alphatab';
 import { forgetSound, giveSound, type GuitarSound } from './guitar-sounds';
+import { playInSilentMode } from './phone-audio';
 import { nextEvent } from './synth';
 
 /**
@@ -45,6 +46,7 @@ interface PlayOptions {
 export async function playPause(api: AlphaTabApi, guitar: Guitar, opts: PlayOptions): Promise<void> {
   if (api.playerState === 1) return pause(api);
   if (live?.api === api && live.starting) return;
+  playInSilentMode();
   const tick = live?.api === api ? live.tick : 0;
   const fresh = live?.api !== api || !audioRunning(api);
   const player = fresh ? makeLive(api, opts.onTaken) : live!;

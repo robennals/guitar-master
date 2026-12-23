@@ -3,6 +3,7 @@ import { expectedNotes, Grader, STRICTNESS, type Grade } from '@/music/listen';
 import { hear, type Hearing } from '@/music/pitch';
 import type { AlphaTabApi } from './alphatab';
 import { getListenSettings, silenceLevel } from './listen-settings';
+import { allowMicrophone } from './phone-audio';
 
 /** Samples analysed per frame: about 170 ms, enough to tell neighbouring low notes apart in a chord. */
 const FRAME_SIZE = 8192;
@@ -35,6 +36,7 @@ export async function openMicrophone(): Promise<Microphone> {
   if (!navigator.mediaDevices?.getUserMedia) {
     throw new Error('this browser can’t use the microphone here (it needs a secure https page)');
   }
+  const microphoneClosed = allowMicrophone();
   // Made and started before the permission prompt, while the click still counts as the user starting audio.
   const context = new AudioContext();
   void context.resume().catch(() => {});
@@ -53,10 +55,12 @@ export async function openMicrophone(): Promise<Microphone> {
         stopWaking();
         for (const track of stream.getTracks()) track.stop();
         void context.close();
+        microphoneClosed();
       },
     };
   } catch (e) {
     void context.close();
+    microphoneClosed();
     throw e;
   }
 }
