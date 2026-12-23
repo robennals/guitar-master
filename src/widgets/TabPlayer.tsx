@@ -226,7 +226,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, notation = fa
   const frameStyle = fullScreen
     ? // Not `inset-0`: on a phone that reaches behind the browser's own bars. On a short screen (a phone on its side)
       // the controls go at the bottom, because Safari takes taps along the top edge to bring its bars back.
-      'fixed inset-x-0 top-0 z-50 flex h-dvh flex-col bg-white p-3 sm:p-4 short:flex-col-reverse short:pt-1 short:pb-4'
+      'fixed inset-x-0 top-0 z-50 m-0 flex h-dvh flex-col bg-white p-3 sm:p-4 short:flex-col-reverse short:pt-1 short:pb-4'
     : 'my-6 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm';
 
   return (
