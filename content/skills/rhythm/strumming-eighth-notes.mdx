@@ -10,149 +10,129 @@ videos:
   - { title: "JustinGuitar — Strumming: All About Up Strums", url: "https://www.youtube.com/watch?v=JrIxNphnhrM" }
 ---
 
-You'll double your strumming: a downstroke on every beat and an upstroke
-between beats, with your hand swinging like a pendulum. Then you'll learn the
-idea that unlocks every strum pattern: the hand keeps moving even when it
-doesn't hit the strings.
+<Explain title="Half a beat each">
 
-<Callout kind="why">
-Almost every pop, rock and folk song is strummed in eighth notes, or in
-patterns made by leaving some of them out. *A Horse with No Name* and
-*Zombie* both need it. Once the down-up motion is automatic, any pattern,
-including the famous "D-DU-UDU" (D is a down-strum, U an up-strum, and `-` a
-miss), is just a matter of choosing which strokes touch the strings.
-</Callout>
+Split a beat in two and you get two **eighth notes**. Count them by adding "and" between the numbers: "1 and 2 and 3 and 4 and".
 
-## Counting eighth notes
+It's written **1 & 2 & 3 & 4 &**.
 
-An **eighth note** is half a beat. To count them, add "and" between the
-numbers: "**1 and 2 and 3 and 4 and**", usually written `1 & 2 & 3 & 4 &`.
+<Beats label="Quarter notes" pattern="1 1 1 1" />
 
-- The numbers are the **beats** (where you strummed in
-  [strumming on the beat](/skills/strumming-quarter-notes)).
-- The "ands" are **halfway between** the beats.
+<Beats label="Eighth notes" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5" />
 
-## The pendulum
+</Explain>
 
-1. Strum **down on every number** (1, 2, 3, 4).
-2. Strum **up on every "and"**, as your hand comes back up.
-3. Your hand moves **down and up continuously**, at an even speed, like a
-   pendulum or a windscreen wiper. Down is always on the beat; up is always
-   on the "and".
+<Explain title="Down on the beat, up on the “and”">
+
+After each downstroke your hand has to come back up anyway. Now let it catch the strings on the way: that's an **upstroke**, **↑**.
+
+Your hand swings like a pendulum, down on every number and up on every "and".
 
 <StrumPattern pattern="DUDUDUDU" frets="022000" tempo={70} />
 
-### What an upstroke sounds like
+</Explain>
 
-An upstroke doesn't need to hit all six strings. Let it catch the **thinnest
-three or four** (high e, B, G, maybe D). It should be lighter than the downstroke. That
-natural difference, strong downs and light ups, is what makes strumming
-groove instead of sounding like a machine.
+<Exercise title="Strong downs, light ups">
 
-Keep the motion loose and mostly from the wrist. The pick should glide
-through the strings in both directions; if it catches, hold it a little
-looser or let it angle slightly.
+Let each upstroke brush just the thinnest three or four strings. Make it lighter than the downstroke.
 
-## Missing on purpose
-
-Here's the key idea. Keep the pendulum going all the time, but sometimes
-**move past the strings without touching them**. Your hand still goes down
-(or up), it just travels a little further away from the guitar. The gap
-becomes a rest in the rhythm, and because your hand never stopped, the next
-strum lands exactly in time.
-
-Try this: down on 1, miss the "and", then down-up on the rest.
-
-<StrumPattern pattern="D-DUDUDU" frets="022000" tempo={70} />
-
-Then miss the "and" after 1 and after 3:
-
-<StrumPattern pattern="D-DUD-DU" frets="022000" tempo={70} />
-
-Strum patterns are just these choices. The hand motion never changes.
-
-## Common problems
-
-- **The upstroke is as loud and heavy as the downstroke.** Aim it at the top
-  few strings and lighten it up.
-- **The hand stops before the missed strum.** Watch your hand: it should
-  never pause. If it does, slow down.
-- **Downs drift off the beat.** Count out loud, and check that every number
-  lands on a down.
-- **The pick gets caught on upstrokes.** Hold it more loosely, show less pick
-  tip, and don't go deep into the strings.
-- **Rushing.** Eighths tempt you to speed up. Play with the player and start
-  slow.
-
-## Exercises
-
-### Building it
-
-**1. Straight eighths on Em.** Eight strums a bar: down, up, down, up. Start
-at 60% speed.
-
-<TabPlayer
-  title="Down-up eighths on Em"
-  speed={60}
-  loop
-  tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |"
-/>
-
-**2. Strong downs, light ups.** Same motion, but let the downs be full and
-the ups just brush the top three strings. Start at 60%, aim for 100% with the
-difference still clear.
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Strong downs, light ups" speed={60} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} |" />
 
-**3. Missing on purpose.** Play `D-DUD-DU` along with the player. Say the
-counts as you go: "1, (miss), 2 & 3, (miss), 4 &". Start at 60%, aim for
-100%.
+<More title="If the pick catches">
+
+Show less of the tip, hold it a little looser, and skim the strings instead of digging in.
+
+</More>
+
+<More title="Why lighter?">
+
+Strong downs and light ups are what make strumming groove. Eight equal strums sound like a machine.
+
+</More>
+
+</Exercise>
+
+<Explain title="Miss on purpose">
+
+You can leave a strum out without stopping your hand. Swing as usual, but pass just above the strings.
+
+Your hand never paused, so the next strum lands in time. Every strum pattern is made this way: the swing stays the same, and you choose which strokes touch.
+
+| Count | 1 | & | 2 | & | 3 | & | 4 | & |
+|---|---|---|---|---|---|---|---|---|
+| Your hand | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
+| Touches? | yes | **miss** | yes | yes | yes | yes | yes | yes |
+
+</Explain>
+
+<Exercise title="Miss one upstroke">
+
+Miss the "and" after 1. Watch your hand: it should still come up.
+
+<StrumPattern pattern="D-DUDUDU" frets="022000" tempo={70} />
+
+</Exercise>
+
+<Exercise title="Miss two">
+
+Now miss the "and" after 3 as well. Say "1, 2 and 3, 4 and" as you play.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="D - D U D - D U on Em" speed={60} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
-The player writes the missed strokes as longer notes, because the chord
-keeps ringing through them. Your hand still moves on them.
+<More title="Where are the misses?">
 
-### Combining it
+The tab shows a longer note where you miss, because the chord keeps ringing. Your hand still moves through it.
 
-**4. Eighths with a change.** One bar of Em, one bar of Am, down-up all the
-way. Use the [last-strum trick](/skills/changing-chords): on the final upstroke
-of the Am bar, lift your fingers and hit open strings. (Em's top three
-strings are open anyway.) Start at 50%, aim for 100%.
+</More>
 
-<TabPlayer
-  title="Em and Am in eighths"
-  speed={50}
-  loop
-  tex="\tempo 80 .
+</Exercise>
+
+<Exercise title="Keep swinging through a change">
+
+A bar each. The last upstroke of every bar is open strings, so your fingers can already be moving.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Em and Am in eighths" speed={50} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |"
-/>
+(0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
 
-**5. A change on beat 3.** Two beats of Em, two beats of Am, in every bar.
-The change now falls in the middle of the bar, on a down-stroke. Start at
-50%, aim for 100%.
+</Exercise>
+
+<Exercise title="Change on beat 3">
+
+Now the change comes halfway through the bar, with no open strings to help.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
 
 <TabPlayer title="Em to Am halfway through the bar" speed={50} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd txt 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
 
-**6. G to C with an open last strum.** The last upstroke of each bar hits
-open strings while your fingers are already moving. Start at 50%, aim for
-100%.
+</Exercise>
 
-<TabPlayer title="G and C, open strings on 4 &" speed={50} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |
-(3.5 2.4 0.3 1.2 0.1).8{bd txt 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
+<Exercise title="Quarters, then eighths">
 
-<ChangeTimer from="G" to="C" scoreKey="changes:g-c" />
+Two bars of downstrokes, then two bars of down-up. The beat stays the same when the upstrokes come in.
 
-**7. Quarters for the verse, eighths for the chorus.** Two bars of down-strums
-on Am and C, then two bars of down-ups on G and Em. Switch without the
-tempo moving. Start at 60%, aim for 100%.
+<ChordRow>
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+</ChordRow>
 
 <TabPlayer title="Switching from quarters to eighths" speed={60} loop tex="\tempo 80 .
 (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Verse: Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
@@ -160,11 +140,23 @@ tempo moving. Start at 60%, aim for 100%.
 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'Chorus: G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
-### In a song
+<More title="Why switch?">
 
-**8. A four-chord loop.** `D-DUD-DU` through Em, C and two bars of G, the
-kind of loop many rock songs ride on. The last upstroke is open strings,
-ready for Em. Start at 60%, aim for 100%.
+A plain verse and a busier chorus is one of the simplest ways to make a song grow.
+
+</More>
+
+</Exercise>
+
+<Exercise title="A four-bar rock loop">
+
+"Miss two" through three chords. G lasts two bars, and its very last upstroke is open strings.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+</ChordRow>
 
 <TabPlayer title="D - D U D - D U through Em, C, G" speed={60} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
@@ -172,19 +164,14 @@ ready for Em. Start at 60%, aim for 100%.
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
 
-**9. Two minutes without stopping.** Loop exercise 8 at 100% for two
-minutes. If you fluff a change, keep the hand swinging and catch the next
-beat 1.
+</Exercise>
 
-<Callout kind="check">
-You're done when:
-- your hand moves down-up continuously, with downs on the numbers and ups on
-  the "ands";
-- you can play exercise 1 at 100% speed (80 beats per minute) for a minute
-  with even timing and lighter upstrokes;
-- you can play exercise 6 (G to C) at 100% for eight bars without the hand
-  stopping at the change;
-- you can play exercise 7, switching between quarters and eighths, at 100%
-  without speeding up when the eighths start;
-- you can loop exercise 8 for two minutes at 100% speed.
-</Callout>
+<Done>
+
+- Swing evenly, down on every number and up on every "and"
+- Play "Strong downs, light ups" at 100% for a minute
+- Miss a stroke without your hand pausing
+- Play "Quarters, then eighths" at 100% without speeding up
+- Keep "A four-bar rock loop" going for two minutes at 100%
+
+</Done>

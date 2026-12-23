@@ -1,3 +1,4 @@
+import { lessonProblems, readLesson } from '@/lesson/cards';
 import { checkTex } from '@/music/tex';
 import { findCycle } from '@/tree/state';
 import { DEPTHS, type Content } from './types';
@@ -14,6 +15,15 @@ export function extractTex(body: string): string[] {
   return found.map((t) => t.replace(/\\\\/g, '\\'));
 }
 
+/** Ways a lesson's body breaks the card format. */
+function cardErrors(body: string): string[] {
+  try {
+    return lessonProblems(readLesson(body));
+  } catch (e) {
+    return [e instanceof Error ? e.message : String(e)];
+  }
+}
+
 /** Checks links between lessons and songs, cycles, and every tab snippet. Returns readable errors. */
 export function validateContent(c: Content): string[] {
   const errors: string[] = [];
@@ -27,6 +37,7 @@ export function validateContent(c: Content): string[] {
     }
     if (s.outline && s.body) errors.push(`Skill "${s.id}" is marked outline but has a lesson body (${s.filePath})`);
     if (!s.outline && !s.body) errors.push(`Skill "${s.id}" has no lesson body; mark it outline: true (${s.filePath})`);
+    if (!s.outline && s.body) errors.push(...cardErrors(s.body).map((e) => `${e} (${s.filePath})`));
   }
 
   for (const song of c.songs.values()) {

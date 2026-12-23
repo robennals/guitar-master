@@ -68,6 +68,9 @@ export function Nav() {
     };
   }, [menuOpen]);
 
+  // A lesson fills the screen and has its own way out.
+  if (/^\/skills\/[^/]+$/.test(pathname)) return error ? <p role="alert" className="bg-red-50 px-4 py-2 text-center text-sm text-red-800">{error}</p> : null;
+
   return (
     <header ref={headerRef} className="sticky top-0 z-40 border-b border-stone-200/70 bg-[#faf8f5]/80 backdrop-blur-md print:hidden">
       <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4">

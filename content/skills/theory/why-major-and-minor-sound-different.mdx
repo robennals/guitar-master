@@ -10,144 +10,157 @@ videos:
   - { title: "JustinGuitar — What are Minor Chords on Guitar?", url: "https://www.youtube.com/watch?v=pbIqk8tTdbw" }
 ---
 
-You can already hear major and minor. In this lesson you'll find out *why*
-they sound different: which notes make up a chord, and which single note
-decides its mood. By the end you'll be able to work out the notes of any
-major or minor chord by counting frets.
+<Exercise title="Take E apart">
 
-<Callout kind="why">
-This is the first piece of theory that pays off straight away. It explains
-why one finger turns Em into E, it lets you build chords you've never seen,
-and it's the basis of everything about harmony later: chords in a key, why
-songs like *Knockin' on Heaven's Door* use the chords they do, and which
-notes sound good when you improvise over a chord.
-</Callout>
+Play three notes up one string, then strum E. Can you hear those three notes inside the chord?
 
-## A chord is three notes stacked up
+<ChordDiagram name="E" frets="022100" fingers="023100" />
 
-The simplest chords, **triads**, are three different notes:
+<TabPlayer title="Three notes, then E" speed={70} loop tex="\tempo 80 .
+0.6.4 4.6.4 7.6.4 r.4 |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd} |" />
 
-1. The **root**: the note the chord is named after. E for E major, A for A
-   minor.
-2. The **third**: count three letters up the alphabet, counting the root as
-   one (E, F, **G**).
-3. The **fifth**: count five letters up (E, F, G, A, **B**).
+</Exercise>
 
-On guitar you strum six strings, but they only contain these three notes,
-repeated in different octaves. E major's six strings play E, B, E, G♯, B, E:
-just E, G♯ and B.
+<Explain title="A chord is three notes">
 
-## Counting half steps
+Those three notes are called a **triad**. Count up the letters from E, with E as one:
 
-From [the musical alphabet](/skills/the-musical-alphabet): one fret is one
-**half step**. Count up from E, one fret at a time:
+- E, one, is the **root**. It names the chord.
+- G♯, three, is the **third**.
+- B, five, is the **fifth**.
 
-| Frets up from E | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| Note | E | F | F♯ | **G** | **G♯** | A | A♯ | **B** |
+You strum six strings, but each one plays E, G♯ or B.
 
-- **E major** = E, G♯, B. The third (G♯) is **4 half steps** above the root.
-  That distance is called a **major third**.
-- **E minor** = E, G, B. The third (G) is **3 half steps** above the root.
-  That's a **minor third**.
+<Fretboard notes="6:0,5:2,4:2,3:1,2:0,1:0" from={0} to={4} labels="names" />
 
-The root and fifth are identical. **The only difference is the third, one
-half step apart.** A wider third (major) sounds bright; a narrower one (minor)
-sounds dark. The fifth is 7 half steps above the root in both.
+</Explain>
 
-Here they are on the low E string. First **E major**: open (E), fret 4
-(G♯), fret 7 (B).
+<Exercise title="Lower the middle note">
 
-<Fretboard notes="6:0,6:4,6:7" from={0} to={8} labels="names" />
+Play it again with the third one fret lower. Now the notes add up to Em.
 
-Then **E minor**: open (E), fret 3 (G), fret 7 (B). Root and fifth stay put;
-only the middle note moves, by one fret.
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<Fretboard notes="6:0,6:3,6:7" from={0} to={8} labels="names" />
+<TabPlayer title="Three notes, then Em" speed={70} loop tex="\tempo 80 .
+0.6.4 3.6.4 7.6.4 r.4 |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd} |" />
 
-Listen: root, third, fifth, then all three together, first major, then minor.
+</Exercise>
 
-<TabPlayer
-  title="E major then E minor, built up note by note"
-  speed={70}
-  tex="\tempo 80 .
-0.6.4 4.6.4 7.6.4 r.4 | (0.6 2.5 2.4 1.3 0.2 0.1).1{bd} |
-0.6.4 3.6.4 7.6.4 r.4 | (0.6 2.5 2.4 0.3 0.2 0.1).1{bd} |"
-/>
+<Explain title="The third sets the mood">
 
-## Find the third in shapes you know
+The root and the fifth stay the same. Only the third moves, by one half step.
 
-Now look at your chord shapes again. Each major/minor pair differs in
-exactly one place, and that place is always the third.
+- A **major third** is 4 frets above the root. It sounds bright.
+- A **minor third** is 3 frets above the root. It sounds dark.
 
-**E and Em** (E G♯ B, and E G B). The third is on the G string: fret 1 (G♯)
-for E, open (G) for Em. Your index finger is the only difference.
+| Chord | Root | Third | Fifth |
+|---|---|---|---|
+| **E** | E | G♯, 4 frets up | B, 7 frets up |
+| **Em** | E | G, 3 frets up | B, 7 frets up |
 
-<ChordRow>
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-</ChordRow>
+</Explain>
 
-That's why "one finger turns minor into major": the finger moves the third
-by one fret, one half step.
+<Exercise title="Try it from A">
 
-**A and Am** (A C♯ E, and A C E). The third is on the B string: fret 2 (C♯)
-for A, fret 1 (C) for Am. With the usual fingerings your hand changes shape,
-but the B string is the only note that moves.
+The same frets on the A string make A, then Am. Listen for the third dropping.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-## Building any chord
+<TabPlayer title="A, then Am, built from three notes" speed={70} loop tex="\tempo 80 .
+0.5.4 4.5.4 7.5.4 r.4 |
+(0.5 2.4 2.3 2.2 0.1).1{bd} |
+0.5.4 3.5.4 7.5.4 r.4 |
+(0.5 2.4 2.3 1.2 0.1).1{bd} |" />
 
-The recipe works from any root:
+</Exercise>
 
-- **Major chord:** root, +4 half steps, +3 more (7 from the root).
-- **Minor chord:** root, +3 half steps, +4 more (7 from the root).
+<Exercise title="Find the third in the shape">
 
-Try C: C, then 4 half steps up (C♯, D, D♯, **E**), then 3 more (F, F♯,
-**G**). C major = **C E G**. Check it against the C chord you may know: its
-strings play C, E, G, C, E.
+Hold each chord. Pick its root, then its third, then strum.
 
-Try D minor: D, then 3 half steps (D♯, E, **F**), then 4 more (F♯, G, G♯,
-**A**). D minor = **D F A**.
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+</ChordRow>
 
-## Common confusions
+<TabPlayer title="Root, third, strum" speed={60} loop tex="\tempo 80 .
+0.5.4{txt 'Hold A'} 2.2.4 (0.5 2.4 2.3 2.2 0.1).2{bd} |
+0.5.4{txt 'Hold Am'} 1.2.4 (0.5 2.4 2.3 1.2 0.1).2{bd} |
+0.6.4{txt 'Hold E'} 1.3.4 (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
+0.6.4{txt 'Hold Em'} 0.3.4 (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |" />
 
-- **"Third" is about letters, not frets.** E to G is a third because it skips
-  one letter (E, F, G). Whether it's 3 or 4 half steps decides major or minor.
-- **Sharps and flats.** C♯ and D♭ are the same note on the guitar. Use
-  whichever keeps the letter-counting tidy (A major's third is C♯, not D♭).
-- **Extra notes.** Chords like Em7 or D6/9 add more notes on top of the
-  triad. They're still major or minor according to their third.
+<More title="Where is it?">
 
-## Exercises
+In A and Am, the third is on the B string: C♯, then C. In E and Em it's on the G string: G♯, then G.
 
-**1. Build A major and A minor.** On the A string (string 5): open, fret 4,
-fret 7 is A major (A C♯ E); open, fret 3, fret 7 is A minor (A C E). Then
-strum the A and Am shapes from above.
+</More>
 
-<TabPlayer
-  title="A major then A minor, built up note by note"
-  speed={70}
-  loop
-  tex="\tempo 80 .
-0.5.4 4.5.4 7.5.4 r.4 | (0.5 2.4 2.3 2.2 0.1).1{bd} |
-0.5.4 3.5.4 7.5.4 r.4 | (0.5 2.4 2.3 1.2 0.1).1{bd} |"
-/>
+</Exercise>
 
-**2. Hear the third.** The quiz plays two notes on one string, back and
-forth. Is the gap a major third (4 frets) or a minor third (3 frets)?
+<Exercise title="Which third is it?">
+
+You'll hear two notes. Are they a major third apart (4 frets), or a minor third (3 frets)?
 
 <EarQuiz kind="interval" options={["minor 3rd", "major 3rd"]} rounds={10} scoreKey="ear:thirds" />
 
-<Callout kind="check">
-You're done when:
-- you can explain in one sentence what makes a chord major or minor (the
-  third: 4 half steps above the root for major, 3 for minor);
-- you can work out the three notes of G major and B minor by counting
-  (answers: G B D, and B D F♯);
-- you score 8 out of 10 or better on the thirds quiz.
-</Callout>
+<More title="If you can't tell">
+
+Play frets 0 and 4 on your low E string, then 0 and 3. Do that a few times and come back.
+
+</More>
+
+</Exercise>
+
+<Explain title="Build any chord">
+
+This works from any root:
+
+- **Major:** go up 4 frets, then 3 more.
+- **Minor:** go up 3 frets, then 4 more.
+
+The third always skips one letter. That's why A's third is called C♯, not D♭.
+
+| Chord | Root | Third | Fifth |
+|---|---|---|---|
+| **C** | C | E | G |
+| **Dm** | D | F | A |
+
+</Explain>
+
+<Exercise title="Build two chords yourself">
+
+You don't need to know these shapes yet. Find each chord's three notes on one string and name them.
+
+1. **G major:** start at fret 3 on the low E string.
+2. **B minor:** start at fret 2 on the A string.
+3. Play each one back. Does it sound bright or dark?
+
+<More title="Check G major">
+
+Frets 3, 7 and 10: G, B and D.
+
+</More>
+
+<More title="Check B minor">
+
+Frets 2, 5 and 9: B, D and F♯.
+
+</More>
+
+</Exercise>
+
+<Done>
+
+- Say what makes a chord major or minor: a third 4 frets above the root, or 3
+- Play "Find the third in the shape" at 100%, and point to the third in E, Em, A and Am
+- Score 8 out of 10 on "Which third is it?"
+- Work out the three notes of any major or minor chord by counting frets
+
+</Done>

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { validateContent } from '@/content/validate';
 import { checkTex } from '@/music/tex';
-import { makeContent } from '../helpers/content';
+import { LESSON, makeContent } from '../helpers/content';
 
 describe('validateContent', () => {
   test('valid content has no errors', () => {
@@ -49,7 +49,7 @@ describe('validateContent', () => {
   });
 
   test('validateContent reports alphaTex parse errors', () => {
-    const c = makeContent({ a: [] }, [], { a: { body: 'Try this:\n\n<TabPlayer tex="this is not tex {{" />' } });
+    const c = makeContent({ a: [] }, [], { a: { body: `<Exercise title="Bad">\n\nTry this:\n\n<TabPlayer tex="this is not tex {{" />\n\n</Exercise>\n\n${LESSON}` } });
     const errors = validateContent(c);
     expect(errors).toHaveLength(1);
     expect(errors[0]).toMatch(/a\.mdx/);
@@ -57,14 +57,16 @@ describe('validateContent', () => {
 
   test('checks template-literal and fenced alphatex', () => {
     const body = [
+      '<Exercise title="Bad">\n\nTry this:\n',
       '<TabPlayer tex={`',
       '\\\\tempo 80 .',
       '0.6.4 2.5.4 |',
       '`} />',
-      '',
+      '\n</Exercise>\n\n<Exercise title="Fenced">\n\nTry this too:\n',
       '```alphatex',
       '(0.6 2.5 {{',
       '```',
+      `\n</Exercise>\n\n${LESSON}`,
     ].join('\n');
     const errors = validateContent(makeContent({ a: [] }, [], { a: { body } }));
     expect(errors).toHaveLength(1);
@@ -75,6 +77,12 @@ test('rejects single backslashes inside template-literal tex', () => {
   const body = '<TabPlayer tex={`\\tempo 80 . 0.6.4 |`} />';
   const errors = validateContent(makeContent({ a: [] }, [], { a: { body } }));
   expect(errors.join('\n')).toMatch(/backslash/i);
+});
+
+test('reports lessons that are not made of cards, or have too much on one', () => {
+  const errorsFor = (body: string) => validateContent(makeContent({ a: [] }, [], { a: { body } })).join('\n');
+  expect(errorsFor('Just words.')).toMatch(/goes inside <Explain>.*a\.mdx/);
+  expect(errorsFor(`<Explain title="Long">\n\n${'word '.repeat(61)}\n\n</Explain>\n\n${LESSON}`)).toMatch(/"Long" has 61 words; the most is 60 \(a\.mdx\)/);
 });
 
 describe('checkTex', () => {

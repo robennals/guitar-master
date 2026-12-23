@@ -8,77 +8,133 @@ requires: ["ear-hearing-chord-changes", "progression-i-iv-v"]
 outline: false
 ---
 
-You can now hear *when* a chord changes. This lesson teaches you to hear *where it went*: back home to **I**, out to **IV**, or up to the tense **V**. Because Roman numerals work in every key, this one skill lets you work out the chords of a huge number of songs — and once you know the key, the numbers tell you the chord names.
+<Exercise title="Away and home again">
 
-<Callout kind="why">
-I, IV and V are the most common chords in popular music. If you can tell them apart by ear, you can work out Twist and Shout, Love Me Do, most 12-bar blues and a great deal of rock'n'roll with no tab at all: find the key, then name each change. It's also the foundation of every later ear skill, from [hearing the vi](/skills/ear-common-progressions) to [working out a whole song](/skills/transcribing-a-song).
-</Callout>
+Play it and listen for two moves: G to C and home, then G to D and home. Which one pulls you home harder?
 
-## What each one feels like
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
 
-Everyone hears these a little differently, so find your own words. Here are the most common descriptions:
+<TabPlayer title="I to IV, then I to V, in G" speed={80} loop tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I'} (3.5 2.4 0.3 1.2 0.1).2{bd txt 'IV'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I'} (0.4 2.3 3.2 2.1).2{bd txt 'V'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I'} |" />
 
-- **I — home.** Settled, finished, nothing left to say.
-- **IV — away, but relaxed.** Open, lifted, a little like taking a breath. Going from IV back to I sounds like the "a-men" at the end of a hymn.
-- **V — tension.** Like a question, or someone leaning forward. It wants to go back to I, and going V → I sounds like a full stop.
+<More title="Check your answer">
 
-A good test: **after the chord, does the music sound like it *must* go home?** If yes, it's probably V. If it sounds content to wait, it's probably IV.
+Most people say D, the V. The IV is happy to wait. The V sounds unfinished until G arrives.
 
-## Clues in the bass
+</More>
 
-The bass usually plays the root of each chord. Hum or sing the bass notes:
+</Exercise>
 
-- From I to **IV**, the bass usually **steps up four notes** (in G: G up to C) — the start of "Here Comes the Bride".
-- From I to **V**, the bass steps **up five notes** (G up to D) or **down four** (G down to D) — the same jump as the leap after the opening notes of the "Star Wars" theme, or from the first "twinkle" to the second in "Twinkle, Twinkle, Little Star".
+<Explain title="Sing the bass jump">
 
-If you can sing the jump, you can name the chord.
+The bass gives you a second clue. Counting the first note as 1, it goes up four notes to reach IV, and five to reach V.
 
-## Hear it
+You already know tunes with those jumps in them.
 
-Listen to each move a few times before the quiz.
+| Move | Bass in G | The jump in a tune |
+|---|---|---|
+| I to IV | G up to C | *Here Comes the Bride*, the first jump |
+| I to V | G up to D | *Twinkle, Twinkle*, first "twinkle" to second |
 
-<TabPlayer title="I to IV, then I to V (in G)" speed={100} tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | r.1 |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} | r.1 |" />
+</Explain>
 
-## Common problems
+<Exercise title="Only the bass">
 
-- **IV and V sound the same.** Slow down and sing the bass jump. Also listen for the tension: V almost always leads back to I next.
-- **You lose track of home.** Hum the home note (the root of I) quietly throughout. Every chord is heard *relative to* that note.
-- **Real songs feel harder than the quiz.** They are — more instruments, other chords too. Start with songs that are almost pure I–IV–V, like Twist and Shout and Love Me Do.
+Play these bass notes and sing each jump. It goes to IV and home, then to V and home.
 
-## Quiz 1: IV or V?
+<TabPlayer title="Bass notes: G to C, then G to D" speed={80} loop tex="\tempo 70 .
+3.6.2{txt 'I'} 3.5.2{txt 'IV'} | 3.6.1{txt 'I'} |
+3.6.2{txt 'I'} 5.5.2{txt 'V'} | 3.6.1{txt 'I'} |" />
 
-Each round plays the I chord, then either IV or V, in a random key. Start here until you score 9 or 10.
+<More title="When the bass goes down">
+
+A bass player can also reach V by dropping four notes, from G down to D. It's the same D, an octave lower.
+
+</More>
+
+</Exercise>
+
+<Exercise title="IV or V?">
+
+You'll hear I, then IV or V, in a different key each time.
 
 <EarQuiz kind="chord-change" options={["IV", "V"]} rounds={10} scoreKey="ear:iv-or-v" />
 
-## Quiz 2: I, IV or V?
+<More title="If they sound the same">
 
-Now the second chord might also be I again (no change). This is closer to real listening.
+Sing the bass jump. Then ask: does this chord *need* to go home? If so, it's V.
+
+</More>
+
+</Exercise>
+
+<Exercise title="I, IV or V?">
+
+Now the second chord might not move at all, just as in a real song.
 
 <EarQuiz kind="chord-change" options={["I", "IV", "V"]} rounds={15} scoreKey="ear:i-iv-v" />
 
-## Listening to a whole progression
+</Exercise>
 
-Don't look at the tab. Count four beats per chord, and for each bar write I, IV or V. Then check.
+<Exercise title="Eight bars in D">
 
-<TabPlayer title="Mystery progression in D" listenOnly speed={100} tex="\tempo 80 .
+Press play and shut your eyes. The first chord is I and each lasts a bar. Say I, IV or V as each one arrives.
+
+<TabPlayer title="Mystery progression in D" listenOnly tex="\tempo 80 .
 (0.4 2.3 3.2 2.1).1{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd} | (0.4 2.3 3.2 2.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} |
 (3.6 2.5 0.4 0.3 0.2 3.1).1{bd} | (0.4 2.3 3.2 2.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} | (0.4 2.3 3.2 2.1).1{bd} |" />
 
-(Answer: I – IV – I – V – IV – I – V – I. In D, that's D – G – D – A – G – D – A – D.)
+<More title="Check your answer">
 
-## On real songs
+I, IV, I, V, IV, I, V, I. In D, that's D, G, D, A, G, D, A, D.
 
-1. **Twist and Shout.** Find the key by humming home (it's D). Over and over, you'll hear I, then IV, then V. Notice how the V is held longer — it leaves you hanging until the loop comes back to I.
-2. **Love Me Do.** The verse swings between I and IV. Then the middle section starts on a new chord: is it IV or V? (It's V — D in the key of G — and it walks back down through IV to I.)
-3. **Any 12-bar blues.** Count the bars and mark where IV and V arrive.
+</More>
 
-<Callout kind="check">
-You're done when:
+<More title="If you lose track of home">
 
-- you score 9 out of 10 or better on Quiz 1 and 13 out of 15 or better on Quiz 2;
-- you can write out the mystery progression correctly before looking;
-- you can name the I–IV–V changes in Twist and Shout and the middle section of Love Me Do just by listening.
-</Callout>
+Hum the first chord's bass note quietly all the way through. You hear every other chord against that note.
+
+</More>
+
+</Exercise>
+
+<Exercise title="When and where">
+
+This one starts on I in G, but the chords last different lengths. Write down which chord each bar has.
+
+<TabPlayer title="Mystery progression in G" listenOnly tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd} |" />
+
+<More title="Check your answer">
+
+I, I, IV, I, V, IV, I, I. In G, that's G for two bars, C, G, D, C, then G for two bars.
+
+</More>
+
+</Exercise>
+
+<Exercise title="A three-chord song">
+
+Old rock'n'roll and blues songs are often only I, IV and V.
+
+1. Put one on and hum the note that feels like home.
+2. Each time the chord changes, sing the bass jump from home.
+3. Write I, IV or V for each bar.
+4. Check with a chord sheet.
+
+</Exercise>
+
+<Done>
+
+- Score 9 out of 10 on "IV or V?"
+- Score 13 out of 15 on "I, IV or V?"
+- Write out both mystery progressions before you look
+- Name the I, IV and V changes in one verse of a real song
+
+</Done>

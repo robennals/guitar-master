@@ -8,205 +8,173 @@ requires: ["barre-a-shape", "notes-on-low-strings", "chords-in-a-key"]
 outline: false
 ---
 
-By the end of this lesson you'll be able to read any major or minor chord
-name, say "C#m", "Bb" or "G#m", and play it within a few seconds using one of
-four barre shapes. You'll also be able to pick the shape that keeps your hand
-closest, and move a whole progression into a new key.
+<Exercise title="Name every fret">
 
-<Callout kind="why">
-Songs are full of chords that have no open shape: F#m, Bb, C#m, Eb. With four
-movable shapes and the notes on your two bass strings, nothing in a chord
-sheet can stop you. Moving a whole progression up or down is also how you
-change a song's key to suit your voice, and seeing that "the same shape, two
-frets higher" sounds the same but higher makes the idea of a key something
-you can hear and feel.
-</Callout>
+Slide the E shape up one fret at a time and back. Say each name as you strum: F, F♯, G, G♯, A.
 
-## Four shapes cover everything
+<ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
 
-| Shape | Root on | Major | Minor |
-|---|---|---|---|
-| E shape | low E string | 133211 at fret 1 (F) | 133111 at fret 1 (Fm) |
-| A shape | A string | x13331 at fret 1 (Bb) | x13321 at fret 1 (Bbm) |
+<TabPlayer title="F – F# – G – G# – A and back" speed={60} loop tex="\tempo 70 .
+(1.6 3.5 3.4 2.3 1.2 1.1).2{bd} (2.6 4.5 4.4 3.3 2.2 2.1).2{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (4.6 6.5 6.4 5.3 4.2 4.1).2{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).2{bd} (4.6 6.5 6.4 5.3 4.2 4.1).2{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (2.6 4.5 4.4 3.3 2.2 2.1).2{bd} |" />
 
-The numbers above are the shape starting at fret 1; at any other fret, add
-the same amount to every number.
+</Exercise>
 
-## The recipe
+<Exercise title="Name them from the A string">
 
-1. **Read the chord name.** The letter (with any # or b) is the root. If
-   there's a small "m", it's minor; otherwise major.
-2. **Choose a string.** Find the root on the low E string *and* on the A
-   string.
-3. **Pick the closer one.** Choose whichever fret is nearest to where your
-   hand already is (or lowest on the neck, if you're starting fresh).
-4. **Put the shape there.** E shape if the root is on the low E string, A
-   shape if it's on the A string; major or minor shape as the name says.
+Now the A-minor shape, so read the names from the A string: Bm, Cm, C♯m, Dm.
 
-The natural notes on the two bass strings, for step 2 (sharps and flats sit
-one fret either side):
+<ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
 
-<Fretboard notes="6:0,6:1,6:3,6:5,6:7,6:8,6:10,6:12,5:0,5:2,5:3,5:5,5:7,5:8,5:10,5:12" from={0} to={12} labels="names" />
+<TabPlayer title="Bm – Cm – C#m – Dm and back" speed={60} loop tex="\tempo 70 .
+(2.5 4.4 4.3 3.2 2.1).2{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} |
+(4.5 6.4 6.3 5.2 4.1).2{bd} (5.5 7.4 7.3 6.2 5.1).2{bd} |
+(4.5 6.4 6.3 5.2 4.1).2{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} |
+(2.5 4.4 4.3 3.2 2.1).1{bd} |" />
 
-**Example: F#m.** F# is fret 2 on the low E string, or fret 9 on the A string.
-Fret 2 is easier, so: E-shape minor at fret 2.
+</Exercise>
 
-<ChordDiagram name="F#m" frets="244222" fingers="134111" barre={2} />
+<Explain title="Every chord has two homes">
 
-**Example: C#m.** C# is fret 9 on the low E string, or fret 4 on the A string.
-Choose the A-shape minor at fret 4.
+Four shapes play every major and minor chord. The root can be on either bass string, so each chord has two places. Find both, and use the one **nearer your hand**.
 
-<ChordDiagram name="C#m" frets="x46654" fingers="013421" barre={4} />
+| Chord | E shape | A shape |
+|---|---|---|
+| F♯m | **fret 2** | fret 9 |
+| C♯m | fret 9 | **fret 4** |
+| B♭ | fret 6 | **fret 1** |
+| E♭ | fret 11 | **fret 6** |
 
-**Example: Bb.** Bb is fret 6 on the low E string, or fret 1 on the A string.
-Choose the A-shape major at fret 1.
+</Explain>
 
-<ChordDiagram name="Bb" frets="x13331" fingers="013331" barre={1} />
+<Exercise title="Name it, play it">
 
-**Example: Eb.** Eb is fret 11 on the low E string, or fret 6 on the A string.
-Choose the A-shape major at fret 6.
+Find both homes for each chord, then play the lower one. Aim for five seconds each.
 
-<ChordDiagram name="Eb" frets="x-6-8-8-8-6" fingers="013331" barre={6} />
+- Bm, F, D, G♯m
+- E♭, Cm, A, F♯
 
-The A-shape major diagrams use the ring-finger mini-barre from the
-[A-shape lesson](/skills/barre-a-shape); the three-finger version works just
-as well.
+<More title="Sharps and flats">
 
-## Pairs that sit close together
+Find the plain letter first, then step. B♭ is one fret below B. C♯ is one fret above C.
 
-Two chords whose roots are a fourth apart (like G and C, or A and D) can be
-played at the **same fret**: one with the E shape, one with the A shape. G at
-fret 3 (E shape) and C at fret 3 (A shape) need almost no movement. Look for
-these pairs; they make barre-chord songs far less tiring.
+</More>
 
-## Moving a whole progression
+<More title="If it's the wrong chord">
 
-Move every chord the same number of frets and the progression keeps its
-sound, just higher or lower. That's changing key. G–Em–C–D in barre chords,
-moved up two frets, becomes A–F#m–D–E.
+You may have counted along one string and played the other string's shape. Say "root on E" or "root on A" as you choose.
 
-<TabPlayer
-  title="G – Em – C – D in barre chords"
-  speed={60}
-  loop
-  tex="\tempo 80 . (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (3.5 5.4 5.3 5.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} | (5.5 7.4 7.3 7.2 5.1).2{bd} (5.5 7.4 7.3 7.2 5.1).2{bd} |"
-/>
+</More>
 
-<TabPlayer
-  title="The same, two frets higher: A – F#m – D – E"
-  speed={60}
-  loop
-  tex="\tempo 80 . (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} | (2.6 4.5 4.4 2.3 2.2 2.1).2{bd} (2.6 4.5 4.4 2.3 2.2 2.1).2{bd} | (5.5 7.4 7.3 7.2 5.1).2{bd} (5.5 7.4 7.3 7.2 5.1).2{bd} | (7.5 9.4 9.3 9.2 7.1).2{bd} (7.5 9.4 9.3 9.2 7.1).2{bd} |"
-/>
+</Exercise>
 
-(Em is played open in the first one, because open is easiest; in the second,
-its partner F#m has to be a barre.)
+<Exercise title="Pick the closer home">
 
-## Common problems
+After open E, your barre stays between frets 4 and 7. C♯m has its root on the A string. A and B have theirs on the low E.
 
-- **Right shape, wrong string.** Playing the A shape with its root counted on
-  the low E string gives the wrong chord. Always say "root on E" or "root on
-  A" as you choose.
-- **Sharps and flats.** Bb is one fret below B; C# is one fret above C. Find
-  the natural note first, then step.
-- **Jumping all over the neck.** If you're making big leaps, check whether the
-  other string gives a closer fret.
+<ChordRow>
+  <ChordDiagram name="C#m" frets="x46654" fingers="013421" barre={4} />
+  <ChordDiagram name="A" frets="577655" fingers="134211" barre={5} />
+</ChordRow>
 
-## Exercises
+<TabPlayer title="E – C#m – A – B, close together" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |
+(7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} |" />
 
-### Building it
+</Exercise>
 
-**1. Name it, play it.** For each chord, decide the string and shape before
-playing: Bm, F, D, G#m, Eb, Cm, A, F#. Aim for under five seconds each.
+<Explain title="Move it all, change the key">
 
-**2. One shape, every name.** The E shape at frets 1 to 5 and back: F, F#, G,
-G#, A. Say each name out loud as you strum it. Start at 60%; aim for 100% (70
-beats per minute).
+Move every chord up by the same number of frets and the progression sounds the same, only higher. You've changed key.
 
-<TabPlayer
-  title="F – F# – G – G# – A and back"
-  speed={60}
-  loop
-  tex="\tempo 70 . (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} (2.6 4.5 4.4 3.3 2.2 2.1).2{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (4.6 6.5 6.4 5.3 4.2 4.1).2{bd} | (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} (4.6 6.5 6.4 5.3 4.2 4.1).2{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (2.6 4.5 4.4 3.3 2.2 2.1).2{bd} |"
-/>
+That's how you fit a song to your voice. Open chords have to join in too: two frets up, open Em becomes a barre F♯m.
 
-**3. Root on the A string.** The A-shape minor at frets 2 to 5 and back: Bm,
-Cm, C#m, Dm. Name each chord from the A string as you go. Start at 60%; aim
-for 100%.
+| Key | I | vi | IV | V |
+|---|---|---|---|---|
+| G | G | Em | C | D |
+| A | A | F♯m | D | E |
 
-<TabPlayer
-  title="Bm – Cm – C#m – Dm and back"
-  speed={60}
-  loop
-  tex="\tempo 70 . (2.5 4.4 4.3 3.2 2.1).2{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} | (4.5 6.4 6.3 5.2 4.1).2{bd} (5.5 7.4 7.3 6.2 5.1).2{bd} | (4.5 6.4 6.3 5.2 4.1).2{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} | (2.5 4.4 4.3 3.2 2.1).1{bd} |"
-/>
+</Explain>
 
-**4. Pick the closer string.** E – C#m – A – B, the I – vi – IV – V in E.
-Open E, then C#m on the A string (fret 4), A and B on the low E string
-(frets 5 and 7), so after the open E your hand stays between frets 4 and 7. Start at 50%; aim for
-100% (80 beats per minute).
+<Exercise title="Change key mid-song">
 
-<TabPlayer
-  title="E – C#m – A – B, close together"
-  speed={50}
-  loop
-  tex="\tempo 80 . (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} | (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} | (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} |"
-/>
+G, C, D, G, then the same thing two frets higher: A, D, E, A. The jump comes at bar 3.
 
-### Combining it
+<ChordRow>
+  <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
+  <ChordDiagram name="C" frets="x35553" fingers="013331" barre={3} />
+</ChordRow>
 
-**5. Change key.** C – G – Am – F in barre chords, all within frets 1 to 5.
-Then move every chord up two frets (D – A – Bm – G) and play it again. Which
-key suits your voice better? Start at 50%; aim for 100% (80 beats per minute).
+<TabPlayer title="G – C – D – G, then up to A" speed={50} loop tex="\tempo 80 .
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} |
+(5.5 7.4 7.3 7.2 5.1).2{bd} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).2{bd} (5.5 7.4 7.3 7.2 5.1).2{bd} |
+(7.5 9.4 9.3 9.2 7.1).2{bd} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |" />
 
-<TabPlayer
-  title="C – G – Am – F in barre chords"
-  speed={50}
-  loop
-  tex="\tempo 80 . (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} | (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} | (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} | (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |"
-/>
+</Exercise>
 
-**6. A key change mid-song.** G – C – D – G, then the same two frets higher:
-A – D – E – A. Two strums a chord; the jump comes at bar 3. Start at 50%;
-aim for 100% (80 beats per minute).
+<Exercise title="Now you move it">
 
-<TabPlayer
-  title="G – C – D – G, then up to A"
-  speed={50}
-  loop
-  tex="\tempo 80 . (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} | (5.5 7.4 7.3 7.2 5.1).2{bd} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} | (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} (5.5 7.4 7.3 7.2 5.1).2{bd} | (7.5 9.4 9.3 9.2 7.1).2{bd} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |"
-/>
+Play C, G, Am, F as written. Then play it two frets higher without tab: D, A, Bm, G. Which key suits your voice?
 
-**7. Open strings ringing.** Slide an E shape up without the barre: index on
-the low E only, ring, little and middle as usual, B and high e left open. E,
-A (fret 5), B (fret 7), E. Start at 50%; aim for 100% (120 beats per minute).
+<ChordRow>
+  <ChordDiagram name="C" frets="x35553" fingers="013331" barre={3} />
+  <ChordDiagram name="Am" frets="577555" fingers="134111" barre={5} />
+</ChordRow>
 
-<TabPlayer
-  title="E – A – B – E with the top strings ringing"
-  speed={50}
-  loop
-  tex="\tempo 120 . (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} | (5.6 7.5 7.4 6.3 0.2 0.1).8{bd txt 'E shape, top two strings open'} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} | (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} |"
-/>
+<TabPlayer title="C – G – Am – F in barre chords" speed={50} loop tex="\tempo 80 .
+(3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
+(5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |" />
 
-The open B and high e strings belong to E, and they add colour to A and B:
-that chiming sound is the one on the record of [*Dreams*](/songs/dreams) by the Cranberries.
+</Exercise>
 
-### Stamina
+<Exercise title="Leave the top strings open">
 
-**8. Any key, two minutes.** Ask someone (or a random-note app) to call a key.
-Move exercise 4 there (every chord the same number of frets), switching
-strings wherever a closer shape exists, then take another key. Keep going for
-two minutes without stopping the beat.
+Move the E shape with no barre: your index presses only the low E string. The open B and high E ring through every chord and add a chime.
 
-<Callout kind="check">
-You're done when:
-- given any major or minor chord name, you can play it as a barre chord within
-  five seconds;
-- for any chord, you can say both places it could go (E string and A string);
-- you can play both progressions in "Moving a whole progression" at 100%
-  speed (80 beats per minute) without stopping;
-- you can play the key change in exercise 6 at 80 beats per minute with no
-  gap at bar 3;
-- you can play exercise 7 at 120 beats per minute with the B and high e
-  strings ringing on every chord.
-</Callout>
+<ChordRow>
+  <ChordDiagram name="A (top open)" frets="577600" fingers="134200" />
+  <ChordDiagram name="B (top open)" frets="799800" fingers="134200" />
+</ChordRow>
+
+<TabPlayer title="E – A – B – E with the top strings ringing" speed={50} loop tex="\tempo 120 .
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} |
+(5.6 7.5 7.4 6.3 0.2 0.1).8{bd txt 'E shape, top two strings open'} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} |
+(7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} |" />
+
+<More title="Does it work anywhere?">
+
+No. It works here because B and E both belong to the key of E. In other keys, open strings can clash.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Any key, two minutes">
+
+Take the pattern from "Pick the closer home" to new keys, keeping a slow beat going.
+
+1. Ask someone to call out a key, or pick a letter yourself.
+2. Play I, vi, IV, V in it, four strums each.
+3. Use whichever home is closer for each chord.
+4. Take another key without stopping.
+
+</Exercise>
+
+<Done>
+
+- Play any major or minor chord as a barre within five seconds of hearing its name
+- Say both places a chord could go
+- Play "Pick the closer home" at 100%
+- Play "Change key mid-song" at 100% with no gap at bar 3
+- Move C, G, Am, F to a new key without tab
+- Play "Leave the top strings open" at 100%, with both open strings ringing
+
+</Done>

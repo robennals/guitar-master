@@ -9,6 +9,12 @@ const GALLERY = `
 
 <TabPlayer title="With how-to-think labels" tex="\\tempo 90 . 0.5{lr}.8{txt 'Hold Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 | 5.6.8{txt 'Am pentatonic, fret 5'} 8.6.8 5.5.8 7.5.8 5.4.8 7.4.8 5.3.8 7.3.8 |" />
 
+<TabPlayer title="Open low E, then open A" speed={70} loop tex="\\tempo 70 . 0.6.4 0.6.4 0.6.4 0.6.4 | 0.5.4 0.5.4 0.5.4 0.5.4 |" />
+
+<TabPlayer title="Two strings at once" speed={70} loop tex="\\tempo 70 . 0.4.4 2.4.4 0.3.4 (0.4 0.3).4 |" />
+
+<TabPlayer title="Mystery" listenOnly tex="\\tempo 90 . 0.6.4 3.6.4 0.5.2 |" />
+
 <TabPlayer title="Broken on purpose" tex="3.3 (((" />
 
 <ChordRow>
@@ -25,6 +31,22 @@ const GALLERY = `
 <EarQuiz kind="chord-quality" options={["major", "minor"]} rounds={3} scoreKey="dev:major-minor" />
 
 <ChangeTimer from="Em" to="C" scoreKey="dev:changes" seconds={5} />
+
+<CleanStrums name="Em" frets="022000" fingers="023000" count={3} />
+
+<Beats label="Rests and accents" pattern=">1 r0.5 0.5 2" />
+
+<Picture name="guitar-parts" />
+
+<Picture name="finger-numbers" />
+
+<Picture name="behind-the-fret" />
+
+<Picture name="chord-chart" />
+
+<Picture name="strum-direction" />
+
+<Picture name="tab-lines" />
 
 <Callout kind="why">Callouts explain why a skill matters.</Callout>
 
