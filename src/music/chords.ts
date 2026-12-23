@@ -1,3 +1,8 @@
+/** What the strings are called, in the order chord shapes list them. */
+export const STRING_NAMES = ['low E', 'A', 'D', 'G', 'B', 'high E'];
+/** The open strings' MIDI notes, in the same order. */
+export const OPEN_STRINGS_MIDI = [40, 45, 50, 55, 59, 64];
+
 /** A chord shape on six strings, low E first. */
 export interface ChordSpec {
   strings: (number | 'x')[];
