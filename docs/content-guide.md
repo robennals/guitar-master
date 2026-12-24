@@ -153,7 +153,8 @@ forgotten. In particular:
 | [lifting-off-early](../content/skills/technique/lifting-off-early.mdx) | Open strings on the last strum before a change |
 | [reading-strum-arrows](../content/skills/rhythm/reading-strum-arrows.mdx) | `StrumPattern` arrows, "and" |
 | [strumming-eighth-notes](../content/skills/rhythm/strumming-eighth-notes.mdx) | Down-up strumming |
-| [notes-in-a-chord](../content/skills/theory/notes-in-a-chord.mdx) | Note names under a chart, why a chord repeats its notes |
+| [the-musical-alphabet](../content/skills/theory/the-musical-alphabet.mdx) | Note names, sharps and flats |
+| [why-major-and-minor-sound-different](../content/skills/theory/why-major-and-minor-sound-different.mdx) | Root, 3rd and 5th, and why a chord repeats its notes. Charts already show a chord's notes, so don't spend a card listing them |
 
 - **Not which finger goes where.** After open-chord-em the chart says it. Only
   mention a finger when there's something the chart can't show: which one stays
@@ -288,7 +289,7 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 | Widget | Props | Use for |
 |---|---|---|
 | `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays. |
-| `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `notes` (writes each string's note under it: only where the notes are the point, and only after [the notes inside a chord](../content/skills/theory/notes-in-a-chord.mdx)), `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
+| `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name` (also spells the notes written under the strings), `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
 | `<CleanStrums name="Em" frets="022000" fingers="023000" count={10} />` | as `ChordDiagram`, and `count` (default 10) | "Strum it cleanly ten times". Listens and counts the strums where the whole chord rang, naming the string it didn't hear; or the learner counts. Good early in a new chord's lesson. |
 | `<Beats label="Half notes" pattern="2 2" />` | `pattern`: lengths in beats, adding up to whole bars; `r1` is a silent beat, `>1` a louder one; `label`; `beats` in a bar (default 4) | A picture of how long notes last. Stack two to compare. |

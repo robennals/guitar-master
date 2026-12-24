@@ -82,6 +82,8 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
     notation: {
       elements: new Map([
         [at.NotationElement.GuitarTuning, playable],
+        // The player shows its speed, and the count-in covers this.
+        [at.NotationElement.EffectTempo, !playable],
         [at.NotationElement.EffectDynamics, opts.loudness ?? false],
         [at.NotationElement.EffectLetRing, false],
       ]),

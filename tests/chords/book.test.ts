@@ -5,6 +5,7 @@ import { OPEN_STRING_PC } from '@/chords/voicings';
 import { parseChordSpec } from '@/music/chords';
 import { loadContent } from '@/content/load';
 import { stringNotes } from '@/widgets/ChordDiagram';
+import { neckNote } from '@/widgets/NeckMap';
 
 const entries = [...chordBook().values()];
 
@@ -137,5 +138,17 @@ describe('capoOptions', () => {
 test('a chart names the note on each string the way the chord spells it', () => {
   expect(stringNotes('G (four fingers)', parseChordSpec('320033'))).toEqual(['G', 'B', 'D', 'G', 'D', 'G']);
   expect(stringNotes('Cm', parseChordSpec('x35543'))).toEqual([null, 'C', 'G', 'C', 'E♭', 'G']);
+  expect(stringNotes('Cm9', parseChordSpec('x31333'))).toEqual([null, 'C', 'E♭', 'B♭', 'D', 'G']);
+  expect(stringNotes('Cm, root on G', parseChordSpec('xxx543')).slice(3)).toEqual(['C', 'E♭', 'G']);
   expect(stringNotes('D/F#', parseChordSpec('2x0232'))).toEqual(['F♯', null, 'D', 'A', 'D', 'F♯']);
+});
+
+test('the neck map names every note, and picks out a chord’s', () => {
+  // Low E string: E, then F, then the note with two names.
+  expect([0, 1, 2, 12].map((fret) => neckNote(0, fret).names)).toEqual([['E'], ['F'], ['F♯', 'G♭'], ['E']]);
+  expect(neckNote(0, 2).style).toBe('between');
+  // C minor: C is the root, D♯/E♭ is spelled E♭, and D isn't in it.
+  expect(neckNote(1, 3, 'Cm')).toEqual({ names: ['C'], style: 'root' });
+  expect(neckNote(2, 1, 'Cm')).toEqual({ names: ['E♭'], style: 'in-chord' });
+  expect(neckNote(2, 0, 'Cm').style).toBe('outside');
 });

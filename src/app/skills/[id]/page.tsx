@@ -56,7 +56,10 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
           <p className="text-base text-stone-600">
             {skill.summary} <Link className="whitespace-nowrap underline" href={`/skills?area=${skill.area}`}>{AREA_LABELS[skill.area]}, level {skill.level}</Link>
           </p>
-          <p><Link href={`/skills/${id}/print`} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-medium ring-1 ring-stone-300 hover:bg-stone-100">Print / PDF</Link></p>
+          <p className="flex flex-wrap gap-2">
+            <Link href={`/skills/${id}/print`} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-medium ring-1 ring-stone-300 hover:bg-stone-100">Print / PDF</Link>
+            <Link href="/fretboard" className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-medium ring-1 ring-stone-300 hover:bg-stone-100">Every note on the neck</Link>
+          </p>
           <LinkList title="Builds on" links={buildsOn} />
           <LinkList title="Chord progressions" links={progressions} />
           <VideoList videos={skill.videos} />

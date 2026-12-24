@@ -19,7 +19,7 @@ export function CountInPanel({ path, beats, current, on }: Props) {
   const beatWidth = (beats.length > 1 ? beats[1] - beats[0] : 0) * path.pxPerTick;
   const size = Math.min(beatWidth * 0.62, path.h * 0.5, 44);
   // Just past the time signature, which sits right before the first beat.
-  const left = path.x0 - size / 2;
+  const left = path.x0 - size / 4;
   return (
     <div aria-hidden data-count-in className="pointer-events-none absolute z-10 bg-white" style={{ left, width: path.musicX - left - 1, top: path.y - 4, height: path.h + 8 }}>
       {on && (
