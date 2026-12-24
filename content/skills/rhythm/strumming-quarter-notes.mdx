@@ -3,62 +3,18 @@ id: strumming-quarter-notes
 title: "Keeping the strum going"
 level: 1
 area: rhythm
-summary: "Lean on beat 1, read a strum pattern, and never stop for a chord change."
-requires: ["counting-beats", "open-chord-em", "open-chord-am"]
+summary: "Never stop the strum for a chord change, even a bad one."
+requires: ["changing-chords"]
 outline: false
 videos:
   - { title: "JustinGuitar — 4/4 all-down rhythm (Beginner Course)", url: "https://www.youtube.com/watch?v=NNl9OpLQzmk" }
 ---
 
-<Exercise title="Lean on beat 1">
-
-Make the first strum of each bar a little louder than the other three.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Beat 1 a little louder" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mp} |" />
-
-<More title="Why?">
-
-A louder beat 1 tells everyone where the bar starts. That's usually where the chord changes.
-
-</More>
-
-<More title="How to play louder">
-
-Move your arm a little further and faster. Don't grip the pick harder.
-
-</More>
-
-</Exercise>
-
-<Explain title="Reading a strum pattern">
-
-Strumming is often written as arrows over the count, without any strings.
-
-**↓** is a downstroke. The numbers are the beats, and **&** (say "and") is halfway to the next one. No arrow means don't strum.
-
-Here the arrows match your hand: down is down.
-
-<StrumPattern pattern="D-D-D-D-" frets="022000" tempo={70} />
-
-</Explain>
-
-<Exercise title="Strum from the pattern">
-
-Press "Hear it" and strum Em along with it. This one leaves out beat 4.
-
-<StrumPattern pattern="D-D-D---" frets="022000" tempo={70} />
-
-</Exercise>
-
 <Explain title="The beat beats the chord">
 
-When the chord changes, keep strumming even if your fingers aren't ready. A half-made chord on the beat sounds better than a perfect one that arrives late.
+Until now you've had a silent gap for each change. In a song there isn't one: the strum carries on.
 
-If a change goes wrong, don't stop to fix it. Get the next beat 1 right.
+So keep strumming even if your fingers aren't ready. A half-made chord on the beat sounds better than a perfect one that arrives late.
 
 <Beats label="Late, but in time: nobody minds" pattern="1 1 1 1" />
 
@@ -66,20 +22,37 @@ If a change goes wrong, don't stop to fix it. Get the next beat 1 right.
 
 </Explain>
 
+<Exercise title="Strum through the mess">
+
+The strum matters here, not the chord.
+
+1. Strum E four times, slowly, counting out loud.
+2. Keep strumming and counting while your fingers move to Am. Don't wait for them, whatever it sounds like.
+3. When Am lands, keep going. Then go back to E the same way.
+4. Do it until the count never pauses.
+
+</Exercise>
+
 <Exercise title="Two bars each">
 
-Change from Em to Am without stopping your arm.
+Eight strums to get comfortable before each change.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Em and Am, two bars each" speed={50} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+<TabPlayer title="E and Am, two bars each" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+
+<More title="If a change goes wrong">
+
+Don't stop to fix it. Let it go, and get the next beat 1 right.
+
+</More>
 
 </Exercise>
 
@@ -88,38 +61,53 @@ Change from Em to Am without stopping your arm.
 Now you have half as long to get ready.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Em and Am, a bar each" speed={50} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+<TabPlayer title="E and Am, a bar each" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="A ballad loop">
+<Exercise title="Em and Am">
 
-Let the last Am ring for the whole bar. Count through it and come back in exactly on beat 1.
+The same thing, with a slightly harder change.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Ballad loop with a held ending" speed={70} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'Am, let it ring'} |" />
+<TabPlayer title="Em and Am, a bar each" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="A ballad loop">
+
+Let the last Am ring for the whole bar. Count through it and come back in exactly on 1.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="Ballad loop with a held ending" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
 
 </Exercise>
 
 <Done>
 
-- Make beat 1 stand out without speeding up
-- Play from a row of strum arrows
+- Keep strumming through a change that goes wrong
 - Play "A bar each" at 100% for eight bars with your arm never stopping
-- Keep "A ballad loop" going for two minutes, holding the last chord for its full four beats
+- Keep "A ballad loop" going for two minutes
 
 </Done>

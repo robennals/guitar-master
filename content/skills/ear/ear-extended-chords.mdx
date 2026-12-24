@@ -1,16 +1,16 @@
 ---
 id: ear-extended-chords
-title: "Hearing richer chords"
+title: "Hearing 9ths"
 level: 7
 area: ear
-summary: "Hear 9ths, sus chords and inversions when you work songs out."
-requires: ["ear-seventh-chords", "extended-chords", "transcribing-a-song", "chord-embellishments"]
+summary: "Tell a ninth chord from a plain chord or a seventh by the bright note on top."
+requires: ["ear-sus-chords", "ear-slash-chords", "extended-chords", "transcribing-a-song"]
 outline: false
 ---
 
 <Exercise title="Warm up: five kinds of chord">
 
-Everything in this lesson is a small change to one of these, so get quick at them again.
+A ninth chord is one of these sevenths with one more note, so get quick at them again.
 
 <EarQuiz kind="chord-quality" options={["major", "minor", "major 7", "minor 7", "dominant 7"]} rounds={15} scoreKey="ear:extended-warmup" />
 
@@ -18,194 +18,106 @@ Everything in this lesson is a small change to one of these, so get quick at the
 
 <Explain title="A 9th adds shimmer">
 
-A 9th doesn't change a chord's mood. Major stays major and restless stays restless. What you hear is a bright note near the top, rubbing gently against its neighbours.
+A 9th doesn't change a chord's mood. Dreamy stays dreamy and restless stays restless. What you hear is one more bright note, rubbing gently against its neighbours.
 
-| Chord | With a 9th | The 9th is |
+| Seventh | Mood | With a 9th |
 |---|---|---|
-| C | Cadd9 | D, on the B string |
-| Cmaj7 | Cmaj9 | D, the open D string |
-| E7 | E9 | F♯, on the high e string |
+| Cmaj7 | dreamy | Cmaj9 |
+| D7 | restless | D9 |
+| Dm7 | mellow | Dm9 |
 
 </Explain>
 
-<Exercise title="With and without the 9th">
+<Exercise title="Sing the 9th">
 
-Three pairs. Play each one and sing the 9th when it arrives.
+Each seventh, then its ninth. The 9th is on the B string every time. Sing it when it arrives.
 
 <ChordRow>
-  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
-  <ChordDiagram name="Cmaj9" frets="x30000" fingers="030000" />
-  <ChordDiagram name="E9" frets="020102" fingers="020103" />
+  <ChordDiagram name="Cmaj9" frets="x3243x" fingers="021430" />
+  <ChordDiagram name="D9" frets="x54555" fingers="021333" />
+  <ChordDiagram name="Dm9" frets="x53555" fingers="021333" />
 </ChordRow>
 
-<TabPlayer title="C – Cadd9, Cmaj7 – Cmaj9, E7 – E9" speed={80} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 3.2 3.1).2{bd} |
-(3.5 2.4 0.3 0.2 0.1).2{bd} (3.5 0.4 0.3 0.2 0.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd} (0.6 2.5 0.4 1.3 0.2 2.1).2{bd} |" />
+<TabPlayer title="Cmaj7 – Cmaj9, D7 – D9, Dm7 – Dm9" speed={60} loop tex="\tempo 70 .
+(3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).2{bd} | (3.5 2.4 4.3 3.2).2{bd ch 'Cmaj9'} (3.5 2.4 4.3 3.2).2{bd} |
+(0.4 2.3 1.2 2.1).2{bd ch 'D7'} (0.4 2.3 1.2 2.1).2{bd} | (5.5 4.4 5.3 5.2 5.1).2{bd ch 'D9'} (5.5 4.4 5.3 5.2 5.1).2{bd} |
+(0.4 2.3 1.2 1.1).2{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).2{bd} | (5.5 3.4 5.3 5.2 5.1).2{bd ch 'Dm9'} (5.5 3.4 5.3 5.2 5.1).2{bd} |" />
 
 </Exercise>
 
-<Explain title="Happy, sad or neither?">
+<Exercise title="Seventh or ninth?">
 
-A sus chord has no 3rd, so it can't tell you whether it's major or minor. That's how you spot one.
+Four chords, with a silent bar after each. Is there a 9th in it?
 
-An add9 keeps its 3rd, so it still sounds sure of itself.
-
-| Chord | Sounds | Then |
-|---|---|---|
-| sus4 | tense, leaning | wants to drop back |
-| sus2 | hollow, airy | happy to stay |
-| add9 | clearly major, sparkling | happy to stay |
-
-</Explain>
-
-<Exercise title="Sing the note that moves">
-
-D, Dsus4, D, Dsus2, D. Sing the high e string as you play: fret 2, 3, 2, open, 2.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-</ChordRow>
-
-<TabPlayer title="D – Dsus4 – D – Dsus2 – D" speed={80} loop tex="\tempo 70 .
-(0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 3.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).1{bd} |" />
-
-</Exercise>
-
-<Exercise title="Add9 or sus2?">
-
-These two are the easiest to mix up. Lift one finger off the D string and Cadd9 loses its 3rd. Listen to it go hollow.
-
-<ChordRow>
-  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
-  <ChordDiagram name="Csus2" frets="x30033" fingers="020034" />
-</ChordRow>
-
-<TabPlayer title="Cadd9 – Csus2" speed={80} loop tex="\tempo 70 .
-(3.5 2.4 0.3 3.2 3.1).2{bd} (3.5 0.4 0.3 3.2 3.1).2{bd} | (3.5 2.4 0.3 3.2 3.1).2{bd} (3.5 0.4 0.3 3.2 3.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="What changed?">
-
-In each of four pairs, a plain chord changes and comes back. Say 9th, sus2 or sus4 for each. Pause between them if you need to.
-
-<TabPlayer title="Four mystery changes" listenOnly tex="\tempo 70 .
-(0.5 2.4 2.3 2.2 0.1).2{bd} (0.5 2.4 2.3 3.2 0.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 0.4 0.3 3.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd} (0.6 2.5 0.4 1.3 0.2 2.1).2{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).1{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 3.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd} |" />
+<TabPlayer title="Four mystery chords" listenOnly tex="\tempo 70 .
+(5.5 3.4 5.3 5.2 5.1).2{bd ch 'Dm9'} (5.5 3.4 5.3 5.2 5.1).2{bd} | r.1 |
+(3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).2{bd} | r.1 |
+(5.5 4.4 5.3 5.2 5.1).2{bd ch 'D9'} (5.5 4.4 5.3 5.2 5.1).2{bd} | r.1 |
+(0.4 2.3 1.2 1.1).2{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).2{bd} |" />
 
 <More title="Check your answer">
 
-Sus4 (Asus4), sus2 (Csus2), 9th (E9), 9th (Cadd9). The second and fourth are the pair you just practised.
+Ninth (Dm9), seventh (Cmaj7), ninth (D9), seventh (Dm7).
+
+</More>
+
+<More title="If you can't tell">
+
+Hum the 9th from "Sing the 9th" and hold it. If it blends into the chord, it's probably in there.
 
 </More>
 
 </Exercise>
 
-<Explain title="A different note in the bass">
+<Exercise title="Which kind of ninth?">
 
-When the lowest note isn't the root, the chord is an **inversion**. It's written as a **slash chord**: C/E is a C chord with E in the bass. The chord sounds the same, but the ground under it shifts.
+All four are ninths now. Ask what's underneath: dreamy, restless or mellow?
 
-| Chord | Bass | Feels |
-|---|---|---|
-| C | root | solid |
-| C/E | 3rd | light, on its way somewhere |
-| C/G | 5th | floating, waiting |
+<TabPlayer title="Four mystery ninths" listenOnly tex="\tempo 70 .
+(5.5 4.4 5.3 5.2 5.1).2{bd ch 'D9'} (5.5 4.4 5.3 5.2 5.1).2{bd} | r.1 |
+(3.5 2.4 4.3 3.2).2{bd ch 'Cmaj9'} (3.5 2.4 4.3 3.2).2{bd} | r.1 |
+(5.5 3.4 5.3 5.2 5.1).2{bd ch 'Dm9'} (5.5 3.4 5.3 5.2 5.1).2{bd} | r.1 |
+(3.5 2.4 3.3 3.2 3.1).2{bd ch 'C9'} (3.5 2.4 3.3 3.2 3.1).2{bd} |" />
 
-</Explain>
+<More title="Check your answer">
 
-<Exercise title="One chord, three basses">
-
-The top of the chord stays put. Only the lowest note changes. Hum it each time.
-
-<ChordRow>
-  <ChordDiagram name="C/E" frets="032010" fingers="032010" />
-  <ChordDiagram name="C/G" frets="332010" fingers="342010" />
-</ChordRow>
-
-<TabPlayer title="C – C/E – C/G" speed={80} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).1{bd} | (0.6 3.5 2.4 0.3 1.2 0.1).1{bd} | (3.6 3.5 2.4 0.3 1.2 0.1).1{bd} |" />
-
-</Exercise>
-
-<Exercise title="A bass that walks">
-
-The biggest clue to slash chords is a bass line that moves by step. Hum this one as you play: C, B, A, G, F, G, C.
-
-<ChordRow>
-  <ChordDiagram name="C/B" frets="x22010" fingers="023010" />
-  <ChordDiagram name="Am/G" frets="3x2210" fingers="402310" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-</ChordRow>
-
-<TabPlayer title="C – C/B – Am – Am/G – Fmaj7 – G – C" speed={80} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).2{bd} (2.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd} (3.6 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 0.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd} |" />
-
-<More title="Inversion or new chord?">
-
-If only the bass moved, write a slash chord. If the colour changed as well, it's a new chord.
+9 (D9), maj9 (Cmaj9), m9 (Dm9), 9 (C9).
 
 </More>
 
 </Exercise>
 
-<Exercise title="Two walking basses">
+<Exercise title="Plain, seventh or ninth?">
 
-Two progressions, with a silent bar between. Each has one slash chord. Hum the bass, then name all the chords.
+A whole progression. Find each root, say major or minor, then listen for the extra notes on top.
 
-<TabPlayer title="Two mystery bass lines" listenOnly tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd} | (2.6 0.4 2.3 3.2 2.1).1{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).1{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd} | r.1 |
-(3.5 2.4 0.3 1.2 0.1).1{bd} | (2.5 0.4 0.3 0.2 3.1).1{bd} | (0.5 2.4 2.3 1.2 0.1).1{bd} | (3.4 2.3 1.2 1.1).1{bd} |" />
+<TabPlayer title="Mystery progression in C" listenOnly tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} | (5.5 3.4 5.3 5.2 5.1).2{bd ch 'Dm9'} (5.5 3.4 5.3 5.2 5.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} | (3.5 2.4 4.3 3.2).1{bd ch 'Cmaj9'} |" />
 
-<More title="Check the first">
+<More title="Check your answer">
 
-G, **D/F♯**, Em, C. The bass walks down G, F♯, E.
-
-</More>
-
-<More title="Check the second">
-
-C, **G/B**, Am, F. The bass walks down C, B, A. With a plain G it would have jumped.
+C, Am7, Dm9, G7, Cmaj9. It starts plain, picks up notes as it goes, and lands somewhere richer than it left.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Play what you heard">
+<Exercise title="Find one on a record">
 
-Here are the two slash chords. Play both progressions and keep the bass note the clearest thing in each chord.
+Funk and soul are full of ninths.
 
-<ChordRow>
-  <ChordDiagram name="D/F#" frets="2x0232" fingers="100243" />
-  <ChordDiagram name="G/B" frets="x20003" fingers="010003" />
-</ChordRow>
-
-<TabPlayer title="G – D/F♯ – Em – C, then C – G/B – Am – F" speed={80} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (2.6 0.4 2.3 3.2 2.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd} (2.5 0.4 0.3 0.2 3.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="Find one of each">
-
-Listen for these on records, then check a chord sheet. Sheets often write the plain chord, so you may hear more than they show.
-
-1. **sus4 falling back:** *Free Fallin'* (Tom Petty) or *Pinball Wizard* (The Who).
-2. **A 9th:** the short, bright chords in funk.
-3. **A walking bass:** the start of *A Whiter Shade of Pale* (Procol Harum).
+1. Put on some James Brown. The short, bright guitar chords are often 9 chords.
+2. Find the root in the bass.
+3. Decide what's underneath: dreamy, restless or mellow.
+4. Play the ninth chord you think it is along with the record.
 
 </Exercise>
 
 <Done>
 
 - Score 12 out of 15 on the warm-up
-- Name all four chords in "What changed?" before you look
-- Name both slash chords in "Two walking basses"
-- Tell Cadd9 from Csus2 with your eyes shut while someone else plays
-- Find a sus chord, a 9th and a slash chord in songs you know
+- Get all four right in "Seventh or ninth?" and "Which kind of ninth?"
+- Name every chord in "Plain, seventh or ninth?" before you look
+- Find a ninth chord in a song you know
 
 </Done>

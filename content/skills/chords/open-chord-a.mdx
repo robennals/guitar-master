@@ -3,156 +3,134 @@ id: open-chord-a
 title: "A major"
 level: 1
 area: chords
-summary: "Three fingers squeezed into the second fret."
-requires: ["open-chord-am", "open-chord-e"]
+summary: "Three fingers in a row at the second fret."
+requires: ["strumming-quarter-notes", "notes-in-a-chord"]
+newChords: ["x02220/001230"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to Play the A Chord", url: "https://www.youtube.com/watch?v=1X2rW5ATdLQ" }
 ---
 
-<Exercise title="Three fingers, one fret">
+<Exercise title="Three in a row">
 
-Three fingertips don't fit side by side, so let them slant, with your index furthest back from the fret. Strum both versions of **A** and keep the one that rings best.
+**A** has three fingers side by side in the same fret. They won't fit in a straight line, so let them slant, with your index furthest back. Put them on and take them off a few times.
 
-<ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="A (2-1-3)" frets="x02220" fingers="002130" />
-</ChordRow>
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
 
-<More title="Which should I choose?">
+<More title="If your fingers don't fit">
 
-They sound the same. The first keeps your fingers in order. The second, called 2-1-3, makes changes to Am, E and D easier, because a finger can stay on its string.
+Turn your hand slightly so your fingers come in at an angle, and squeeze them close together. Everyone finds this one tight.
 
 </More>
 
-<More title="A with one finger">
+<More title="Other ways to play it">
 
-Some players lay their index finger flat across all three strings. The high E usually goes quiet. That's common in rock, but it's hard to do cleanly at first.
+You may see A with other fingers on the same three notes. They sound the same. This one keeps your fingers in order.
 
 </More>
 
 </Exercise>
+
+<Explain title="The notes in A">
+
+A major is **A**, **C♯** and **E**. The fingers at the 2nd fret play E, A and C♯, between two open strings.
+
+Leave out the low E string, as you do for Am. The open A string is your root.
+
+<ChordDiagram name="A" frets="x02220" fingers="001230" notes />
+
+</Explain>
 
 <Exercise title="Ten clean strums of A">
 
-Start from the A string, as with Am. Listen for the high E: your ring finger likes to lean on it.
+Listen for the high E: your ring finger likes to lean on it.
 
 <CleanStrums name="A" frets="x02220" fingers="001230" count={10} />
 
-<More title="That far-back index">
+<More title="If the D string buzzes">
 
-In the first fingering your index can't get close to the fret. Press it a little harder than the others, or try 2-1-3, which puts your middle finger there.
+Your index can't get close to the fret here, so press it a little harder than the others.
 
 </More>
 
 </Exercise>
 
-<Exercise title="One note brightens Am">
+<Exercise title="Four bars of A">
 
-Use the 2-1-3 A. Your middle finger stays down while the other two swap strings. Listen to the B string rise one fret, from C to C♯: minor turns major.
+Five strings, with a steady arm.
 
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="A (2-1-3)" frets="x02220" fingers="002130" />
-</ChordRow>
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
 
-<TabPlayer title="Am to A (2-1-3), every two beats" speed={50} loop tex="\tempo 70 .
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd txt 'A (2-1-3)'} (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd txt 'A (2-1-3)'} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
+<TabPlayer title="A, four strums a bar" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Slide back into E">
+<Exercise title="A to E, with time to move">
 
-With the 2-1-3 A, your index stays on the G string and slides back one fret for E. Aim one string lower for E's strum.
+Every finger goes to a new string. Use the whole silent bar.
 
 <ChordRow>
-  <ChordDiagram name="A (2-1-3)" frets="x02220" fingers="002130" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="A to E" speed={50} loop tex="\tempo 70 .
-(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="A to E, with a silent bar" speed={80} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+r.1 |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+r.1 |" />
 
-<More title="If you use the other A">
+</Exercise>
 
-Every finger moves to a new string, so lift them and land them as one shape.
+<Exercise title="Half the time">
 
-</More>
+Two silent beats now.
+
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="A to E, two silent beats" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2 |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.2 |" />
 
 </Exercise>
 
 <Exercise title="One-minute changes: A and E">
 
-Watch your ring finger. From the B string to the D string is a long trip, and it needs to land with the others.
+Watch your ring finger. It has the longest trip, and it needs to land with the others.
 
 <ChangeTimer from="A" to="E" scoreKey="changes:a-e" />
 
 </Exercise>
 
-<Exercise title="Strum, strum, stop">
-
-On beat 3, lay the side of your strumming hand across the strings to silence them. A sudden gap makes A and E sound like rock.
-
-<ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-</ChordRow>
-
-<TabPlayer title="A and E with a stop" speed={50} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="One-minute changes: E and Am">
-
-These two are the same shape, one string apart. Move your whole hand over as a single piece.
-
-<ChangeTimer from="E" to="Am" scoreKey="changes:e-am" />
-
-</Exercise>
-
-<Exercise title="The two-string rock riff">
-
-Strum only two strings. Index on fret 2, then ring finger on fret 4. Bar 2 is the same thing, one string lower.
-
-<TabPlayer title="Rock riff on A, then E" speed={50} loop tex="\tempo 80 .
-(0.5 2.4).4{bd txt 'On A'} (0.5 2.4).4{bd} (0.5 4.4).4{bd} (0.5 4.4).4{bd} |
-(0.6 2.5).4{bd txt 'On E'} (0.6 2.5).4{bd} (0.6 4.5).4{bd} (0.6 4.5).4{bd} |" />
-
-<More title="If fret 4 is a stretch">
-
-Keep your index down and reach from the knuckle. Lowering your thumb on the back of the neck gives you more room.
-
-</More>
-
-</Exercise>
-
 <Exercise title="Put it together">
 
-The riff, then the full chord with a stop, on A and then on E. Keep it going for two minutes.
+Two bars of each, and the strum never stops.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="Riff and chords in A" speed={50} loop tex="\tempo 80 .
-(0.5 2.4).4{bd txt 'Riff on A'} (0.5 2.4).4{bd} (0.5 4.4).4{bd} (0.5 4.4).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4 |
-(0.6 2.5).4{bd txt 'Riff on E'} (0.6 2.5).4{bd} (0.6 4.5).4{bd} (0.6 4.5).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4 |" />
+<TabPlayer title="A and E, two bars each" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
 - Ring all five strings of A, including the high E
-- Play "One note brightens Am" at 100%
-- Do 30 clean A ↔ E changes in a minute
-- Make the gaps in "Strum, strum, stop" properly silent
+- Name A major's three notes
+- Do 20 clean A ↔ E changes in a minute
 - Keep "Put it together" going for two minutes at 100%
 
 </Done>

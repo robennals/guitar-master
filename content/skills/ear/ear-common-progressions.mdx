@@ -3,8 +3,8 @@ id: ear-common-progressions
 title: "Recognising common progressions"
 level: 5
 area: ear
-summary: "Hear I–V–vi–IV, I–IV–V and borrowed chords in songs you know."
-requires: ["ear-i-iv-v", "ear-minor-iv", "ear-finding-root-notes"]
+summary: "Hear I–V–vi–IV, I–IV–V and the minor iv in songs you know."
+requires: ["ear-i-iv-v", "ear-minor-iv", "ear-finding-root-notes", "progression-i-v-vi-iv"]
 outline: false
 ---
 
@@ -25,17 +25,17 @@ The same few chord loops turn up in thousands of songs. Learn to recognise the w
 The pop loop twice, then the same four chords starting on Em, twice. Notice how the mood changes, though the chords don't.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="G D Em C, then Em C G D" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'From I'} (0.4 2.3 3.2 2.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'From vi'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'From I' ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'From vi' ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} |" />
 
 </Exercise>
 
@@ -72,7 +72,7 @@ Ending on IV drifts gently home, like the "amen" after a hymn. Ending on V sound
 Press play and shut your eyes. Name the loop. Then find home and name the key.
 
 <TabPlayer title="Mystery loop 1" listenOnly tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 <More title="Check your answer">
 
@@ -87,7 +87,7 @@ Doo-wop in C: C, Am, F, G. The minor chord comes second, straight after home.
 Where's the first minor chord this time?
 
 <TabPlayer title="Mystery loop 2" listenOnly tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd} (0.5 2.4 2.3 2.2 0.1).2{bd} | (2.5 4.4 4.3 3.2 2.1).2{bd} (2.5 4.4 4.3 3.2 2.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (2.5 4.4 4.3 3.2 2.1).2{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 <More title="Check your answer">
 
@@ -102,7 +102,7 @@ The pop loop in D: D, A, Bm, G. The minor chord comes third. It arrives where yo
 Careful: the first chord may not be home.
 
 <TabPlayer title="Mystery loop 3" listenOnly tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 <More title="Check your answer">
 
@@ -114,26 +114,26 @@ The pop loop from the minor, in C: Am, F, C, G. That's vi, IV, I, V.
 
 <Explain title="Three more shapes">
 
-Some progressions give themselves away at once. One has no minor chords, one has chords from outside the key, and one is eight chords long.
+Some progressions give themselves away at once. One has no minor chords, one has a chord from outside the key, and one is eight chords long.
 
 | Progression | Numerals | In G |
 |---|---|---|
 | Three-chord rock, *La Bamba* | I – IV – V | G C D |
-| Borrowed chords, *Creep* | I – III – IV – iv | G B C Cm |
+| The sigh, *In My Life* | I – IV – iv – I | G C Cm G |
 | Pachelbel's *Canon* | I – V – vi – iii – IV – I – IV – V | G D Em Bm C G C D |
 
 </Explain>
 
 <Exercise title="Mystery loop 4">
 
-Is every chord in the key? Listen for a bright chord where you expected a dark one.
+Is every chord in the key? Listen for a chord that turns dark while the bass stays where it is.
 
 <TabPlayer title="Mystery loop 4" listenOnly tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (2.5 4.4 4.3 4.2 2.1).2{bd} (2.5 4.4 4.3 4.2 2.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.5 5.4 5.3 4.2 3.1).2{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 <More title="Check your answer">
 
-Borrowed chords in G: G, B, C, Cm. B is a major III, and the last two chords share a bass note.
+The sigh, in G: G, C, Cm, G. The two middle chords share a bass note, and Cm is the minor iv.
 
 </More>
 
@@ -144,8 +144,8 @@ Borrowed chords in G: G, B, C, Cm. B is a major III, and the last two chords sha
 Count the chords before it repeats. Then try to name them all.
 
 <TabPlayer title="Mystery loop 5" listenOnly tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} | (2.5 4.4 4.3 3.2 2.1).1{bd} | (2.6 4.5 4.4 2.3 2.2 2.1).1{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd} | (0.4 2.3 3.2 2.1).1{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} |" />
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} | (2.5 4.4 4.3 3.2 2.1).1{bd ch 'Bm'} | (2.6 4.5 4.4 2.3 2.2 2.1).1{bd ch 'F#m'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |" />
 
 <More title="Check your answer">
 

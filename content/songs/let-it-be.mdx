@@ -9,25 +9,25 @@ outline: false
 arrangements:
   - id: basic-strum
     title: "C, G, Am and the easy F"
-    requires: ["open-chord-c", "open-chord-g", "open-chord-am", "easy-f-chord", "open-chord-dm", "common-strum-pattern", "reading-a-chord-sheet", "strumming-through-changes"]
+    requires: ["open-chord-c", "open-chord-g", "open-chord-am", "easy-f-chord", "open-chord-dm", "common-strum-pattern", "reading-a-chord-sheet", "two-chords-in-a-bar", "chord-names-you-dont-know"]
     tabs:
       - { label: "Ultimate Guitar — chords with C, G, Am, F and Dm, no capo (version 7, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-1089764" }
       - { label: "Ultimate Guitar — chords with C, G, Am, F and Dm7 (version 6)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-844608" }
   - id: capo-five
     title: "Capo 5 with G, D, Em and C shapes (no F needed)"
-    requires: ["open-chord-g", "open-chord-d", "open-chord-em", "open-chord-c", "capo-basics", "common-strum-pattern", "reading-a-chord-sheet", "strumming-through-changes"]
+    requires: ["open-chord-g", "open-chord-d", "open-chord-em", "open-chord-c", "capo-basics", "common-strum-pattern", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — capo 5 chords, only G, D, Em and C shapes (version 3)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-110561" }
       - { label: "Ultimate Guitar — capo 5 chords, only G, D, Em and C shapes (version 5)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-664482" }
   - id: fingerpicked-piano-style
     title: "Fingerpicked, following the piano's bass line"
-    requires: ["open-chord-c", "open-chord-g", "open-chord-am", "easy-f-chord", "open-chord-dm", "fingerpicking-patterns", "reading-a-chord-sheet"]
+    requires: ["open-chord-c", "open-chord-g", "open-chord-am", "easy-f-chord", "open-chord-dm", "fingerpicking-patterns", "reading-a-chord-sheet", "slash-chords"]
     tabs:
       - { label: "Ultimate Guitar — piano-style picking tabbed out in open position, with the walking bass; a stretch, with slash chords, Fmaj7 and F6 (version 8)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-1714856" }
       - { label: "Ultimate Guitar — chords with the piano's slash chords (Am/G, Fmaj7, C/E), most popular version", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-chords-17427" }
   - id: guitar-solo
     title: "George Harrison's guitar solo"
-    requires: ["major-pentatonic", "pentatonic-across-the-neck", "string-bending", "slides", "hammer-ons-and-pull-offs", "combining-lead-techniques"]
+    requires: ["major-pentatonic", "pentatonic-across-the-neck", "string-bending", "slides", "hammer-ons-and-pull-offs", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — solo tab, album version (solo version 1, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-beatles/let-it-be-tabs-117909" }
 depths:
@@ -77,7 +77,7 @@ The order is roughly **Intro · Verse · Chorus · Verse · Chorus ×2 · Instru
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
@@ -100,18 +100,18 @@ Some players hold the small B♭ with one finger per string instead: middle on t
 **Verse (and intro):**
 
 <TabPlayer title="Verse: C G | Am F | C G | F C" speed={80} loop tex="\tempo 74 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 **Chorus:**
 
 <TabPlayer title="Chorus: Am G | F C | C G | F C" speed={80} loop tex="\tempo 74 .
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 **Where this simplifies the record:** plain F instead of the piano's Fmaj7 and F6, no slash chords (so no walking bass), and a steady strum where the record is a piano part.
 
@@ -128,10 +128,10 @@ Put a [capo](/skills/capo-basics) on the 5th fret and use these shapes. They sou
 The verse becomes G D | Em C | G D | C G in shapes — all open chords. (The B♭ in the instrumental becomes an F shape; use the easy F, or swap it for a C shape, which sounds as F, the same swap suggested above.)
 
 <TabPlayer title="Capo 5 verse: G D | Em C | G D | C G shapes" speed={80} loop tex="\tempo 74 \capo 5 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
 
 This version is a good choice if your easy F isn't reliable yet, or if the song sits too low for your voice. It sounds thinner than the open version — guitars sound brighter higher up the neck.
 
@@ -139,7 +139,7 @@ This version is a good choice if your easy F isn't reliable yet, or if the song 
 
 The piano part's character comes from its bass line walking down. This is **our own** short fingerpicked version of that idea, not a transcription of the piano: the thumb plays the bass notes, the fingers pick the top strings. It covers the first two bars of the verse.
 
-<TabPlayer title="Verse start, fingerpicked with the walking bass (our own)" speed={70} loop tex="\tempo 74 . 3.5.8 0.3.8 1.2.8 0.3.8 3.6.8 0.3.8 0.2.8 0.3.8 | 0.5.8 1.2.8 3.6.8 1.2.8 3.4.8 0.1.8 3.4.8 3.2.8 |" />
+<TabPlayer title="Verse start, fingerpicked with the walking bass (our own)" speed={70} loop tex="\tempo 74 . 3.5.8{ch 'C'} 0.3.8 1.2.8 0.3.8 3.6.8{ch 'G'} 0.3.8 0.2.8 0.3.8 | 0.5.8{ch 'Am'} 1.2.8 3.6.8{ch 'Am/G'} 1.2.8 3.4.8{ch 'Fmaj7'} 0.1.8 3.4.8{ch 'F6'} 3.2.8 |" />
 
 - **Bar 1:** C, then G (thumb on the root, fingers on the G and B strings).
 - **Bar 2:** one beat each of Am, Am with G in the bass (low E, 3rd fret), Fmaj7 (the F shape with the high e open) and F6 (a D on the B string, 3rd fret). Listen to the bass: A, G, F — stepping down.
@@ -155,7 +155,7 @@ A lesson from a well-known teacher:
 The solo comes after the instrumental, over the verse chords (C G Am F, C G F C). It's melodic and singable: a good first solo that follows the chords rather than just noodling in a box. Read it in the solo tabs linked on this arrangement.
 
 - **Where it sits.** It's **C major pentatonic** (C D E G A), the same notes as A minor pentatonic. It starts in the shape around the **5th fret**, dips down to the 3rd fret on the A string, then climbs to the 8th–10th frets on the top two strings and ends with high bends around the 13th–15th frets. Knowing how the shapes join up ([pentatonic across the neck](/skills/pentatonic-across-the-neck)) makes the climb easy to follow.
-- **The techniques.** Quick [hammer-ons](/skills/hammer-ons-and-pull-offs) on the D string, [slides](/skills/slides) up and down between notes two frets apart, and whole-step [bends](/skills/string-bending) that are bent, held, released and pulled off. The big bends at the end are where it gets loud.
+- **The techniques.** Quick [hammer-ons](/skills/hammer-ons) on the D string, [slides](/skills/slides) up and down between notes two frets apart, and whole-step [bends](/skills/string-bending) that are bent, held, released and pulled off. The big bends at the end are where it gets loud.
 - **How it's built.** Each phrase lines up with a chord change, so you can hear the C, G, Am and F underneath it. It starts low and quiet, climbs as it goes, and peaks with the high bends in the second half.
 - **Practice tip.** Learn it one bar (one pair of chords) at a time, playing each phrase over the right chords from the verse loop above. Slow the bends down until each one lands in tune.
 

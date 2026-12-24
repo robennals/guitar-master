@@ -3,53 +3,34 @@ id: open-chord-am
 title: "A minor"
 level: 1
 area: chords
-summary: "The E minor shape moved over a string, and your first string to leave out."
-requires: ["open-chord-em"]
+summary: "Move E over by one string to make A minor."
+requires: ["open-chord-e", "strumming-fewer-strings"]
+newChords: ["x02210/002310"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to Play the Am Chord", url: "https://www.youtube.com/watch?v=1Y2veGF9s44" }
 ---
 
-<Exercise title="Move Em over a string">
+<Exercise title="Move E over">
 
-Make Em. Keep those two fingers side by side, move them over one string, then add your index. That's **Am**. Go back and forth until it feels like one shape.
+Make E. Keep your three fingers in the same shape and move them all over one string, away from your face. That's **A minor**. Go back and forth a few times.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
 </Exercise>
 
-<Explain title="Leave out the low E">
+<Exercise title="One string at a time">
 
-The × on the chart means don't play that string. So start your strum one string in, on the A string.
-
-Rest the pick on the A string for a moment, then sweep.
-
-If the low E slips in now and then, it only sounds muddy. E is one of Am's own notes.
+Pick five strings, starting from the A string. Hold every finger down, so the notes ring into each other.
 
 <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
-</Explain>
-
-<Exercise title="Find the A string">
-
-Pick the A string alone, then start the strum from the same place. In bar 2, find it without the picked note to guide you.
-
-<ChordDiagram name="Am" frets="x02210" fingers="002310" />
-
-<TabPlayer title="Am, starting from the A string" speed={60} loop tex="\tempo 70 .
-0.5.4{txt 'Hold Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} 0.5.4 (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="Ten clean strums of Am">
-
-Five strings, starting from the A string.
-
-<CleanStrums name="Am" frets="x02210" fingers="002310" count={10} />
+<TabPlayer title="Am, one string at a time" speed={60} loop tex="\tempo 70 .
+0.5.4{txt 'Hold' ch 'Am'} 2.4.4 2.3.4 1.2.4 |
+0.1.4{ch 'Am'} r.4 r.4 r.4 |" />
 
 <More title="If the high E is dead">
 
@@ -57,94 +38,59 @@ The underside of your index finger is touching it. Curl that finger more, so it 
 
 </More>
 
+</Exercise>
+
+<Exercise title="Ten clean strums of Am">
+
+Start each one on the A string, then lift right off and find the shape again.
+
+<CleanStrums name="Am" frets="x02210" fingers="002310" count={10} />
+
 <More title="If your wrist bends sharply">
 
 Bring your elbow in towards your body a little, so your wrist can stay fairly straight.
 
 </More>
 
+<More title="If the low E slips in">
+
+It only sounds a little muddy. Rest the pick on the A string before you strum.
+
+</More>
+
 </Exercise>
 
-<Exercise title="Roll across Am and back">
+<Exercise title="Strum, strum, strum, lift">
 
-Pick across the chord to the thinnest string and back again. Keep every finger down, so the notes ring into each other.
+Three strums. In the silent beat, lift your fingers and put them straight back.
 
 <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
-<TabPlayer title="Am, picked across and back" speed={60} loop tex="\tempo 70 .
-0.5.4{txt 'Hold Am'} 2.4.4 2.3.4 1.2.4 |
-0.1.4 1.2.4 2.3.4 2.4.4 |" />
+<TabPlayer title="Am, finding it again on beat 4" speed={50} loop tex="\tempo 70 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4{txt 'Off and on'} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4{txt 'Off and on'} |" />
 
 </Exercise>
 
-<Exercise title="Six strings, then five">
+<Exercise title="Four bars of Am">
 
-Lift off on beat 4, as you did with Em. Now a different chord follows, and it starts on a different string.
+Five strings every time, with a steady arm.
 
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
-<TabPlayer title="Em to Am, moving on the open strum" speed={50} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 0.5 0.4 0.3 0.2 0.1).4{bd txt 'Lift off'} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 0.5 0.4 0.3 0.2 0.1).4{bd txt 'Lift off'} |" />
-
-</Exercise>
-
-<Exercise title="Each chord has its own bass note">
-
-Pick the lowest string of each chord on beat 1: low E for Em, A for Am. Then strum.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Am and Em, bass note then strums" speed={50} loop tex="\tempo 70 .
-0.5.4{txt 'Hold Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-0.6.4{txt 'Hold Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Walk up to Am, walk back to Em">
-
-Climb the low E string to reach Am, then come back down it to Em. Use your middle finger for fret 2 and your ring finger for fret 3.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Em to Am with a bass walk" speed={50} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'Em'} 2.6.4{txt 'Walk up'} 3.6.4 |
-(0.5 2.4 2.3 1.2 0.1).2{bd txt 'Am'} 3.6.4{txt 'Walk down'} 2.6.4 |" />
-
-</Exercise>
-
-<Exercise title="Put it together">
-
-Two bars of each chord, with a walk into every change. Keep it going for two minutes.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Em and Am, a four-bar loop" speed={50} loop tex="\tempo 70 .
-0.6.4{txt 'Hold Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-0.6.4 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 2.6.4{txt 'Walk up'} 3.6.4 |
-0.5.4{txt 'Hold Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-0.5.4 (0.5 2.4 2.3 1.2 0.1).4{bd} 3.6.4{txt 'Walk down'} 2.6.4 |" />
+<TabPlayer title="Am, four strums a bar" speed={60} loop tex="\tempo 70 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Move from Em to Am as one shape
-- Start your strum on the A string most of the time without looking
-- Play "Roll across Am and back" with every note ringing
-- Play "Each chord has its own bass note" at 100%, picking the right string each time
-- Keep "Put it together" going for two minutes at 100%
+- Ring all five strings of Am, including the high E
+- Move from E to Am as one shape
+- Start your strum on the A string most of the time
+- Play "Strum, strum, strum, lift" at 100%
 
 </Done>

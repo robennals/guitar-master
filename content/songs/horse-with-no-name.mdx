@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: two-chords
     title: "Two chords, steady strum"
-    requires: ["open-chord-em", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-em", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "missing-strums"]
     tabs:
       - { label: "Ultimate Guitar — chords, just Em and D6/9 all the way through (version 4)", url: "https://tabs.ultimate-guitar.com/tab/america/a-horse-with-no-name-chords-1042336" }
   - id: record-strum
@@ -20,11 +20,11 @@ arrangements:
       - { label: "Ultimate Guitar — chords (most popular version; its chorus Em9 and Dmaj9 are optional, so play Em and D6/9 there)", url: "https://tabs.ultimate-guitar.com/tab/america/a-horse-with-no-name-chords-59609" }
   - id: instrumental-melody
     title: "The instrumental melody on the high E string"
-    requires: ["picking-single-strings", "hammer-ons-and-pull-offs", "slides"]
+    requires: ["picking-single-strings", "hammer-ons-and-pull-offs", "slides", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab with the instrumental melody in standard tuning; its Guitar 1 and Guitar 2 parts play together, so learn one at a time (version 1)", url: "https://tabs.ultimate-guitar.com/tab/america/a-horse-with-no-name-tabs-104470" }
 depths:
-  understand: ["why-major-and-minor-sound-different", "modes-dorian-mixolydian"]
+  understand: ["why-major-and-minor-sound-different", "dorian-mode"]
   improvise: ["minor-pentatonic-box-1"]
   write: ["writing-a-chord-progression"]
   byEar: ["ear-hearing-chord-changes", "ear-finding-root-notes"]
@@ -108,8 +108,8 @@ work up to full speed (around 120 BPM), which is the record's tempo.
   speed={60}
   loop
   tex="\tempo 122 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(2.6 0.5 0.4 2.3 0.2 0.1).8{bd} r.8 (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} r.8 (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(2.6 0.5 0.4 2.3 0.2 0.1).8{bd ch 'D6/9'} r.8 (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} r.8 (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} |"
 />
 
 Then put on the recording and play along. If the record runs away from you,
@@ -133,8 +133,8 @@ only touch the strings where the arrows are.
   speed={60}
   loop
   tex="\tempo 122 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} r.8 (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(2.6 0.5 0.4 2.3 0.2 0.1).8{bd} r.8 (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} r.8 (2.3 0.2 0.1).8{bu} (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} r.8 (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(2.6 0.5 0.4 2.3 0.2 0.1).8{bd ch 'D6/9'} r.8 (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} r.8 (2.3 0.2 0.1).8{bu} (2.6 0.5 0.4 2.3 0.2 0.1).8{bd} (2.3 0.2 0.1).8{bu} |"
 />
 
 Listen closely to the recording and you'll hear the strumming has a slight
@@ -161,7 +161,7 @@ about which string you're on: just which fret.
   each one reaching a little higher than the last, until the line sits on a
   high E and repeats it while a second part walks back down the string.
 - **The techniques.** The climbing notes are joined with
-  [hammer-ons](/skills/hammer-ons-and-pull-offs) (pick the first note,
+  [hammer-ons](/skills/hammer-ons) (pick the first note,
   hammer the next with another finger) and [slides](/skills/slides) to move
   up the neck. The turns back down use a pull-off or a slide down. Pick
   only the first note of each little group and let the fretting hand do the

@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: open-chord-strum
     title: "Em, G, D and A, strummed with open chords"
-    requires: ["open-chord-em", "open-chord-g", "open-chord-d", "open-chord-a", "open-chord-c", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "reading-tab"]
+    requires: ["open-chord-em", "open-chord-g", "open-chord-d", "open-chord-a", "open-chord-c", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "reading-tab", "missing-strums"]
     tabs:
       - { label: "Ultimate Guitar — chords Em, G, D, A, C and B7 for capo 1 (or no capo); play G where it says B7 until you learn seventh chords; end on the last chorus, its outro needs power chords (version 5, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/green-day/boulevard-of-broken-dreams-chords-868890" }
       - { label: "Ultimate Guitar — the same chords for capo 1, with the solo written as chords (version 2, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/green-day/boulevard-of-broken-dreams-chords-139524" }
@@ -20,7 +20,7 @@ arrangements:
       - { label: "Ultimate Guitar — tab with every Gtr. 1 power-chord part in the record's key: intro, verse, chorus and outro. The Gtr. 3 lines are the lead (version 4)", url: "https://tabs.ultimate-guitar.com/tab/green-day/boulevard-of-broken-dreams-tabs-145812" }
   - id: lead
     title: "The B-string lead line and the short solo"
-    requires: ["picking-single-strings", "slides", "vibrato", "string-bending", "alternate-picking", "reading-tab"]
+    requires: ["picking-single-strings", "slides", "vibrato", "string-bending", "alternate-picking", "reading-tab", "sixteenth-note-picking", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab with the verse lead and the solo on the B string (Gtr. 3 parts, near the end of the page) (version 4)", url: "https://tabs.ultimate-guitar.com/tab/green-day/boulevard-of-broken-dreams-tabs-145812" }
       - { label: "Ultimate Guitar — tab with the B-string lead as Riff 1 and Riff 2; skip its verse chord boxes, which are barre chords (version 1, rated 4.0)", url: "https://tabs.ultimate-guitar.com/tab/green-day/boulevard-of-broken-dreams-tabs-137013" }
@@ -114,7 +114,7 @@ outro.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
@@ -138,10 +138,10 @@ and work up to full speed.
   speed={70}
   loop
   tex="\tempo 84 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |"
 />
 
 **2. Add a few up-strums.** Once the changes are smooth, use this pattern
@@ -191,11 +191,11 @@ at 60%.
   speed={60}
   loop
   tex="\tempo 84 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} |
-(2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd} r.2 |"
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(2.5 1.4 2.3 0.2 2.1).4{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} |
+(2.5 1.4 2.3 0.2 2.1).4{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} r.2 |"
 />
 
 ### Where this simplifies the record
@@ -244,10 +244,10 @@ for a closer copy.
   speed={70}
   loop
   tex="\tempo 84 .
-(1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} |
-(4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} |
-(6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} |
-(6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} |"
+(1.6{pm} 3.5{pm} 3.4{pm}).8{bd ch 'F5'} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} (1.6{pm} 3.5{pm} 3.4{pm}).8{bd} |
+(4.6{pm} 6.5{pm} 6.4{pm}).8{bd ch 'A♭5'} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} (4.6{pm} 6.5{pm} 6.4{pm}).8{bd} |
+(6.5{pm} 8.4{pm} 8.3{pm}).8{bd ch 'E♭5'} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} (6.5{pm} 8.4{pm} 8.3{pm}).8{bd} |
+(6.6{pm} 8.5{pm} 8.4{pm}).8{bd ch 'B♭5'} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} (6.6{pm} 8.5{pm} 8.4{pm}).8{bd} |"
 />
 
 - **Move between shapes without lifting.** F5 to A♭5 is the same shape slid
@@ -281,10 +281,10 @@ at 70%.
   speed={70}
   loop
   tex="\tempo 84 .
-(4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} |
-(4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} |
-(6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} |
-(1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} |"
+(4.5 6.4 6.3).8{bd ch 'D♭5'} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} (4.5 6.4 6.3).8{bd} |
+(4.6 6.5 6.4).8{bd ch 'A♭5'} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} (4.6 6.5 6.4).8{bd} |
+(6.5 8.4 8.3).8{bd ch 'E♭5'} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} (6.5 8.4 8.3).8{bd} |
+(1.6 3.5 3.4).8{bd ch 'F5'} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} (1.6 3.5 3.4).8{bd} |"
 />
 
 ### The outro

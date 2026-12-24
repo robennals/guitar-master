@@ -3,7 +3,7 @@ id: counting-beats
 title: "Counting the beat"
 level: 0
 area: rhythm
-summary: "Feel the pulse of a song and count 1-2-3-4 along with it."
+summary: "Feel the beat, and count it in bars of four."
 requires: ["holding-the-guitar", "tuning-the-guitar"]
 outline: false
 videos:
@@ -85,46 +85,6 @@ Two people can count the same song at different speeds. Try counting twice as fa
 
 </Exercise>
 
-<Explain title="Notes that last">
-
-A note can last longer than one beat. Pluck it once and let it ring while you count.
-
-<Beats label="One long, two short" pattern="2 1 1" />
-
-<Beats label="Two short, one long" pattern="1 1 2" />
-
-</Explain>
-
-<Exercise title="Long and short notes">
-
-Bar 1: pluck on 1, 3 and 4. Bar 2: pluck on 1, 2 and 3. Let the long ones ring for two beats.
-
-<TabPlayer title="Two-beat notes and one-beat notes" speed={100} loop tex="\tempo 60 . 0.6.2 0.6.4 0.6.4 | 0.6.4 0.6.4 0.6.2 |" />
-
-</Exercise>
-
-<Exercise title="Four, two, one, none">
-
-Four notes, then two, then one, then a silent bar. Let your count carry you through it to land the next 1.
-
-<TabPlayer title="Four, two, one, none" speed={100} loop tex="\tempo 60 . 0.6.4 0.6.4 0.6.4 0.6.4 | 0.6.2 0.6.2 | 0.6.1 | r.1 |" />
-
-</Exercise>
-
-<Explain title="How fast?">
-
-**Tempo** is how fast the beats go, in **beats per minute**, or **bpm**. A **metronome** clicks at whatever tempo you choose.
-
-The player's speed is a percentage. If an exercise is 60 bpm, 100% is 60 and 150% is 90.
-
-| Tempo | Feels like |
-|---|---|
-| 60 bpm | a clock ticking |
-| 90 bpm | an easy walk |
-| 120 bpm | a brisk walk |
-
-</Explain>
-
 <Exercise title="A new string on beat 1">
 
 Low E, A, D, then A, a bar on each. Say "ONE" louder as you move. When it's easy, raise the speed to 130%.
@@ -133,31 +93,11 @@ Low E, A, D, then A, a bar on each. Say "ONE" louder as you move. When it's easy
 
 </Exercise>
 
-<Explain title="Three beats in a bar">
-
-Some music counts in threes, like a waltz.
-
-Two numbers at the start of written music say which. That's the **time signature**. The top number is how many beats are in a bar: **4/4** ("four-four") has four, and **3/4** has three.
-
-<Beats label="4/4" pattern=">1 1 1 1" />
-
-<Beats label="3/4" pattern=">1 1 1" beats={3} />
-
-</Explain>
-
-<Exercise title="Count in threes">
-
-"1, 2, 3, 1, 2, 3." Pluck low E on 1, and the A string on 2 and 3.
-
-<TabPlayer title="Three beats per bar (3/4)" speed={100} loop tex="\tempo 80 \ts 3 4 . 0.6.4 0.5.4 0.5.4 | 0.6.4 0.5.4 0.5.4 |" />
-
-</Exercise>
-
 <Exercise title="Put it together">
 
-Bar 1: low E, low E, then A for two beats. Bar 2: low E, a silent beat, A, then D. Keep it going for two minutes.
+Bar 1: low E, low E, A, then a silent beat. Bar 2: low E, a silent beat, A, then D. Keep it going for two minutes.
 
-<TabPlayer title="Notes, a long note and a gap" speed={100} loop tex="\tempo 60 . 0.6.4 0.6.4 0.5.2 | 0.6.4 r.4 0.5.4 0.4.4 |" />
+<TabPlayer title="Three strings, with gaps" speed={100} loop tex="\tempo 60 . 0.6.4 0.6.4 0.5.4 r.4 | 0.6.4 r.4 0.5.4 0.4.4 |" />
 
 </Exercise>
 
@@ -165,7 +105,6 @@ Bar 1: low E, low E, then A for two beats. Bar 2: low E, a silent beat, A, then 
 
 - Tap along with any song, count it out loud, and say where beat 1 is
 - Play "Only on 2 and 4" at 100% while counting all four beats
-- Come out of the silent bar in "Four, two, one, none" exactly on 1, every time
 - Play "A new string on beat 1" at 130%
 - Keep "Put it together" going for two minutes without losing the count
 

@@ -4,7 +4,7 @@ title: "Major pentatonic"
 level: 5
 area: lead
 summary: "The sweeter pentatonic, and when to use it."
-requires: ["pentatonic-across-the-neck", "string-bending", "what-a-key-is"]
+requires: ["pentatonic-across-the-neck", "string-bending", "the-major-scale"]
 outline: false
 videos:
   - { title: "JustinGuitar — Major Pentatonic Scale [IM-153]", url: "https://www.youtube.com/watch?v=kNJQsKIUYQE" }
@@ -20,9 +20,9 @@ The same phrase twice, in box 1. After Am it comes to rest on A. After C it come
 </ChordRow>
 
 <TabPlayer title="Home on A, then home on C" speed={70} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'Am'} |
+(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |
 5.2.8{txt 'Box 1, index at fret 5'} 7.3.8 5.3.8 7.3.8 7.4.2 |
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'C'} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
 5.2.8{txt 'Box 1, index at fret 5'} 7.3.8 5.3.8 7.3.8 5.3.2 |" />
 
 </Exercise>
@@ -108,10 +108,10 @@ Blues and rock break the rule on purpose. Minor pentatonic over major chords sou
 This is your band: C, F, C, G. Loop it and play only the three C's in box 1. Over which chord does C sound restless?
 
 <TabPlayer title="Backing: C – F – C – G" backing speed={80} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
 
 <More title="Where are the C's?">
 
@@ -127,27 +127,15 @@ G. Its notes are G, B and D, and your C rubs against the B. C and F both have a 
 
 </Exercise>
 
-<Exercise title="Land on each chord">
-
-Each bar starts on a note from its own chord: E over C, A over F, C over C, G over G.
-
-<TabPlayer title="Chord notes on beat 1 over C – F – C – G" speed={60} loop tex="\tempo 80 .
-5.2.4{txt 'C'} 8.2.8 5.2.8 7.3.4 5.3.4 |
-5.1.2{txt 'F'} 8.2.8 5.1.8 8.1.4 |
-8.1.4{txt 'C'} 5.1.8 8.2.8 5.2.2 |
-8.2.2{txt 'G'} 7.3.8 5.3.8 7.3.4 |" />
-
-</Exercise>
-
 <Exercise title="A four-bar solo">
 
 It starts after a rest, bends up to A over F, runs home to C, and bends and releases over G.
 
 <TabPlayer title="Four-bar melodic solo in C" speed={60} loop tex="\tempo 80 .
-r.4{txt 'C'} 5.3.8 7.3.8 5.2.2 |
-8.2{b (0 4 4)}.2{txt 'F'} 5.1.4 r.4 |
-8.1.4{txt 'C'} 5.1.8 8.2.8 5.2.4 5.3.4 |
-7.3{b (0 4 4 0)}.2{txt 'G'} 5.3.8 7.3.8 8.2.4 |" />
+r.4{ch 'C'} 5.3.8 7.3.8 5.2.2 |
+8.2{b (0 4 4)}.2{ch 'F'} 5.1.4 r.4 |
+8.1.4{ch 'C'} 5.1.8 8.2.8 5.2.4 5.3.4 |
+7.3{b (0 4 4 0)}.2{ch 'G'} 5.3.8 7.3.8 8.2.4 |" />
 
 <More title="Make it yours">
 
@@ -162,10 +150,10 @@ Keep the rhythm and change the notes. Then keep the notes and change the rhythm.
 Three minutes over the band. Start with the four-bar solo, then make up your own, ending phrases on C.
 
 <TabPlayer title="Backing: C – F – C – G" backing speed={80} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
 
 <More title="If it sounds minor">
 
@@ -180,7 +168,7 @@ You're probably ending on A out of habit. Aim for C, E or G instead.
 - Name the minor twin of C, G and D major (A minor, E minor, B minor)
 - Put box 1 in the right place for any major key within five seconds
 - Play "The two sweet bends" in tune
-- Play "Land on each chord" at 100%
+- Play "A four-bar solo" at 100%
 - Solo in C major for three minutes so that it sounds major
 - Tell whether a song wants the major or the minor pentatonic
 

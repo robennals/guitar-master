@@ -3,8 +3,8 @@ id: sixteenth-note-strumming
 title: "Sixteenth-note strumming"
 level: 4
 area: rhythm
-summary: "Split each beat into four for a busier strum, and keep it going through quick changes."
-requires: ["common-strum-pattern", "accents-and-dynamics"]
+summary: "Split each beat into four strums, and turn them into patterns that fit four chords."
+requires: ["common-strum-pattern", "accents-and-dynamics", "two-chords-in-a-bar"]
 outline: false
 ---
 
@@ -25,8 +25,8 @@ The beat stays the same and your hand moves twice as fast.
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Eighths, then sixteenths on Em" speed={100} loop tex="\tempo 60 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).16{bd ch 'Em'} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |" />
 
 <More title="If your arm gets tired">
 
@@ -55,7 +55,7 @@ Accent the first strum of each beat and keep the other three light. A wash of no
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Sixteenths with the beat accented" speed={75} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f ch 'Em'} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy f} (2.4 0.3 0.2 0.1).16{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd dy p} (2.4 0.3 0.2 0.1).16{bu dy p} |" />
 
 </Exercise>
 
@@ -65,12 +65,12 @@ Miss every "e". That leaves the number, the "&" and the "a" of each beat: down, 
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="Gallop: D - D U on every beat" speed={70} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |" />
 
 </Exercise>
 
@@ -90,16 +90,32 @@ A bar each. The changes come on beat 1, as before, but now you have only half as
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Sixteenth-note pattern through Em, G, D, C" speed={60} loop tex="\tempo 85 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).8{bu} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).8{bu} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |
-(0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).8{bu} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).8{bu} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).8{bu} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).8{bu} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).8{bu} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).8{bu} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} |" />
+
+</Exercise>
+
+<Exercise title="Two chords in a bar">
+
+Am and G get two beats each, then C gets a bar. The upstroke before each change is open strings.
+
+<ChordRow>
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="Quick changes: Am, G, C" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).16{bd} (2.4 2.3 1.2 0.1).8{bu} (2.4 2.3 1.2 0.1).16{bu} (0.5 2.4 2.3 1.2 0.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} |" />
 
 </Exercise>
 
@@ -117,71 +133,21 @@ Play plain sixteenths, then take out one stroke at a time until only the pattern
 
 </Exercise>
 
-<Explain title="Two fingers that never move">
-
-In all four of these shapes, your ring and little fingers stay at fret 3 on the two thinnest strings. Only the lower notes change.
-
-It makes fast changes easier, and those two ringing notes tie the chords together. Many acoustic songs are built on this trick.
-
-<ChordRow>
-  <ChordDiagram name="Em7" frets="022033" fingers="012034" />
-  <ChordDiagram name="G" frets="320033" fingers="210034" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="A7sus4" frets="x02033" fingers="001034" />
-</ChordRow>
-
-</Explain>
-
-<Exercise title="Hold two, move the rest">
-
-Keep your ring and little fingers down the whole time, including through the changes.
-
-<ChordRow>
-  <ChordDiagram name="Em7" frets="022033" fingers="012034" />
-  <ChordDiagram name="G" frets="320033" fingers="210034" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="A7sus4" frets="x02033" fingers="001034" />
-</ChordRow>
-
-<TabPlayer title="Anchor-finger shapes in sixteenths" speed={60} loop tex="\tempo 85 .
-(0.6 2.5 2.4 0.3 3.2 3.1).8{bd txt 'Em7, ring and pinky stay'} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} (0.6 2.5 2.4 0.3 3.2 3.1).8{bd} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.6 2.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} |
-(3.6 2.5 0.4 0.3 3.2 3.1).8{bd txt 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).8{bu} (0.4 0.3 3.2 3.1).16{bu} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).16{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).8{bu} (0.4 0.3 3.2 3.1).16{bu} (3.6 2.5 0.4 0.3 3.2 3.1).16{bd} (0.4 0.3 3.2 3.1).16{bu} |
-(0.4 2.3 3.2 3.1).8{bd txt 'Dsus4'} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).8{bu} (2.3 3.2 3.1).16{bu} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).16{bu} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).8{bu} (2.3 3.2 3.1).16{bu} (0.4 2.3 3.2 3.1).16{bd} (2.3 3.2 3.1).16{bu} |
-(0.5 2.4 0.3 3.2 3.1).8{bd txt 'A7sus4'} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} (0.5 2.4 0.3 3.2 3.1).8{bd} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).8{bu} (2.4 0.3 3.2 3.1).16{bu} (0.5 2.4 0.3 3.2 3.1).16{bd} (2.4 0.3 3.2 3.1).16{bu} |" />
-
-</Exercise>
-
-<Exercise title="Two chords in a bar">
-
-Am and G get two beats each, then C gets a bar. The upstroke before each change is open strings.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="Quick changes: Am, G, C" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).16{bd} (2.4 2.3 1.2 0.1).8{bu} (2.4 2.3 1.2 0.1).16{bu} (0.5 2.4 2.3 1.2 0.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} |
-(3.5 2.4 0.3 1.2 0.1).8{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).8{bu} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.4 0.3 0.2 0.1).16{bu txt 'Open'} |" />
-
-</Exercise>
-
 <Exercise title="Eighth-note verse, sixteenth chorus">
 
 Quiet eighths, then loud sixteenths. Your hand doubles its speed at bar 3 while the beat stays where it was.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="Eighth-note verse, sixteenth-note chorus" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy mp txt 'Verse, eighths: G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy mp} (0.4 0.3 0.2 3.1).4{bu dy p} (0.4 0.3 0.2 3.1).8{bu dy p} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy mp} (0.4 0.3 0.2 3.1).8{bu dy p} |
-(3.5 2.4 0.3 1.2 0.1).4{bd dy mp txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd dy mp} (2.4 0.3 1.2 0.1).4{bu dy p} (2.4 0.3 1.2 0.1).8{bu dy p} (3.5 2.4 0.3 1.2 0.1).8{bd dy mp} (2.4 0.3 1.2 0.1).8{bu dy p} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy f txt 'Chorus, sixteenths: G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).8{bu dy mf} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy f} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).8{bu dy mf} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).16{bu dy mf} |
-(0.4 2.3 3.2 2.1).8{bd dy f txt 'D'} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).8{bu dy mf} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).8{bd dy f} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).8{bu dy mf} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).16{bu dy mf} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy mp txt 'Verse, eighths: G' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy mp} (0.4 0.3 0.2 3.1).4{bu dy p} (0.4 0.3 0.2 3.1).8{bu dy p} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy mp} (0.4 0.3 0.2 3.1).8{bu dy p} |
+(3.5 2.4 0.3 1.2 0.1).4{bd dy mp ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd dy mp} (2.4 0.3 1.2 0.1).4{bu dy p} (2.4 0.3 1.2 0.1).8{bu dy p} (3.5 2.4 0.3 1.2 0.1).8{bd dy mp} (2.4 0.3 1.2 0.1).8{bu dy p} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy f txt 'Chorus, sixteenths: G' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).8{bu dy mf} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy f} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).8{bu dy mf} (0.4 0.3 0.2 3.1).16{bu dy mf} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd dy f} (0.4 0.3 0.2 3.1).16{bu dy mf} |
+(0.4 2.3 3.2 2.1).8{bd dy f ch 'D'} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).8{bu dy mf} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).8{bd dy f} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).8{bu dy mf} (2.3 3.2 2.1).16{bu dy mf} (0.4 2.3 3.2 2.1).16{bd dy f} (2.3 3.2 2.1).16{bu dy mf} |" />
 
 </Exercise>
 
@@ -190,7 +156,7 @@ Quiet eighths, then loud sixteenths. Your hand doubles its speed at bar 3 while 
 - Say "1 e & a" while you strum, with a downstroke on every number and "&"
 - Play "Lean on the numbers" at 100% for a minute without your arm tightening
 - Play "The fast pattern through four chords" at 100%, four times round
-- Keep "Hold two, move the rest" going for two minutes at 100%, with those two fingers never lifting
+- Play "Two chords in a bar" at 100% without your hand stopping
 - Play "Eighth-note verse, sixteenth chorus" at 100% without the beat moving
 
 </Done>

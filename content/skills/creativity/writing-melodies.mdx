@@ -16,18 +16,18 @@ Loop these eight bars and hum along. Record a few rounds. Keep any phrase that c
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="C, Am, F, G, then C, Am, F G, C" speed={100} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(3.4 2.3 1.2 1.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).1{bd} |" />
+<TabPlayer title="C, Am, F, G, then C, Am, F, C" speed={100} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
 
 </Exercise>
 
@@ -42,7 +42,7 @@ Your little finger reaches fret 5 on the high e string. Then strum the chords an
 3.1.4 1.1.8 0.1.8 3.2.2 |
 1.2.8 3.2.8 0.1.4 3.1.2 |
 0.1.4 3.2.8 1.2.8 2.3.2 |
-1.1.4 5.1.4 3.1.4 1.1.4 |
+1.1.4 3.1.4 5.1.4 1.1.4 |
 0.1.4 3.2.4 1.2.2 |" />
 
 </Exercise>
@@ -82,7 +82,7 @@ The chords share a lot of notes. C is in three of the four, so it's a safe place
 Four long notes, each from its chord: E, C, A, B. Then swap each for another chord tone and find your own four.
 
 <TabPlayer title="One chord tone per bar: E, C, A, B" speed={80} loop tex="\tempo 80 .
-0.1.1{txt 'C'} | 1.2.1{txt 'Am'} | 2.3.1{txt 'F'} | 0.2.1{txt 'G'} |" />
+0.1.1{ch 'C'} | 1.2.1{ch 'Am'} | 2.3.1{ch 'F'} | 0.2.1{ch 'G'} |" />
 
 <More title="How to choose">
 

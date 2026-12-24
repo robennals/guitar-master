@@ -3,22 +3,22 @@ id: shallow
 title: "Shallow"
 artist: "Lady Gaga and Bradley Cooper"
 key: G major
-level: 1
+level: 2
 unlocksAfter: ["riptide"]
 outline: false
 arrangements:
   - id: open-strum
     title: "Strummed with open chords"
-    requires: ["open-chord-em", "open-chord-d", "open-chord-g", "open-chord-c", "open-chord-am", "open-chord-a", "strumming-quarter-notes", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-em", "open-chord-d", "open-chord-g", "open-chord-c", "open-chord-am", "open-chord-a", "strumming-quarter-notes", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords with plain Em, D, G, C and Am; for the Bm in the build-up use the easy Bm7 on this page (version 2, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/misc-soundtrack/a-star-is-born-shallow-chords-2488086" }
   - id: picked-intro
     title: "The picked intro"
-    requires: ["arpeggio-picking", "open-chord-em", "open-chord-d", "open-chord-g", "open-chord-c", "changing-chords", "reading-a-chord-sheet", "arpeggios-through-changes", "picking-and-strumming"]
+    requires: ["arpeggio-picking", "open-chord-em", "open-chord-d", "open-chord-g", "open-chord-c", "changing-chords", "reading-a-chord-sheet", "arpeggios-through-changes", "picking-and-strumming", "still-finger-chords"]
     tabs:
       - { label: "Ultimate Guitar — chords with the intro picking tabbed out at the top; use the Em7, D/F#, G and Cadd9 shapes on this page, and play the hammer-on flourish over D as plain picked notes (version 1, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/misc-soundtrack/a-star-is-born-shallow-chords-2480119" }
 depths:
-  understand: ["chords-in-a-key", "modes-dorian-mixolydian"]
+  understand: ["chords-in-a-key", "dorian-mode"]
   improvise: ["minor-pentatonic-box-1"]
   write: ["writing-a-chord-progression", "song-structure"]
   byEar: ["ear-major-vs-minor", "ear-hearing-chord-changes"]
@@ -81,8 +81,8 @@ the chorus, Am and D get a bar each, G and D share a bar, and Em gets a bar.
 - **The surprise A major.** In the key of G, the chord on A should be minor
   (Am, which the chorus uses). The build-up swaps in **A major** instead.
   Over an Em home, that brighter chord gives the build-up its soaring,
-  "something's about to happen" feel. It's the sound of the Dorian mode,
-  which you'll meet in [Dorian and Mixolydian](/skills/modes-dorian-mixolydian).
+  "something's about to happen" feel. It's the sound of Dorian,
+  which you'll meet in [the Dorian mode](/skills/dorian-mode).
 - **Arrangement does the work.** The chords barely change from section to
   section. What changes is how much is played: one picked guitar, then a
   strummed guitar, then the whole band. Copy that with your strumming.
@@ -92,7 +92,7 @@ the chorus, Am and D get a bar each, G and D share a bar, and Em gets a bar.
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <ChordRow>
@@ -114,10 +114,10 @@ bar: Em for two beats, D for one, G for one.
   speed={60}
   loop
   tex="\tempo 96 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |"
 />
 
 **D to G in one beat is the hard change.** Drill it on its own first.
@@ -145,10 +145,10 @@ a bar. Start at 60%.
   speed={60}
   loop
   tex="\tempo 96 .
-(0.5 2.4 2.3 1.2 0.1).8{bd} r.8 (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} r.8 (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} r.8 (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} r.8 (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |"
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} r.8 (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} r.8 (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} r.8 (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).8{bd ch 'D'} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} r.8 (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |"
 />
 
 In the G – D bar there's only room for the first half of the pattern on
@@ -173,7 +173,7 @@ ring. On the record the band holds long chords here while the vocal soars.
   speed={80}
   loop
   tex="\tempo 96 .
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd} | (2.5 0.4 2.3 0.2 2.1).1{bd} | (0.4 2.3 3.2 2.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} | (2.5 0.4 2.3 0.2 2.1).1{bd ch 'Bm7'} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |"
 />
 
 ### Putting it together
@@ -213,7 +213,7 @@ arrangement needs [picking chords one note at a time](/skills/arpeggio-picking).
 - **D/F♯:** keep the ring finger where it is. Index goes to the G string at
   fret 2, middle to the low E string at fret 2 (the F♯ bass note). Don't
   play the A string or high e.
-- **G:** the four-finger G from [G major](/skills/open-chord-g), with ring
+- **G:** the [four-finger G](/skills/g-with-four-fingers), with ring
   and pinky on the 3rd fret of the B and high e strings. Ring finger still
   hasn't moved.
 - **Cadd9:** a C with ring and pinky still on the 3rd fret of the B and high
@@ -232,7 +232,7 @@ Start at 60%.
   title="Intro, part 1: Em7 – D/F# – G (our simplified version)"
   speed={60}
   loop
-  tex="\tempo 96 . 0.6{lr}.8{txt 'Hold Em7'} 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 2.6{lr}.8{txt 'D/F#, ring finger stays'} 2.3{lr}.8 3.6{lr}.8{txt 'Hold G'} 3.2{lr}.8 | 0.3{lr}.8 3.2{lr}.8 3.1{lr}.2 r.4 |"
+  tex="\tempo 96 . 0.6{lr}.8{txt 'Hold' ch 'Em7'} 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 2.6{lr}.8{ch 'D/F#'} 2.3{lr}.8 3.6{lr}.8{txt 'Hold' ch 'G'} 3.2{lr}.8 | 0.3{lr}.8{ch 'G'} 3.2{lr}.8 3.1{lr}.2 r.4 |"
 />
 
 ### 2. Cadd9, then G and D
@@ -246,7 +246,7 @@ idea: bass note first, then the G and B strings.
   title="Intro, part 2: Cadd9 – G – D (our simplified version)"
   speed={60}
   loop
-  tex="\tempo 96 . 3.5{lr}.8{txt 'Hold Cadd9'} 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 3.1{lr}.8 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 | 3.6{lr}.8{txt 'Hold G'} 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |"
+  tex="\tempo 96 . 3.5{lr}.8{txt 'Hold' ch 'Cadd9'} 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 3.1{lr}.8 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 | 3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 3.2{lr}.8 0.3{lr}.8 0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |"
 />
 
 - **Notes cut off at the change?** Move only the fingers that need to move.

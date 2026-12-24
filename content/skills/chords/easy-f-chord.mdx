@@ -3,50 +3,52 @@ id: easy-f-chord
 title: "The easy F"
 level: 2
 area: chords
-summary: "A four-string F that gets you playing songs before full barre chords."
-requires: ["open-chord-c", "open-chord-d"]
+summary: "Press two strings with one finger to play a four-string F."
+requires: ["open-chord-c", "open-chord-d", "open-chord-g", "open-chord-am", "anchor-fingers"]
+newChords: ["xx3211/003211"]
 outline: false
 videos:
   - { title: "JustinGuitar — The easiest F chord guitar lesson", url: "https://www.youtube.com/watch?v=4cR1sa1_d_8" }
 ---
 
-<Explain title="An F you can play today">
+<Explain title="One finger, two strings">
 
-Pressing several strings with one flat finger is called a **barre** (say "bar"). The full F needs one across all six strings, which takes weeks to build.
+F needs two neighbouring strings at fret 1. Lay your index **flat** across both. One finger pressing several strings is called a **barre** (say "bar").
 
-This **easy F** uses a tiny barre across just two. It's still an F, it works in songs, and it trains your finger for the big one.
+Bigger barres cover all six strings. This small one is enough to play F in songs now.
 
 <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
 
 </Explain>
 
-<Exercise title="Almost F, with no barre">
-
-From C, keep your index down and move the other two over one string together. That's **Fmaj7**, a dreamier chord you can use in place of F. Strum four strings for it.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-</ChordRow>
-
-</Exercise>
-
 <Exercise title="Just the flat finger">
 
-Lay your index across the two thinnest strings at fret 1. Nothing else goes down yet. Pick each string, then both.
+Lay your index across the two thinnest strings at fret 1. Nothing else goes down yet. Pick each string.
 
-<TabPlayer title="The two-string barre" speed={60} loop tex="\tempo 70 .
-1.2.4{txt 'Index flat'} 1.1.4 (1.2 1.1).2{bd} |" />
+<TabPlayer title="Two strings, one finger" speed={60} loop tex="\tempo 70 .
+1.2.4{txt 'Index flat'} 1.1.4 1.2.4 1.1.4 |" />
 
-<More title="Use the bony edge">
+<More title="Use the side of your finger">
 
-Roll your finger slightly towards the headstock, so its harder side presses the strings instead of the soft middle.
+Roll it slightly towards the headstock. Its harder side presses the strings better than the soft middle.
 
 </More>
 
-<More title="Pull, don't squeeze">
+</Exercise>
 
-Let the weight of your arm pull your finger back into the neck. Your thumb is only there for support.
+<Exercise title="Add the other two">
+
+Keep your index flat and build the whole shape. Pick each string, then let the chord ring.
+
+<ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+
+<TabPlayer title="F, one string at a time" speed={60} loop tex="\tempo 70 .
+3.4.4{ch 'F'} 2.3.4 1.2.4 1.1.4 |
+(3.4 2.3 1.2 1.1).1{bd ch 'F'} |" />
+
+<More title="If the B string is dead">
+
+Your middle finger is leaning on it. Arch that finger while your index stays flat.
 
 </More>
 
@@ -54,15 +56,9 @@ Let the weight of your arm pull your finger back into the neck. Your thumb is on
 
 <Exercise title="Ten clean strums of F">
 
-Now build the whole shape on that flat index finger. Start your strum on the D string.
+Start each strum on the D string.
 
 <CleanStrums name="F (easy)" frets="xx3211" fingers="003211" barre={1} count={10} />
-
-<More title="If the B string is dead">
-
-Your middle finger is leaning on it. Arch that finger while your index stays flat.
-
-</More>
 
 <More title="If your hand aches">
 
@@ -72,39 +68,32 @@ That's normal at first, so rest. A few minutes several times a day works better 
 
 </Exercise>
 
-<Exercise title="Roll the barre on and off">
+<Explain title="F, A and C">
 
-Middle and ring fingers stay put. Your index rolls up off the high E for Fmaj7, then flattens for F.
+F is made of **F, A and C**. Your flat finger plays two of them: C on the B string, and F on the high E.
 
-<ChordRow>
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-</ChordRow>
+<ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} notes />
 
-<TabPlayer title="Fmaj7 and F, every two beats" speed={60} loop tex="\tempo 70 .
-(3.4 2.3 1.2 0.1).4{bd txt 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} |
-(3.4 2.3 1.2 0.1).4{bd txt 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} |" />
+</Explain>
 
-</Exercise>
+<Exercise title="C to F, with time to move">
 
-<Exercise title="C to F: shift and flatten">
-
-You know the shift from Fmaj7. Now your index flattens at the same moment.
+Your index stays on the B string and flattens. The other two each move over one string. You have two silent beats.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C and F, every two beats" speed={50} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} |" />
+<TabPlayer title="C and F, two silent beats" speed={60} loop tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} r.2 |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} r.2 |" />
 
 </Exercise>
 
 <Exercise title="One-minute changes: C and F">
 
-Keep your index on the B string throughout. Only the way it lies changes.
+The same move without the silence.
 
 <ChangeTimer from="C" to="F" scoreKey="changes:c-f" />
 
@@ -118,69 +107,29 @@ Your index stays here too. This time your middle and ring fingers swap strings.
 
 </Exercise>
 
-<Exercise title="Slide F up to make G">
-
-The easy F has no open strings, so the whole shape can move. Loosen your grip, slide it up two frets, press again: that's a G.
-
-<ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-
-<TabPlayer title="F shape, up two frets and back" speed={50} loop tex="\tempo 70 .
-(3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |
-(5.4 4.3 3.2 3.1).4{bd txt 'G: same shape, index at fret 3'} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} (5.4 4.3 3.2 3.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="One-minute changes: F and G">
-
-Now use the open G. Your hand goes from four neighbouring strings to a stretch across all six.
-
-<ChangeTimer from="F" to="G" scoreKey="changes:f-g" />
-
-</Exercise>
-
-<Exercise title="Four chords, two beats each">
-
-These four chords carry hundreds of pop songs, and F was the missing one. F to C brings you round again.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-</ChordRow>
-
-<TabPlayer title="C, G, Am, F, every two beats" speed={50} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} |" />
-
-</Exercise>
-
 <Exercise title="Put it together">
 
-A darker loop with one new change: D to F, where every finger moves but the four strings stay the same. Keep it going for two minutes.
+A bar each. Hundreds of songs use these four chords. Keep it going for two minutes.
 
 <ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="Am C, D F, Am C, E" speed={50} loop tex="\tempo 70 .
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (3.4 2.3 1.2 1.1).4{bd txt 'F'} (3.4 2.3 1.2 1.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="C, G, Am, F" speed={50} loop tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Ring all four strings of the easy F
-- Roll between Fmaj7 and F at 100%
+- Ring all four strings of F
 - Do 25 clean C ↔ F changes in a minute, and 25 Am ↔ F
-- Play "Four chords, two beats each" at 100%
 - Keep "Put it together" going for two minutes at 100%
 
 </Done>

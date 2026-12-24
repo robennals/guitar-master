@@ -3,26 +3,82 @@ id: strumming-through-changes
 title: "Changing chords inside a strum pattern"
 level: 2
 area: rhythm
-summary: "Keep the pattern going through every change: a chord a bar, two a bar, and changes that land early."
-requires: ["common-strum-pattern", "changing-chords", "open-chord-g", "open-chord-c", "open-chord-d", "easy-f-chord"]
+summary: "Keep D-DU-UDU going through a change in every bar, by lifting off on the last upstroke."
+requires: ["common-strum-pattern", "lifting-off-early", "easy-f-chord"]
 outline: false
 ---
 
-<Exercise title="Open strings on the last upstroke">
+<Explain title="The upstroke that covers for you">
 
-Lift off on the "and" after 4 in every bar. The upstroke catches open strings, and the next chord is down by beat 1.
+In the [common pattern](/skills/common-strum-pattern), the last stroke of the bar is the upstroke on the "and" after 4.
+
+Lift your fingers there. The upstroke catches open strings, and the next chord is down by beat 1. It goes by too fast for anyone to mind.
+
+| Count | 3 | & | 4 | & | **1** |
+|---|---|---|---|---|---|
+| Strum | | ↑ | ↓ | ↑ | ↓ |
+| Chord | Em | Em | Em | **open** | C |
+
+</Explain>
+
+<Exercise title="Lift off, land again">
+
+Practise the lift without a change. Let go of Em on the last upstroke, then put the same chord back on beat 1.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="Open strings on the last upstroke" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+<More title="If the upstroke goes missing">
+
+Your strumming hand is waiting for your fingers. Keep it swinging: the open strings are meant to be heard.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Lift off, land on a new chord">
+
+Two bars of each chord. Only the second bar ends with a lift.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="Em and C, two bars each" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Exercise title="One-minute changes: C and D">
+
+This is the hardest change in the next exercise. Your ring finger has to cross from the A string to the B string. Aim for 30.
+
+<ChangeTimer from="C" to="D" scoreKey="changes:strum-c-d" />
+
+</Exercise>
+
+<Exercise title="A change in every bar">
+
+Lift off on the last upstroke of every bar.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="G, C, D, C, one bar each" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 <More title="If beat 1 is late">
 
@@ -32,153 +88,49 @@ Don't wait for every finger. Land the ones on the thicker strings first, because
 
 </Exercise>
 
-<Exercise title="One-minute changes: C and D">
+<Exercise title="Into F and out again">
 
-This is the hardest change in that loop. Your ring finger has to cross from the A string to the B string. Aim for 30.
-
-<ChangeTimer from="C" to="D" scoreKey="changes:strum-c-d" />
-
-</Exercise>
-
-<Explain title="Two chords in one bar">
-
-The second chord usually takes over on beat 3. In this pattern your hand misses the strings there, so you have a gap to change in.
-
-The new chord is first heard on the upstroke after 3.
-
-| Count | 1 | & | 2 | & | 3 | & | 4 | & |
-|---|---|---|---|---|---|---|---|---|
-| Strum | ↓ | | ↓ | ↑ | | ↑ | ↓ | ↑ |
-| Chord | C | | C | C | **move** | G | G | G |
-
-</Explain>
-
-<Exercise title="Change in the gap">
-
-A bar of D, then C and G share a bar. Move to G while your hand passes over beat 3.
+F is the slowest chord to land, so start lifting off Am as soon as you've strummed beat 4.
 
 <ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-</ChordRow>
-
-<TabPlayer title="D, then C and G in one bar" speed={50} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="C and G, Am and F">
-
-Now every bar has two chords. G to Am comes at the end of a bar, so there's no gap to help you.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-</ChordRow>
-
-<TabPlayer title="C G, Am F, two chords a bar" speed={50} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.3 1.2 1.1).8{bu} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Strike beat 3">
-
-Some songs want the new chord right on 3. Play the first half of the pattern twice: down, down-up, down, down-up.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-</ChordRow>
-
-<TabPlayer title="D - D U twice: D G, A G" speed={50} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
-
-<More title="No gap this time">
-
-The upstroke before beat 3 is your moment to move. If it catches a few open strings, that's fine.
-
-</More>
-
-</Exercise>
-
-<Explain title="The push">
-
-Sometimes a chord arrives half a beat early, on the "and" after 4. Then **beat 1 isn't struck**: the new chord just rings through it.
-
-This is called a **push**. It makes a song lean forward.
-
-| Count | 4 | & | **1** | & | 2 | & |
-|---|---|---|---|---|---|---|
-| Strum | ↓ | ↑ | | | ↓ | ↑ |
-| Chord | Em | **C** | rings | | C | C |
-
-</Explain>
-
-<Exercise title="Push every change">
-
-C, G and D all arrive on the upstroke before their bar. Your hand sweeps past beat 1 in silence. Only Em lands on the beat.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Pushes: Em, C, G, D" speed={50} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(-.4 -.3 -.2 -.1).4 (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(-.4 -.3 -.2 -.1).4 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(-.3 -.2 -.1).4 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
-
-<More title="If you strike beat 1">
-
-Say "four-and, (one), two-and" out loud, and whisper the one.
-
-</More>
+<TabPlayer title="Am, F, C, G, one bar each" speed={50} loop tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).4{bu} (2.3 1.2 1.1).8{bu} (3.4 2.3 1.2 1.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
-<Exercise title="One-minute changes: D and Em">
+<Exercise title="Four chords at song speed">
 
-You need this one next, and none of the fingers can stay down. Aim for 30.
-
-<ChangeTimer from="D" to="Em" scoreKey="changes:strum-d-em" />
-
-</Exercise>
-
-<Exercise title="Everything at once">
-
-G to D lifts off. Em is pushed. C comes in the gap on beat 3. The last D lifts off for G.
+Keep it going for two minutes. If a chord goes wrong, stay with the pattern and get the next one.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="G, D, Em C, D at 90 bpm" speed={70} loop tex="\tempo 90 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(-.4 -.3 -.2 -.1).4 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+<TabPlayer title="G, D, Em, C at 90 bpm" speed={70} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
 <Done>
 
-- Play "Open strings on the last upstroke" at 100% for a minute, on time for every beat 1
-- Do 30 clean C ↔ D and 30 clean D ↔ Em changes in a minute
-- Play "C and G, Am and F" at 100% without your hand stopping
-- Play "Push every change" at 100% without striking beat 1
-- Keep "Everything at once" going for two minutes at 100%
+- Do 30 clean C ↔ D changes in a minute
+- Play "A change in every bar" at 100% for a minute, on time for every beat 1
+- Play "Into F and out again" at 100% without your hand stopping
+- Keep "Four chords at song speed" going for two minutes at 100%
 
 </Done>

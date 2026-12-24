@@ -3,25 +3,25 @@ id: smells-like-teen-spirit
 title: "Smells Like Teen Spirit"
 artist: "Nirvana"
 key: F minor
-level: 3
+level: 4
 unlocksAfter: ["creep"]
 outline: false
 arrangements:
   - id: power-chord-riff
     title: "The power-chord riff with dead strums"
-    requires: ["power-chords", "muting-unused-strings"]
+    requires: ["power-chords", "muting-unused-strings", "percussive-muting"]
     tabs:
       - { label: "Ultimate Guitar — tab of the whole guitar part: the riff as F5, B♭5, A♭5, D♭5 power chords with dead strums, standard tuning (version 1, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-tabs-202727" }
       - { label: "Ultimate Guitar — tab of the riff, the clean verse notes and the pre-chorus, standard tuning (version 3)", url: "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-tabs-202739" }
   - id: full-rhythm-part
     title: "The whole rhythm part: clean verse, pre-chorus and riff"
-    requires: ["power-chords", "muting-unused-strings", "alternate-picking", "accents-and-dynamics"]
+    requires: ["power-chords", "muting-unused-strings", "alternate-picking", "accents-and-dynamics", "percussive-muting"]
     tabs:
       - { label: "Ultimate Guitar — tab of every section: the riff, the two-note clean verse and pre-chorus, and the solo (version 1, rated 4.8; leave the solo for the next arrangement)", url: "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-tabs-202727" }
       - { label: "Ultimate Guitar — tab of the riff, the verse notes in two positions and the pre-chorus (version 3)", url: "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-tabs-202739" }
   - id: solo
     title: "The solo, which follows the vocal melody"
-    requires: ["minor-pentatonic-box-1", "string-bending", "vibrato", "slides", "hammer-ons-and-pull-offs", "combining-lead-techniques"]
+    requires: ["minor-pentatonic-box-1", "string-bending", "vibrato", "slides", "hammer-ons-and-pull-offs", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — solo tab near the 1st fret on the G and B strings, with bends, slides and vibrato (solo version 3, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-tabs-2225453" }
       - { label: "Ultimate Guitar — the same solo played higher up, on the D and G strings around fret 8 (solo version 1, rated 4.5)", url: "https://tabs.ultimate-guitar.com/tab/nirvana/smells-like-teen-spirit-tabs-202725" }
@@ -130,7 +130,7 @@ down-strums. Move your whole hand as one block; don't rebuild the shape.
   title="F5, B♭5, A♭5, D♭5: the moves"
   speed={60}
   loop
-  tex="\tempo 117 . (1.6 3.5 3.4).4{bd txt 'Power chord grip, moving'} (1.6 3.5 3.4).4{bd} (1.5 3.4 3.3).4{bd} (1.5 3.4 3.3).4{bd} | (4.6 6.5 6.4).4{bd} (4.6 6.5 6.4).4{bd} (4.5 6.4 6.3).4{bd} (4.5 6.4 6.3).4{bd} |"
+  tex="\tempo 117 . (1.6 3.5 3.4).4{bd txt 'Power chord grip, moving' ch 'F5'} (1.6 3.5 3.4).4{bd} (1.5 3.4 3.3).4{bd ch 'B♭5'} (1.5 3.4 3.3).4{bd} | (4.6 6.5 6.4).4{bd ch 'A♭5'} (4.6 6.5 6.4).4{bd} (4.5 6.4 6.3).4{bd ch 'D♭5'} (4.5 6.4 6.3).4{bd} |"
 />
 
 ### 2. The riff with dead strums
@@ -154,7 +154,7 @@ like a drum, not like notes.
   title="The riff: power chords and dead strums (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 117 . (1.6 3.5 3.4).8{bd txt 'F5'} (1.6 3.5 3.4).16{bd} (1.6 3.5 3.4).16{bu} (x.6 x.5 x.4).16{bd txt 'Release: dead strums'} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).16{bd} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).8{bd} (1.5 3.4 3.3).8{bd txt 'B♭5'} (1.5 3.4 3.3).8{bd} (0.5 0.4 0.3).8{bd txt 'Open strings: move'} | (4.6 6.5 6.4).8{bd txt 'A♭5'} (4.6 6.5 6.4).16{bd} (4.6 6.5 6.4).16{bu} (x.6 x.5 x.4).16{bd} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).16{bd} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).8{bd} (4.5 6.4 6.3).8{bd txt 'D♭5'} (4.5 6.4 6.3).8{bd} (0.5 0.4 0.3).8{bd} |"
+  tex="\tempo 117 . (1.6 3.5 3.4).8{bd ch 'F5'} (1.6 3.5 3.4).16{bd} (1.6 3.5 3.4).16{bu} (x.6 x.5 x.4).16{bd txt 'Release: dead strums'} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).16{bd} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).8{bd} (1.5 3.4 3.3).8{bd ch 'B♭5'} (1.5 3.4 3.3).8{bd} (0.5 0.4 0.3).8{bd txt 'Open strings: move'} | (4.6 6.5 6.4).8{bd ch 'A♭5'} (4.6 6.5 6.4).16{bd} (4.6 6.5 6.4).16{bu} (x.6 x.5 x.4).16{bd} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).16{bd} (x.6 x.5 x.4).16{bu} (x.6 x.5 x.4).8{bd} (4.5 6.4 6.3).8{bd ch 'D♭5'} (4.5 6.4 6.3).8{bd} (0.5 0.4 0.3).8{bd} |"
 />
 
 - **Dead strums too loud or ringing?** You're still pressing a little, or
@@ -211,7 +211,7 @@ C, F, C, F. It's the build-up before the riff comes crashing back.
 The song goes: riff (clean, then loud) → verse → pre-chorus → riff as the
 chorus → verse → pre-chorus → riff → solo → verse → pre-chorus → riff →
 an ending on the riff. The jump in volume between each section is the point:
-use [accents and dynamics](/skills/accents-and-dynamics), so the verse is
+use [dynamics](/skills/accents-and-dynamics), so the verse is
 really quiet and the chorus really loud.
 
 ## Playing it: the solo

@@ -15,10 +15,7 @@ files and parses every tab snippet.
   having never held a guitar, or having finished an app like Simply Guitar
   and stalled. Never assume knowledge a lesson's prerequisites don't give:
   every term, symbol, chord and technique must be explained in place or taught
-  by a lesson in `requires` (or one those require). That includes chords in
-  exercises, note names, Roman numerals, and `StrumPattern` arrows, which
-  [keeping the strum going](../content/skills/rhythm/strumming-quarter-notes.mdx)
-  explains (the tests check that one).
+  by a lesson in `requires` (or one those require).
 - **People doing the lessons in order.** "Next lesson" buttons follow level,
   then area, then file name, with prerequisites always first. When you add a
   lesson or change a `level`, check where it lands on `/skills`. Refer to other
@@ -28,6 +25,33 @@ files and parses every tab snippet.
   explanations without an exercise. Say *why* briefly, where it helps.
 - **Voice:** warm, plain English, short sentences, second person ("you").
   Explain a term the first time it appears. No filler, no hype.
+
+## One skill per lesson
+
+**A lesson teaches exactly one new thing, and its title says what.** Everything
+else in it comes from lessons it requires, directly or through others. The
+tests check chords, tab techniques, strum arrows and Roman numerals; you check
+the rest.
+
+- **If an exercise needs something untaught, cut it.** Don't explain it on the
+  side, and don't quietly add a hard prerequisite to an easy lesson. If it's worth
+  having, it's a lesson of its own.
+- **Each step is small.** A lesson is a little harder than the ones it requires,
+  never a lot. Within it, each exercise is a little harder than the last.
+- **Changes are the hardest thing for a beginner.** When something new leads into
+  a chord, first give a whole bar of silence to get there, then two beats, then
+  one. Never go straight from picked notes into a chord before
+  [from a riff into a chord](../content/skills/technique/riff-into-a-chord.mdx).
+- **Playing around inside a chord comes in this order,** each with its own lesson:
+  [nothing moves](../content/skills/technique/arpeggio-picking.mdx), then
+  [a finger lifts](../content/skills/technique/riffs-that-lift-a-finger.mdx), then
+  [a finger is added or moves](../content/skills/technique/riffs-that-add-a-finger.mdx).
+- **One fingering per chord.** Teach one and use it everywhere. Another way to play
+  it gets its own lesson, and lessons that don't require that one don't mention it.
+  G is `320003`/`320004` and A is `x02220`/`001230`.
+- **Say what the hand does in ordinary words.** Not "index hops" or "ring on":
+  write "move your index finger to the D string", or leave it to the tab.
+- **Finish with the skill in use,** in something that sounds like music.
 
 ## Skill files
 
@@ -41,7 +65,8 @@ title: "Your first chord: E minor"
 level: 1                     # 0 = absolute basics; higher = later
 area: chords
 summary: "Read a chord chart, put two fingers down, and strum in time."
-requires: ["fretting-a-clean-note", "counting-beats"]
+requires: ["picking-single-strings"]
+newChords: ["022000/023000"]  # chord shapes it teaches, as frets/fingers; [] or left out if none
 outline: false               # true = in the tree but no lesson yet (body must then be empty)
 videos:                      # optional: 0–2 genuinely good external lessons, URLs checked
   - { title: "JustinGuitar — E minor chord", url: "https://www.youtube.com/watch?v=..." }
@@ -105,7 +130,7 @@ Nearly everyone does. Counting out loud fixes it.
   **90 words**. Name exercises by their titles.
 - **Titles** are at most 40 characters, different within a lesson, and say what
   happens ("Lift off on beat 4"), not "Exercise 3". Capitals as in a sentence.
-- **Six to fourteen cards** is about right.
+- **Five to nine cards** is about right. One small skill rarely needs more.
 - **Order:** start with something to play if the learner can do it without being
   told more. Teach an idea just before the exercise that uses it. Each exercise
   should ask for something the last one didn't; drop ones that only repeat the
@@ -119,12 +144,16 @@ forgotten. In particular:
 
 | Taught in | Don't explain again |
 |---|---|
-| [fretting-a-clean-note](../content/skills/technique/fretting-a-clean-note.mdx) | Pressing close behind the fret, how hard to press, a buzzing note, sore fingers, one finger per fret |
-| [picking-single-strings](../content/skills/technique/picking-single-strings.mdx) | Holding the pick, hitting only one string |
-| [open-chord-em](../content/skills/chords/open-chord-em.mdx) | Reading chord charts, dead or buzzing strings in a chord, how to strum, which way tab's arrows point, quarter and half notes, a bass note then a strum, lifting off for the last strum |
-| [strumming-quarter-notes](../content/skills/rhythm/strumming-quarter-notes.mdx) | Louder beat 1, `StrumPattern` arrows, never stopping the strum for a change |
-| [changing-chords](../content/skills/technique/changing-chords.mdx) | Moving fingers together, anchor and guide fingers, changing early, how one-minute changes work |
-| [strumming-eighth-notes](../content/skills/rhythm/strumming-eighth-notes.mdx) | Eighth notes, "and", down-up strumming, keeping the arm moving through a miss |
+| [fretting-a-clean-note](../content/skills/technique/fretting-a-clean-note.mdx) | Pressing close behind the fret, how hard to press, a buzzing note, sore fingers |
+| [open-chord-em](../content/skills/chords/open-chord-em.mdx) | Reading chord charts, dead or buzzing strings in a chord |
+| [first-strum](../content/skills/rhythm/first-strum.mdx) | How to strum, which way tab's arrows point |
+| [strumming-fewer-strings](../content/skills/technique/strumming-fewer-strings.mdx) | × on a chart, where to start a strum |
+| [changing-chords](../content/skills/technique/changing-chords.mdx) | Moving fingers together, how one-minute changes work |
+| [strumming-quarter-notes](../content/skills/rhythm/strumming-quarter-notes.mdx) | Never stopping the strum for a change |
+| [lifting-off-early](../content/skills/technique/lifting-off-early.mdx) | Open strings on the last strum before a change |
+| [reading-strum-arrows](../content/skills/rhythm/reading-strum-arrows.mdx) | `StrumPattern` arrows, "and" |
+| [strumming-eighth-notes](../content/skills/rhythm/strumming-eighth-notes.mdx) | Down-up strumming |
+| [notes-in-a-chord](../content/skills/theory/notes-in-a-chord.mdx) | Note names under a chart, why a chord repeats its notes |
 
 - **Not which finger goes where.** After open-chord-em the chart says it. Only
   mention a finger when there's something the chart can't show: which one stays
@@ -259,7 +288,7 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 | Widget | Props | Use for |
 |---|---|---|
 | `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays. |
-| `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
+| `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `notes` (writes each string's note under it: only where the notes are the point, and only after [the notes inside a chord](../content/skills/theory/notes-in-a-chord.mdx)), `name`, `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
 | `<CleanStrums name="Em" frets="022000" fingers="023000" count={10} />` | as `ChordDiagram`, and `count` (default 10) | "Strum it cleanly ten times". Listens and counts the strums where the whole chord rang, naming the string it didn't hear; or the learner counts. Good early in a new chord's lesson. |
 | `<Beats label="Half notes" pattern="2 2" />` | `pattern`: lengths in beats, adding up to whole bars; `r1` is a silent beat, `>1` a louder one; `label`; `beats` in a bar (default 4) | A picture of how long notes last. Stack two to compare. |
@@ -315,8 +344,12 @@ silently breaks `\tempo` (the tests reject it).
   pushed changes (the chord arrives on the "and" before the beat) and for
   missed strums in swung patterns, which the player only swings when the
   eighths are written out.
-- **A label on a strum:** put it in the same braces as the direction,
-  `(...).4{bd txt 'G'}`; two separate brace groups don't parse.
+- **Chord names:** `ch 'Em'` writes the chord's name large above the tab. Put it on
+  the first note of every bar that has a chord, and wherever the chord changes:
+  `(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'}`. Use the plain name ("G", not "G (four
+  fingers)"). The tests check strummed bars. A picked chord gets one too.
+- **Other labels:** `txt 'Lift off'`, in the same braces: `{bd ch 'Em' txt 'Verse'}`.
+  Two separate brace groups don't parse.
 - **Dynamics:** `{dy p}` … `{dy f}` after a duration sets the volume from
   that beat on (`ppp` to `fff`), for quiet-verse / loud-chorus exercises.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
@@ -327,15 +360,15 @@ silently breaks `\tempo` (the tests reject it).
 numbers.** A label is a short italic line drawn above the tab, on paper too.
 Add it after the duration of the first note it applies to, in **single
 quotes** (double quotes would end the `tex="..."` attribute):
-`0.5{lr}.8{txt 'Hold Am'}`. With a `:8` default duration, give that note an
-explicit one: `3.6{lr}.8{txt 'Hold G'}`.
+`0.5{lr}.8{txt 'Hold' ch 'Am'}`. With a `:8` default duration, give that note an
+explicit one: `3.6{lr}.8{txt 'Hold' ch 'G'}`.
 
 Labels name one of the five kinds taught in
 [seeing the shape behind a tab](../content/skills/technique/seeing-the-shape-in-tab.mdx):
 
-- **A held chord, picked:** `Hold Am`.
-- **A held chord with a moving finger:** `Hold Am, index off`, then
-  `Index on` where it lands.
+- **A held chord, picked:** `txt 'Hold' ch 'Am'`.
+- **A held chord with a moving finger:** the same, then `txt 'Lift index'` and
+  `txt 'Index back'` where they happen.
 - **A scale position:** `A minor pentatonic, index at fret 5`.
 - **A shape that moves:** `Power chord grip, moving`.
 - **A line that moves:** `Index at fret 1`, then `Shift: index to fret 5`
@@ -351,5 +384,7 @@ Keep exercises short (1–4 bars, loopable) and give a sensible starting tempo.
 - `heavy run -- pnpm test` — must pass. It reports unknown skill ids,
   cycles, outline/body mismatches and every alphaTex parse error with the
   file name.
+- `LESSONS=open-chord-a,open-chord-d heavy run -- npx vitest run tests/content` —
+  the same for a few lessons, including what they use that hasn't been taught.
 - Look at the page in the browser (`/skills/<id>`, `/songs/<id>`) when you
   can.

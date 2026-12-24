@@ -3,48 +3,20 @@ id: picking-and-strumming
 title: "Switching between picking and strumming"
 level: 3
 area: technique
-summary: "Go from picked notes to strums and back without losing the beat: bass-and-strum, picked intros into strummed verses, and quiet-to-loud."
+summary: "Go from picked notes to strums and back without losing the beat."
 requires: ["arpeggios-through-changes", "strumming-through-changes", "accents-and-dynamics"]
 outline: false
 ---
 
-<Exercise title="Bass, down, up">
+<Exercise title="A beat to switch">
 
-Pick the root on beats 1 and 3, with a down-up strum after each. Change chord on the last upstrum.
+Hold Am. Pick for three beats and let the last note ring for one. That's your time to get ready to strum.
 
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
-<TabPlayer title="Bass and strum: G, Em, C, D" speed={60} loop tex="\tempo 80 .
-3.6.4{txt 'Hold G'} (0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} 3.6.4 (0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-0.6.4{txt 'Hold Em'} (2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} 0.6.4 (2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-3.5.4{txt 'Hold C'} (2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} 3.5.4 (2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-0.4.4{txt 'Hold D'} (2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} 0.4.4 (2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="A bass that moves">
-
-On beat 3, pick the string one thicker than the root: A for D, low E for A.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-</ChordRow>
-
-<TabPlayer title="Alternating bass on D and A" speed={60} loop tex="\tempo 80 .
-0.4.4{txt 'Hold D'} (2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} 0.5.4 (2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-0.5.4{txt 'Hold A'} (2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} 0.6.4 (2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |" />
-
-<More title="Why does it fit?">
-
-The extra note is already in the chord. It's the open string you'd normally leave out, because it muddies the bass when you strum.
-
-</More>
+<TabPlayer title="Am: picked, a long note, then strummed" speed={60} loop tex="\tempo 80 .
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.1{lr}.4 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
@@ -77,8 +49,8 @@ Hold Am throughout. Only your picking hand changes.
 <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
 <TabPlayer title="Am: picked, then strummed" speed={60} loop tex="\tempo 80 .
-0.5{lr}.8{txt 'Hold Am, anchored'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Float and strum'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |" />
+0.5{lr}.8{txt 'Hold Am, anchored' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Float and strum' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |" />
 
 <More title="If the first strum is late">
 
@@ -105,17 +77,17 @@ You're still gripping the pick for single notes. Loosen it and let it brush thro
 Now the chord and the job change together: G picked, C strummed, Em picked, D strummed.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="Picked G, strummed C, picked Em, strummed D" speed={50} loop tex="\tempo 80 .
-3.6{lr}.8{txt 'Hold G, picked'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C, strummed'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-0.6{lr}.8{txt 'Hold Em, picked'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-(0.4 2.3 3.2 2.1).4{bd txt 'D, strummed'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+3.6{lr}.8{txt 'Hold G, picked' ch 'G'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+0.6{lr}.8{txt 'Hold Em, picked' ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 </Exercise>
 
@@ -129,26 +101,8 @@ Strum for three beats, then pick two open strings on beat 4 while your fingers m
 </ChordRow>
 
 <TabPlayer title="Strum, then pick open strings into the change: Am and C" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} 0.3.8{txt 'Pick, and move'} 0.2.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.3.8{txt 'Pick, and move'} 0.2.8 |" />
-
-</Exercise>
-
-<Exercise title="Strum low, pick high">
-
-Brush just the two or three thickest strings of the chord, then pick the thin ones. The switch comes twice in every bar.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-</ChordRow>
-
-<TabPlayer title="Strummed bass, picked top: D, C, G" speed={50} loop tex="\tempo 80 .
-(0.4 2.3).8{bd txt 'Hold D'} 3.2.8 2.1.8 3.2.8 (0.4 2.3).8{bd} 3.2.8 2.1.4 |
-(3.5 2.4).8{bd txt 'Hold C'} 0.3.8 1.2.8 0.1.8 (3.5 2.4).8{bd} 1.2.8 0.1.4 |
-(3.6 2.5 0.4).8{bd txt 'Hold G'} 0.3.8 0.2.8 3.1.8 (3.6 2.5 0.4).8{bd} 0.2.8 3.1.4 |
-(3.6 2.5 0.4).8{bd} 0.3.8 0.2.8 3.1.8 (3.6 2.5 0.4).8{bd} 0.2.8 3.1.4 |" />
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} 0.3.8{txt 'Pick, and move'} 0.2.8 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.3.8{txt 'Pick, and move'} 0.2.8 |" />
 
 </Exercise>
 
@@ -159,15 +113,15 @@ Pick softly for two bars, then strum hard for two. Make the jump obvious without
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="Quiet picking, loud strumming: Em, C, G, D" speed={60} loop tex="\tempo 80 .
-0.6{lr}.8{dy p txt 'Hold Em, quiet'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-3.5{lr}.8{txt 'Hold C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy f txt 'G, loud'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+0.6{lr}.8{dy p txt 'Hold Em, quiet' ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+3.5{lr}.8{txt 'Hold' ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy f ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 <More title="If the picking vanishes">
 
@@ -179,46 +133,27 @@ After loud strumming, picked notes seem tiny. Pick a little harder than feels na
 
 <Exercise title="An intro into a verse">
 
-The open high E rings through both picked bars. Two strums at the end of bar 2 lead you into the strummed part.
+Two quiet picked bars, then a strummed verse. Two open strums at the end of bar 2 lead you in. Keep it going for two minutes.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-</ChordRow>
-
-<TabPlayer title="Picked intro into a strummed verse: Am and Fmaj7" speed={50} loop tex="\tempo 80 .
-0.5{lr}.8{dy p txt 'Hold Am, picked'} 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 2.4{lr}.8 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 |
-3.4{lr}.8{txt 'Hold Fmaj7'} 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 0.1{lr}.8 (3.4 2.3 1.2 0.1).8{bd dy mf txt 'Lift off'} (2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd dy f txt 'Am, strummed'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
-(3.4 2.3 1.2 0.1).4{bd txt 'Fmaj7'} (3.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).4{bu} (2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Mix it all">
-
-Bass and strum, picking, strumming, then strum low and pick high. Keep it going for two minutes.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Everything in one loop: G, Em, C, D" speed={50} loop tex="\tempo 80 .
-3.6.4{txt 'G, boom-strum'} (0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} 3.6.4 (0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-0.6{lr}.8{txt 'Hold Em, picked'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C, strummed'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.3.8 0.2.8 |
-(0.4 2.3).8{bd txt 'Hold D'} 3.2.8 2.1.8 3.2.8 (0.4 2.3).8{bd} 3.2.8 2.1.8 0.2.8 |" />
+<TabPlayer title="Picked intro into a strummed verse: Am and C" speed={50} loop tex="\tempo 80 .
+0.5{lr}.8{dy p txt 'Hold' ch 'Am'} 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 2.4{lr}.8 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 |
+3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 (0.5 0.4 0.3 0.2 0.1).8{bd dy mf txt 'Lift off'} (0.4 0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd dy f ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
 <Done>
 
-- Play "Bass, down, up" at 100% with no late bass notes
 - Play "A bar picked, a bar strummed" at 100% with no gap at either switch
+- Play "Switch on the change" at 100% with every chord on beat 1
 - Play "Quiet, then loud" so that someone listening hears the jump, but no change of speed
-- Keep "Mix it all" going for two minutes at 100%
+- Keep "An intro into a verse" going for two minutes at 100%
 - Pick the intro of a song you know, then strum its chorus
 
 </Done>

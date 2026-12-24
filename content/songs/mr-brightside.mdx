@@ -9,19 +9,19 @@ outline: false
 arrangements:
   - id: ringing-strum
     title: "Strummed with ringing Dsus2-family shapes"
-    requires: ["open-chord-d", "open-chord-a", "changing-chords", "common-strum-pattern", "reading-a-chord-sheet"]
+    requires: ["open-chord-d", "open-chord-a", "strumming-through-changes", "common-strum-pattern", "reading-a-chord-sheet"]
     tabs:
       - { label: "Ultimate Guitar — chords Dsus2, Dmaj7sus2, G/A, Bm/A and Asus4, standard tuning, no capo (version 2, rated 4.8); its intro tab is the open-position picked version on this page", url: "https://tabs.ultimate-guitar.com/tab/the-killers/mr-brightside-chords-381130" }
   - id: intro-riff
     title: "Dave Keuning's picked intro and verse riff"
-    requires: ["arpeggio-picking", "alternate-picking", "muting-unused-strings", "reading-tab"]
+    requires: ["arpeggio-picking", "alternate-picking", "muting-unused-strings", "reading-tab", "tuning-down-a-half-step"]
     tabs:
       - { label: "Ultimate Guitar — tab of the riff, pre-chorus and chorus, tuned down a half step (version 9, rated 4.9): learn [Intro/Verse] and [Pre-Chorus]", url: "https://tabs.ultimate-guitar.com/tab/the-killers/mr-brightside-tabs-1248883" }
       - { label: "Ultimate Guitar — whole-song tab based on Guitar World's transcription, tuned down a half step (version 4, rated 4.8): learn [INTRO] and both [Pre-Chorus] parts", url: "https://tabs.ultimate-guitar.com/tab/the-killers/mr-brightside-tabs-202653" }
       - { label: "Ultimate Guitar — the intro riff in standard tuning, one fret lower and without the open strings (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-killers/mr-brightside-tabs-202644" }
   - id: chorus-line
     title: "The chorus guitar line over a held D"
-    requires: ["arpeggio-picking", "alternate-picking", "muting-unused-strings", "reading-tab"]
+    requires: ["arpeggio-picking", "alternate-picking", "muting-unused-strings", "reading-tab", "tuning-down-a-half-step"]
     tabs:
       - { label: "Ultimate Guitar — whole-song tab, tuned down a half step (version 4, rated 4.8): learn [CHORUS] parts 1 and 2; the [INTERLUDE] and [OUTRO] are the same idea", url: "https://tabs.ultimate-guitar.com/tab/the-killers/mr-brightside-tabs-202653" }
       - { label: "Ultimate Guitar — tab tuned down a half step (version 9, rated 4.9): learn [Chorus] parts 1 and 2", url: "https://tabs.ultimate-guitar.com/tab/the-killers/mr-brightside-tabs-1248883" }
@@ -193,10 +193,10 @@ down the whole time.
   speed={50}
   loop
   tex="\tempo 148 .
-0.4.8{txt 'Hold Dsus2'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |
-4.5.8{txt 'Add pinky, fret 4'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |
-3.6.8{txt 'Pinky to low E, fret 3'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |
-3.6.8 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |"
+0.4.8{txt 'Hold' ch 'Dsus2'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |
+4.5.8{txt 'Add pinky, fret 4' ch 'Dmaj7sus2'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |
+3.6.8{txt 'Pinky to low E, fret 3' ch 'G/A'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |
+3.6.8{ch 'G/A'} 2.3.8 3.2.8 0.1.8 3.2.8 2.3.8 3.2.8 0.1.8 |"
 />
 
 ### Step 2: the riff where the record plays it
@@ -221,10 +221,10 @@ notes even and let them ring.
   speed={50}
   loop
   tex="\tempo 148 .
-17.5.8{txt 'Hold the shape, frets 16 to 19'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |
-16.5.8{txt 'Bass down one fret'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |
-15.6.8{txt 'Bass to the low E, fret 15'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |
-15.6.8 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |"
+17.5.8{txt 'Hold the shape, frets 16 to 19' ch 'D'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |
+16.5.8{txt 'Bass down one fret' ch 'D/C#'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |
+15.6.8{txt 'Bass to the low E, fret 15' ch 'G'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |
+15.6.8{ch 'G'} 16.4.8 19.3.8 16.4.8 0.1.8 19.3.8 16.4.8 19.3.8 |"
 />
 
 - **Mute what you don't play.** The open low E and A strings will ring in
@@ -262,10 +262,10 @@ the 6th–9th frets.
   speed={50}
   loop
   tex="\tempo 148 .
-11.3.8{txt 'Keep fret 12 on the D string down'} 12.4.8 11.3.8 12.4.8 11.3.8 12.4.8 11.3.8 12.4.8 |
-12.3.8 12.4.8 12.3.8 12.4.8 12.3.8 12.4.8 12.3.8 12.4.8 |
-14.3.8 12.4.8 14.3.8 12.4.8 14.3.8 12.4.8 14.3.8 12.4.8 |
-9.3.8{txt 'Shift: hand down to frets 6 to 9'} 7.4.8 7.3.8 7.4.8 6.3.8 7.4.8 7.3.8 7.4.8 |"
+11.3.8{txt 'Keep fret 12 on the D string down' ch 'D'} 12.4.8 11.3.8 12.4.8 11.3.8 12.4.8 11.3.8 12.4.8 |
+12.3.8{ch 'G'} 12.4.8 12.3.8 12.4.8 12.3.8 12.4.8 12.3.8 12.4.8 |
+14.3.8{ch 'Bm'} 12.4.8 14.3.8 12.4.8 14.3.8 12.4.8 14.3.8 12.4.8 |
+9.3.8{txt 'Shift: hand down to frets 6 to 9' ch 'A'} 7.4.8 7.3.8 7.4.8 6.3.8 7.4.8 7.3.8 7.4.8 |"
 />
 
 - **Fingering.** Index on the G string, fret 11, ring finger on the D

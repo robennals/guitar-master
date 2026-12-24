@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: strummed
     title: "Strummed with D, F♯m, Bm, G and A"
-    requires: ["reading-a-chord-sheet", "open-chord-d", "open-chord-g", "open-chord-a", "barre-e-shape", "barre-a-shape", "strumming-eighth-notes", "changing-to-barre-chords"]
+    requires: ["reading-a-chord-sheet", "open-chord-d", "open-chord-g", "open-chord-a", "barre-e-shape", "barre-a-minor-shape", "strumming-eighth-notes", "changing-to-barre-chords"]
     tabs:
       - { label: "Ultimate Guitar — chords D, F#m, Bm, G, A for the whole song, no capo (version 2, rated 4.9; ignore its capo-2 versions in C, which use different shapes)", url: "https://tabs.ultimate-guitar.com/tab/plain-white-ts/hey-there-delilah-chords-337676" }
   - id: fingerpicked
     title: "Tom Higgenson's fingerpicked part"
-    requires: ["fingerpicking-patterns", "open-chord-d", "open-chord-g", "open-chord-a"]
+    requires: ["fingerpicking-patterns", "open-chord-d", "open-chord-g", "open-chord-a", "riffs-that-add-a-finger", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the whole song as thumb-and-index picking, with the beats counted under every bar and the passing bass notes in brackets (tab version 2, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/plain-white-ts/hey-there-delilah-tabs-185406" }
 depths:
@@ -53,8 +53,8 @@ The song teaches:
   the end of a bar, leading into the next chord.
 
 If you'd rather start by strumming, the first arrangement uses the full
-[E-shape](/skills/barre-e-shape) and [A-shape](/skills/barre-a-shape) barre
-chords from level 3.
+[E-shape](/skills/barre-e-shape) and
+[A-minor-shape](/skills/barre-a-minor-shape) barre chords from level 3.
 
 ## Key and progression
 
@@ -116,7 +116,7 @@ hard, it stops sounding like this song.
 Strumming is the quickest way to learn the chord order. You need five chords.
 F♯m and Bm are barre chords, both at the 2nd fret: F♯m is the
 [E-shape minor barre](/skills/barre-e-shape), and Bm is the
-[A-shape minor barre](/skills/barre-a-shape).
+[A-minor-shape barre](/skills/barre-a-minor-shape).
 
 ### D, G and A
 
@@ -124,7 +124,7 @@ The open chords you already know.
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
@@ -161,7 +161,7 @@ hard one: put the barre down first, then the other two fingers.
   title="The verse strummed: D and F#m"
   speed={60}
   loop
-  tex="\tempo 104 . (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} | (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} |"
+  tex="\tempo 104 . (0.4 2.3 3.2 2.1).8{bd ch 'D'} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} | (2.6 4.5 4.4 2.3 2.2 2.1).8{bd ch 'F#m'} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} |"
 />
 
 <ChangeTimer from="D" to="F#m" scoreKey="changes:d-f#m" />
@@ -172,7 +172,7 @@ hard one: put the barre down first, then the other two fingers.
   title="The pre-chorus strummed: Bm, G, A"
   speed={60}
   loop
-  tex="\tempo 104 . (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |"
+  tex="\tempo 104 . (2.5 4.4 4.3 3.2 2.1).8{bd ch 'Bm'} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |"
 />
 
 - **Where this simplifies the record:** nobody strums on the record. The
@@ -219,7 +219,7 @@ and the G and B strings for the index. So you only need to press those.
 
 <ChordRow>
   <ChordDiagram name="Bm (three strings)" frets="x2x43x" fingers="010320" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
@@ -232,7 +232,7 @@ the D string for both bars; only the bass fret and the B string change.
   title="The verse pattern: D and F#m (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 104 . :8 0.4{lr}.8{txt 'Hold D'} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) | 4.4{lr}.8{txt 'Hold F#m (three strings)'} (2.3{lr} 2.2{lr}) 4.4{lr} (2.3{lr} 2.2{lr}) 4.4{lr} (2.3{lr} 2.2{lr}) 4.4{lr} (2.3{lr} 2.2{lr}) |"
+  tex="\tempo 104 . :8 0.4{lr}.8{txt 'Hold' ch 'D'} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) | 4.4{lr}.8{txt 'Hold F#m (three strings)' ch 'F#m'} (2.3{lr} 2.2{lr}) 4.4{lr} (2.3{lr} 2.2{lr}) 4.4{lr} (2.3{lr} 2.2{lr}) 4.4{lr} (2.3{lr} 2.2{lr}) |"
 />
 
 - **Keep the thumb steady.** It's your metronome. If the plucks wobble,
@@ -256,7 +256,7 @@ the first few times through.
   title="The pre-chorus pattern: Bm, G, A (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 104 . :8 2.5{lr}.8{txt 'Hold Bm'} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) | 3.6{lr}.8{txt 'Hold G'} (0.3{lr} 0.2{lr}) 3.6{lr} (0.3{lr} 0.2{lr}) 0.5{lr}.8{txt 'Hold A'} (2.3{lr} 2.2{lr}) 0.5{lr} (2.3{lr} 2.2{lr}) |"
+  tex="\tempo 104 . :8 2.5{lr}.8{txt 'Hold' ch 'Bm'} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) | 3.6{lr}.8{txt 'Hold' ch 'G'} (0.3{lr} 0.2{lr}) 3.6{lr} (0.3{lr} 0.2{lr}) 0.5{lr}.8{txt 'Hold' ch 'A'} (2.3{lr} 2.2{lr}) 0.5{lr} (2.3{lr} 2.2{lr}) |"
 />
 
 ### 3. The chorus: the walking bass
@@ -274,7 +274,7 @@ climbing B – C♯ – D as you loop.
   title="The chorus with passing bass notes (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 104 . :8 0.4{lr}.8{txt 'Hold D'} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.5{lr} (2.3{lr} 3.2{lr}) | 2.5{lr}.8{txt 'Hold Bm, little finger to fret 4 on beat 4'} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 4.5{lr} (4.3{lr} 3.2{lr}) |"
+  tex="\tempo 104 . :8 0.4{lr}.8{txt 'Hold' ch 'D'} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.4{lr} (2.3{lr} 3.2{lr}) 0.5{lr} (2.3{lr} 3.2{lr}) | 2.5{lr}.8{txt 'Hold Bm, little finger to fret 4 on beat 4' ch 'Bm'} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 2.5{lr} (4.3{lr} 3.2{lr}) 4.5{lr} (4.3{lr} 3.2{lr}) |"
 />
 
 ### Common problems

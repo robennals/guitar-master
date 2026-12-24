@@ -4,7 +4,7 @@ title: "Playing along with a recording"
 level: 1
 area: rhythm
 summary: "Keep going when you slip, simplify when it's too fast, and find the beat again."
-requires: ["strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "open-chord-d"]
+requires: ["missing-strums", "reading-a-chord-sheet", "open-chord-g", "open-chord-d", "lifting-off-early"]
 outline: false
 videos:
   - { title: "JustinGuitar — Beginner play-along: Three Little Birds", url: "https://www.youtube.com/watch?v=1hOYm1iQr3o" }
@@ -35,28 +35,34 @@ Level 1, level 2, then level 3, and back to 2. Change level without disturbing t
 </ChordRow>
 
 <TabPlayer title="Levels 1, 2, 3, 2" speed={80} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'Level 1: Em'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Level 2'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Level 3: Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Level 2'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'Level 1: Em' ch 'Em'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Level 2' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Level 3: Am' ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Level 2' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Exercise title="Keep up with a fast one">
 
-Leave the speed at 100%. The tab shows level 3, but start at level 2: one downstroke on each beat. Add the upstrokes when that feels easy.
+Leave the speed at 100%. The tab shows level 2, but start at level 1: only the first strum of each bar. Move up when that feels easy.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="A fast play-along: Am, G, C" speed={100} loop tex="\tempo 120 .
-(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd txt 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |" />
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
+
+<More title="Then try level 3">
+
+Once level 2 is steady for a minute, add the upstrokes. If the beat slips, go straight back down.
+
+</More>
 
 </Exercise>
 
@@ -80,10 +86,10 @@ Bar 2 is silent. Count through it, find Am while you wait, and come back in exac
 </ChordRow>
 
 <TabPlayer title="Drop out for a bar, rejoin on beat 1" speed={80} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
 r.1 |
-(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Back in on beat 1'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
+(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Back in on beat 1' ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
@@ -98,10 +104,10 @@ Em lasts two bars, C and D one each. Say the bar number on each beat 1: "**1**, 
 </ChordRow>
 
 <TabPlayer title="Two bars, one bar, one bar" speed={80} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em (bar 1)'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em (bar 2)'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd txt 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd txt 'D'} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 <More title="In a real song">
 
@@ -111,20 +117,6 @@ Most changes come every one, two or four bars. If you aren't sure, listen for th
 
 </Exercise>
 
-<Explain title="If it sounds nearly right, but sour">
-
-Your chords are probably fine. Many recordings use a [capo](/skills/capo-basics), and many are tuned a little lower than normal.
-
-The chord sheet normally says which. Check before you start.
-
-| At the top of the sheet | What to do |
-|---|---|
-| Capo 2 | put a capo at fret 2 |
-| Half step down | tune every string one fret lower |
-| Nothing, or Standard | check your tuning |
-
-</Explain>
-
 <Exercise title="Get a song ready">
 
 Choose a slow song with three or four chords you know, and find its chord sheet.
@@ -132,6 +124,12 @@ Choose a slow song with three or four chords you know, and find its chord sheet.
 1. Listen once without playing. Tap your foot and count.
 2. Notice how many bars each chord lasts, and write them down: `| Em | Em | Am | Am |`
 3. Practise each change on its own until none of them stop you.
+
+<More title="If it sounds nearly right, but sour">
+
+Your chords are probably fine. Check the top of the sheet. It may ask for a [capo](/skills/capo-basics), or for every string [tuned down a half step](/skills/tuning-down-a-half-step). If it doesn't, check your own tuning.
+
+</More>
 
 </Exercise>
 

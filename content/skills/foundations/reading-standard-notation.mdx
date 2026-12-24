@@ -1,84 +1,18 @@
 ---
 id: reading-standard-notation
-title: "Reading standard notation"
+title: "Reading written rhythm"
 level: 7
 area: foundations
-summary: "Read rhythms and pitches from the staff, and connect them to the fretboard."
-requires: ["notes-on-every-string", "counting-beats"]
+summary: "Read note lengths, dots and rests from the staff, then put rhythm and notes together."
+requires: ["reading-notes-on-the-staff", "sixteenth-note-picking"]
 outline: false
 ---
 
-<Explain title="The staff">
+<Explain title="A note's shape is its length">
 
-**Standard notation** shows which note to play, not where. Its five lines are the **staff**. Each line and each space is one letter, so going from a line to the next space is one letter up.
+You know these lengths already. Here's how they're written.
 
-The curly **treble clef** circles the second line up, which is G.
-
-| From the bottom | |
-|---|---|
-| Lines | E G B D F ("Every Good Boy Deserves Fun") |
-| Spaces | F A C E ("face") |
-
-</Explain>
-
-<Exercise title="A tune on the top two strings">
-
-Cover the tab with paper and name each note from the staff. B is the middle line, and the highest note, G, sits on top of the staff. Then play it.
-
-<TabPlayer title="A tune on the top two strings" notation speed={60} loop tex="\tempo 70 . 0.2.4 1.2.4 3.2.4 1.2.4 | 0.1.4 1.1.4 3.1.2 | 1.1.4 0.1.4 3.2.4 1.2.4 | 0.2.1 |" />
-
-<More title="Check the names">
-
-B, C, D, C. Then E, F, and a long G. Then F, E, D, C, and home to B.
-
-</More>
-
-<More title="If you keep counting lines">
-
-Learn a few landmarks and count from the nearest. Start with G, where the clef curls, and B, the middle line.
-
-</More>
-
-</Exercise>
-
-<Explain title="Below the staff">
-
-D hangs just under the bottom line. Lower notes get short **ledger lines** of their own, and you count them the same way.
-
-Guitar needs a lot of them, even though it's written an octave higher than it sounds.
-
-| Written | Note | Where |
-|---|---|---|
-| 1st line below | C | A string, fret 3 |
-| under it | B | A string, fret 2 |
-| 2nd line | A | open A |
-| under it | G | low E, fret 3 |
-| 3rd line | F | low E, fret 1 |
-| under it | E | open low E |
-
-</Explain>
-
-<Exercise title="The open strings">
-
-Learn how these six look, thickest to thinnest. They're your best landmarks. The last one is E, in the top space.
-
-<TabPlayer title="The six open strings, written" notation speed={70} loop tex="\tempo 70 . 0.6.2 0.5.2 | 0.4.2 0.3.2 | 0.2.2 0.1.2 |" />
-
-</Exercise>
-
-<Exercise title="Down into the ledger lines">
-
-From open low E up to the F in the bottom space, then back down. Every note is a plain letter, in order.
-
-<TabPlayer title="Ledger lines below the staff" notation speed={60} loop tex="\tempo 70 . 0.6.4 1.6.4 3.6.4 0.5.4 | 2.5.4 3.5.4 0.4.4 2.4.4 | 3.4.4 2.4.4 0.4.4 3.5.4 | 2.5.4 0.5.4 3.6.4 1.6.4 | 0.6.1 |" />
-
-</Exercise>
-
-<Explain title="How long each note lasts">
-
-A note's shape tells you its length. Short notes in a row are joined by a **beam** instead of having flags.
-
-A **dot** after a note makes it half as long again, so a dotted quarter lasts 1½ beats.
+Each step down the table lasts half as long, and adds something: a stem, a filled-in head, then flags. Short notes in a row swap their flags for a joining line, called a **beam**.
 
 | Note | Looks | Beats |
 |---|---|---|
@@ -89,6 +23,22 @@ A **dot** after a note makes it half as long again, so a dotted quarter lasts 1�
 | Sixteenth | two flags or beams | ¼ |
 
 </Explain>
+
+<Exercise title="Whole, half and quarter notes">
+
+It's all the open G string. Clap it from the staff while you count, then play it.
+
+<TabPlayer title="Whole, half and quarter notes" notation speed={70} loop tex="\tempo 70 . 0.3.4 0.3.4 0.3.4 0.3.4 | 0.3.2 0.3.4 0.3.4 | 0.3.4 0.3.4 0.3.2 | 0.3.1 |" />
+
+</Exercise>
+
+<Exercise title="Beams">
+
+One beam means eighths, two beams means sixteenths. Look at how they're grouped: each group fills one beat.
+
+<TabPlayer title="Eighth and sixteenth notes" notation speed={60} loop tex="\tempo 70 . 0.3.4 0.3.8 0.3.8 0.3.4 0.3.8 0.3.8 | 0.3.8 0.3.8 0.3.8 0.3.8 0.3.2 | 0.3.4 0.3.16 0.3.16 0.3.16 0.3.16 0.3.4 0.3.4 | 0.3.16 0.3.16 0.3.16 0.3.16 0.3.8 0.3.8 0.3.2 |" />
+
+</Exercise>
 
 <Explain title="Silence is written too">
 
@@ -105,62 +55,51 @@ In each bar, the notes and rests add up to the time signature. If your count doe
 
 </Explain>
 
-<Exercise title="Rhythm on one note">
+<Exercise title="Count the rests">
 
-It's all the open G string. Clap it while you count, then play it. Watch for the dotted note in bar 3 and the four sixteenths in bar 4.
+Touch the string to stop it wherever there's a rest. Keep counting through the silence.
 
-<TabPlayer title="Half, quarter, eighth, dotted and sixteenth notes" notation speed={60} loop tex="\tempo 70 . 0.3.2 0.3.4 0.3.4 | 0.3.4 0.3.8 0.3.8 0.3.4 r.4 | 0.3.4{d} 0.3.8 0.3.2 | 0.3.16 0.3.16 0.3.16 0.3.16 0.3.8 0.3.8 r.2 |" />
+<TabPlayer title="Notes and rests" notation speed={60} loop tex="\tempo 70 . 0.3.4 r.4 0.3.4 r.4 | 0.3.4 0.3.4 r.2 | r.4 0.3.4 0.3.4 r.4 | 0.3.8 r.8 0.3.8 r.8 0.3.2 |" />
 
-<More title="Counting bar 3">
+<More title="Counting bar 4">
+
+Two short notes, on 1 and 2, with silence on each "and". Then a half note on 3.
+
+</More>
+
+</Exercise>
+
+<Explain title="A dot adds half">
+
+A **dot** after a note makes it half as long again.
+
+So a dotted half note lasts 3 beats, and a dotted quarter lasts 1½. An eighth note usually follows a dotted quarter to fill up the second beat.
+
+<Beats label="Dotted half, then a quarter" pattern="3 1" />
+
+<Beats label="Dotted quarter, eighth, half" pattern="1.5 0.5 2" />
+
+</Explain>
+
+<Exercise title="Read the dots">
+
+Find the dots before you play. There's one in each of the first three bars.
+
+<TabPlayer title="Dotted notes" notation speed={60} loop tex="\tempo 70 . 0.3.2{d} 0.3.4 | 0.3.4{d} 0.3.8 0.3.2 | 0.3.4{d} 0.3.8 0.3.4 0.3.4 | 0.3.1 |" />
+
+<More title="Counting bar 2">
 
 Pluck on 1 and let it ring through 2. The eighth note comes on the "and" after 2, and the half note on 3.
 
 </More>
 
-<More title="Counting bar 4">
-
-Four even notes fit in beat 1. Count them "1 e and a". Then "2 and", and silence for 3 and 4.
-
-</More>
-
 </Exercise>
 
-<Explain title="Sharps, flats and keys">
+<Exercise title="Rhythm and notes together">
 
-A ♯ or ♭ in front of a note lasts until the end of that bar. A **natural** sign (♮) cancels it.
+Look at the key signature first. Clap the rhythm, then name the notes, then play. Cover the tab if you can.
 
-Written right after the clef, they're a **key signature**. They change that note everywhere, high or low, for the whole piece.
-
-| After the clef | Every | Key |
-|---|---|---|
-| one sharp | F is F♯ | G major or E minor |
-| one flat | B is B♭ | F major or D minor |
-
-</Explain>
-
-<Exercise title="A tune in G major">
-
-There's one sharp after the clef, so every F is F♯. Find both of them before you play. They're on the D string, fret 4.
-
-<TabPlayer title="A tune in G major" notation speed={60} loop tex="\tempo 70 \ks G . 0.3.4 2.3.4 0.2.4 2.3.4 | 0.3.4 4.4.4 0.3.2 | 0.2.8 1.2.8 3.2.4 0.2.4 2.3.4 | 4.4.4 2.3.4 0.3.2 |" />
-
-</Exercise>
-
-<Explain title="One note, several places">
-
-The staff doesn't say which string to use. This E, on the bottom line, can be played in three places.
-
-Start by reading at frets 0 to 3. Later, choose the position where the whole phrase fits under your hand.
-
-<Fretboard notes="4:2,5:7,6:12" from={0} to={12} labels="names" />
-
-</Explain>
-
-<Exercise title="Same note, three places">
-
-E three times, then the C in the third space three times. The staff repeats itself, and only the tab changes.
-
-<TabPlayer title="One written note, three places on the neck" notation speed={70} loop tex="\tempo 70 . 2.4.4 7.5.4 12.6.2 | 1.2.4 5.3.4 10.4.2 |" />
+<TabPlayer title="A tune in G major, with mixed rhythm" notation speed={50} loop tex="\tempo 70 \ks G . 0.3.4{d} 2.3.8 0.2.4 2.3.4 | 0.3.4 4.4.4 0.3.2 | 0.2.8 1.2.8 3.2.4 0.2.4 r.4 | 2.3.8 0.3.8 4.4.4 0.3.2 |" />
 
 </Exercise>
 
@@ -183,10 +122,9 @@ Read a few new bars every day. A tune you've already played twice is memory, not
 
 <Done>
 
-- Name any note on the staff, or on three ledger lines below it, within three seconds
-- Say where each open string is written
-- Clap a bar of mixed notes, dots and rests while counting
-- Play "Down into the ledger lines" and "A tune in G major" at 100%, reading only the staff
-- Play any written note in two places on the neck
+- Say how many beats each kind of note and rest lasts
+- Clap "Read the dots" while counting, without the player
+- Play "Rhythm and notes together" at 100%, reading only the staff
+- Read four bars you've never seen before
 
 </Done>

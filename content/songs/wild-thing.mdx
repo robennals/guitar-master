@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: open-chord-riff
     title: "The A–D–E–D riff with open chords"
-    requires: ["open-chord-a", "open-chord-d", "open-chord-e", "accents-and-dynamics", "reading-a-chord-sheet"]
+    requires: ["open-chord-a", "open-chord-d", "open-chord-e", "accents", "reading-a-chord-sheet", "two-chords-in-a-bar", "stopping-the-strings"]
     tabs:
       - { label: "Ultimate Guitar — chords with open A, D and E, an easy G for the verse lick, and the riff's rhythm marked (version 2, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-troggs/wild-thing-chords-1715090" }
       - { label: "Ultimate Guitar — simple chords with A, D, E and the open-string G6 trick for the verses (version 3, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/the-troggs/wild-thing-chords-3959335" }
@@ -22,7 +22,7 @@ arrangements:
       - { label: "Ultimate Guitar — power chords with A5 played open, plus a rough solo (version 1)", url: "https://tabs.ultimate-guitar.com/tab/the-troggs/wild-thing-tabs-42726" }
   - id: ocarina-break
     title: "The ocarina break on guitar"
-    requires: ["minor-pentatonic-box-1", "hammer-ons-and-pull-offs", "alternate-picking"]
+    requires: ["minor-pentatonic-box-1", "hammer-ons-and-pull-offs", "alternate-picking", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — intro bend, riff, verse lick and the ocarina break arranged for guitar on the top two strings (version 3, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-troggs/wild-thing-tabs-322193" }
 depths:
@@ -51,7 +51,7 @@ teaches:
   *are* the hook. A–D–E–D, hit hard, is instantly recognisable.
 - **Space and accents.** The verses drop almost everything out. A single
   ringing chord and a tiny lick do the work of a whole band. That's
-  [accents and dynamics](/skills/accents-and-dynamics) at its most dramatic.
+  [accents](/skills/accents) at their most dramatic.
 - **A lead line from four notes.** The famous solo isn't a guitar at all,
   it's an ocarina (a small clay flute). On guitar it becomes a first lead
   part on the top two strings.
@@ -119,8 +119,8 @@ every chord ring until the next one.
   speed={60}
   loop
   tex="\tempo 102 .
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |"
 />
 
 <ChangeTimer from="A" to="D" scoreKey="changes:wild-thing-a-d" />
@@ -130,10 +130,10 @@ every chord ring until the next one.
 ### 2. Make it hit
 
 On the record each chord is a short, hard stab, with a gap before the next.
-Use what you learned in [accents and dynamics](/skills/accents-and-dynamics):
+Use what you learned in [accents](/skills/accents):
 hit the first strum of each pair harder, then **stop the chord** by easing the
 pressure in your fretting hand (keep your fingers touching the strings) so the
-sound cuts off.
+sound cuts off, as in [stopping the strings](/skills/stopping-the-strings).
 
 **Play each chord twice, short, then let the silence ring.** Start at 60%.
 
@@ -142,8 +142,8 @@ sound cuts off.
   speed={60}
   loop
   tex="\tempo 102 .
-(0.5 2.4 2.3 2.2 0.1).8{bd dy f} (0.5 2.4 2.3 2.2 0.1).8{bd dy mp} r.4 (0.4 2.3 3.2 2.1).8{bd dy f} (0.4 2.3 3.2 2.1).8{bd dy mp} r.4 |
-(0.6 2.5 2.4 1.3 0.2 0.1).8{bd dy f} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd dy mp} r.4 (0.4 2.3 3.2 2.1).8{bd dy f} (0.4 2.3 3.2 2.1).8{bd dy mp} r.4 |"
+(0.5 2.4 2.3 2.2 0.1).8{bd dy f ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd dy mp} r.4 (0.4 2.3 3.2 2.1).8{bd dy f ch 'D'} (0.4 2.3 3.2 2.1).8{bd dy mp} r.4 |
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd dy f ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd dy mp} r.4 (0.4 2.3 3.2 2.1).8{bd dy f ch 'D'} (0.4 2.3 3.2 2.1).8{bd dy mp} r.4 |"
 />
 
 ### 3. The verse lick: G6 and A
@@ -167,7 +167,7 @@ just above the strings during the G6, so it drops straight back on.
   speed={60}
   loop
   tex="\tempo 102 .
-(0.5 2.4 2.3 2.2 0.1).2{bd} (0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} |"
+(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.4 0.3 0.2 0.1).8{bd ch 'G6'} (0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (0.4 0.3 0.2 0.1).8{bd ch 'G6'} (0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} |"
 />
 
 ### Putting it together
@@ -203,8 +203,8 @@ pair so the chord stops dead. Start at 60%.
   speed={60}
   loop
   tex="\tempo 102 .
-(5.6 7.5 7.4).8{bd txt 'Power chord grip, moving'} (5.6 7.5 7.4).8{bd} r.4 (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} r.4 |
-(7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} r.4 (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} r.4 |"
+(5.6 7.5 7.4).8{bd txt 'Power chord grip, moving' ch 'A5'} (5.6 7.5 7.4).8{bd} r.4 (5.5 7.4 7.3).8{bd ch 'D5'} (5.5 7.4 7.3).8{bd} r.4 |
+(7.5 9.4 9.3).8{bd ch 'E5'} (7.5 9.4 9.3).8{bd} r.4 (5.5 7.4 7.3).8{bd ch 'D5'} (5.5 7.4 7.3).8{bd} r.4 |"
 />
 
 - **Mute the strings you aren't playing.** Let the underside of your index

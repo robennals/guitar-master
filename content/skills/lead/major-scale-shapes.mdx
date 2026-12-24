@@ -4,7 +4,7 @@ title: "Major scale shapes"
 level: 6
 area: lead
 summary: "The full seven-note major scale across the neck, built on the pentatonic boxes you know."
-requires: ["pentatonic-across-the-neck", "major-pentatonic", "what-a-key-is"]
+requires: ["pentatonic-across-the-neck", "major-pentatonic", "the-major-scale"]
 outline: false
 ---
 
@@ -104,7 +104,7 @@ Your index plays fret 9 on the D and G strings and fret 10 on the others. Your l
 
 <Exercise title="Position 4: frets 12 to 15">
 
-Play it from C to C, saying the note names. Twelve frets lower, it's the open C major scale you know.
+Play it from C to C, saying the note names. Then find it twelve frets lower, using open strings.
 
 <Fretboard scale="C major" from={12} to={15} labels="intervals" />
 
@@ -144,32 +144,15 @@ C major's notes with **A** as home are the **A natural minor** scale. Same shape
 
 </Explain>
 
-<Exercise title="Minor fills with F and B">
-
-Strum, then fill. These are the notes of C major, but over Am and Em they sound minor.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-</ChordRow>
-
-<TabPlayer title="Am and Em strums with natural minor fills" speed={50} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Hold Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 |
-5.2.8{txt 'Position 1, index at fret 5'} 6.2.8 5.2.8 7.3.8 5.3.8 4.3.8 7.4.4 |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Hold Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 |
-7.1.8{txt 'Position 1, index at fret 5'} 5.1.8 8.2.8 5.2.8 7.3.8 4.3.8 5.2.4 |" />
-
-</Exercise>
-
 <Exercise title="F over F, B into C">
 
 This line lands on F just as the F chord would arrive. Its last note, B, rises to C as the loop restarts.
 
 <TabPlayer title="Using the 4 and the 7 over C – F – C – G" speed={60} loop tex="\tempo 80 .
-5.3.4{txt 'C'} 5.2.8 7.3.8 5.2.2 |
-6.2.2{txt 'F'} 8.2.8 5.1.8 6.2.4 |
-8.1.4{txt 'C'} 7.1.8 5.1.8 8.2.2 |
-7.3.4{txt 'G'} 4.3.4 5.4.8 7.4.8 4.3.4 |" />
+5.3.4{ch 'C'} 5.2.8 7.3.8 5.2.2 |
+6.2.2{ch 'F'} 8.2.8 5.1.8 6.2.4 |
+8.1.4{ch 'C'} 7.1.8 5.1.8 8.2.2 |
+7.3.4{ch 'G'} 4.3.4 5.4.8 7.4.8 4.3.4 |" />
 
 </Exercise>
 
@@ -178,10 +161,10 @@ This line lands on F just as the F chord would arrive. Its last note, B, rises t
 Play that line over the band, then make up your own. Two minutes in position 1, then two in position 2.
 
 <TabPlayer title="Backing: C – F – C – G" backing speed={80} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
 
 <More title="Using the new notes">
 
@@ -197,7 +180,7 @@ Try F when the F chord arrives. Play B at the end of the G bar, and let it rise 
 - Play "Position 1, C to C" and "Position 2, C to C" at 100%
 - Find positions 3, 4 and 5 from their pentatonic boxes
 - Put position 1 in the right place for A major and G major
-- Play "Minor fills with F and B" at 100% with no gap at the jumps
+- Play "F over F, B into C" at 100%
 - Make up a short tune that ends with B rising to C
 
 </Done>

@@ -1,58 +1,33 @@
 ---
 id: hammer-ons-and-pull-offs
-title: "Hammer-ons and pull-offs"
+title: "Pull-offs"
 level: 4
 area: technique
-summary: "Sound notes with the fretting hand alone for smooth, fast phrases."
-requires: ["fretting-a-clean-note", "reading-tab", "low-string-riffs"]
+summary: "Sound a lower note by plucking the string with the finger that leaves it, then join pull-offs to hammer-ons."
+requires: ["hammer-ons"]
 outline: false
 ---
 
-<Explain title="One pick, two notes">
+<Explain title="Pluck as you leave">
 
-Pick a string, then bring a finger down on it hard and fast. A second, higher note sounds without the pick. That's a **hammer-on**. The reverse, down to a lower note, is a **pull-off**.
+A **pull-off** is a hammer-on backwards. You pick a note, then take that finger away so a lower note sounds.
 
-Notes joined this way are called **legato**. In both, only the first note is picked.
+Don't lift the finger straight up. Flick it sideways, towards the floor, so its tip plucks the string as it goes.
 
 | In tab | What you do |
 |---|---|
-| `0h2` | Pick open, hammer on to fret 2 |
-| `2p0` | Pick fret 2, pull off to open |
-| A curved line (a **slur**) | This app's sign for both |
+| `2p0` | Pick fret 2, pull off to the open string |
+| A curved line to a lower fret | The same |
 
 </Explain>
 
-<Exercise title="Hammer the G string">
+<Exercise title="Pull off to an open string">
 
-Pick the open string, then drop your middle finger onto fret 2 and keep it there. Make both notes equally loud.
+Bar 1 is slow. Bar 2 is twice as fast. Use your middle finger.
 
-<TabPlayer title="Hammer-ons on the G string" speed={60} loop tex="\tempo 80 .
-:8 0.3{h} 2.3 0.3{h} 2.3 0.3{h} 2.3 0.3{h} 2.3 |" />
-
-<More title="If the second note is quiet">
-
-It's speed that makes the sound, not pressure. Drop the finger from about a centimetre above the string, and land on its very tip.
-
-</More>
-
-</Exercise>
-
-<Explain title="Pluck as you leave">
-
-For a pull-off, don't lift the finger straight up. Flick it sideways, towards the floor, so its tip plucks the string as it goes.
-
-When you pull off to a fretted note, like 7 to 5, have both fingers down before you pick. The lower one stays still.
-
-<Fretboard notes="3:5,3:7" from={4} to={8} labels="names" />
-
-</Explain>
-
-<Exercise title="Hammer on, pull off">
-
-Two hammer-ons from the open string, then two pull-offs back to it.
-
-<TabPlayer title="Hammer-ons and pull-offs on the G string" speed={60} loop tex="\tempo 80 .
-:8 0.3{h} 2.3 0.3{h} 2.3 2.3{h} 0.3 2.3{h} 0.3 |" />
+<TabPlayer title="Pull-offs on the G string" speed={60} loop tex="\tempo 80 .
+2.3{h}.4 0.3.4 2.3{h}.4 0.3.4 |
+:8 2.3{h} 0.3 2.3{h} 0.3 2.3{h} 0.3 2.3{h} 0.3 |" />
 
 <More title="If you hit the next string too">
 
@@ -62,13 +37,13 @@ You're flicking too far. Let your fingertip come to rest against the next thinne
 
 </Exercise>
 
-<Exercise title="Keep your index down">
+<Exercise title="Both fingers down first">
 
-Your index holds fret 5 the whole time while your ring finger does the work on fret 7.
+To pull off to a fretted note, have your index on fret 5 before you pick fret 7. It holds still while your ring finger flicks off.
 
-<TabPlayer title="Frets 5 and 7, index anchored" speed={60} loop tex="\tempo 80 .
-:8 5.4{h} 7.4 5.4{h} 7.4 7.4{h} 5.4 7.4{h} 5.4 |
-5.3{h} 7.3 5.3{h} 7.3 7.3{h} 5.3 7.3{h} 5.3 |" />
+<TabPlayer title="Pull-offs from fret 7 to 5" speed={60} loop tex="\tempo 80 .
+:8 7.4{h} 5.4 7.4{h} 5.4 7.4{h} 5.4 7.4{h} 5.4 |
+7.3{h} 5.3 7.3{h} 5.3 7.3{h} 5.3 7.3{h} 5.3 |" />
 
 <More title="If the note wobbles">
 
@@ -80,46 +55,45 @@ You're dragging the string sideways and holding it there. Flick and let go in on
 
 <Exercise title="Every finger">
 
-Your index stays on fret 5. Hammer and pull with your middle finger, then your ring finger, then your little finger.
+Your index stays on fret 5. Pull off with your middle finger, then your ring finger, then your little finger.
 
-<TabPlayer title="Index with middle, ring and little finger" speed={50} loop tex="\tempo 80 .
-:8 5.4{h}.8{txt 'Middle finger'} 6.4 6.4{h} 5.4 5.4{h} 6.4 6.4{h} 5.4 |
-5.4{h}.8{txt 'Ring finger'} 7.4 7.4{h} 5.4 5.4{h} 7.4 7.4{h} 5.4 |
-5.4{h}.8{txt 'Little finger'} 8.4 8.4{h} 5.4 5.4{h} 8.4 8.4{h} 5.4 |" />
+<TabPlayer title="Pulling off with middle, ring and little finger" speed={50} loop tex="\tempo 80 .
+6.4{h}.8{txt 'Middle finger'} 5.4.8 6.4{h}.8 5.4.8 6.4{h}.8 5.4.8 6.4{h}.8 5.4.8 |
+7.4{h}.8{txt 'Ring finger'} 5.4.8 7.4{h}.8 5.4.8 7.4{h}.8 5.4.8 7.4{h}.8 5.4.8 |
+8.4{h}.8{txt 'Little finger'} 5.4.8 8.4{h}.8 5.4.8 8.4{h}.8 5.4.8 8.4{h}.8 5.4.8 |" />
 
 </Exercise>
 
-<Exercise title="Off the beat, then on it">
+<Exercise title="Hammer on, pull off">
 
-In bar 1 the slurred notes fall on the "and". In bar 2 you pick on the "and", and the slurred notes land on the beat.
+Now join the two. Two hammer-ons from the open string, then two pull-offs back to it.
 
-<TabPlayer title="Slurred notes off and on the beat" speed={60} loop tex="\tempo 80 .
-:8 5.3{h} 7.3 r 7.3 7.3{h} 5.3 r 5.3 |
-r 5.3{h} 7.3.4 r.8 7.3{h}.8 5.3.4 |" />
+<TabPlayer title="Hammer-ons and pull-offs on the G string" speed={60} loop tex="\tempo 80 .
+:8 0.3{h} 2.3 0.3{h} 2.3 2.3{h} 0.3 2.3{h} 0.3 |" />
 
-<More title="If you rush">
+</Exercise>
 
-Slurred notes are easy to play early, because no pick stroke is timing them. Place each one as exactly as a picked note.
+<Exercise title="One pick, three notes">
+
+Pick only on beats 1 and 3. Bar 1 hammers on, then pulls off. Bar 2 pulls off, then hammers on.
+
+<TabPlayer title="Hammer-on and pull-off from one pick" speed={60} loop tex="\tempo 80 .
+5.3{h}.8 7.3{h}.8 5.3.4 5.3{h}.8 7.3{h}.8 5.3.4 |
+7.3{h}.8 5.3{h}.8 7.3.4 7.3{h}.8 5.3{h}.8 7.3.4 |" />
+
+<More title="What it's called">
+
+Playing notes joined together like this, with few picks, is called **legato**, the Italian for "tied together".
 
 </More>
 
 </Exercise>
 
-<Exercise title="Three notes, one pick">
+<Exercise title="A riff with both">
 
-Pick once per beat and play three even notes: a **triplet**, counted "1-trip-let". Bar 1 hammers then pulls. Bar 2 pulls then hammers.
+Each bar has a hammer-on on the A string. Bar 2 ends with a pull-off to the open low E.
 
-<TabPlayer title="Pick, hammer, pull in triplets" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 5.3{h} 7.3{h} 5.3 5.3{h} 7.3{h} 5.3 5.3{h} 7.3{h} 5.3 5.3{h} 7.3{h} 5.3 |
-7.3{h} 5.3{h} 7.3 7.3{h} 5.3{h} 7.3 7.3{h} 5.3{h} 7.3 7.3{h} 5.3{h} 7.3 |" />
-
-</Exercise>
-
-<Exercise title="A riff with a hammer-on">
-
-Bar 1 has a hammer-on on the A string. Bar 2 has it again, then a pull-off to the open low E.
-
-<TabPlayer title="Low E riff with hammer-ons" speed={60} loop tex="\tempo 90 .
+<TabPlayer title="Low E riff with a hammer-on and a pull-off" speed={60} loop tex="\tempo 90 .
 :8 0.6 0.6 3.6 0.5{h} 2.5.4 0.6.4 |
 :8 0.6 0.6 3.6 0.5{h} 2.5 0.5 3.6{h} 0.6 |" />
 
@@ -141,23 +115,12 @@ Touch the last open string with a spare finger as you move to the next one.
 
 </Exercise>
 
-<Exercise title="Add one to a riff you know">
-
-Smooth out something you can already play.
-
-1. Choose a riff or melody.
-2. In each bar, find two notes next to each other on the same string.
-3. Pick only the first, and hammer on or pull off to the second.
-4. Play it both ways and choose which you prefer.
-
-</Exercise>
-
 <Done>
 
-- Play "Hammer on, pull off" at 100%, with slurred notes as loud as picked ones
+- Play "Pull off to an open string" at 100%, with the open note as loud as the picked one
 - Play "Every finger" at 100%, little finger included
-- Play "Three notes, one pick" at 100% with even triplets
-- Loop "A riff with a hammer-on" at 100%, with every slurred note in time
+- Play "One pick, three notes" at 100% with even timing
+- Loop "A riff with both" at 100%, with every joined note in time
 - Keep "The cascade" going for two minutes at 100%, with no stray strings ringing
 
 </Done>

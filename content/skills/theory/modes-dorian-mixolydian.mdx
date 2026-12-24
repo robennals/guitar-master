@@ -1,10 +1,10 @@
 ---
 id: modes-dorian-mixolydian
-title: "Dorian and Mixolydian"
+title: "The Mixolydian mode"
 level: 6
 area: theory
-summary: "Two modes that colour rock, funk and blues: the bright minor and the bluesy major."
-requires: ["major-scale-shapes", "open-seventh-chords", "open-chord-g", "open-chord-c", "open-chord-dm", "common-strum-pattern", "more-borrowed-chords"]
+summary: "A relaxed, bluesy kind of major: the major scale with its 7th lowered a fret. Then telling it from Dorian."
+requires: ["dorian-mode", "open-seventh-chords", "more-borrowed-chords"]
 outline: false
 ---
 
@@ -13,26 +13,24 @@ outline: false
 The same seven notes, four times. Halfway through, only the open string underneath changes. Let it ring.
 
 <TabPlayer title="Same riff over A, then over D" speed={60} loop tex="\tempo 90 .
-0.5{lr}.8{txt 'A drone'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
+0.5{lr}.8{txt 'A underneath'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
 0.5{lr}.8 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
-0.4{lr}.8{txt 'D drone'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
+0.4{lr}.8{txt 'D underneath'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
 0.4{lr}.8 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |" />
 
 <More title="What to listen for">
 
-Over A it's minor, but with a lift. Over D it's major, but a bit rough. The riff didn't change. Home did.
+Over A it's Dorian: minor, but with a lift. Over D it's major, but a bit rough. The riff didn't change. Home did.
 
 </More>
 
 </Exercise>
 
-<Explain title="What a mode is">
+<Explain title="The same notes, home on D">
 
-A **mode** is a scale that borrows its notes from a major scale, but calls a different note home.
+Those are G major's notes. With A as home, that's A Dorian. With D as home, it's **D Mixolydian**.
 
-The notes under your riff were G major's. With A as home, that's **A Dorian**. With D as home, **D Mixolydian**.
-
-Your ear picks home from the chord or bass underneath, so a mode needs a backing to show itself.
+It's the mode you get from a major scale's **5th** note.
 
 | Home | Notes | Mode |
 |---|---|---|
@@ -42,85 +40,9 @@ Your ear picks home from the chord or bass underneath, so a mode needs a backing
 
 </Explain>
 
-<Exercise title="A brighter kind of minor">
+<Explain title="Major with a flat 7th">
 
-Am – Dm, then Am7 – D. Listen to the top string: F at fret 1 in Dm, F♯ at fret 2 in D.
-
-<ChordRow>
-  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Am, Dm, then Am7, D" speed={80} loop tex="\tempo 80 . (0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 1.1).2{bd} (0.4 2.3 3.2 1.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd} (0.5 2.4 0.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |" />
-
-</Exercise>
-
-<Explain title="Dorian: minor with a bright 6th">
-
-A natural minor has F. A Dorian has **F♯**, one fret higher. That one note takes the gloom out.
-
-It's your minor pentatonic box plus two notes: B, the 2nd, and F♯, the **6th**. Your index reaches back to fret 4 for some of them.
-
-<Fretboard scale="A dorian" from={4} to={8} labels="intervals" />
-
-</Explain>
-
-<Exercise title="A Dorian, up and down">
-
-Index on the fret 4 notes, middle on fret 5. Ring and little finger share frets 7 and 8.
-
-<TabPlayer title="A Dorian, 5th position" speed={60} loop tex="\tempo 100 . 5.6.8 7.6.8 8.6.8 5.5.8 7.5.8 4.4.8 5.4.8 7.4.8 | 4.3.8 5.3.8 7.3.8 5.2.8 7.2.8 8.2.8 5.1.4 | 5.1.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 4.3.8 7.4.8 | 5.4.8 4.4.8 7.5.8 5.5.8 8.6.8 7.6.8 5.6.4 |" />
-
-</Exercise>
-
-<Exercise title="Land on the bright note">
-
-The first bar stays on pentatonic notes. The second starts and ends on F♯, just where D would come in.
-
-<TabPlayer title="A Dorian lick over Am7 and D" speed={70} loop tex="\tempo 90 . 5.3.8 7.3.8 5.2.8 7.3.8 5.2.4 8.2.4 | 7.2.4 5.2.8 7.3.8 5.3.8 4.3.8 4.4.4 |" />
-
-</Exercise>
-
-<Exercise title="Strum and answer in Dorian">
-
-Strum twice, then fill with your fingers still near the chord. The second fill lands on F♯.
-
-<ChordRow>
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Am7 and D with Dorian fills" speed={60} loop tex="\tempo 90 .
-(0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} 1.2.8 0.2.8 2.3.4 |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} 3.2.8 0.1.8 2.1.4 |" />
-
-</Exercise>
-
-<Exercise title="Your turn over Am7 and D">
-
-Make up lines in A Dorian over this. Play mostly pentatonic notes, and save F♯ for the D bars.
-
-<TabPlayer title="Am7 and D backing" speed={90} loop tex="\tempo 90 .
-(0.5 2.4 0.3 1.2 0.1).4{bd txt 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
-
-<More title="If it sounds like a major scale">
-
-You're probably finishing phrases on G. Finish them on A.
-
-</More>
-
-<More title="When Dorian clashes">
-
-If a song in A minor uses an F chord, its F fights with your F♯. Use natural minor or the pentatonic there.
-
-</More>
-
-</Exercise>
-
-<Explain title="Mixolydian: major with a flat 7th">
-
-A major has G♯. A Mixolydian has **G**, one fret lower. Nothing pulls up into home, so it sounds relaxed and bluesy.
+Now build one on A. A major has G♯. **A Mixolydian** has **G**, one fret lower. Nothing pulls up into home, so it sounds relaxed and bluesy.
 
 It's A Dorian with every C raised a fret to **C♯**. It holds all four notes of A7, so it suits dominant 7 chords.
 
@@ -140,7 +62,7 @@ Find the two C♯s: index on the A string, fret 4, and ring finger on the G stri
 
 Over A, walk down through C♯. Over G, start on G, the flat 7th that gives the mode its edge.
 
-<TabPlayer title="A Mixolydian lick over A and G" speed={70} loop tex="\tempo 90 . 5.2.8 7.3.8 6.3.8 4.3.8 7.4.2 | 8.2.8 7.2.8 5.2.8 7.3.8 4.3.4 5.4.4 |" />
+<TabPlayer title="A Mixolydian lick over A and G" speed={70} loop tex="\tempo 90 . 5.2.8{ch 'A'} 7.3.8 6.3.8 4.3.8 7.4.2 | 8.2.8{ch 'G'} 7.2.8 5.2.8 7.3.8 4.3.4 5.4.4 |" />
 
 </Exercise>
 
@@ -148,23 +70,7 @@ Over A, walk down through C♯. Over G, start on G, the flat 7th that gives the 
 
 Improvise in A Mixolydian. Aim for C♯ when A is playing, and G or B when G is.
 
-<TabPlayer title="A and G backing" speed={90} loop tex="\tempo 90 . (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Strum and answer in Mixolydian">
-
-This one is in D. The second fill passes through C, D's flat 7th, before home comes back.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-</ChordRow>
-
-<TabPlayer title="D, C, G with Mixolydian fills" speed={60} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} 2.1.8 0.1.8 3.2.4 |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} 0.2.8 1.2.8 2.3.4 |" />
+<TabPlayer title="Backing: A – G" backing speed={90} loop tex="\tempo 90 . (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
 
 </Exercise>
 
@@ -201,7 +107,7 @@ Strum each pair. Name its mode, and find its special note on the neck.
 
 <More title="Then solo">
 
-Record one pair on your phone, or ask a friend to strum. Slide the 5th-position shape so its low E string home note is the one you need.
+Record one pair on your phone, or ask a friend to strum. Slide the shape so the home note on its low E string is the one you need.
 
 </More>
 
@@ -210,10 +116,9 @@ Record one pair on your phone, or ask a friend to strum. Slide the 5th-position 
 <Done>
 
 - Hear the riff change colour in "One riff, two homes"
-- Say what one note makes Dorian different from minor, and Mixolydian different from major
-- Play both scales at 100% from memory
-- Improvise for two minutes over each backing, landing on the special note
-- Play both "Strum and answer" loops at 100%, back on the chord every beat 1
+- Say which one note makes Mixolydian different from the major scale
+- Play "A Mixolydian, up and down" at 100% from memory
+- Improvise for two minutes over A and G, landing on the special note
 - Name a mode from two chords
 
 </Done>

@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: strum
     title: "Chiming open-string chords (capo 2)"
-    requires: ["capo-basics", "chord-embellishments", "open-chord-g", "easy-f-chord", "strumming-eighth-notes", "reading-a-chord-sheet"]
+    requires: ["capo-basics", "sus-chords", "open-chord-g", "easy-f-chord", "strumming-eighth-notes", "reading-a-chord-sheet"]
     tabs:
       - { label: "Ultimate Guitar — chords with capo 2: D, G, A, and F and B♭ for the interlude (most popular version)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-chords-1485486" }
   - id: record-shapes
     title: "The record's shapes: a moving E shape with open strings ringing"
-    requires: ["open-chord-e", "moving-chord-shapes", "chord-embellishments", "open-chord-g", "open-chord-c"]
+    requires: ["open-chord-e", "moving-chord-shapes", "open-chord-g", "open-chord-c", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — detailed tab with the record's ringing chord shapes, no capo (its \"A/A~\" means \"A or A~\"; skip the Guitar II part)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-tabs-16311" }
       - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/dreams-official-2700996" }
@@ -98,7 +98,7 @@ as A and A as B, and you're playing in the record's key with open chords.
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
   <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
@@ -107,8 +107,7 @@ as A and A as B, and you're playing in the record's key with open chords.
 (Chord names are the shapes, relative to the capo. Fret numbers count from
 the capo too.)
 
-- **The sus chords** are the [embellishments](/skills/chord-embellishments)
-  you already know: add a finger (sus4) or lift one (sus2) for a beat, then
+- **The [sus chords](/skills/sus-chords)** are the ones you already know: add a finger (sus4) or lift one (sus2) for a beat, then
   go back to the plain chord.
 - **Gmaj7** is G with the high e at fret 2 instead of 3, fretted with the
   index finger. It has the dreamy colour the record's A chord has.
@@ -128,10 +127,10 @@ and build up to 128 beats per minute.
   speed={60}
   loop
   tex="\tempo 128 \capo 2 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 3.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd ch 'Gmaj7'} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 3.2 0.1).4{bd ch 'Asus4'} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd ch 'Dsus2'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |"
 />
 
 On the record each chord lasts about two bars; play each bar of the loop
@@ -157,7 +156,7 @@ them ring: on the record this section is sparse and spacey.
   title="Interlude with capo 2: F and B♭ shapes"
   speed={70}
   loop
-  tex="\tempo 128 \capo 2 . (3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} | (3.4 3.3 3.2 1.1).2{bd} (3.4 3.3 3.2 1.1).2{bd} |"
+  tex="\tempo 128 \capo 2 . (3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.4 3.3 3.2 1.1).2{bd ch 'Bb'} (3.4 3.3 3.2 1.1).2{bd} |"
 />
 
 **Where this simplifies the record:** the record's A and B chords are the
@@ -194,17 +193,17 @@ the record each lasts about two bars. Start at 60%.
   speed={60}
   loop
   tex="\tempo 128 .
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} |
-(5.6 7.5 7.4 6.3 0.2 0.1).4{bd} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} |
-(7.6 9.5 9.4 8.3 0.2 0.1).4{bd} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} |"
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} |
+(5.6 7.5 7.4 6.3 0.2 0.1).4{bd ch 'Aadd9'} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} (5.6 7.5 7.4 6.3 0.2 0.1).8{bd} (7.4 6.3 0.2 0.1).8{bu} |
+(7.6 9.5 9.4 8.3 0.2 0.1).4{bd ch 'Badd11'} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} (7.6 9.5 9.4 8.3 0.2 0.1).8{bd} (9.4 8.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} |"
 />
 
 For the interlude, play ordinary open **G** and **C** chords, one per bar,
 and let them ring.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
@@ -241,10 +240,10 @@ ring.
   speed={60}
   loop
   tex="\tempo 128 . :8
-2.4{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |
-0.5{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |
-2.5{lr} 0.2{lr} 2.3{lr} 0.2{lr} 2.3{lr} 0.2{lr} 2.3{lr} 0.2{lr} |
-2.4{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |"
+2.4{lr}.8{ch 'E'} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |
+0.5{lr}.8{ch 'Amaj7'} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |
+2.5{lr}.8{ch 'B7'} 0.2{lr} 2.3{lr} 0.2{lr} 2.3{lr} 0.2{lr} 2.3{lr} 0.2{lr} |
+2.4{lr}.8{ch 'E'} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} 1.3{lr} 0.2{lr} |"
 />
 
 **Where this simplifies the record:** the record's figure has a looser,

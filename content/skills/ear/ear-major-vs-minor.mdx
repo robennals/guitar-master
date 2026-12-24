@@ -3,23 +3,27 @@ id: ear-major-vs-minor
 title: "Hearing major vs minor"
 level: 1
 area: ear
-summary: "Tell a happy-sounding major chord from a sad-sounding minor one."
+summary: "Tell a bright major chord from a dark minor one without looking."
 requires: ["open-chord-e", "open-chord-am"]
 outline: false
 ---
 
-<Exercise title="Another pair to compare">
+<Exercise title="E or Em?">
 
-Press "Hear it" on each. One note moves by one fret, as it did between E and Em. Which one sounds darker?
+Press play and shut your eyes. You'll hear four chords, with a silent bar after each. Say "E" or "Em" in the silence.
 
-<ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
+<TabPlayer title="E or Em, four times" listenOnly tex="\tempo 100 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | r.1 | (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} | r.1 | (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} | r.1 | (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | r.1 |" />
 
-<More title="If you haven't learned A">
+<More title="Check your answer">
 
-You don't need to play it yet. Here you only have to listen.
+E, Em, Em, E.
+
+</More>
+
+<More title="If they sound the same">
+
+Strum E and Em yourself a few times, then come straight back while the difference is fresh.
 
 </More>
 
@@ -27,49 +31,43 @@ You don't need to play it yet. Here you only have to listen.
 
 <Explain title="Bright or dark">
 
-**Major** chords tend to sound bright and settled. **Minor** chords tend to sound darker and more serious.
+You just told major from minor by ear. **Major** chords tend to sound bright and settled. **Minor** chords tend to sound darker and more serious.
 
-This is the first question to ask about any chord you hear. When you work out a song, the lowest note gives you the chord's letter. Major or minor gives you the rest.
+It isn't about high or low. Any chord can be either.
 
 | Major | Minor |
 |---|---|
 | bright | dark |
-| open | tense |
 | sunny | cloudy |
+| settled | serious |
 
 </Explain>
 
-<Exercise title="Hum the note that moves">
+<Exercise title="Two dark, one bright">
 
-A, then Am, each strummed and then picked. Hum along with the picked notes. The third one drops a fret for Am.
+Change chords in the silent bars. Em and Am are different chords, but both are dark. What mood do they share that E doesn't?
 
 <ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="A, then Am" speed={70} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).2{bd} 2.4.8 2.3.8 2.2.8 0.1.8 |
-(0.5 2.4 2.3 1.2 0.1).2{bd} 2.4.8 2.3.8 1.2.8 0.1.8 |" />
-
-<More title="Where is it?">
-
-On the B string: fret 2 in A, fret 1 in Am.
-
-</More>
+<TabPlayer title="Em, Am, E" speed={70} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} | r.1 | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} | r.1 | (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | r.1 |" />
 
 </Exercise>
 
 <Exercise title="Six chords, eyes shut">
 
-Press play and shut your eyes, so the tab can't tell you. Say "major" or "minor" for each of the six chords.
+All three chords are in here now. Say "major" or "minor" for each of the six.
 
-<TabPlayer title="Six mystery chords" listenOnly tex="\tempo 80 .
-(0.6 2.5 2.4 1.3 0.2 0.1).1{bd} | (0.5 2.4 2.3 1.2 0.1).1{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).1{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} | (0.5 2.4 2.3 1.2 0.1).1{bd} |" />
+<TabPlayer title="Six mystery chords" listenOnly tex="\tempo 100 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
 
 <More title="Check your answer">
 
-Major, minor, minor, major, major, minor. The chords were E, Am, Em, E, A, Am.
+Major, minor, minor, major, minor, major. The chords were E, Am, Em, E, Am, E.
 
 </More>
 
@@ -80,12 +78,6 @@ Major, minor, minor, major, major, minor. The chords were E, Am, Em, E, A, Am.
 Now the chords are ones you don't know, at a different pitch each time. Answer with your first reaction.
 
 <EarQuiz kind="chord-quality" options={["major", "minor"]} rounds={10} scoreKey="ear:major-minor" />
-
-<More title="If they all sound the same">
-
-Play E and Em slowly on your guitar a few times, then come straight back while the difference is fresh.
-
-</More>
 
 <More title="Hum it">
 
@@ -103,17 +95,17 @@ That's normal. Some people hear this at once and others need weeks. Five minutes
 
 <Exercise title="Catch one in a song">
 
-Put on a song you like, with a chord sheet to hand but out of sight.
+Put on a song you like.
 
-1. Listen for a moment when the mood darkens.
-2. Pause there. That's often a minor chord arriving.
-3. Look at the sheet. Is there a small "m" after that chord's name?
+1. Listen for a moment when the mood darkens, and pause there. That's often a minor chord arriving.
+2. Look up the song's chords online and find that moment.
+3. Is there a small "m" after the chord's name?
 
 </Exercise>
 
 <Done>
 
-- Hear the change from A to Am, and from E to Em, every time
+- Tell E from Em every time in "E or Em?"
 - Name all six chords in "Six chords, eyes shut"
 - Score 9 or 10 on "Any chord at all" three times in a row
 

@@ -3,13 +3,13 @@ id: riptide
 title: "Riptide"
 artist: "Vance Joy"
 key: D♭ major
-level: 1
+level: 2
 unlocksAfter: ["horse-with-no-name"]
 outline: false
 arrangements:
   - id: three-chords
     title: "Am, G and C, no capo"
-    requires: ["open-chord-am", "open-chord-g", "open-chord-c", "strumming-quarter-notes", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-am", "open-chord-g", "open-chord-c", "strumming-quarter-notes", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords, Am, G and C all the way through; leave off its capo, and play Am where its bridge says Fmaj7 (version 2, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/vance-joy/riptide-chords-1237247" }
   - id: record-strum
@@ -20,7 +20,7 @@ arrangements:
       - { label: "Ultimate Guitar — the same song with capo 6 and Em, D and G shapes, closer to the ukulele's bright sound; its section names are muddled, but every line is Em–D–G and its bridge adds C (version 6, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/vance-joy/riptide-chords-2568366" }
   - id: interlude-lick
     title: "The interlude lick"
-    requires: ["picking-single-strings", "hammer-ons-and-pull-offs", "open-chord-c", "capo-basics", "reading-a-chord-sheet"]
+    requires: ["picking-single-strings", "hammer-ons", "open-chord-c", "capo-basics", "reading-a-chord-sheet"]
     tabs:
       - { label: "Ultimate Guitar — chords with the interlude lick tabbed out at [Interlude]; capo 1 (version 2, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/vance-joy/riptide-chords-1237247" }
       - { label: "Ultimate Guitar — single-note tab, capo 1; the interlude lick is at [Solo], the rest of the page is the vocal melody (version 1, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/vance-joy/riptide-tabs-2234693" }
@@ -94,14 +94,14 @@ without learning new shapes.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 - **Am:** skip the low E string. Middle finger on the D string, ring finger
   on the G string (both 2nd fret), index on the B string, 1st fret.
-- **G:** all six strings. Middle finger on the low E (3rd fret), index on the
-  A string (2nd fret), ring finger on the high e (3rd fret).
+- **G:** all six strings. Ring finger on the low E (3rd fret), middle on the
+  A string (2nd fret), little finger on the high e (3rd fret).
 - **C:** skip the low E string. Ring finger on the A string (3rd fret),
   middle on the D string (2nd fret), index on the B string (1st fret).
 
@@ -126,8 +126,8 @@ real tempo, so once you can do it at full speed you can play along.
   speed={50}
   loop
   tex="\tempo 100 .
-(0.5 2.4 2.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
 />
 
 - **Change on the "and".** With only one beat on Am and G, start moving to
@@ -152,7 +152,7 @@ strings.
   speed={50}
   loop
   tex="\tempo 100 .
-(0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |"
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (0.3 0.2 3.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |"
 />
 
 ### 3. The bridge, simplified
@@ -170,10 +170,10 @@ last longer than the verse ones, so this part is a breather.
   speed={60}
   loop
   tex="\tempo 100 .
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |"
 />
 
 Right after the bridge, the band drops out: strum each chord of the next
@@ -219,7 +219,7 @@ the strings where the letters are. The chord changes still land on beats 1,
   speed={50}
   loop
   tex="\tempo 100 .
-(0.5 2.4 2.3 1.2 0.1).16{bd} r.16 (0.5 2.4 2.3 1.2 0.1).16{bd} r.16 r.16 (0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.3 0.2 3.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} r.16 (3.5 2.4 0.3 1.2 0.1).16{bd} r.16 r.16 (0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.3 1.2 0.1).16{bu} |"
+(0.5 2.4 2.3 1.2 0.1).16{bd ch 'Am'} r.16 (0.5 2.4 2.3 1.2 0.1).16{bd} r.16 r.16 (0.3 0.2 3.1).16{bu ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.3 0.2 3.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd ch 'C'} r.16 (3.5 2.4 0.3 1.2 0.1).16{bd} r.16 r.16 (0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.3 1.2 0.1).16{bu} |"
 />
 
 **Hear the chorus strum, then play it.** Same chord changes, busier hand.
@@ -231,7 +231,7 @@ the strings where the letters are. The chord changes still land on beats 1,
   speed={50}
   loop
   tex="\tempo 100 .
-(0.5 2.4 2.3 1.2 0.1).16{bd} r.16 (0.5 2.4 2.3 1.2 0.1).16{bd} (2.3 1.2 0.1).16{bu} r.16 (0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.3 0.2 3.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} r.16 (3.5 2.4 0.3 1.2 0.1).16{bd} (0.3 1.2 0.1).16{bu} r.16 (0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.3 1.2 0.1).16{bu} |"
+(0.5 2.4 2.3 1.2 0.1).16{bd ch 'Am'} r.16 (0.5 2.4 2.3 1.2 0.1).16{bd} (2.3 1.2 0.1).16{bu} r.16 (0.3 0.2 3.1).16{bu ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.3 0.2 3.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd ch 'C'} r.16 (3.5 2.4 0.3 1.2 0.1).16{bd} (0.3 1.2 0.1).16{bu} r.16 (0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).16{bd} (0.3 1.2 0.1).16{bu} |"
 />
 
 - **The up-strum before each new chord** (on the "a" just before beat 2 and
@@ -264,10 +264,10 @@ the chorus strum over it.
   speed={60}
   loop
   tex="\tempo 100 .
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} |"
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.4 2.3 1.2 0.1).4{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} |"
 />
 
 ### Sounding more like a ukulele: capo 6
@@ -283,7 +283,7 @@ the one you like.
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 With the capo at the 6th fret, these shapes are counted from the capo, as
@@ -295,7 +295,7 @@ After the second chorus, the strumming settles on C and a short lead lick
 repeats over it, four times. It's the one bit of the song that isn't
 strummed. The chord sheets tab it on the top three strings, around the
 3rd and 5th frets (above the capo), starting with a
-[hammer-on](/skills/hammer-ons-and-pull-offs) on the B string. Every note
+[hammer-on](/skills/hammer-ons) on the B string. Every note
 in it belongs to the C chord, plus the D that the hammer-on starts from.
 
 ### Exercise: hammer-on over C
@@ -313,7 +313,7 @@ it's a half step below the record; add the capo at fret 1 to play along.
   title="Hammer-on lick over C (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 100 . 3.2{h}.8{txt 'Index at fret 3'} 5.2.8 3.1.4 5.2.2 | (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
+  tex="\tempo 100 . 3.2{h}.8{txt 'Index at fret 3' ch 'C'} 5.2.8 3.1.4 5.2.2 | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |"
 />
 
 The full lick is on the chord sheet on this arrangement's card, under

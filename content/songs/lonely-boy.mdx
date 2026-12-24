@@ -9,18 +9,18 @@ outline: false
 arrangements:
   - id: open-chords
     title: "Strummed with open E, G and A"
-    requires: ["open-chord-e", "open-chord-g", "open-chord-a", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-e", "open-chord-g", "open-chord-a", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chord sheet with only E, G and A, intro riff written as bars of E (version 1, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-black-keys/lonely-boy-chords-1120149" }
   - id: riff-and-chords
     title: "The main riff, verse and chorus parts"
-    requires: ["low-string-riffs", "double-stops", "palm-muting", "string-bending", "power-chords", "barre-e-shape", "riffs-and-chords"]
+    requires: ["low-string-riffs", "two-string-strums", "palm-muting", "string-bending", "power-chords", "barre-e-shape", "riff-into-a-chord"]
     tabs:
       - { label: "Ultimate Guitar — whole-song tab: the bass-and-treble riff, verse, and chorus with E5 and barre G and A; use Riff 2, Verse and Chorus (version 4, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-black-keys/lonely-boy-tabs-1121314" }
       - { label: "Ultimate Guitar — the same parts with the palm muting marked and timings for each section (version 5, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/the-black-keys/lonely-boy-tabs-1196316" }
   - id: intro-and-organ-line
     title: "The intro dive and the organ line"
-    requires: ["low-string-riffs", "string-bending", "hammer-ons-and-pull-offs", "minor-pentatonic-box-1", "combining-lead-techniques"]
+    requires: ["low-string-riffs", "string-bending", "hammer-ons-and-pull-offs", "minor-pentatonic-box-1", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the intro and Riff 1 (the organ line on guitar); the backslash after the intro means the pitch dive, which you can leave out (version 4, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-black-keys/lonely-boy-tabs-1121314" }
       - { label: "Ultimate Guitar — intro as Riff #1 and the organ line as Riff #2, with the dive marked (D) (version 5, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/the-black-keys/lonely-boy-tabs-1196316" }
@@ -45,7 +45,7 @@ But the guitar part is more interesting than three chords suggest. Dan
 Auerbach splits the guitar in two: a **bass note** on the low E string, then
 **two high open strings** hit together, back and forth like a piano player's
 left and right hand. That one idea teaches you
-[double stops](/skills/double-stops), [palm muting](/skills/palm-muting) and a
+[strumming two strings](/skills/two-string-strums), [palm muting](/skills/palm-muting) and a
 small [bend](/skills/string-bending) on the low string, all at a quick tempo.
 
 ## Key and progression
@@ -98,7 +98,7 @@ along with the record.
 
 <ChordRow>
   <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
@@ -119,8 +119,8 @@ Start at 50%.
   speed={50}
   loop
   tex="\tempo 168 .
-(0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |"
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |"
 />
 
 - **The G-to-A change is the hard part.** It comes fast. Move your fingers
@@ -143,7 +143,7 @@ The riff has two halves:
    low E string with a tiny bend (a quarter step, just enough to make it
    sour), and land back on the open E.
 
-The high strings are a [double stop](/skills/double-stops): two strings
+The high strings are a [two-string strum](/skills/two-string-strums): two strings
 played as one. Aim the pick so it only catches those two. If you hit the G
 string too, it's not a disaster: one tab suggests holding an E chord shape
 so any stray string still fits.
@@ -156,7 +156,7 @@ notes.
   title="The main riff (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 168 . 0.6.4 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 0.5.8 3.6{b (0 1)}.8 | 0.6.4 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 0.5.8 3.6{b (0 1)}.8 |"
+  tex="\tempo 168 . 0.6.4{ch 'E'} (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 0.5.8 3.6{b (0 1)}.8 | 0.6.4{ch 'E'} (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 (0.2{pm} 0.1{pm}).8 0.5.8 3.6{b (0 1)}.8 |"
 />
 
 - **Jump the string gap.** Your pick travels from the low E string to the
@@ -191,7 +191,7 @@ at 50%.
   title="The verse (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 168 . 0.6.4 (0.2 0.1).8 (0.2 0.1).8 (0.2 0.1).8 (0.2 0.1).8 (0.2 0.1).8 r.8 | 3.6.4{txt 'G: index across B and e at fret 3'} (3.2 3.1).8 (3.2 3.1).8 5.6.4{txt 'A barre at fret 5'} (7.5 7.4 6.3 5.2 5.1).8{bd} (7.5 7.4 6.3 5.2 5.1).8{bu} |"
+  tex="\tempo 168 . 0.6.4{ch 'E'} (0.2 0.1).8 (0.2 0.1).8 (0.2 0.1).8 (0.2 0.1).8 (0.2 0.1).8 r.8 | 3.6.4{txt 'G: index across B and e at fret 3' ch 'G'} (3.2 3.1).8 (3.2 3.1).8 5.6.4{txt 'A barre at fret 5' ch 'A'} (7.5 7.4 6.3 5.2 5.1).8{bd} (7.5 7.4 6.3 5.2 5.1).8{bu} |"
 />
 
 If you hold the full barre shapes, both G and A are already under your
@@ -217,10 +217,10 @@ from G up to A. Start at 50%.
   speed={50}
   loop
   tex="\tempo 168 .
-(7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} |
-(7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} |"
+(7.5 9.4 9.3).8{bd ch 'E5'} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} |
+(7.5 9.4 9.3).8{bd ch 'E5'} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).8{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).8{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} |"
 />
 
 - **The jump from E5 to G is big:** from fret 7 down to fret 3 and across

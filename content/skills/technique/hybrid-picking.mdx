@@ -3,7 +3,7 @@ id: hybrid-picking
 title: "Hybrid picking"
 level: 7
 area: technique
-summary: "Pick and fingers together, for country twang, double stops and wide string skips."
+summary: "Pick and fingers together, for bass notes under a tune, double stops and wide string skips."
 requires: ["travis-picking", "alternate-picking", "double-stops", "palm-muting"]
 outline: false
 ---
@@ -27,13 +27,13 @@ You keep the pick's attack, but can play strings that are far apart without movi
 Pick the bass notes on beats 1 and 3. Your middle finger takes the B string, and your ring finger the high E.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Pick, m, a, m on G and C" speed={60} loop tex="\tempo 80 .
-:8 3.6{lr} 0.2{lr} 3.1{lr} 0.2{lr} 0.4{lr} 0.2{lr} 3.1{lr} 0.2{lr} |
-3.5{lr} 1.2{lr} 0.1{lr} 1.2{lr} 2.4{lr} 1.2{lr} 0.1{lr} 1.2{lr} |" />
+:8 3.6{lr}.8{ch 'G'} 0.2{lr} 3.1{lr} 0.2{lr} 0.4{lr} 0.2{lr} 3.1{lr} 0.2{lr} |
+3.5{lr}.8{ch 'C'} 1.2{lr} 0.1{lr} 1.2{lr} 2.4{lr} 1.2{lr} 0.1{lr} 1.2{lr} |" />
 
 <More title="If the fingers are weak">
 
@@ -49,12 +49,12 @@ The pick does your thumb's job, with a downstroke on every beat. Middle and ring
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="Alternating bass with the pick: C and G" speed={60} loop tex="\tempo 80 .
-:8 3.5{lr}.8{txt 'Hold C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
-3.6{lr}.8{txt 'Hold G'} 0.2{lr} 0.4{lr} 3.1{lr} 3.6{lr} 0.2{lr} 0.4{lr} 3.1{lr} |" />
+:8 3.5{lr}.8{txt 'Hold' ch 'C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.2{lr} 0.4{lr} 3.1{lr} 3.6{lr} 0.2{lr} 0.4{lr} 3.1{lr} |" />
 
 <More title="If the beat wobbles">
 
@@ -82,38 +82,11 @@ Start a fret low, on frets 3 and 2, and slide both fingers up one fret into G.
 
 </Exercise>
 
-<Explain title="The snap">
+<Exercise title="A country lick">
 
-For a country sound, hook your middle finger slightly under the string, pull it **up, away from the guitar**, and let go. It snaps back on the frets with a bright pop.
+Pick the palm-muted notes on the D string. Pluck the G string with your middle finger and the B string with your ring finger. In bar 2 they pluck together.
 
-Swap snaps with dead or muted notes from the pick, and it clucks. That's **chicken picking**.
-
-| Pluck | Finger moves | Sound |
-|---|---|---|
-| Normal | Into your palm | Round |
-| Snap | Up, away from the guitar | Bright pop |
-
-</Explain>
-
-<Exercise title="The cluck">
-
-Touch the string without pressing and pick it (x). Then press down and snap the same string with your middle finger.
-
-<TabPlayer title="Dead note, then snapped note" speed={60} loop tex="\tempo 80 . :8 x.3 6.3 x.3 6.3 x.2 5.2 x.2 5.2 |" />
-
-<More title="If it's loud, not twangy">
-
-Pull less. The string should only just hit the frets.
-
-</More>
-
-</Exercise>
-
-<Exercise title="A chicken-picking lick">
-
-Pick the palm-muted notes on the D string. Snap the G string with your middle finger and the B string with your ring finger. In bar 2 they snap together.
-
-<TabPlayer title="Chicken-picking lick in A" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="Country lick in A" speed={60} loop tex="\tempo 80 .
 :8 7.4{pm} 6.3 7.4{pm} 6.3 5.4{pm} 6.3 7.4{pm} 5.2 |
 (6.3 5.2).4 (6.3 5.2).8 r.8 7.4.4 r.4 |" />
 
@@ -135,16 +108,16 @@ Grab each chord with the pick and both fingers. Answer on beat 3 with sixths ste
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
 <TabPlayer title="Grab and fill: Am, G, F, E" speed={60} loop tex="\tempo 80 .
-(0.5 1.2 0.1).2{txt 'Hold Am: grab'} (7.3 7.1).8{txt 'Sixths'} (5.3 5.1).8 (5.3 5.1).4 |
-(3.6 0.2 3.1).2{txt 'Hold G: grab'} (5.3 5.1).8{txt 'Sixths'} (4.3 3.1).8 (4.3 3.1).4 |
-(3.4 1.2 1.1).2{txt 'Hold F: grab'} (4.3 3.1).8{txt 'Sixths'} (2.3 1.1).8 (2.3 1.1).4 |
-(0.6 0.2 0.1).2{txt 'Hold E: grab'} (2.3 1.1).8{txt 'Sixths'} (1.3 0.1).8 (1.3 0.1).4 |" />
+(0.5 1.2 0.1).2{txt 'Grab' ch 'Am'} (7.3 7.1).8{txt 'Sixths'} (5.3 5.1).8 (5.3 5.1).4 |
+(3.6 0.2 3.1).2{txt 'Grab' ch 'G'} (5.3 5.1).8{txt 'Sixths'} (4.3 3.1).8 (4.3 3.1).4 |
+(3.4 1.2 1.1).2{txt 'Grab' ch 'F'} (4.3 3.1).8{txt 'Sixths'} (2.3 1.1).8 (2.3 1.1).4 |
+(0.6 0.2 0.1).2{txt 'Grab' ch 'E'} (2.3 1.1).8{txt 'Sixths'} (1.3 0.1).8 (1.3 0.1).4 |" />
 
 </Exercise>
 
@@ -152,9 +125,9 @@ Grab each chord with the pick and both fingers. Answer on beat 3 with sixths ste
 
 - Play "Travis pick with a pick" at 100% with the pick on every beat
 - Hear each pinch in "Sixths in one pinch" as one sound
-- Make a snap sound clearly different from a normal pluck
+- Play "A country lick" at 100%, with the plucked notes ringing over the muted ones
 - Play "Jump a string" at 100% with a silent G string
 - Keep "Grab, then fill" going for two minutes at 100%
-- Improvise over a slow A chord with only sixths and snapped notes
+- Improvise over a slow A chord with only sixths, picked and plucked together
 
 </Done>

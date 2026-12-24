@@ -5,8 +5,27 @@ level: 5
 area: chords
 summary: "Small three-note chords on the top strings, everywhere."
 requires: ["caged-system"]
+newChords: ["xxx553/000341", "xxx988/000211", "xxx565/000121", "xxx543/000321", "xxx555/000111", "x-x-x-12-13-11/000231"]
 outline: false
 ---
+
+<Exercise title="Big chord, then its top">
+
+Strum the full barre chord, then only its top three strings. Your fretting hand doesn't change: your strum gets smaller.
+
+<TabPlayer title="Barre chord, then the triad inside it" speed={60} loop tex="\tempo 80 .
+(3.5 5.4 5.3 5.2 3.1).2{bd ch 'C'} (5.3 5.2 3.1).2{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (2.3 1.2 1.1).2{bd ch 'F'} |
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (4.3 3.2 3.1).2{bd} |
+(3.5 5.4 5.3 5.2 3.1).2{bd ch 'C'} (5.3 5.2 3.1).2{bd} |" />
+
+<More title="When you'd use it">
+
+Small chords leave room for a bass player, a singer or another guitar. Songs often go from big strums to triads when a section should feel lighter.
+
+</More>
+
+</Exercise>
 
 <Explain title="Three strings are enough">
 
@@ -15,9 +34,9 @@ A **triad** is a chord with just its three notes: root, 3rd and 5th. The top thr
 Know each one by where its **root** is: the G string, the high E or the B.
 
 <ChordRow>
-  <ChordDiagram name="C, root on G (A shape)" frets="xxx553" fingers="000341" />
-  <ChordDiagram name="C, root on e (E shape)" frets="xxx988" fingers="000211" />
-  <ChordDiagram name="C, root on B (D shape)" frets="x-x-x-12-13-12" fingers="x-x-x-1-3-2" />
+  <ChordDiagram name="C (A shape)" frets="xxx553" fingers="000341" />
+  <ChordDiagram name="C (E shape)" frets="xxx988" fingers="000211" />
+  <ChordDiagram name="C (D shape)" frets="x-x-x-12-13-12" fingers="000121" />
 </ChordRow>
 
 </Explain>
@@ -29,16 +48,16 @@ Start with the top three strings of open C, then climb: root on G, root on e, ro
 <ChordRow>
   <ChordDiagram name="Root on G" frets="xxx553" fingers="000341" />
   <ChordDiagram name="Root on e" frets="xxx988" fingers="000211" />
-  <ChordDiagram name="Root on B" frets="x-x-x-12-13-12" fingers="x-x-x-1-3-2" />
+  <ChordDiagram name="Root on B" frets="x-x-x-12-13-12" fingers="000121" />
 </ChordRow>
 
 <TabPlayer title="C major triads up and down" speed={60} loop tex="\tempo 80 .
-0.3.8 1.2.8 0.1.8 r.8 (0.3 1.2 0.1).2{bd} |
-5.3.8 5.2.8 3.1.8 r.8 (5.3 5.2 3.1).2{bd} |
-9.3.8 8.2.8 8.1.8 r.8 (9.3 8.2 8.1).2{bd} |
-12.3.8 13.2.8 12.1.8 r.8 (12.3 13.2 12.1).2{bd} |
-9.3.8 8.2.8 8.1.8 r.8 (9.3 8.2 8.1).2{bd} |
-5.3.8 5.2.8 3.1.8 r.8 (5.3 5.2 3.1).2{bd} |" />
+0.3.8 1.2.8 0.1.8 r.8 (0.3 1.2 0.1).2{bd ch 'C'} |
+5.3.8 5.2.8 3.1.8 r.8 (5.3 5.2 3.1).2{bd ch 'C'} |
+9.3.8 8.2.8 8.1.8 r.8 (9.3 8.2 8.1).2{bd ch 'C'} |
+12.3.8 13.2.8 12.1.8 r.8 (12.3 13.2 12.1).2{bd ch 'C'} |
+9.3.8 8.2.8 8.1.8 r.8 (9.3 8.2 8.1).2{bd ch 'C'} |
+5.3.8 5.2.8 3.1.8 r.8 (5.3 5.2 3.1).2{bd ch 'C'} |" />
 
 <More title="If you catch the D string">
 
@@ -67,10 +86,10 @@ They're all C major. The one you choose changes which note is on top, and that's
 Now the cycle starts in a different place: root on e, then root on B, then root on G. Look for the G before each strum.
 
 <TabPlayer title="G major triads up and down" speed={60} loop tex="\tempo 80 .
-(4.3 3.2 3.1).2{bd} (4.3 3.2 3.1).2{bd} |
-(7.3 8.2 7.1).2{bd} (7.3 8.2 7.1).2{bd} |
-(12.3 12.2 10.1).2{bd} (12.3 12.2 10.1).2{bd} |
-(7.3 8.2 7.1).2{bd} (7.3 8.2 7.1).2{bd} |" />
+(4.3 3.2 3.1).2{bd ch 'G'} (4.3 3.2 3.1).2{bd} |
+(7.3 8.2 7.1).2{bd ch 'G'} (7.3 8.2 7.1).2{bd} |
+(12.3 12.2 10.1).2{bd ch 'G'} (12.3 12.2 10.1).2{bd} |
+(7.3 8.2 7.1).2{bd ch 'G'} (7.3 8.2 7.1).2{bd} |" />
 
 </Exercise>
 
@@ -85,7 +104,7 @@ Move the 3rd down one fret and any of these shapes turns minor. You need to know
 <ChordRow>
   <ChordDiagram name="Cm, root on G" frets="xxx543" fingers="000321" />
   <ChordDiagram name="Cm, root on e" frets="xxx888" fingers="000111" />
-  <ChordDiagram name="Cm, root on B" frets="x-x-x-12-13-11" fingers="x-x-x-2-3-1" />
+  <ChordDiagram name="Cm, root on B" frets="x-x-x-12-13-11" fingers="000231" />
 </ChordRow>
 
 </Explain>
@@ -97,13 +116,13 @@ C, then Cm, in all three shapes. Listen for the one note that drops.
 <ChordRow>
   <ChordDiagram name="Cm, root on G" frets="xxx543" fingers="000321" />
   <ChordDiagram name="Cm, root on e" frets="xxx888" fingers="000111" />
-  <ChordDiagram name="Cm, root on B" frets="x-x-x-12-13-11" fingers="x-x-x-2-3-1" />
+  <ChordDiagram name="Cm, root on B" frets="x-x-x-12-13-11" fingers="000231" />
 </ChordRow>
 
 <TabPlayer title="C – Cm in three shapes" speed={60} loop tex="\tempo 80 .
-(5.3 5.2 3.1).2{bd} (5.3 4.2 3.1).2{bd} |
-(9.3 8.2 8.1).2{bd} (8.3 8.2 8.1).2{bd} |
-(12.3 13.2 12.1).2{bd} (12.3 13.2 11.1).2{bd} |" />
+(5.3 5.2 3.1).2{bd ch 'C'} (5.3 4.2 3.1).2{bd ch 'Cm'} |
+(9.3 8.2 8.1).2{bd ch 'C'} (8.3 8.2 8.1).2{bd ch 'Cm'} |
+(12.3 13.2 12.1).2{bd ch 'C'} (12.3 13.2 11.1).2{bd ch 'Cm'} |" />
 
 </Exercise>
 
@@ -141,10 +160,10 @@ Each chord uses its nearest shape, so your fingers hardly move. This is called *
 </ChordRow>
 
 <TabPlayer title="C – Am – F – G on the top three strings" speed={60} loop tex="\tempo 90 .
-(5.3 5.2 3.1).4{bd} (5.3 5.2 3.1).4{bd} (5.3 5.2 3.1).8{bd} (5.3 5.2 3.1).8{bu} (5.3 5.2 3.1).4{bd} |
-(5.3 5.2 5.1).4{bd} (5.3 5.2 5.1).4{bd} (5.3 5.2 5.1).8{bd} (5.3 5.2 5.1).8{bu} (5.3 5.2 5.1).4{bd} |
-(5.3 6.2 5.1).4{bd} (5.3 6.2 5.1).4{bd} (5.3 6.2 5.1).8{bd} (5.3 6.2 5.1).8{bu} (5.3 6.2 5.1).4{bd} |
-(4.3 3.2 3.1).4{bd} (4.3 3.2 3.1).4{bd} (4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} (4.3 3.2 3.1).4{bd} |" />
+(5.3 5.2 3.1).4{bd ch 'C'} (5.3 5.2 3.1).4{bd} (5.3 5.2 3.1).8{bd} (5.3 5.2 3.1).8{bu} (5.3 5.2 3.1).4{bd} |
+(5.3 5.2 5.1).4{bd ch 'Am'} (5.3 5.2 5.1).4{bd} (5.3 5.2 5.1).8{bd} (5.3 5.2 5.1).8{bu} (5.3 5.2 5.1).4{bd} |
+(5.3 6.2 5.1).4{bd ch 'F'} (5.3 6.2 5.1).4{bd} (5.3 6.2 5.1).8{bd} (5.3 6.2 5.1).8{bu} (5.3 6.2 5.1).4{bd} |
+(4.3 3.2 3.1).4{bd ch 'G'} (4.3 3.2 3.1).4{bd} (4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} (4.3 3.2 3.1).4{bd} |" />
 
 </Exercise>
 
@@ -154,34 +173,16 @@ Between frets 8 and 12, every chord takes a different shape from last time. F to
 
 <ChordRow>
   <ChordDiagram name="C" frets="xxx988" fingers="000211" />
-  <ChordDiagram name="Am" frets="x-x-x-9-10-8" fingers="x-x-x-2-3-1" />
-  <ChordDiagram name="F" frets="x-x-x-10-10-8" fingers="x-x-x-3-4-1" />
-  <ChordDiagram name="G" frets="x-x-x-12-12-10" fingers="x-x-x-3-4-1" />
+  <ChordDiagram name="Am" frets="x-x-x-9-10-8" fingers="000231" />
+  <ChordDiagram name="F" frets="x-x-x-10-10-8" fingers="000341" />
+  <ChordDiagram name="G" frets="x-x-x-12-12-10" fingers="000341" />
 </ChordRow>
 
 <TabPlayer title="C – Am – F – G around fret 9" speed={60} loop tex="\tempo 90 .
-(9.3 8.2 8.1).4{bd} (9.3 8.2 8.1).4{bd} (9.3 8.2 8.1).8{bd} (9.3 8.2 8.1).8{bu} (9.3 8.2 8.1).4{bd} |
-(9.3 10.2 8.1).4{bd} (9.3 10.2 8.1).4{bd} (9.3 10.2 8.1).8{bd} (9.3 10.2 8.1).8{bu} (9.3 10.2 8.1).4{bd} |
-(10.3 10.2 8.1).4{bd} (10.3 10.2 8.1).4{bd} (10.3 10.2 8.1).8{bd} (10.3 10.2 8.1).8{bu} (10.3 10.2 8.1).4{bd} |
-(12.3 12.2 10.1).4{bd} (12.3 12.2 10.1).4{bd} (12.3 12.2 10.1).8{bd} (12.3 12.2 10.1).8{bu} (12.3 12.2 10.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Big chord, then its top">
-
-Strum the full barre chord, then only its top three strings. Your fretting hand doesn't change: your strum gets smaller.
-
-<TabPlayer title="Barre chord, then the triad inside it" speed={60} loop tex="\tempo 80 .
-(3.5 5.4 5.3 5.2 3.1).2{bd} (5.3 5.2 3.1).2{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).2{bd} (2.3 1.2 1.1).2{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd} (4.3 3.2 3.1).2{bd} |
-(3.5 5.4 5.3 5.2 3.1).2{bd} (5.3 5.2 3.1).2{bd} |" />
-
-<More title="When you'd use it">
-
-Small chords leave room for a bass player, a singer or another guitar. Songs often go from big strums to triads when a section should feel lighter.
-
-</More>
+(9.3 8.2 8.1).4{bd ch 'C'} (9.3 8.2 8.1).4{bd} (9.3 8.2 8.1).8{bd} (9.3 8.2 8.1).8{bu} (9.3 8.2 8.1).4{bd} |
+(9.3 10.2 8.1).4{bd ch 'Am'} (9.3 10.2 8.1).4{bd} (9.3 10.2 8.1).8{bd} (9.3 10.2 8.1).8{bu} (9.3 10.2 8.1).4{bd} |
+(10.3 10.2 8.1).4{bd ch 'F'} (10.3 10.2 8.1).4{bd} (10.3 10.2 8.1).8{bd} (10.3 10.2 8.1).8{bu} (10.3 10.2 8.1).4{bd} |
+(12.3 12.2 10.1).4{bd ch 'G'} (12.3 12.2 10.1).4{bd} (12.3 12.2 10.1).8{bd} (12.3 12.2 10.1).8{bu} (12.3 12.2 10.1).4{bd} |" />
 
 </Exercise>
 
@@ -196,28 +197,10 @@ Pick the open A on beat 1 and let it ring under the triads. Keep your fingers cl
 </ChordRow>
 
 <TabPlayer title="A, D, G and D triads over an open A" speed={60} loop tex="\tempo 90 .
-0.5{lr}.4{txt 'Open A rings under the triads'} (6.3 5.2 5.1).8{bd} (6.3 5.2 5.1).8{bu} r.8 (6.3 5.2 5.1).8{bu} (6.3 5.2 5.1).4{bd} |
-0.5{lr}.4 (7.3 7.2 5.1).8{bd} (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} (7.3 7.2 5.1).4{bd} |
-0.5{lr}.4 (4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} r.8 (4.3 3.2 3.1).8{bu} (4.3 3.2 3.1).4{bd} |
-0.5{lr}.4 (7.3 7.2 5.1).8{bd} (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} (7.3 7.2 5.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Off-beat chops">
-
-Strum only on the "ands", and loosen your fingers straight after each one so it's a chop, not a ring. This is the heart of reggae and ska rhythm guitar.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="xxx555" fingers="000111" />
-  <ChordDiagram name="G" frets="xxx433" fingers="000211" />
-  <ChordDiagram name="F" frets="xxx565" fingers="000121" />
-</ChordRow>
-
-<TabPlayer title="Off-beat triads: Am – G – F – G" speed={60} loop tex="\tempo 90 .
-r.8 (5.3 5.2 5.1).8{bd} r.8 (5.3 5.2 5.1).8{bd} r.8 (5.3 5.2 5.1).8{bd} r.8 (5.3 5.2 5.1).8{bd} |
-r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} |
-r.8 (5.3 6.2 5.1).8{bd} r.8 (5.3 6.2 5.1).8{bd} r.8 (5.3 6.2 5.1).8{bd} r.8 (5.3 6.2 5.1).8{bd} |
-r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} |" />
+0.5{lr}.4{txt 'Open A rings under the triads'} (6.3 5.2 5.1).8{bd ch 'A'} (6.3 5.2 5.1).8{bu} r.8 (6.3 5.2 5.1).8{bu} (6.3 5.2 5.1).4{bd} |
+0.5{lr}.4 (7.3 7.2 5.1).8{bd ch 'D'} (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} (7.3 7.2 5.1).4{bd} |
+0.5{lr}.4 (4.3 3.2 3.1).8{bd ch 'G'} (4.3 3.2 3.1).8{bu} r.8 (4.3 3.2 3.1).8{bu} (4.3 3.2 3.1).4{bd} |
+0.5{lr}.4 (7.3 7.2 5.1).8{bd ch 'D'} (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} (7.3 7.2 5.1).4{bd} |" />
 
 </Exercise>
 
@@ -226,7 +209,7 @@ r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3 3.2 3.1).8{bd} r.8 (4.3
 - Play C, G and D in all three shapes, and say which string the root is on
 - Turn any of them minor by moving one note
 - Play "Four chords in one spot" and "The same chords, higher" at 100%
-- Keep "Off-beat chops" going for two minutes, with every chop short
+- Keep "Over a ringing bass note" going for two minutes
 - Find A major near fret 9 within five seconds
 
 </Done>

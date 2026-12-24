@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: chorus-chords
     title: "Strummed chords"
-    requires: ["open-chord-em", "open-chord-d", "open-chord-c", "open-chord-g", "barre-a-shape", "common-strum-pattern", "reading-a-chord-sheet"]
+    requires: ["open-chord-em", "open-chord-d", "open-chord-c", "open-chord-g", "barre-a-minor-shape", "common-strum-pattern", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords for the whole song: Em, D, Bm and C in the verses, G, D, Bm and C in the chorus (version 1, most popular, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-chords-792862" }
   - id: funk-riff
     title: "The muted funk riff"
-    requires: ["funk-rhythm-guitar", "percussive-muting", "muting-unused-strings", "hammer-ons-and-pull-offs"]
+    requires: ["funk-rhythm-guitar", "percussive-muting", "muting-unused-strings", "hammer-ons"]
     tabs:
       - { label: "Ultimate Guitar — the verse riff on its own, one short clean tab (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-2251893" }
       - { label: "Ultimate Guitar — full-song tab: the hammer-on intro, the verse riff and the chorus as barre chords; leave its [Solo] for later (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-33385" }
@@ -27,7 +27,7 @@ arrangements:
       - { label: "Ultimate Guitar — transcription of every guitar; learn Gtr I in its [Bridge] section, four-string shapes high on the neck (version 5, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-483160" }
   - id: solo
     title: "The short fuzz solo"
-    requires: ["minor-pentatonic-box-1", "string-bending", "hammer-ons-and-pull-offs", "slides", "vibrato"]
+    requires: ["minor-pentatonic-box-1", "string-bending", "hammer-ons-and-pull-offs", "slides", "vibrato", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — full-song tab; the solo is its [Solo] section, bends on the B string (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-33385" }
       - { label: "Ultimate Guitar — transcription of every guitar; the solo is Gtr III in the [Interlude] and the [Verse] after it, with bends and releases written out (version 5, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-483160" }
@@ -110,10 +110,10 @@ funk part.
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-- **Bm** is the [A-shape barre](/skills/barre-a-shape) at fret 2: index
+- **Bm** is the [A-minor-shape barre](/skills/barre-a-minor-shape) at fret 2: index
   finger flat across the A to high e strings, the others making an A minor
   shape two frets higher.
 - **Em to D** is the hardest open change. Lift off Em early and aim for the
@@ -155,7 +155,7 @@ where your fretting hand rests on the strings without pressing.
 ### 1. The intro: hammer-ons on the A string
 
 The song opens with a quick figure on the A string: pick fret 5, then
-[hammer on](/skills/hammer-ons-and-pull-offs) to fret 7, over and over.
+[hammer on](/skills/hammer-ons) to fret 7, over and over.
 **Our own drill:** pick and hammer in a steady loop, keeping it even.
 
 <TabPlayer
@@ -175,7 +175,7 @@ Start at 50% and only speed up when every mute is silent.
   title="The verse riff over E and D (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 92 . 7.5.8{txt 'Index at fret 7'} 7.3.16 9.3.16 7.5.8 7.5.8 7.3.16 x.3.16 9.3.8 7.5.8 7.5.8 | 0.4.8 7.3.16 9.3.16 0.4.8 0.4.8 7.3.16 x.3.16 9.3.8 0.4.8 0.4.8 |"
+  tex="\tempo 92 . 7.5.8{txt 'Index at fret 7' ch 'Em'} 7.3.16 9.3.16 7.5.8 7.5.8 7.3.16 x.3.16 9.3.8 7.5.8 7.5.8 | 0.4.8{ch 'D'} 7.3.16 9.3.16 0.4.8 0.4.8 7.3.16 x.3.16 9.3.8 0.4.8 0.4.8 |"
 />
 
 **Now the B and C bars.** The bass moves to the low E string. Your
@@ -186,7 +186,7 @@ scratches fill the gaps.
   title="The verse riff over B and C (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 92 . 7.6.8 7.3.16 9.3.16 7.6.8 7.6.8 7.3.16 (x.5 x.4 x.3).16 9.3.8 7.6.8 7.6.8 | 8.6.8 7.3.16 9.3.16 8.6.8 8.6.8 7.3.16 (x.5 x.4 x.3).16 9.3.8 8.6.8 8.6.8 |"
+  tex="\tempo 92 . 7.6.8{ch 'Bm'} 7.3.16 9.3.16 7.6.8 7.6.8 7.3.16 (x.5 x.4 x.3).16 9.3.8 7.6.8 7.6.8 | 8.6.8{ch 'C'} 7.3.16 9.3.16 8.6.8 8.6.8 7.3.16 (x.5 x.4 x.3).16 9.3.8 8.6.8 8.6.8 |"
 />
 
 - **Keep the hand moving.** Every sixteenth gets a stroke, even when it
@@ -217,7 +217,7 @@ chord, then release for the "chk". Start at 60%.
   title="Chorus stabs on G and D (our own drill)"
   speed={60}
   loop
-  tex="\tempo 92 . (3.6 5.4 4.3 3.2 3.1).8{bd} (x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (3.6 5.4 4.3 3.2 3.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (5.5 7.4 7.3 7.2 5.1).8{bd} (5.5 7.4 7.3 7.2 5.1).8{bd} (x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (5.5 7.4 7.3 7.2 5.1).8{bd} |"
+  tex="\tempo 92 . (3.6 5.4 4.3 3.2 3.1).8{bd ch 'G'} (x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (3.6 5.4 4.3 3.2 3.1).8{bd} (x.4 x.3 x.2 x.1).8{bu} (5.5 7.4 7.3 7.2 5.1).8{bd ch 'D'} (5.5 7.4 7.3 7.2 5.1).8{bd} (x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (5.5 7.4 7.3 7.2 5.1).8{bd} |"
 />
 
 ### Putting it together
@@ -255,7 +255,7 @@ each chord go short: release the pressure right after you strum. Start at
   title="Off-beat triads: Em, D, Bm, C (our own drill)"
   speed={60}
   loop
-  tex="\tempo 92 . r.8 (9.3 8.2 7.1).8{bu txt 'Hold Em triad'} r.8 (9.3 8.2 7.1).8{bu} r.8 (9.3 8.2 7.1).8{bu} r.8 (9.3 8.2 7.1).8{bu} | r.8 (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} | r.8 (4.3 3.2 2.1).8{bu} r.8 (4.3 3.2 2.1).8{bu} r.8 (4.3 3.2 2.1).8{bu} r.8 (4.3 3.2 2.1).8{bu} | r.8 (5.3 5.2 3.1).8{bu} r.8 (5.3 5.2 3.1).8{bu} r.8 (5.3 5.2 3.1).8{bu} r.8 (5.3 5.2 3.1).8{bu} |"
+  tex="\tempo 92 . r.8 (9.3 8.2 7.1).8{bu txt 'Hold Em triad' ch 'Em'} r.8 (9.3 8.2 7.1).8{bu} r.8 (9.3 8.2 7.1).8{bu} r.8 (9.3 8.2 7.1).8{bu} | r.8 (7.3 7.2 5.1).8{bu ch 'D'} r.8 (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} r.8 (7.3 7.2 5.1).8{bu} | r.8 (4.3 3.2 2.1).8{bu ch 'Bm'} r.8 (4.3 3.2 2.1).8{bu} r.8 (4.3 3.2 2.1).8{bu} r.8 (4.3 3.2 2.1).8{bu} | r.8 (5.3 5.2 3.1).8{bu ch 'C'} r.8 (5.3 5.2 3.1).8{bu} r.8 (5.3 5.2 3.1).8{bu} r.8 (5.3 5.2 3.1).8{bu} |"
 />
 
 - **Count out loud:** "1 **&** 2 **&** 3 **&** 4 **&**", strumming only on

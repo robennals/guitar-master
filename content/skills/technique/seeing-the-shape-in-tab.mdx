@@ -4,7 +4,7 @@ title: "Seeing the shape behind a tab"
 level: 5
 area: technique
 summary: "Tell at a glance whether a tab is a held chord, a chord with a moving finger, a scale position or a line that moves."
-requires: ["arpeggio-picking", "minor-pentatonic-box-1", "hammer-ons-and-pull-offs"]
+requires: ["riffs-that-add-a-finger", "power-chords", "minor-pentatonic-box-1", "hammer-ons-and-pull-offs"]
 outline: false
 ---
 
@@ -28,7 +28,7 @@ Hold Am and pick through it. Nothing in your fretting hand moves, and the notes 
 
 <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
-<TabPlayer title="Hold Am and pick" speed={70} loop tex="\tempo 80 . 0.5{lr}.8{txt 'Hold Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |" />
+<TabPlayer title="Hold Am and pick" speed={70} loop tex="\tempo 80 . 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |" />
 
 </Exercise>
 
@@ -39,20 +39,20 @@ Hold D throughout. In bar 2, only the high E string changes: little finger on, o
 <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
 <TabPlayer title="Hold D, move one finger" speed={70} loop tex="\tempo 80 .
-0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
+0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
 0.4{lr}.8 2.3{lr}.8 3.2{lr}.8 3.1{lr}.8{txt 'Little finger on'} 2.1{lr}.8 0.1{lr}.8{txt 'Middle finger off'} 2.1{lr}.8 3.2{lr}.8 |" />
 
 </Exercise>
 
 <Explain title="Read the label">
 
-The words in italics above a tab say which kind it is. A label starts at its note and lasts until the next one.
+A chord's name is written large above its first note. Words in italics say what your hand does, from that note until the next label.
 
 Tabs from elsewhere won't have them. Print the tab and pencil in your own, and you'll thank yourself a week later.
 
 | Label | Means |
 |---|---|
-| Hold D | Keep the chord down |
+| Hold | Keep the named chord down |
 | Index at fret 5 | One finger per fret from there |
 | Shift | Move your whole hand |
 
@@ -73,12 +73,6 @@ Index at fret 5, one finger per fret. Lift each finger as the next note sounds, 
 A two-note power chord. After the first one, which has an open string, the grip stays the same and your whole hand moves.
 
 <TabPlayer title="One power chord grip, three places" speed={70} loop tex="\tempo 90 . (0.6 2.5).4{txt 'Power chord grip, moving'} (3.6 5.5).4 (5.6 7.5).4 (3.6 5.5).4 |" />
-
-<More title="The grip">
-
-Index on the low E string, ring finger two frets higher on the A string.
-
-</More>
 
 </Exercise>
 

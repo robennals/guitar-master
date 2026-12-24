@@ -9,13 +9,13 @@ outline: false
 arrangements:
   - id: chords
     title: "Verse and chorus: power chords or barre chords"
-    requires: ["power-chords", "palm-muting", "strumming-eighth-notes", "open-chord-g", "open-chord-d", "open-chord-a", "barre-e-shape", "barre-a-shape", "reading-a-chord-sheet"]
+    requires: ["power-chords", "palm-muting", "strumming-eighth-notes", "open-chord-g", "open-chord-d", "open-chord-a", "barre-e-shape", "barre-a-minor-shape", "reading-a-chord-sheet"]
     tabs:
       - { label: "Ultimate Guitar — chords in standard tuning with G, D, F#, Bm and A, plus the palm-muted F#5 figure; the riff tab at the top belongs to the riff arrangement (version 1, rated 4.5)", url: "https://tabs.ultimate-guitar.com/tab/muse/plug-in-baby-chords-75432" }
       - { label: "Ultimate Guitar — chord chart with the intro, verse, chorus and bridge laid out, using F#7 where the other sheet has F# (version 3, rated 4.3)", url: "https://tabs.ultimate-guitar.com/tab/muse/plug-in-baby-chords-991923" }
   - id: riff
     title: "The intro riff"
-    requires: ["alternate-picking", "string-skipping", "muting-unused-strings", "hammer-ons-and-pull-offs", "string-bending"]
+    requires: ["alternate-picking", "string-skipping", "muting-unused-strings", "hammer-ons-and-pull-offs", "string-bending", "sixteenth-note-picking"]
     tabs:
       - { label: "Ultimate Guitar — the intro riff on its own, frets 6 to 9 on the D, G and B strings (intro tab, version 1, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/muse/plug-in-baby-tabs-20177" }
       - { label: "Ultimate Guitar — the riff in the same position, plus the verse arpeggios and the chorus chords (version 1, rated 4.4)", url: "https://tabs.ultimate-guitar.com/tab/muse/plug-in-baby-tabs-22192" }
@@ -117,10 +117,10 @@ each of G5, B5, F♯5 and G5. Start at 60% and build up.
   speed={60}
   loop
   tex="\tempo 136 .
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |
-(2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} |
-(2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} |
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |"
+(3.6 5.5 5.4).8{bd ch 'G5'} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |
+(2.5 4.4 4.3).8{bd ch 'B5'} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} (2.5 4.4 4.3).8{bd} |
+(2.6 4.5 4.4).8{bd ch 'F#5'} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} (2.6 4.5 4.4).8{bd} |
+(3.6 5.5 5.4).8{bd ch 'G5'} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |"
 />
 
 - **Use down-strokes only** if you can keep up. All-down eighth notes give
@@ -149,7 +149,7 @@ strings right by the bridge, as in [palm muting](/skills/palm-muting).
   title="The palm-muted link (our own version)"
   speed={70}
   loop
-  tex="\tempo 136 . (2.6{pm} 4.5{pm}).8 (2.6{pm} 4.5{pm}).8 (2.6{pm} 4.5{pm}).8 (2.6{pm} 4.5{pm}).8 (2.6{pm} 3.5{pm}).8 (2.6{pm} 3.5{pm}).8 (2.6{pm} 3.5{pm}).8 (2.6{pm} 3.5{pm}).8 |"
+  tex="\tempo 136 . (2.6{pm} 4.5{pm}).8{ch 'F#5'} (2.6{pm} 4.5{pm}).8 (2.6{pm} 4.5{pm}).8 (2.6{pm} 4.5{pm}).8 (2.6{pm} 3.5{pm}).8{ch 'F#(b5)'} (2.6{pm} 3.5{pm}).8 (2.6{pm} 3.5{pm}).8 (2.6{pm} 3.5{pm}).8 |"
 />
 
 ### Full chords
@@ -157,10 +157,10 @@ strings right by the bridge, as in [palm muting](/skills/palm-muting).
 If you'd rather play full chords, these are the shapes on the first chord
 sheet. G, D and A are open chords; F♯ is an
 [E-shape barre](/skills/barre-e-shape) at fret 2 and Bm is an
-[A-shape barre](/skills/barre-a-shape) at fret 2.
+[A-minor-shape barre](/skills/barre-a-minor-shape) at fret 2.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
@@ -254,7 +254,7 @@ Start at 60%.
   title="The falling arpeggio (our own drill)"
   speed={60}
   loop
-  tex="\tempo 136 . 7.2.8{txt 'Index across fret 7, ring on fret 9'} 7.3.8 7.4.8 9.5.8 7.4.8 7.3.8 7.2.4 |"
+  tex="\tempo 136 . 7.2.8{txt 'Index across fret 7, ring on fret 9' ch 'D'} 7.3.8 7.4.8 9.5.8 7.4.8 7.3.8 7.2.4 |"
 />
 
 **The rest of the riff.** After the arpeggio, the tabs on this card add a
@@ -279,7 +279,7 @@ twice per chord. Start at 60%.
   title="Verse triads, picked (our own pattern)"
   speed={60}
   loop
-  tex="\tempo 136 . 19.3.8{txt 'Hold D triad'} 19.2.8 17.1.8 19.2.8 19.3.8 19.2.8 17.1.8 19.2.8 | 18.3.8{txt 'Hold F# triad'} 19.2.8 18.1.8 19.2.8 18.3.8 19.2.8 18.1.8 19.2.8 | 19.3.8{txt 'Hold G triad'} 20.2.8 19.1.8 20.2.8 19.3.8 20.2.8 19.1.8 20.2.8 | 19.3.8{txt 'Hold D triad'} 19.2.8 17.1.8 19.2.8 19.3.8 19.2.8 17.1.8 19.2.8 |"
+  tex="\tempo 136 . 19.3.8{txt 'Hold D triad' ch 'D'} 19.2.8 17.1.8 19.2.8 19.3.8 19.2.8 17.1.8 19.2.8 | 18.3.8{txt 'Hold F# triad' ch 'F#'} 19.2.8 18.1.8 19.2.8 18.3.8 19.2.8 18.1.8 19.2.8 | 19.3.8{txt 'Hold G triad' ch 'G'} 20.2.8 19.1.8 20.2.8 19.3.8 20.2.8 19.1.8 20.2.8 | 19.3.8{txt 'Hold D triad' ch 'D'} 19.2.8 17.1.8 19.2.8 19.3.8 19.2.8 17.1.8 19.2.8 |"
 />
 
 - **Hold each shape down** for the whole bar and let the notes ring into

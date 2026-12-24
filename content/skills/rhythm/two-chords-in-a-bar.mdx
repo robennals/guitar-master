@@ -1,0 +1,135 @@
+---
+id: two-chords-in-a-bar
+title: "Two chords in one bar"
+level: 2
+area: rhythm
+summary: "Change chord halfway through a bar, on beat 3, without stopping the strum."
+requires: ["strumming-through-changes"]
+newChords: []
+outline: false
+---
+
+<Exercise title="Two strums each">
+
+The first chord gets beats 1 and 2. The second gets 3 and 4. Plain downstrokes, so you can think about the changes.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Em and Am, two beats each" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+
+<More title="If you only just make it">
+
+Start moving as soon as you've strummed beat 2. The chord is allowed to stop ringing early.
+
+</More>
+
+</Exercise>
+
+<Exercise title="One quick bar">
+
+A whole bar of G, then C and D share the next one. That's how you'll meet it most often: one quick bar among ordinary ones.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="G, then C and D in one bar" speed={50} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Down, down-up on each chord">
+
+Now with upstrokes: down, down-up on D, then the same on G. The upstroke before each change can be open strings.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+</ChordRow>
+
+<TabPlayer title="D - D U twice: D G, A G" speed={50} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Explain title="A gap to change in">
+
+In D-DU-UDU your hand misses the strings on beat 3. So you have a gap to change in, and the new chord is first heard on the upstroke after it.
+
+| Count | 1 | & | 2 | & | 3 | & | 4 | & |
+|---|---|---|---|---|---|---|---|---|
+| Strum | ↓ | | ↓ | ↑ | | ↑ | ↓ | ↑ |
+| Chord | C | | C | C | **move** | G | G | G |
+
+</Explain>
+
+<Exercise title="Change in the gap">
+
+A bar of D, then C and G share a bar. Move to G while your hand passes over beat 3.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
+
+<TabPlayer title="D, then C and G in one bar" speed={50} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (0.4 0.3 0.2 3.1).8{bu ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Exercise title="C and G, Am and F">
+
+Now every bar has two chords. Change in the gap on beat 3, and lift off on the last upstroke.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
+</ChordRow>
+
+<TabPlayer title="C G, Am F, two chords a bar" speed={50} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (0.4 0.3 0.2 3.1).8{bu ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.3 1.2 1.1).8{bu ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Exercise title="A song with one quick bar">
+
+G and D get a bar each, Em and C share one, then D again. Keep going for two minutes.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="G, D, Em C, D at 90 bpm" speed={60} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Done>
+
+- Play "Two strums each" at 100% with every chord on time
+- Play "Down, down-up on each chord" at 100%
+- Play "C and G, Am and F" at 80% or faster without your hand stopping
+- Keep "A song with one quick bar" going for two minutes at 100%
+
+</Done>

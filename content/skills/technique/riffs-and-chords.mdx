@@ -1,124 +1,12 @@
 ---
 id: riffs-and-chords
-title: "Riffs, fills and chords together"
+title: "Fills between chords"
 level: 4
 area: technique
-summary: "Mix single notes with chords: a riff into a strum, sliding power chords, bass walks between chords, and fills at the end of a bar."
-requires: ["low-string-riffs", "power-chords", "hammer-ons-and-pull-offs", "slides", "strumming-through-changes", "double-stops"]
+summary: "Short phrases at the end of a bar that lead into the next chord."
+requires: ["bass-walks", "riffs-that-add-a-finger", "hammer-ons-and-pull-offs", "slides", "strumming-through-changes", "power-chords", "double-stops"]
 outline: false
 ---
-
-<Exercise title="A riff in the gap">
-
-Strum twice, then answer on the low strings. Silence the chord as the riff starts.
-
-<ChordRow>
-  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
-  <ChordDiagram name="A5" frets="x022xx" fingers="001200" />
-</ChordRow>
-
-<TabPlayer title="Power chords answered by a riff: E5 and A5" speed={60} loop tex="\tempo 90 .
-(0.6 2.5 2.4).4{bd txt 'E5'} (0.6 2.5 2.4).4{bd} 0.6.8{txt 'Riff'} 3.6.8 0.5.8 2.5.8 |
-(0.5 2.4 2.3).4{bd txt 'A5'} (0.5 2.4 2.3).4{bd} 3.6.8{txt 'Riff'} 2.6.8 0.6.4 |" />
-
-<More title="If the chord rings on">
-
-Relax your fretting fingers so they still touch the strings, and rest the side of your picking hand on the open ones.
-
-</More>
-
-</Exercise>
-
-<Explain title="Look for the shared note">
-
-Moving from a riff to a chord, look for a note they have in common. Play it with the finger the chord uses, leave it down, and build the chord around it.
-
-The next riff ends on fret 2 of the A string. That's already part of Em, under your middle finger.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-</Explain>
-
-<Exercise title="Riff into a chord">
-
-End the riff with your middle finger and leave it there. Then only your ring finger has to land for Em.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Low E riff into Em" speed={60} loop tex="\tempo 90 .
-0.6.8 0.6.8 3.6.8 0.6.8 5.6.8 0.6.8 3.6.8 2.5.8 |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Slide the whole chord">
-
-Pick once and slide both fingers up two frets. Keep their spacing fixed, and keep pressing so both notes ring all the way.
-
-<TabPlayer title="Sliding power chords" speed={60} loop tex="\tempo 90 .
-(0.6 2.5).8{bd txt 'E5'} (0.6 2.5).8{bd} (3.6{sl} 5.5{sl}).8{bd txt 'Power chord grip, sliding'} (5.6 7.5).8 r.8 (5.6 7.5).8{bd} (3.6 5.5).4{bd} |
-(5.6{sl} 7.5{sl}).4{bd} (7.6 9.5).4 (7.6{sl} 9.5{sl}).4{bd} (5.6 7.5).4 |" />
-
-<More title="Which ones slide?">
-
-G5 up to A5 in bar 1. In bar 2, A5 up to B5, then B5 back down. Two notes joined by a line are one pick stroke.
-
-</More>
-
-</Exercise>
-
-<Exercise title="A riff, then sliding chords">
-
-A slide on one string in the riff, then the same slide as a chord: G5 up to A5.
-
-<TabPlayer title="Garage riff and power chords" speed={50} loop tex="\tempo 110 .
-0.6.8 0.6.8 3.6.8 0.6.8 5.6{sl}.8 7.6.8 5.6.8 3.6.8 |
-(0.6 2.5 2.4).4{bd txt 'E5'} (0.6 2.5 2.4).8{bd} (3.6{sl} 5.5{sl} 5.4{sl}).8{bd txt 'Slide G5 to A5'} (5.6 7.5 7.4).4 (3.6 5.5 5.4).4{bd txt 'G5'} |" />
-
-</Exercise>
-
-<Explain title="Walk to the next root">
-
-A **bass walk** is a few single notes that step towards the next chord's root. The last one is a step away from it, so the chord feels as if it had to come next.
-
-From G to C, walk G, A, B, and land on C.
-
-<Fretboard notes="6:3,5:0,5:2,5:3" from={0} to={3} labels="names" />
-
-</Explain>
-
-<Exercise title="Walk from G to C and back">
-
-Strum on beat 1, then walk for three beats. Look ahead to the string the next root is on.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="Bass walk: G up to C, C down to G" speed={60} loop tex="\tempo 90 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Hold G'} 3.6.4{txt 'Walk up'} 0.5.4 2.5.4 |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'Hold C'} 3.5.4{txt 'Walk down'} 2.5.4 0.5.4 |" />
-
-</Exercise>
-
-<Exercise title="A quick walk on beat 4">
-
-Two walking notes now, at the end of a strummed bar: A, B into C, then E, F♯ into G.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Walks on beat 4: G, C, D, G" speed={60} loop tex="\tempo 90 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} 0.5.8{txt 'Walk'} 2.5.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.6.8{txt 'Walk'} 2.6.8 |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
-
-</Exercise>
 
 <Explain title="Fills go before the change">
 
@@ -137,15 +25,36 @@ On beat 4, lift one finger of the chord, pick that open string, and hammer the f
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Hammer-on fills: Am, C, G, D" speed={60} loop tex="\tempo 90 .
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} 0.3{h}.8{txt 'Ring finger off, on'} 2.3.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8{txt 'Middle finger off, on'} 2.4.8 |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8{txt 'Index off, on'} 2.5.8 |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.3{h}.8{txt 'Index off, on'} 2.3.8 |" />
+<TabPlayer title="Hammer-on fills: Am, C, G, D" speed={50} loop tex="\tempo 90 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} 0.3{h}.8{txt 'Ring off, on'} 2.3.8 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8{txt 'Middle off, on'} 2.4.8 |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8{txt 'Middle off, on'} 2.5.8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.3{h}.8{txt 'Index off, on'} 2.3.8 |" />
+
+</Exercise>
+
+<Exercise title="Slide to the next chord">
+
+On beat 4 of A, slide your index finger up the D string while the others lift. On beat 4 of D, slide back down.
+
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="Slide fills: A and D" speed={50} loop tex="\tempo 90 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} 2.4{sl}.8{txt 'Index slides up'} 4.4.8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 4.4{sl}.8{txt 'Index slides down'} 2.4.8 |" />
+
+<More title="If D is late">
+
+Lift the other two fingers as the slide begins, so they're already on their way to D's shape.
+
+</More>
 
 </Exercise>
 
@@ -159,40 +68,69 @@ Use thirds on the G and B strings to climb from A to D, then come back down.
 </ChordRow>
 
 <TabPlayer title="Double-stop fills: A and D" speed={50} loop tex="\tempo 90 .
-(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (2.3 2.2).8{txt 'Thirds on G and B'} (4.3 3.2).8 |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (4.3 3.2).8{txt 'Thirds on G and B'} (2.3 2.2).8 |" />
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (2.3 2.2).8{txt 'Thirds on G and B'} (4.3 3.2).8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (4.3 3.2).8{txt 'Thirds on G and B'} (2.3 2.2).8 |" />
 
 </Exercise>
 
-<Exercise title="Chords, fills and a walk">
+<Exercise title="A longer fill">
 
-D has a hammer-on in the middle of the bar. C has a fill, and G walks B, C♯ into D. Keep it going for two minutes.
+Now the fill takes half the bar. Strum twice, then answer on the low strings. Silence the chord as the fill starts.
 
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-</ChordRow>
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="Open chords with fills: D, C, G" speed={50} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd txt 'Hold D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} 0.1{h}.8{txt 'Middle finger off, on'} 2.1.8 (0.4 2.3 3.2 2.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} 0.4{h}.8 2.4.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} 2.5.8{txt 'Walk'} 4.5.8 |" />
+<TabPlayer title="Em answered by a low riff" speed={60} loop tex="\tempo 90 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 0.6.8{txt 'Fill'} 3.6.8 0.5.8 2.5.8 |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 3.6.8{txt 'Fill'} 2.6.8 0.6.4 |" />
 
-<More title="Then try a song">
+<More title="If the chord rings on">
 
-Take a song you strum and add a walk or a fill before every chord change. Then take out the ones it doesn't need.
+Relax your fretting fingers so they still touch the strings, and rest the side of your picking hand on the open ones.
 
 </More>
 
 </Exercise>
 
+<Exercise title="Fills, a walk and a rest">
+
+A hammer-on in D, another in C, then G walks up into D. Leave the last bar empty of fills. Keep it going for two minutes.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
+
+<TabPlayer title="Open chords with fills: D, C, G, D" speed={50} loop tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.1{h}.8{txt 'Middle off, on'} 2.1.8 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8{txt 'Middle off, on'} 2.4.8 |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} 2.5.8{txt 'Walk up'} 4.5.8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+
+<More title="Why leave a bar empty?">
+
+A fill stands out because the bars around it are plain. If every bar has one, nobody notices any of them.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Fill a song you know">
+
+Add too many fills first, then keep the good ones.
+
+1. Pick a song you strum and play it through plainly.
+2. Add one fill or walk before each new chord.
+3. Take out every fill that makes a chord late.
+4. Take out the ones the song doesn't need.
+
+</Exercise>
+
 <Done>
 
-- Play "Riff into a chord" at 100% with Em landing on beat 1
-- Slide a power chord two frets with both notes sounding all the way
-- Play both walks at 100% with the next chord on time
-- Play "Hammer-on fills" and "Two-note fills" at 100%
-- Keep "Chords, fills and a walk" going for two minutes at 100%
-- Add a walk or a fill to a song you know
+- Play "Hammer-on fills" at 100% with each chord on beat 1
+- Play "Slide to the next chord" and "Two-note fills" at 100%
+- Keep "Fills, a walk and a rest" going for two minutes at 100%
+- Play a song you know with at least two fills in it
 
 </Done>

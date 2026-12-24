@@ -3,18 +3,22 @@ id: open-chord-g
 title: "G major"
 level: 1
 area: chords
-summary: "Your biggest stretch so far, and three ways to finger it."
-requires: ["open-chord-em", "open-chord-am"]
+summary: "A wide shape over six strings that changes easily to Em and C."
+requires: ["anchor-fingers"]
+newChords: ["320003/320004"]
 outline: false
 videos:
   - { title: "JustinGuitar — G Chord (Beginner Course, Stage 3)", url: "https://www.youtube.com/watch?v=gEzwpqmt2gc" }
 ---
 
-<Exercise title="Reach both edges">
+<Exercise title="From Em to G">
 
-**G** presses the thickest strings and the thinnest one. Put your middle and index fingers down first, then reach your ring finger across. Strum all six strings.
+Make Em. Leave your middle finger down. Move your ring finger to the low E string and reach your little finger to the high E. That's **G**.
 
-<ChordDiagram name="G" frets="320003" fingers="210003" />
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
 
 <More title="If you can't reach">
 
@@ -22,118 +26,111 @@ Drop your thumb lower on the back of the neck than for Em, and let your palm com
 
 </More>
 
-<More title="Reaching the high E">
+<More title="If your little finger is weak">
 
-Turn your wrist slightly, so your ring finger can reach forward to the fret without your hand pulling back.
+It will get stronger within a couple of weeks. If it's still a struggle, try [G without your little finger](/skills/g-without-the-little-finger).
 
 </More>
 
 </Exercise>
 
-<Exercise title="Ten clean strums of G">
+<Explain title="The notes in G">
 
-Three open strings sit under your arched fingers. Give them room to ring.
+G major is **G**, **B** and **D**. Your ring finger plays the root on the low E string, so strum all six strings.
 
-<CleanStrums name="G" frets="320003" fingers="210003" count={10} />
+The three strings in the middle are open: D, G and B are all in the chord already.
 
-</Exercise>
-
-<Exercise title="A riff inside G">
-
-Hold G. Your index hops over to the D string for the last note of the riff, then hops back for the chord.
-
-<ChordDiagram name="G" frets="320003" fingers="210003" />
-
-<TabPlayer title="Low riff into G" speed={50} loop tex="\tempo 70 .
-3.6.4{txt 'Hold G'} 2.5.4 0.4.4 2.4.4{txt 'Index hops'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
-
-</Exercise>
-
-<Explain title="The same G, other fingers">
-
-Here G has the same notes but different fingers: ring, middle and little.
-
-Compare it with Em. Your middle finger is already on the A string at fret 2, so it can **stay down** while the others move.
-
-Use whichever G makes the next change easier.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G (3-2-4)" frets="320003" fingers="320004" />
-</ChordRow>
+<ChordDiagram name="G" frets="320003" fingers="320004" notes />
 
 </Explain>
 
+<Exercise title="Ten clean strums of G">
+
+Arch your fingers over the open strings in the middle, and listen for the high E.
+
+<CleanStrums name="G" frets="320003" fingers="320004" count={10} />
+
+</Exercise>
+
+<Exercise title="Four bars of G">
+
+All six strings, right to the thin one.
+
+<ChordDiagram name="G" frets="320003" fingers="320004" />
+
+<TabPlayer title="G, four strums a bar" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+
+</Exercise>
+
 <Exercise title="Em to G, one finger stays">
 
-Use the new 3-2-4 fingering. Keep your middle finger pressed the whole time.
+Your middle finger is an anchor here. Two silent beats to move the others.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G (3-2-4)" frets="320003" fingers="320004" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Em to G (3-2-4), every two beats" speed={50} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G (3-2-4)'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G (3-2-4)'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+<TabPlayer title="Em to G, two silent beats" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.2 |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="One-minute changes: Em and G">
+<Exercise title="C to G, two fingers together">
 
-Strum once on each chord. Try a round with each G and see which scores higher.
-
-<ChangeTimer from="Em" to="G" scoreKey="changes:em-g" />
-
-</Exercise>
-
-<Exercise title="The big four-finger G">
-
-Move your ring finger to the B string and add your little finger on the high E. Listen for the B string rising from B to D: a fuller sound.
+Your ring and middle fingers keep their shape and move over one string together. Your index lifts and your little finger lands.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="G (four fingers)" frets="320033" fingers="210034" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="G, then the four-finger G" speed={60} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd txt 'Four fingers'} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} |" />
+<TabPlayer title="C to G, two silent beats" speed={60} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} r.2 |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="One-minute changes: Am and G">
+<Exercise title="One-minute changes: C and G">
 
-No finger can stay down here, so lift and land the whole shape. The strum changes too: five strings for Am, six for G.
+Think only about the two fingers that move together. The little finger can catch up.
 
-<ChangeTimer from="Am" to="G" scoreKey="changes:am-g" />
+<ChangeTimer from="G" to="C" scoreKey="changes:g-c" />
 
 </Exercise>
 
 <Exercise title="Put it together">
 
-G feels like home here: the riff leads back to it. Keep the loop going for two minutes, with any G you like.
+Two bars each. Your middle finger stays down from G to Em and back.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="G, Am, Em, G, then the riff" speed={50} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-3.6.4{txt 'Riff'} 2.5.4 0.4.4 2.4.4 |" />
+<TabPlayer title="G, Em, C, G, two bars each" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Ring all six strings of G, with the open ones in the middle clear
-- Play G three ways, and say which one suits a change from Em
-- Do 30 clean Em ↔ G changes in a minute, and 25 Am ↔ G
+- Ring all six strings of G
+- Name G major's three notes
+- Do 20 clean C ↔ G changes in a minute
 - Keep "Put it together" going for two minutes at 100%
 
 </Done>

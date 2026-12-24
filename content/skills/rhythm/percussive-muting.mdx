@@ -3,8 +3,8 @@ id: percussive-muting
 title: "Muted strums and scratches"
 level: 4
 area: rhythm
-summary: "Add percussive 'chk' strums by relaxing the fretting hand."
-requires: ["sixteenth-note-strumming", "swing-and-shuffle"]
+summary: "Turn some strums into a dry, drum-like chk by touching the strings without pressing."
+requires: ["sixteenth-note-strumming", "swing", "muting-unused-strings"]
 outline: false
 ---
 
@@ -29,8 +29,8 @@ Strum Em on 1 and 3. On 2 and 4, relax your hand flat onto all six strings. Tab 
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Muted strums on the backbeat" speed={100} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
 
 <More title="If a string still rings">
 
@@ -57,13 +57,13 @@ It's easier there. Every string is already under a finger, so you just stop pres
 The strums on 2 and 4 become chks. Hit them a little harder than the chords, as a drummer would.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Common pattern with muted 2 and 4" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
@@ -72,17 +72,17 @@ The strums on 2 and 4 become chks. Hit them a little harder than the chords, as 
 Your hand has already let go for the chk on beat 4. Use it to travel to the next chord.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Changing chords on the muted strum" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
 
 <More title="Why it helps">
 
@@ -99,8 +99,8 @@ There's a second way to get a chk. Keep Em held down, and on 2 and 4 let the sid
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Backbeat with a strumming-hand slap" speed={100} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
 
 <More title="Which one to use?">
 
@@ -115,17 +115,17 @@ Either. The slap keeps your fretting hand on the chord, and it works best on an 
 Swung down-ups, a bar each. The chk stays on 2 and 4, and each upstroke comes late, just before the next beat.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Swung strum with a chk: G, D, Em, C" speed={60} loop tex="\tempo 100 .
-\tf triplet8th (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+\tf triplet8th (3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (0.4 0.3 0.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} (2.3 3.2 2.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (2.4 0.3 0.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (2.4 0.3 1.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
@@ -136,7 +136,7 @@ Lie your hand flat and strum sixteenths: chicka-chicka. Press Em for just three 
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Scratches with three chord hits" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).16{bd ch 'Em'} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).16{bd} (x.4 x.3 x.2 x.1).16{bu} |" />
 
 <More title="Where you'll use this">
 
@@ -151,17 +151,17 @@ Scratches with short chords popping out are the heart of [funk rhythm guitar](/s
 The gallop, with a chk on 2 and 4. After each chk the chord has to be back in time for the "&".
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Gallop with muted backbeat: G, D, Em, C" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |
-(0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).16{bd} (0.4 0.3 0.2 3.1).16{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.4 2.3 3.2 2.1).16{bd} (2.3 3.2 2.1).16{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).16{bd} (2.4 0.3 0.2 0.1).16{bu} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} (x.6 x.5 x.4 x.3 x.2 x.1).8{bd} (3.5 2.4 0.3 1.2 0.1).16{bd} (2.4 0.3 1.2 0.1).16{bu} |" />
 
 </Exercise>
 

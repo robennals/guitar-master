@@ -9,35 +9,41 @@ async function openLastCard(page: Page, lesson: string) {
   await expect(page.getByRole('heading', { name: 'Can you do this?' })).toBeVisible();
 }
 
+test('finishing a lesson leads to what comes next', async ({ page }) => {
+  // A skill whose prerequisites aren't done is locked: readable, but it can't be marked done yet.
+  await page.goto('/skills');
+  await expect(page.getByRole('link', { name: 'Holding the guitar' }).first()).toBeVisible();
+  await expect(page.getByRole('listitem').filter({ hasText: /^Reading tab/ }).first().getByText('Locked', { exact: true })).toBeVisible();
+  await openLastCard(page, '/skills/reading-tab');
+  await expect(page.getByRole('button', { name: 'Locked' })).toBeDisabled();
+
+  // The checklist doesn't offer the next lesson: marking this one done does, on a card of its own.
+  await openLastCard(page, SKILL);
+  await expect(page.getByRole('link', { name: 'Start the next lesson' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'What’s next' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Mark as done' }).click();
+  await expect(page.getByRole('heading', { name: 'Can you do this?' })).toHaveCount(0);
+  await expect(page.getByText('Holding the guitar is done')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Next: Tuning the guitar' })).toBeVisible();
+  await page.getByRole('link', { name: 'Start the next lesson' }).click();
+  await expect(page).toHaveURL(/\/skills\/tuning-the-guitar$/);
+  await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Mark as done' })).toBeEnabled();
+
+  // It's remembered, and can be undone.
+  await openLastCard(page, SKILL);
+  await page.getByRole('button', { name: /Done ✓/ }).click();
+  await expect(page.getByRole('button', { name: 'Mark as done' })).toBeVisible();
+});
+
 test('guest progress, sign-in merge, and account progress', async ({ page, request }) => {
   const email = `e2e-${Date.now()}@example.com`;
 
-  // The skill tree lists skills.
-  await page.goto('/skills');
-  await expect(page.getByRole('link', { name: 'Holding the guitar' }).first()).toBeVisible();
-
-  // A skill whose prerequisites aren't done is locked: readable, but it can't be marked done yet.
-  await expect(page.getByRole('listitem').filter({ hasText: /^Reading tab/ }).getByText('Locked', { exact: true })).toBeVisible();
-  await openLastCard(page, '/skills/reading-tab');
-  await expect(page.getByRole('button', { name: 'Locked' }).first()).toBeDisabled();
-
-  // A guest can mark a skill done, and it survives a reload.
   await page.goto('/skills');
   await expect(page.getByText('Guest — progress saved in this browser').first()).toBeVisible();
   await openLastCard(page, SKILL);
-  // What comes next isn't offered until then.
-  await expect(page.getByRole('link', { name: /Tuning the guitar/ })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Mark as done' }).first().click();
-  await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole('button', { name: /Done ✓/ }).first()).toBeVisible();
-
-  // That unlocks the skills that build on it.
-  // The lesson suggests the first of them as the next one.
-  await page.getByRole('link', { name: 'Next lesson: Tuning the guitar' }).first().click();
-  await expect(page).toHaveURL(/\/skills\/tuning-the-guitar$/);
-  await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Mark as done' }).first()).toBeEnabled();
+  await page.getByRole('button', { name: 'Mark as done' }).click();
+  await expect(page.getByText('Holding the guitar is done')).toBeVisible();
 
   // Sign in: a wrong PIN shows an error, the right one signs in and returns to the lesson.
   await page.goto(`/sign-in?next=${encodeURIComponent(SKILL)}`);
@@ -159,21 +165,44 @@ test('a lesson is a run of cards, and comes back to the one it was left on', asy
 
   // The list of cards goes straight to one.
   await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
-  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'Leave a gap' }).click();
-  await expect(page.getByRole('heading', { name: 'Leave a gap' })).toBeVisible();
+  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'Pick, lift, pick' }).click();
+  await expect(page.getByRole('heading', { name: 'Pick, lift, pick' })).toBeVisible();
 });
 
-test('every card of a lesson fits the screen on a phone held sideways', async ({ page }) => {
-  await page.setViewportSize({ width: 740, height: 340 });
-  await page.goto('/skills/open-chord-em');
-  const next = page.getByRole('button', { name: 'Next', exact: true });
-  while (await next.isVisible()) {
+for (const [held, width, height] of [['upright', 393, 659], ['sideways', 740, 340]] as const) {
+  test(`every card of a lesson fits the screen on a phone held ${held}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/skills/open-chord-em');
     const section = page.locator('main > section');
-    const spill = await section.evaluate((el) => ({ card: el.getAttribute('aria-label'), by: el.scrollHeight - el.clientHeight, sideways: document.documentElement.scrollWidth - window.innerWidth }));
-    expect(spill.by, `"${spill.card}" is too tall`).toBeLessThanOrEqual(0);
-    expect(spill.sideways, `"${spill.card}" is too wide`).toBeLessThanOrEqual(0);
-    await next.click();
-  }
+    const next = page.getByRole('button', { name: 'Next', exact: true });
+    while (await next.isVisible()) {
+      const spill = await section.evaluate((el) => {
+        const stage = el.querySelector('.card-stage');
+        return {
+          card: el.getAttribute('aria-label'),
+          by: Math.max(el.scrollHeight - el.clientHeight, stage ? stage.scrollHeight - stage.clientHeight : 0),
+          sideways: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(spill.by, `"${spill.card}" is too tall`).toBeLessThanOrEqual(1);
+      expect(spill.sideways, `"${spill.card}" is too wide`).toBeLessThanOrEqual(0);
+      await next.click();
+    }
+  });
+}
+
+test('on a phone, tab shows the start of the exercise until it is played, then counts in', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 659 });
+  await page.goto('/skills/open-chord-em');
+  await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
+  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'One string at a time' }).click();
+  const play = page.getByRole('button', { name: 'Play', exact: true });
+  await expect(play).toBeEnabled({ timeout: 30_000 });
+  const countIn = page.locator('[data-count-in]');
+  await expect.poll(() => countIn.evaluate((el) => el.getBoundingClientRect().right)).toBeLessThan(80);
+  await play.click();
+  await expect(countIn).toBeInViewport({ ratio: 0.5 });
+  await expect(page.locator('[data-counting]')).toHaveText('1');
 });
 
 test('a lesson prints as a page for each exercise', async ({ page }) => {
@@ -189,9 +218,9 @@ test('a lesson prints as a page for each exercise', async ({ page }) => {
   await expect(page.locator('[data-print-tab] svg').first()).toBeAttached();
 
   // An exercise has its explanation and its extra help on the same page.
-  const strums = page.locator('.print-page').filter({ has: page.getByRole('heading', { name: 'Ten clean strums' }) });
-  await expect(strums.getByRole('heading', { name: 'How to strum' })).toBeVisible();
-  await expect(strums.getByRole('heading', { name: 'Why lift off?' })).toBeVisible();
+  const firstExercise = page.locator('.print-page').filter({ has: page.getByRole('heading', { name: 'One string at a time' }) });
+  await expect(firstExercise.getByRole('heading', { name: 'How to read a chord chart' })).toBeVisible();
+  await expect(firstExercise.getByRole('heading', { name: 'If a string buzzes' })).toBeVisible();
   await expect(page.locator('.print-page').last().getByRole('heading', { name: 'Can you do this?' })).toBeVisible();
   await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveCount(0);

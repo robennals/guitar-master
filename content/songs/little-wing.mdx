@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: simplified
     title: "Simplified chords"
-    requires: ["open-chord-em", "open-chord-g", "open-chord-am", "open-chord-c", "open-chord-d", "easy-f-chord", "barre-a-shape", "reading-a-chord-sheet", "changing-to-barre-chords"]
+    requires: ["open-chord-em", "open-chord-g", "open-chord-am", "open-chord-c", "open-chord-d", "easy-f-chord", "barre-a-shape", "reading-a-chord-sheet", "changing-to-barre-chords", "tuning-down-a-half-step"]
     tabs:
       - { label: "Ultimate Guitar — chords with bar lines, tuned down a half step; its chord boxes show barre shapes, but the open shapes on this page work (most popular chord sheet)", url: "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/little-wing-chords-1027945" }
   - id: thumb-over
     title: "Thumb-over chords with fills"
-    requires: ["hendrix-style-chords", "chord-embellishments", "barre-a-shape", "phrasing", "slides"]
+    requires: ["hendrix-style-chords", "chord-embellishments", "barre-a-shape", "phrasing", "slides", "tuning-down-a-half-step"]
     tabs:
       - { label: "Ultimate Guitar — tab of the intro and verse fills, tuned down a half step; learn the Guitar 1 part, and skip Guitar 2's whammy-bar dips (most popular tab)", url: "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/little-wing-tabs-36571" }
       - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/jimi-hendrix/little-wing-official-1937997" }
@@ -97,7 +97,7 @@ over:
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
   <ChordDiagram name="Bb" frets="x13331" fingers="012341" barre={1} />
@@ -127,11 +127,11 @@ minute.
   speed={60}
   loop
   tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).2{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(2.5 4.4 4.3 3.2 2.1).2{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (1.5 3.4 3.3 3.2 1.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).8{bd} (3.4 2.3 1.2 1.1).8{bu} | \ts 2 4 (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-\ts 4 4 (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} | (0.4 2.3 3.2 2.1).1{bd} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(2.5 4.4 4.3 3.2 2.1).2{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).4{bd} (1.5 3.4 3.3 3.2 1.1).4{bd ch 'Bb'} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (3.4 2.3 1.2 1.1).8{bu} | \ts 2 4 (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+\ts 4 4 (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} |"
 />
 
 **Drill the quickest change:** G to F, two beats each.
@@ -190,11 +190,11 @@ minute without the rhythm stopping for the fills.
   speed={50}
   loop
   tex="\tempo 70 .
-(12.6 14.4 12.3 12.2 12.1).4{bd} 15.1{h}.8 12.1.8 14.3{h}.8 12.3.8 (12.6 14.4 12.3 12.2 12.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd} 3.3{h}.8 4.3.8 3.1{h}.8 5.1{h}.8 3.1.4 |
-(5.6 7.4 5.3 5.2 5.1).4{bd} 8.1{h}.8 5.1.8 8.2{h}.8 5.2.8 (5.6 7.4 5.3 5.2 5.1).4{bd} | (12.6 14.4 12.3 12.2 12.1).4{bd} 14.3{h}.8 12.3.8 15.1{h}.8 12.1.8 (12.6 14.4 12.3 12.2 12.1).4{bd} |
-(7.6 9.4 7.3 7.2 7.1).4{bd} (7.6 9.4 7.3 7.2 7.1).4{bd} (7.6 9.4 7.3 7.2 7.1).4{bd} (6.6 8.4 7.3 6.2 6.1).4{bd} | (5.6 7.4 5.3 5.2 5.1).4{bd} (5.6 7.4 5.3 5.2 5.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
-(3.6 5.4 4.3 3.2 3.1).4{bd} (3.6 5.4 4.3 3.2 3.1).4{bd} (1.6 3.4 2.3 1.2 1.1).4{bd} 1.1{h}.8 3.1.8 | \ts 2 4 (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
-\ts 4 4 (5.5 7.4 7.3 7.2 5.1).2{bd} 7.2{h}.8 8.2{h}.8 7.2.4 | (5.5 7.4 7.3 7.2 5.1).1{bd} |"
+(12.6 14.4 12.3 12.2 12.1).4{bd ch 'Em'} 15.1{h}.8 12.1.8 14.3{h}.8 12.3.8 (12.6 14.4 12.3 12.2 12.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.3{h}.8 4.3.8 3.1{h}.8 5.1{h}.8 3.1.4 |
+(5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} 8.1{h}.8 5.1.8 8.2{h}.8 5.2.8 (5.6 7.4 5.3 5.2 5.1).4{bd} | (12.6 14.4 12.3 12.2 12.1).4{bd ch 'Em'} 14.3{h}.8 12.3.8 15.1{h}.8 12.1.8 (12.6 14.4 12.3 12.2 12.1).4{bd} |
+(7.6 9.4 7.3 7.2 7.1).4{bd ch 'Bm'} (7.6 9.4 7.3 7.2 7.1).4{bd} (7.6 9.4 7.3 7.2 7.1).4{bd} (6.6 8.4 7.3 6.2 6.1).4{bd ch 'Bb'} | (5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} (5.6 7.4 5.3 5.2 5.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).4{bd} |
+(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.4 4.3 3.2 3.1).4{bd} (1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} 1.1{h}.8 3.1.8 | \ts 2 4 (3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).4{bd} |
+\ts 4 4 (5.5 7.4 7.3 7.2 5.1).2{bd ch 'D'} 7.2{h}.8 8.2{h}.8 7.2.4 | (5.5 7.4 7.3 7.2 5.1).1{bd ch 'D'} |"
 />
 
 What each fill is doing:

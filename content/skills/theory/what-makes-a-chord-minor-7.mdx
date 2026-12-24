@@ -1,0 +1,161 @@
+---
+id: what-makes-a-chord-minor-7
+title: "What makes a minor 7th chord"
+level: 5
+area: theory
+summary: "A minor chord plus the note 10 semitones above its root: a mellow minor."
+requires: ["what-makes-a-chord-major-7"]
+newChords: ["020000/020000", "x02010/002010", "xx0211/000211"]
+outline: false
+---
+
+<Exercise title="Lower the 3rd">
+
+Bar 1 is E7, one note at a time. In bar 2 only the 3rd drops, by one fret. How does the mood change?
+
+<TabPlayer title="E7, then Em7, on one string" speed={60} loop tex="\tempo 80 .
+0.6.4{ch 'E7'} 4.6.4 7.6.4 10.6.4 |
+0.6.4{ch 'Em7'} 3.6.4 7.6.4 10.6.4 |" />
+
+</Exercise>
+
+<Explain title="The minor 7th recipe">
+
+A **minor 7th** chord is a minor chord plus the note 10 semitones above the root. It has a minor chord's 3rd and a dominant chord's 7th.
+
+It's written **m7**, and it sounds like a softer, mellower minor.
+
+| | Root | 3rd | 5th | 7th |
+|---|---|---|---|---|
+| **maj7** | 0 | 4 | 7 | 11 |
+| **7** | 0 | 4 | 7 | 10 |
+| **m7** | 0 | **3** | 7 | **10** |
+
+</Explain>
+
+<Exercise title="Lift a finger off Em">
+
+Lift your ring finger. The root on the D string drops 2 semitones to D, and Em becomes Em7.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" notes />
+  <ChordDiagram name="Em7" frets="020000" fingers="020000" notes />
+</ChordRow>
+
+<TabPlayer title="Em, then Em7" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} 2.4.2{txt 'Root'} |
+(0.6 2.5 0.4 0.3 0.2 0.1).2{bd ch 'Em7'} 0.4.2{txt '7th'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
+(0.6 2.5 0.4 0.3 0.2 0.1).1{bd ch 'Em7'} |" />
+
+</Exercise>
+
+<Exercise title="Check every string of Am7">
+
+From A, count 3, 7 and 10 semitones: C, E and G. Hold the chord and name each string's job as you pick it.
+
+<ChordDiagram name="Am7" frets="x02010" fingers="002010" notes />
+
+<TabPlayer title="Am7, one string at a time" speed={50} loop tex="\tempo 80 .
+0.5.4{ch 'Am7'} 2.4.4 0.3.4 1.2.4 |
+0.1.2 r.2 |
+(0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |" />
+
+<More title="Check">
+
+Root, 5th, 7th, 3rd, 5th.
+
+</More>
+
+</Exercise>
+
+<Exercise title="One finger from A7 to Am7">
+
+The 3rd is on the B string. Lower it one fret and the chord changes type. Everything else stays the same.
+
+<ChordRow>
+  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
+  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
+</ChordRow>
+
+<TabPlayer title="A7, then Am7" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} 2.2.2{txt '3rd'} |
+(0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} 1.2.2{txt '3rd'} |
+(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |
+(0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |" />
+
+</Exercise>
+
+<Exercise title="Dm, then Dm7">
+
+The root on the B string drops 2 semitones to C. Lay your index finger across the two thinnest strings to reach it.
+
+<ChordRow>
+  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" notes />
+  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" barre={1} notes />
+</ChordRow>
+
+<TabPlayer title="Dm, then Dm7" speed={50} loop tex="\tempo 80 .
+(0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} |
+(0.4 2.3 1.2 1.1).2{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).2{bd} |
+(0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} |
+(0.4 2.3 1.2 1.1).1{bd ch 'Dm7'} |" />
+
+</Exercise>
+
+<Exercise title="Build two from scratch">
+
+Play each chord's four notes one at a time, on one string, and name them.
+
+1. **Bm7:** the root is fret 2 on the A string. Count up 3, 7 and 10.
+2. **Gm7:** the root is fret 3 on the low E string.
+
+<More title="Check Bm7">
+
+Frets 2, 5, 9 and 12: B, D, F♯ and A.
+
+</More>
+
+<More title="Check Gm7">
+
+Frets 3, 6, 10 and 13: G, B♭, D and F.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Dreamy, restless or mellow?">
+
+You know three kinds of seventh now. Major 7 floats, dominant 7 wants to move, and minor 7 is a softer minor.
+
+<EarQuiz kind="chord-quality" options={["major 7", "dominant 7", "minor 7"]} rounds={10} scoreKey="ear:seventh-types" />
+
+</Exercise>
+
+<Exercise title="Three mellow chords">
+
+Every chord here is a minor 7th. Let them ring into each other.
+
+<ChordRow>
+  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
+  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" barre={1} />
+  <ChordDiagram name="Em7" frets="020000" fingers="020000" />
+</ChordRow>
+
+<TabPlayer title="Am7, Dm7, Em7, Am7" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 1.2 1.1).4{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).4{bd} |
+(0.6 2.5 0.4 0.3 0.2 0.1).4{bd ch 'Em7'} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Done>
+
+- Say the minor 7th recipe: root, 3, 7 and 10 semitones up
+- Point to the 3rd and 7th in Em7, Am7 and Dm7
+- Score 7 out of 10 in "Dreamy, restless or mellow?"
+- Say what separates a maj7, a 7 and an m7
+- Play "Three mellow chords" at 100%
+
+</Done>

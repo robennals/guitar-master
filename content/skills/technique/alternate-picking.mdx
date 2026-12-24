@@ -4,17 +4,27 @@ title: "Alternate picking"
 level: 2
 area: technique
 summary: "Down-up picking for single notes, the basis of riffs and solos."
-requires: ["picking-single-strings", "counting-beats"]
+requires: ["picking-single-strings", "long-and-short-notes", "strumming-eighth-notes"]
 outline: false
 videos:
   - { title: "JustinGuitar — 3 tips to nail alternate picking", url: "https://www.youtube.com/watch?v=q8SHmo1-dac" }
 ---
 
-<Exercise title="Four fingers, down and up">
+<Explain title="Pick on the way back up">
 
-One finger for each fret, up and back. Down, up, down, up, all the way.
+After a downstroke, your hand has to come back up anyway. An **upstroke** picks the string on the way.
 
-<TabPlayer title="1-2-3-4 on the A string" speed={70} loop tex="\tempo 70 . 1.5.8{sd} 2.5.8{su} 3.5.8{sd} 4.5.8{su} 4.5.8{sd} 3.5.8{su} 2.5.8{sd} 1.5.8{su} |" />
+Going down, up, down, up without a break is **alternate picking**. Tab marks a downstroke **⊓** and an upstroke **V**.
+
+<Beats label="Down, up, down, up…" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 0.5" />
+
+</Explain>
+
+<Exercise title="One open string">
+
+Down on each number, up on each "and". Make the ups as loud as the downs.
+
+<TabPlayer title="Down and up on the A string" speed={60} loop tex="\tempo 70 . 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} |" />
 
 <More title="If upstrokes are weaker">
 
@@ -30,13 +40,19 @@ You're going too fast. Slow down until it feels loose, and flick from the wrist.
 
 </Exercise>
 
-<Exercise title="Two notes per string">
+<Exercise title="Each note twice">
 
-Each new string starts on a downstroke, going up and coming back.
+Pick every note down, then up. Your fretting hand only moves on the beat.
 
-<TabPlayer title="Two notes per string" speed={70} loop tex="\tempo 70 .
-0.6.8{sd} 3.6.8{su} 0.5.8{sd} 2.5.8{su} 0.4.8{sd} 2.4.8{su} 0.3.8{sd} 2.3.8{su} |
-0.3.8{sd} 2.3.8{su} 0.4.8{sd} 2.4.8{su} 0.5.8{sd} 2.5.8{su} 0.6.8{sd} 3.6.8{su} |" />
+<TabPlayer title="Each note twice on the A string" speed={60} loop tex="\tempo 70 . 0.5.8{sd} 0.5.8{su} 2.5.8{sd} 2.5.8{su} 3.5.8{sd} 3.5.8{su} 2.5.8{sd} 2.5.8{su} |" />
+
+</Exercise>
+
+<Exercise title="Four fingers, down and up">
+
+Now every stroke is a new note. One finger for each fret, up and back.
+
+<TabPlayer title="1-2-3-4 on the A string" speed={60} loop tex="\tempo 70 . 1.5.8{sd} 2.5.8{su} 3.5.8{sd} 4.5.8{su} 4.5.8{sd} 3.5.8{su} 2.5.8{sd} 1.5.8{su} |" />
 
 <More title="If your hands don't match">
 
@@ -46,9 +62,19 @@ Slow right down until the finger lands and the pick strikes at the same moment.
 
 </Exercise>
 
+<Exercise title="Two notes per string">
+
+Each new string starts on a downstroke, going up and coming back.
+
+<TabPlayer title="Two notes per string" speed={60} loop tex="\tempo 70 .
+0.6.8{sd} 3.6.8{su} 0.5.8{sd} 2.5.8{su} 0.4.8{sd} 2.4.8{su} 0.3.8{sd} 2.3.8{su} |
+0.3.8{sd} 2.3.8{su} 0.4.8{sd} 2.4.8{su} 0.5.8{sd} 2.5.8{su} 0.6.8{sd} 3.6.8{su} |" />
+
+</Exercise>
+
 <Explain title="A new string changes nothing">
 
-**Alternate picking** means the down and up never break, whatever the notes do. The usual slip is two downstrokes in a row on a new string.
+The down and up never break, whatever the notes do. The usual slip is two downstrokes in a row on a new string.
 
 With three notes on a string, the next string starts on an **upstroke**. It feels odd at first. Let the pick follow the count, not the string.
 
@@ -61,61 +87,17 @@ With three notes on a string, the next string starts on an **upstroke**. It feel
 
 <Exercise title="Three notes per string">
 
-An A minor scale, up and back. Watch for the strings that start on an upstroke.
+Up and back. Watch for the strings that start on an upstroke.
 
-<TabPlayer title="A minor scale, alternate picked" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="Three notes per string" speed={50} loop tex="\tempo 80 .
 0.5.8{sd} 2.5.8{su} 3.5.8{sd} 0.4.8{su} 2.4.8{sd} 3.4.8{su} 0.3.8{sd} 2.3.8{su} |
 2.3.8{sd} 0.3.8{su} 3.4.8{sd} 2.4.8{su} 0.4.8{sd} 3.5.8{su} 2.5.8{sd} 0.5.8{su} |" />
 
 </Exercise>
 
-<Exercise title="Swing through the gaps">
-
-In a silent gap, let your hand swing past without touching the string. That makes the note after beat 3 an upstroke.
-
-<TabPlayer title="Notes and rests, hand never stops" speed={60} loop tex="\tempo 80 .
-0.5.8{sd} r.8 0.5.8{sd} 3.5.8{su} r.8 3.5.8{su} 0.5.8{sd} 2.5.8{su} |
-0.4.8{sd} r.8 2.4.8{sd} 0.4.8{su} r.8 3.5.8{su} 2.5.8{sd} 0.5.8{su} |" />
-
-<More title="Why keep moving?">
-
-Your hand is your clock. If it stops for a gap, the next note comes late and on the wrong stroke.
-
-</More>
-
-</Exercise>
-
-<Explain title="Four notes in a beat">
-
-Two even notes in a beat are **eighth notes**. Count them "1 and 2 and".
-
-Split each one in half and you get **sixteenth notes**, four to a beat. Count them "1 e and a, 2 e and a". Every number is still a downstroke.
-
-<Beats label="Two beats of eighths, then two of sixteenths" pattern="0.5 0.5 0.5 0.5 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25" />
-
-</Explain>
-
-<Exercise title="Twice as fast">
-
-Two beats of eighths, then two of sixteenths. Make the movement smaller, not harder.
-
-<TabPlayer title="Eighths, then sixteenths" speed={60} loop tex="\tempo 70 . 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} |" />
-
-</Exercise>
-
-<Exercise title="Shift up the neck">
-
-Four fingers on two strings at fret 1, then the same at fret 5. Move your whole hand together, thumb too, and keep alternating.
-
-<TabPlayer title="One finger per fret, then shift" speed={60} loop tex="\tempo 80 .
-1.6.8{sd txt 'Index at fret 1'} 2.6.8{su} 3.6.8{sd} 4.6.8{su} 1.5.8{sd} 2.5.8{su} 3.5.8{sd} 4.5.8{su} |
-5.6.8{sd txt 'Shift: index to fret 5'} 6.6.8{su} 7.6.8{sd} 8.6.8{su} 5.5.8{sd} 6.5.8{su} 7.5.8{sd} 8.5.8{su} |" />
-
-</Exercise>
-
 <Exercise title="A tune with long notes">
 
-The rhythm changes, but the picking still follows the count: every note on a beat is a downstroke.
+Every note on a beat is still a downstroke. While a long note rings, let your hand swing up without touching the string.
 
 <TabPlayer title="A melody in G" speed={60} loop tex="\tempo 90 .
 0.4.8{sd} 2.4.8{su} 4.4.8{sd} 0.3.8{su} 2.3.4{sd} 0.3.8{sd} 4.4.8{su} |
@@ -127,7 +109,7 @@ The rhythm changes, but the picking still follows the count: every note on a bea
 
 Up four strings and back down. Keep it going for two minutes with every note as loud as the last.
 
-<TabPlayer title="Spider: up and back down" speed={70} loop tex="\tempo 80 .
+<TabPlayer title="Spider: up and back down" speed={60} loop tex="\tempo 80 .
 1.6.8{sd} 2.6.8{su} 3.6.8{sd} 4.6.8{su} 1.5.8{sd} 2.5.8{su} 3.5.8{sd} 4.5.8{su} |
 1.4.8{sd} 2.4.8{su} 3.4.8{sd} 4.4.8{su} 1.3.8{sd} 2.3.8{su} 3.3.8{sd} 4.3.8{su} |
 4.3.8{sd} 3.3.8{su} 2.3.8{sd} 1.3.8{su} 4.4.8{sd} 3.4.8{su} 2.4.8{sd} 1.4.8{su} |
@@ -143,10 +125,9 @@ Find the fastest speed where every note is even. Practise a little below it for 
 
 <Done>
 
+- Play "One open string" at 100% with the ups as loud as the downs
 - Play "Three notes per string" at 100% without two downstrokes in a row
-- Play "Swing through the gaps" at 100% with your hand moving through every gap
-- Move from eighths to sixteenths at 100% without tensing up
-- Land the shift to fret 5 on time at 100%
+- Play "A tune with long notes" at 100% with a downstroke on every beat
 - Keep "The spider" going for two minutes at 100%
 
 </Done>

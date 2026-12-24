@@ -40,6 +40,8 @@ export interface SkillMeta {
   area: Area;
   summary: string;
   requires: string[];
+  /** Chord shapes this lesson teaches, as "frets/fingers": "022000/023000". Lessons after it can use them. */
+  newChords: string[];
   /** In the tree, but the lesson isn't written yet. */
   outline: boolean;
   videos: Video[];

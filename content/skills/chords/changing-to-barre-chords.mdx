@@ -3,33 +3,12 @@ id: changing-to-barre-chords
 title: "Changing between open and barre chords"
 level: 3
 area: chords
-summary: "Get in and out of barre chords in time: open to barre, barre to barre, and sliding a shape."
-requires: ["barre-a-shape", "changing-chords", "common-strum-pattern", "open-chord-d", "open-chord-g", "strumming-through-changes"]
+summary: "Get in and out of barre chords in time, without breaking the strum."
+requires: ["barre-a-shape", "strumming-through-changes", "two-chords-in-a-bar", "guide-fingers"]
 outline: false
 ---
 
-<Exercise title="Squeeze, then relax">
-
-Press hard on beats 1 and 3. On 2 and 4, stop pushing but keep your fingers touching the strings, so the strum is a dead click.
-
-<ChordRow>
-  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
-  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
-</ChordRow>
-
-<TabPlayer title="Squeeze on 1 and 3, release on 2 and 4" speed={60} loop tex="\tempo 70 .
-(2.5 4.4 4.3 3.2 2.1).4{bd} (x.5 x.4 x.3 x.2 x.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (x.5 x.4 x.3 x.2 x.1).4{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (x.6 x.5 x.4 x.3 x.2 x.1).4{bd} |" />
-
-<More title="Why?">
-
-A barre held hard for a whole song wears your hand out. Squeeze only while the chord rings, and let go just before each change. A relaxed hand also moves faster.
-
-</More>
-
-</Exercise>
-
-<Explain title="In time, land the index first">
+<Explain title="Land your index first">
 
 The downstroke on beat 1 reaches the lowest string first. In both barre shapes that's the root, and your index is on it.
 
@@ -52,8 +31,8 @@ The last up-strum of each bar is open strings. Use it to aim your index at fret 
 </ChordRow>
 
 <TabPlayer title="D and Bm in the pattern" speed={50} loop tex="\tempo 70 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).4{bu} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).4{bu} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 <More title="If the barre lands a fret off">
 
@@ -69,14 +48,6 @@ Barres need flat fingers and open chords need curved ones. Curl your fingers aga
 
 </Exercise>
 
-<Exercise title="D to Bm, index first">
-
-Time the same change, landing your index first every time.
-
-<ChangeTimer from="D" to="Bm" scoreKey="changes:open-to-barre-d-bm" />
-
-</Exercise>
-
 <Exercise title="A to F♯m">
 
 Your fingers are already at fret 2 on A, and that's where the F♯m barre goes. Straighten your index across it. The loop carries on through D and E.
@@ -87,35 +58,18 @@ Your fingers are already at fret 2 on A, and that's where the F♯m barre goes. 
 </ChordRow>
 
 <TabPlayer title="A, F#m, D, E" speed={50} loop tex="\tempo 70 .
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(2.6 4.5 4.4 2.3 2.2 2.1).4{bd} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).4{bu} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).4{bu} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(2.6 4.5 4.4 2.3 2.2 2.1).4{bd ch 'F#m'} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).4{bu} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).4{bu} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
-<Exercise title="A to F♯m, one minute">
+<Exercise title="One-minute changes: A and F♯m">
 
 See how close to fret 2 your hand can stay.
 
 <ChangeTimer from="A" to="F#m (barre)" scoreKey="changes:a-fsharpm-barre" />
-
-</Exercise>
-
-<Exercise title="Slide out of a barre">
-
-G is open here. From F to E, lift the barre and slide the other three fingers down a fret. That's E, with different fingers from usual.
-
-<ChordRow>
-  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
-  <ChordDiagram name="E" frets="022100" fingers="034200" />
-</ChordRow>
-
-<TabPlayer title="Am, G, F (barre), E" speed={50} loop tex="\tempo 70 .
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).4{bu} (2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).4{bu} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
@@ -129,12 +83,18 @@ Both are at fret 1. Keep the barre where it is, ease off, and swap the other fin
 </ChordRow>
 
 <TabPlayer title="F and Bb: the barre stays at fret 1" speed={50} loop tex="\tempo 70 .
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd txt 'E shape, fret 1'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).4{bu} (2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
-(1.5 3.4 3.3 3.2 1.1).4{bd txt 'A shape, fret 1'} (1.5 3.4 3.3 3.2 1.1).8{bd} (3.3 3.2 1.1).4{bu} (3.3 3.2 1.1).8{bu} (1.5 3.4 3.3 3.2 1.1).8{bd} (3.3 3.2 1.1).8{bu} |" />
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd txt 'E shape, fret 1' ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).4{bu} (2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
+(1.5 3.4 3.3 3.2 1.1).4{bd txt 'A shape, fret 1' ch 'Bb'} (1.5 3.4 3.3 3.2 1.1).8{bd} (3.3 3.2 1.1).4{bu} (3.3 3.2 1.1).8{bu} (1.5 3.4 3.3 3.2 1.1).8{bd} (3.3 3.2 1.1).8{bu} |" />
+
+<More title="If your hand tires">
+
+Squeeze only while the chord rings, and ease off just before each change. A relaxed hand also moves faster.
+
+</More>
 
 </Exercise>
 
-<Exercise title="F to B♭, one minute">
+<Exercise title="One-minute changes: F and B♭">
 
 Your index shouldn't leave the strings for the whole minute.
 
@@ -149,8 +109,8 @@ One E shape at frets 1, 3, 5 and 3. There are no open strings to hide behind, so
 <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
 
 <TabPlayer title="F G | A G: sliding the E shape" speed={50} loop tex="\tempo 70 .
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd txt 'E shape, moving'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} |
-(5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (6.3 5.2 5.1).8{bu} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} |" />
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd txt 'E shape, moving' ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} |
+(5.6 7.5 7.4 6.3 5.2 5.1).4{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).8{bd} (6.3 5.2 5.1).8{bu} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (4.3 3.2 3.1).8{bu} |" />
 
 <More title="If the strings squeak">
 
@@ -170,11 +130,11 @@ Three different changes: a reach from open G to B, a one-fret slide to C, then o
   <ChordDiagram name="Cm" frets="x35543" fingers="013421" barre={3} />
 </ChordRow>
 
-<TabPlayer title="G, B, C, Cm (our own pattern)" speed={50} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.3 4.2 2.1).4{bu} (4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.3 4.2 2.1).8{bu} |
-(3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.3 5.2 3.1).4{bu} (5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.3 5.2 3.1).8{bu} |
-(3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.3 4.2 3.1).4{bu} (5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+<TabPlayer title="G, B, C, Cm" speed={50} loop tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.3 4.2 2.1).4{bu} (4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.3 4.2 2.1).8{bu} |
+(3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.3 5.2 3.1).4{bu} (5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.3 5.2 3.1).8{bu} |
+(3.5 5.4 5.3 4.2 3.1).4{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.3 4.2 3.1).4{bu} (5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
@@ -187,20 +147,20 @@ F♯m to Bm keeps the barre at fret 2. In the last bar, change from open G to A 
   <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
 </ChordRow>
 
-<TabPlayer title="D, F#m, Bm, G A (our own pattern)" speed={50} loop tex="\tempo 70 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(2.6 4.5 4.4 2.3 2.2 2.1).4{bd} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).4{bu} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} |
-(2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).4{bu} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+<TabPlayer title="D, F#m, Bm, G A" speed={50} loop tex="\tempo 70 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(2.6 4.5 4.4 2.3 2.2 2.1).4{bd ch 'F#m'} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).4{bu} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} |
+(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).4{bu} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (2.4 2.3 2.2 0.1).8{bu ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
 <Done>
 
-- Play "Squeeze, then relax" at 100% without your fingers leaving the strings
-- Make 25 clean D ↔ Bm changes and 25 clean A ↔ F♯m changes in a minute
+- Make 25 clean A ↔ F♯m and 25 clean F ↔ B♭ changes in a minute
+- Play "D to Bm in the pattern" at 100%, with every barre on beat 1
 - Play "F to B♭, index stays" and "Slide twice a bar" at 100% with no gaps
-- Play "Reach, slide, swap" at 100%, landing every barre on beat 1
-- Keep "Put it together" going for two minutes
+- Play "Reach, slide, swap" at 100%
+- Keep "Put it together" going for two minutes at 100%
 
 </Done>

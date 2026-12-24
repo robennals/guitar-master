@@ -4,7 +4,7 @@ title: "Mixing major and minor pentatonic"
 level: 6
 area: lead
 summary: "Switch between the two pentatonics over the same chords for bluesy, melodic lines."
-requires: ["major-pentatonic", "hammer-ons-and-pull-offs"]
+requires: ["major-pentatonic", "hammer-ons-and-pull-offs", "what-makes-a-chord-dominant-7"]
 outline: false
 ---
 
@@ -44,7 +44,7 @@ Climb the major box, then come down the minor one. The A at fret 5 on the high E
 
 <Explain title="Which goes with which chord?">
 
-A blues in A is built on A7, D7 and E7: major chords with one extra note, called the **7th**. That note is why both scales can work.
+A blues in A is built on A7, D7 and E7. Each has a major 3rd and a flat 7th, and that mix is why both scales can work.
 
 D7 is the one to watch. It has a C in it, so C♯ clashes.
 
@@ -61,9 +61,9 @@ D7 is the one to watch. It has a C in it, so C♯ clashes.
 A major phrase for two bars of A7, ending on C♯. Then a minor one for two bars of D7, ending on D.
 
 <TabPlayer title="Major phrase over A7, minor phrase over D7" speed={60} loop tex="\tempo 80 .
-5.2.8{txt 'A7: major box, index at fret 2'} 2.2.8 4.3.8 2.3.8 2.2.2 |
+5.2.8{txt 'Major box, index at fret 2' ch 'A7'} 2.2.8 4.3.8 2.3.8 2.2.2 |
 r.1 |
-8.1.8{txt 'D7: minor box, index at fret 5'} 5.1.8 8.2.8 5.2.8 7.3.2 |
+8.1.8{txt 'Minor box, index at fret 5' ch 'D7'} 5.1.8 8.2.8 5.2.8 7.3.2 |
 r.1 |" />
 
 </Exercise>
@@ -93,9 +93,9 @@ Bar 1 uses both added notes. Bar 2 is pure minor, so you can hear the difference
 Now the added notes are targets. End on C♯, the 3rd of A7, then on F♯, the 3rd of D7.
 
 <TabPlayer title="C sharp over A7, F sharp over D7" speed={60} loop tex="\tempo 80 .
-8.1.8{txt 'A7'} 5.1.8 8.2.8 5.2.8 5.3{h}.4 6.3.4 |
+8.1.8{ch 'A7'} 5.1.8 8.2.8 5.2.8 5.3{h}.4 6.3.4 |
 r.1 |
-5.1.8{txt 'D7'} 8.1.8 5.1.8 8.2.8 5.2.4 7.2.4 |
+5.1.8{ch 'D7'} 8.1.8 5.1.8 8.2.8 5.2.4 7.2.4 |
 r.1 |" />
 
 </Exercise>
@@ -107,7 +107,7 @@ Slide your index from the major box into the minor one. In bar 2, nudge C slight
 <TabPlayer title="Slide, curl and bend over A7 – D7" speed={50} loop tex="\tempo 80 .
 2.3.8{txt 'A major pentatonic, index at fret 2'} 4.3.8 2.2{sl}.8 5.2.8{txt 'Shift: A minor pentatonic, index at fret 5'} 8.2.8 5.2.8 7.3.4 |
 5.3{b (0 1 1)}.4{txt 'Curl'} 7.4.4 r.2 |
-8.2{b (0 4 4)}.4{txt 'D7'} 5.1.8 8.1.8 5.1.4 8.2.4 |
+8.2{b (0 4 4)}.4{ch 'D7'} 5.1.8 8.1.8 5.1.4 8.2.4 |
 7.3.2 r.2 |" />
 
 <More title="How far is a curl?">
@@ -123,10 +123,10 @@ About half a fret's worth, so it lands between C and C♯. If you sit on a plain
 Two bars of each. Answer every major phrase over A7 with a minor one over D7. Start with "Sweet, then tough".
 
 <TabPlayer title="Backing: A7 – D7" backing speed={80} loop tex="\tempo 80 .
-(0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
-(0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
-(0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).4{bu} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} |
-(0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).4{bu} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} |" />
+(0.5 2.4 0.3 2.2 0.1).4{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
+(0.5 2.4 0.3 2.2 0.1).4{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
+(0.4 2.3 1.2 2.1).4{bd ch 'D7'} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).4{bu} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} |
+(0.4 2.3 1.2 2.1).4{bd ch 'D7'} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).4{bu} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} |" />
 
 <More title="If you get lost">
 
@@ -147,10 +147,10 @@ Bring back C and G. Blues needs some grit.
 A7, D7, A7, E7, one bar each. Major box over A7, minor box over D7, and your choice over E7.
 
 <TabPlayer title="Backing: A7 – D7 – A7 – E7" backing speed={80} loop tex="\tempo 80 .
-(0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
-(0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).4{bu} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} |
-(0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bu} |" />
+(0.5 2.4 0.3 2.2 0.1).4{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
+(0.4 2.3 1.2 2.1).4{bd ch 'D7'} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).4{bu} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} |
+(0.5 2.4 0.3 2.2 0.1).4{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).4{bu} (0.5 2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).8{bd} (0.5 2.4 0.3 2.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
