@@ -3,11 +3,12 @@
 declare global {
   interface Navigator {
     /** Safari only: tells iOS what the page's sound is for. https://www.w3.org/TR/audio-session/ */
-    audioSession?: { type: 'auto' | 'playback' };
+    audioSession?: { type: 'auto' | 'playback' | 'play-and-record' };
   }
 }
 
 let openMicrophones = 0;
+const onMicrophone = new Set<() => void>();
 
 /**
  * Lets the page be heard on an iPhone whose Ring/Silent switch is set to
@@ -19,14 +20,31 @@ export function playInSilentMode(): void {
   if (navigator.audioSession && openMicrophones === 0) navigator.audioSession.type = 'playback';
 }
 
+/**
+ * Calls `letGo` just before a microphone opens and just after the last one closes. iOS changes
+ * the sound hardware at both, and audio that was already open can stay silent from then on
+ * while claiming to run, so players should close theirs and make new audio for the next tap.
+ */
+export function whenMicrophoneChanges(letGo: () => void): () => void {
+  onMicrophone.add(letGo);
+  return () => {
+    onMicrophone.delete(letGo);
+  };
+}
+
 /** Call before asking for the microphone. Returns a function to call once it's closed. */
 export function allowMicrophone(): () => void {
+  if (openMicrophones === 0) for (const letGo of onMicrophone) letGo();
   openMicrophones++;
-  if (navigator.audioSession) navigator.audioSession.type = 'auto';
+  // Not 'auto': after 'playback', iOS can leave the microphone on but sending silence.
+  if (navigator.audioSession) navigator.audioSession.type = 'play-and-record';
   let done = false;
   return () => {
     if (done) return;
     done = true;
     openMicrophones--;
+    if (openMicrophones > 0) return;
+    if (navigator.audioSession) navigator.audioSession.type = 'auto';
+    for (const letGo of onMicrophone) letGo();
   };
 }

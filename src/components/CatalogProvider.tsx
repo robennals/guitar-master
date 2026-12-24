@@ -4,6 +4,7 @@ import type { Catalog, SkillSummary, SongSummary } from '@/content/catalog';
 import type { TreeContent } from '@/tree/state';
 
 interface CatalogValue {
+  levels: string[];
   skills: Map<string, SkillSummary>;
   songs: Map<string, SongSummary>;
   tree: TreeContent;
@@ -16,7 +17,7 @@ export function CatalogProvider({ catalog, children }: { catalog: Catalog; child
   const value = useMemo(() => {
     const skills = new Map(catalog.skills.map((s) => [s.id, s]));
     const songs = new Map(catalog.songs.map((s) => [s.id, s]));
-    return { skills, songs, tree: { skills, songs } };
+    return { levels: catalog.levels, skills, songs, tree: { skills, songs } };
   }, [catalog]);
   return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
 }

@@ -19,6 +19,8 @@ const TICKS_PER_QUARTER = 960;
 
 export interface Microphone {
   sampleRate: number;
+  /** True while nothing at all is arriving, not even hiss: the browser says the microphone is on, but it isn't working. */
+  dead(): boolean;
   /** Copies the most recent `FRAME_SIZE` samples into `into`. */
   read(into: Float32Array<ArrayBuffer>): void;
   close(): void;
@@ -39,19 +41,44 @@ export async function openMicrophone(): Promise<Microphone> {
   }
   const microphoneClosed = allowMicrophone();
   // Made and started before the permission prompt, while the click still counts as the user starting audio.
-  const context = new AudioContext();
+  let context = new AudioContext();
   void context.resume().catch(() => {});
   try {
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
     });
-    const analyser = context.createAnalyser();
-    analyser.fftSize = FRAME_SIZE;
-    context.createMediaStreamSource(stream).connect(analyser);
-    const stopWaking = keepAwake(context);
+    let analyser = analyse(context, stream);
+    let stopWaking = keepAwake(context);
+    /** When a real microphone last sent anything: even a quiet room is never exactly zero. */
+    let lastSound = performance.now();
+    let rebuilds = 0;
+
+    /** iOS can start the microphone at a different sample rate from audio made before it, which then only ever hears silence. */
+    function rebuild() {
+      stopWaking();
+      void context.close();
+      context = new AudioContext();
+      void context.resume().catch(() => {});
+      analyser = analyse(context, stream);
+      stopWaking = keepAwake(context);
+    }
+
     return {
-      sampleRate: context.sampleRate,
-      read: (into) => analyser.getFloatTimeDomainData(into),
+      get sampleRate() {
+        return context.sampleRate;
+      },
+      read: (into) => {
+        analyser.getFloatTimeDomainData(into);
+        const now = performance.now();
+        if (into.some((sample) => sample !== 0)) {
+          lastSound = now;
+          rebuilds = 0;
+        } else if (rebuilds < MAX_REBUILDS && now - lastSound > SILENT_MS * (rebuilds + 1)) {
+          rebuilds++;
+          rebuild();
+        }
+      },
+      dead: () => performance.now() - lastSound > SILENT_MS * (MAX_REBUILDS + 1),
       close: () => {
         stopWaking();
         for (const track of stream.getTracks()) track.stop();
@@ -64,6 +91,17 @@ export async function openMicrophone(): Promise<Microphone> {
     microphoneClosed();
     throw e;
   }
+}
+
+/** How long exact silence from the microphone means something's wrong, and how often to try new audio before saying so. */
+const SILENT_MS = 700;
+const MAX_REBUILDS = 3;
+
+function analyse(context: AudioContext, stream: MediaStream): AnalyserNode {
+  const analyser = context.createAnalyser();
+  analyser.fftSize = FRAME_SIZE;
+  context.createMediaStreamSource(stream).connect(analyser);
+  return analyser;
 }
 
 /** Taps Safari counts as the user starting audio. */

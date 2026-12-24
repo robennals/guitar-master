@@ -2,7 +2,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { createApi, loadAlphaTab, type AlphaTabApi } from './alphatab';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
-import { playInSilentMode } from './phone-audio';
+import { playInSilentMode, whenMicrophoneChanges } from './phone-audio';
 
 let shared: Promise<AlphaTabApi> | undefined;
 let audio: AudioContext | undefined;
@@ -14,20 +14,28 @@ let audio: AudioContext | undefined;
  */
 function startAudio(): AudioContext {
   playInSilentMode();
+  if (audio?.state === 'closed') audio = undefined;
   audio ??= new AudioContext();
   if (audio.state !== 'running') void audio.resume().catch(() => {});
   return audio;
 }
 
+whenMicrophoneChanges(() => {
+  if (!audio) return;
+  void stopAll();
+  void audio.close().catch(() => {});
+  audio = undefined;
+});
+
 /** Has a player use audio we started, in place of its own. */
 function replaceAudio(api: AlphaTabApi, context: AudioContext): void {
   const output = api.player?.output;
-  if (!output || !('context' in output)) return;
-  if (output.context instanceof AudioContext) void output.context.close();
+  if (!output || !('context' in output) || output.context === context) return;
+  if (output.context instanceof AudioContext && output.context.state !== 'closed') void output.context.close();
   output.context = context;
 }
 
-function sharedApi(context: AudioContext): Promise<AlphaTabApi> {
+function sharedApi(): Promise<AlphaTabApi> {
   shared ??= (async () => {
     const host = document.createElement('div');
     host.setAttribute('aria-hidden', 'true');
@@ -35,7 +43,6 @@ function sharedApi(context: AudioContext): Promise<AlphaTabApi> {
     document.body.appendChild(host);
     const { synth } = await loadAlphaTab();
     const api = await createApi(host, { showTab: false });
-    replaceAudio(api, context);
     api.playerPositionChanged.on((e) => {
       if (api.score && api.playerState === synth.PlayerState.Playing) update(owner, beatAt(api.score, e.currentTick));
     });
@@ -155,8 +162,9 @@ export async function playTex(tex: string, opts: { loop?: boolean; owner?: objec
   const me = opts.owner ?? {};
   update(me, null);
   try {
-    const api = await sharedApi(context);
+    const api = await sharedApi();
     api.stop();
+    replaceAudio(api, context);
     const midiReady = nextEvent(api.midiLoaded);
     api.tex(tex);
     await midiReady;

@@ -40,6 +40,16 @@ export function seededRng(seed: number): () => number {
 const pick = <T,>(items: T[], rng: () => number): T => items[Math.floor(rng() * items.length)];
 const randInt = (lo: number, hi: number, rng: () => number) => lo + Math.floor(rng() * (hi - lo + 1));
 
+/** The items in a random order (Fisher–Yates). */
+export function shuffled<T>(items: T[], rng: () => number = Math.random): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = randInt(0, i, rng);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 /** A chord voiced upwards from the A string: root on string 5, next tones on strings 4, 3, 2. */
 function voiceFromA(rootFret: number, intervals: number[]): string[] {
   const rootMidi = OPEN_STRINGS[5] + rootFret;

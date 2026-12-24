@@ -5,6 +5,7 @@ import { lookUpChord } from '@/chords/book';
 import { pitchClasses } from '@/chords/theory';
 import { ChangeCounter } from '@/music/chord-changes';
 import { useProgress } from '@/progress/ProgressProvider';
+import { DeadMicrophone } from './SoundCheck';
 import { useHearing } from './use-hearing';
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   /** Where the learner's best count is saved, e.g. "changes:em-c". */
   scoreKey: string;
   seconds?: number;
+  /** Called when the time is up with how many clean changes the microphone heard. The learner's own count doesn't call it. */
+  onHeard?: (count: number) => void;
 }
 
 /** 'waiting': listening for the first chord, which starts the clock, so the learner has both hands free. */
@@ -37,7 +40,7 @@ function chordsToHear(from: string, to: string): [Set<number>, Set<number>] | nu
  * cleanly in a minute. It can listen and count the clean changes itself, or
  * the learner counts and types the number in.
  */
-export function ChangeTimer({ from, to, scoreKey, seconds = 60 }: Props) {
+export function ChangeTimer({ from, to, scoreKey, seconds = 60, onHeard }: Props) {
   const { snapshot, apply } = useProgress();
   const best = snapshot.scores[scoreKey];
   const chords = useMemo(() => chordsToHear(from, to), [from, to]);
@@ -58,6 +61,7 @@ export function ChangeTimer({ from, to, scoreKey, seconds = 60 }: Props) {
   useEffect(() => {
     if (phase !== 'running') return;
     if (left <= 0) {
+      if (mic.listening) onHeard?.(heard.count);
       mic.stop();
       setPhase('done');
       return;
@@ -107,6 +111,7 @@ export function ChangeTimer({ from, to, scoreKey, seconds = 60 }: Props) {
         </div>
       )}
       {mic.error && <p role="alert" className="mt-2 text-sm text-red-800">Couldn’t listen: {mic.error}</p>}
+      {mic.dead && <DeadMicrophone />}
       {phase === 'waiting' && <p className="text-lg">Strum {from} to start the clock.</p>}
       {phase === 'running' && (
         <div className="flex items-baseline gap-8">

@@ -10,10 +10,12 @@ interface Props {
   rounds?: number;
   /** Where the learner's best score is saved, e.g. "ear:major-minor". */
   scoreKey: string;
+  /** Called with the score at the end of each go. */
+  onFinish?: (score: number) => void;
 }
 
 /** Plays a sound, the learner picks what they heard; a short scored round. */
-export function EarQuiz({ kind, options, rounds = 10, scoreKey }: Props) {
+export function EarQuiz({ kind, options, rounds = 10, scoreKey, onFinish }: Props) {
   const { snapshot, apply } = useProgress();
   const best = snapshot.scores[scoreKey];
   const [round, setRound] = useState(0);
@@ -37,7 +39,9 @@ export function EarQuiz({ kind, options, rounds = 10, scoreKey }: Props) {
     setScore(newScore);
     const newRound = round + 1;
     setRound(newRound);
-    if (newRound >= rounds) void apply({ kind: 'score', key: scoreKey, score: newScore });
+    if (newRound < rounds) return;
+    void apply({ kind: 'score', key: scoreKey, score: newScore });
+    onFinish?.(newScore);
   }
 
   function restart() {

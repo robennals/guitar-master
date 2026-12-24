@@ -2,7 +2,7 @@
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { SkillLinks } from '@/components/SkillBits';
+import { SkillLinks, Tunes } from '@/components/SkillBits';
 import type { Video } from '@/content/types';
 import { useCatalog } from '@/components/CatalogProvider';
 import { useProgress } from '@/progress/ProgressProvider';
@@ -47,6 +47,7 @@ export function NextUp({ skillId, title, onLeave }: { skillId: string; title: st
         <section>
           <h2 className="font-display text-4xl font-semibold tracking-tight max-sm:text-3xl short:text-xl">Next: {next.title}</h2>
           <p className="mt-2 text-lg text-stone-600 max-sm:text-base short:mt-0 short:text-sm">{next.summary}</p>
+          <Tunes skill={next} className="mt-1 block font-medium" />
           <Link href={`/skills/${next.id}`} onClick={onLeave} className="mt-4 inline-flex min-h-12 items-center gap-1 rounded-full bg-amber-500 px-6 text-lg font-semibold text-stone-950 shadow-sm shadow-amber-500/30 transition hover:bg-amber-400 max-sm:w-full max-sm:justify-center short:mt-2 short:min-h-11 short:text-base">
             Start the next lesson
             <ChevronRight className="size-5 shrink-0" aria-hidden />

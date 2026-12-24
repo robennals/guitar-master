@@ -33,7 +33,7 @@ export function validateContent(c: Content): string[] {
     for (const r of s.requires) {
       const req = c.skills.get(r);
       if (!req) errors.push(`Skill "${s.id}" requires unknown skill "${r}" (${s.filePath})`);
-      else if (req.level > s.level) errors.push(`Skill "${s.id}" (level ${s.level}) requires "${r}" from a later level (${req.level}) (${s.filePath})`);
+      else if (req.place >= s.place) errors.push(`Skill "${s.id}" comes before "${r}" in content/course.yaml, but requires it (${s.filePath})`);
     }
     if (s.outline && s.body) errors.push(`Skill "${s.id}" is marked outline but has a lesson body (${s.filePath})`);
     if (!s.outline && !s.body) errors.push(`Skill "${s.id}" has no lesson body; mark it outline: true (${s.filePath})`);

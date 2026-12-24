@@ -140,16 +140,21 @@ test('choosing a guitar changes the sound mid-play, on every player, and is reme
   await expect(guitar).toHaveValue('nylon');
 });
 
+/** A lesson with explanations, tabs, extra help and chord charts. */
+const TAB_LESSON = '/skills/riffs-that-lift-a-finger';
+
 test('a lesson is a run of cards, and comes back to the one it was left on', async ({ page }) => {
-  await page.goto('/skills/open-chord-em');
-  await expect(page.getByRole('heading', { name: 'Your first chord', exact: true })).toBeVisible();
+  await page.goto(TAB_LESSON);
+  await expect(page.getByRole('heading', { name: 'Off and on', exact: true })).toBeVisible();
+  // Every tab says how the fretting hand plays it.
+  await expect(page.locator('[data-hand]')).toHaveText('Picking around a chord you hold');
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('heading', { name: 'One string at a time' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Whole Lotta Love' })).toBeVisible();
 
   // Extra help opens over the exercise.
   await page.getByRole('button', { name: 'More', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'If a string buzzes' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What we changed' })).toBeVisible();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   // The size control redraws the tab bigger, here and on later cards.
@@ -160,21 +165,67 @@ test('a lesson is a run of cards, and comes back to the one it was left on', asy
   await expect.poll(tabHeight).toBeGreaterThan(before);
 
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'One string at a time' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Whole Lotta Love' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Size' })).toContainText('110%');
 
   // The list of cards goes straight to one.
-  await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
-  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'Pick, lift, pick' }).click();
-  await expect(page.getByRole('heading', { name: 'Pick, lift, pick' })).toBeVisible();
+  await page.getByRole('button', { name: 'Riffs that lift a finger' }).click();
+  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'Write a riff' }).click();
+  await expect(page.getByRole('heading', { name: 'Write a riff' })).toBeVisible();
+});
+
+test('before tab is taught, a play-along lights up the strings to strike', async ({ page }) => {
+  await page.goto('/skills/picking-single-strings');
+  const player = page.locator('figure.play-along');
+  await expect(player.getByRole('listitem').first()).toHaveAccessibleName('low E');
+  await player.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(player.locator('li[data-sounding]')).toHaveCount(1, { timeout: 30_000 });
+  await player.getByRole('button', { name: 'Stop' }).click();
+  await expect(player.locator('li[data-sounding]')).toHaveCount(0);
+});
+
+test('passing a level’s test marks its lessons done', async ({ page }) => {
+  // Every string of E minor ringing at once, so whatever the tab asks for is there.
+  await page.addInitScript(fakeMic, [82.41, 123.47, 164.81, 196, 246.94, 329.63]);
+  await page.goto('/skills');
+  await page.getByRole('link', { name: 'Skip this level' }).first().click();
+  await expect(page).toHaveURL(/\/levels\/0\/test$/);
+  await page.getByRole('button', { name: 'Start' }).click();
+
+  for (const [i, title] of ['Pick around E minor', 'Bass note, then strum'].entries()) {
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
+    await page.getByRole('button', { name: 'Listen' }).click();
+    // The sound check is only offered the first time.
+    if (i === 0) await page.getByRole('region', { name: 'Sound check' }).getByRole('button', { name: 'Done' }).click();
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect(page.getByText(/^Passed: \d+% of the notes/)).toBeVisible({ timeout: 40_000 });
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+  }
+
+  // Finishing with something unpassed clears nothing.
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.getByRole('heading', { name: '2 of 3 passed' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Clear level 0' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+
+  for (const answer of ['E A D G B E', 'The thickest', 'Play the string open', 'The finger to use']) await page.getByRole('button', { name: answer, exact: true }).click();
+  await page.getByRole('button', { name: 'Check my answers' }).click();
+  await expect(page.getByText('Passed: 4 of 4')).toBeVisible();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.getByRole('button', { name: 'Clear level 0' }).click();
+  await expect(page.getByText('Level 0 is cleared.')).toBeVisible();
+  await openLastCard(page, '/skills/reading-tab');
+  await expect(page.getByRole('button', { name: /Done ✓/ })).toBeVisible();
 });
 
 for (const [held, width, height] of [['upright', 393, 659], ['sideways', 740, 340]] as const) {
   test(`every card of a lesson fits the screen on a phone held ${held}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    await page.goto('/skills/open-chord-em');
+    await page.goto(TAB_LESSON);
     const section = page.locator('main > section');
     const next = page.getByRole('button', { name: 'Next', exact: true });
+    await expect(next).toBeVisible();
     while (await next.isVisible()) {
       const spill = await section.evaluate((el) => {
         const stage = el.querySelector('.card-stage');
@@ -193,9 +244,7 @@ for (const [held, width, height] of [['upright', 393, 659], ['sideways', 740, 34
 
 test('on a phone, tab shows the start of the exercise until it is played, then counts in', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 659 });
-  await page.goto('/skills/open-chord-em');
-  await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
-  await page.getByRole('navigation', { name: 'Cards in this lesson' }).getByRole('button', { name: 'One string at a time' }).click();
+  await page.goto(TAB_LESSON);
   const play = page.getByRole('button', { name: 'Play', exact: true });
   await expect(play).toBeEnabled({ timeout: 30_000 });
   const countIn = page.locator('[data-count-in]');
@@ -206,8 +255,8 @@ test('on a phone, tab shows the start of the exercise until it is played, then c
 });
 
 test('a lesson prints as a page for each exercise', async ({ page }) => {
-  await page.goto('/skills/open-chord-em');
-  await page.getByRole('button', { name: 'Your first chord: E minor' }).click();
+  await page.goto(TAB_LESSON);
+  await page.getByRole('button', { name: 'Riffs that lift a finger' }).click();
   await page.getByRole('link', { name: 'Print / PDF' }).click();
   await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeEnabled({ timeout: 30_000 });
 
@@ -218,9 +267,10 @@ test('a lesson prints as a page for each exercise', async ({ page }) => {
   await expect(page.locator('[data-print-tab] svg').first()).toBeAttached();
 
   // An exercise has its explanation and its extra help on the same page.
-  const firstExercise = page.locator('.print-page').filter({ has: page.getByRole('heading', { name: 'One string at a time' }) });
-  await expect(firstExercise.getByRole('heading', { name: 'How to read a chord chart' })).toBeVisible();
-  await expect(firstExercise.getByRole('heading', { name: 'If a string buzzes' })).toBeVisible();
+  const exercise = page.locator('.print-page').filter({ has: page.getByRole('heading', { name: 'Whole Lotta Love' }) });
+  await expect(exercise.getByRole('heading', { name: 'That\'s a riff' })).toBeVisible();
+  await expect(exercise.getByRole('heading', { name: 'What we changed' })).toBeVisible();
+  await expect(exercise.getByText('Picking around a chord you hold')).toBeVisible();
   await expect(page.locator('.print-page').last().getByRole('heading', { name: 'Can you do this?' })).toBeVisible();
   await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveCount(0);
@@ -228,7 +278,7 @@ test('a lesson prints as a page for each exercise', async ({ page }) => {
   await page.emulateMedia({ media: 'print' });
   await expect(page.getByRole('button', { name: 'Print / Save as PDF' })).toBeHidden();
 
-  // The first page is too tall at full size (two explanations and extra help), but still takes one sheet.
+  // Each exercise takes one sheet, whatever it holds.
   await page.emulateMedia({ media: null });
   const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
   expect(pdf.match(/\/Type \/Page\b/g)).toHaveLength(await page.locator('.print-page').count());

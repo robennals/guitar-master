@@ -7,6 +7,7 @@ import { MarkDoneButton, SkillLinks } from '@/components/SkillBits';
 import type { Video } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import { missingPrerequisites } from '@/tree/state';
+import { ChartNotesProvider } from '@/widgets/ChordDiagram';
 import { CardSlotProvider } from './card-slot';
 import { lastCards } from './last-card';
 import { LessonChecklist, NextUp } from './LessonEnding';
@@ -25,6 +26,8 @@ interface Props {
   videos: Video[];
   /** Shown under the list of cards when the lesson's title is tapped. */
   about: ReactNode;
+  /** Whether chord charts show the note each string plays: not until a lesson has taught what those are. */
+  chartNotes: boolean;
 }
 
 const PILL = 'min-h-11 rounded-full px-5 font-semibold whitespace-nowrap transition';
@@ -35,7 +38,7 @@ function usesArrowKeys(target: EventTarget | null): boolean {
 }
 
 /** A lesson as cards that each fill the screen: exercises, with short explanations between them. */
-export function LessonDeck({ skillId, title, cards, checklist, videos, about }: Props) {
+export function LessonDeck({ skillId, title, cards, checklist, videos, about, chartNotes }: Props) {
   const saved = lastCards.use()[skillId] ?? 0;
   const done = useProgress().done.has(skillId);
   // After the exercises comes the checklist and, once the lesson is done, what's next.
@@ -83,6 +86,7 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about }: 
       </header>
 
       {/* Remounted for each card, so leaving one stops whatever it was playing. */}
+      <ChartNotesProvider show={chartNotes}>
       <CardSlotProvider value={slot} key={at}>
         {at === 0 && <LockedNote skillId={skillId} />}
         {at > checklistAt ? (
@@ -114,6 +118,7 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about }: 
           )}
         </footer>
       </CardSlotProvider>
+      </ChartNotesProvider>
 
       {listOpen && (
         <nav aria-label="Cards in this lesson" className="absolute inset-x-0 top-14 bottom-0 z-30 overflow-y-auto bg-[#faf8f5] px-4 pb-8 sm:px-10 short:top-11">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { loadContent } from '@/content/load';
+import { newSongChords } from '@/content/sequence';
 import { SongCover } from '@/components/SongCover';
 import { renderMdx } from '@/lib/mdx';
 import { numeralsText, progressionsForSong } from '@/progressions/book';
@@ -13,7 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function SongPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const song = loadContent().songs.get(id);
+  const content = loadContent();
+  const song = content.songs.get(id);
   if (!song) notFound();
   const progressions = progressionsForSong(id);
   return (
@@ -33,7 +35,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
           </a>
         )}
       </div>
-      <SongParts songId={id} />
+      <SongParts songId={id} newChords={newSongChords(content, song)} />
       {progressions.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Chord progressions in this song</h2>

@@ -10,12 +10,13 @@ export function makeContent(
   extra: Partial<Record<string, Partial<SkillMeta>>> = {},
 ): Content {
   const skillMap = new Map<string, SkillMeta>();
-  for (const [id, requires] of Object.entries(skills)) {
+  // In course order: prerequisites are listed before what needs them.
+  Object.entries(skills).forEach(([id, requires], place) => {
     skillMap.set(id, {
-      id, title: id, level: 0, area: 'foundations', summary: id, requires, newChords: [],
+      id, title: id, level: 0, place, area: 'foundations', summary: id, requires, tunes: [], newChords: [],
       outline: false, videos: [], filePath: `${id}.mdx`, body: LESSON, ...extra[id],
     });
-  }
+  });
   const songMap = new Map<string, SongMeta>();
   for (const s of songs) {
     songMap.set(s.id!, {
@@ -25,5 +26,5 @@ export function makeContent(
       links: {}, filePath: `${s.id}.mdx`, body: 'x', ...s,
     } as SongMeta);
   }
-  return { skills: skillMap, songs: songMap };
+  return { levels: ['Start'], skills: skillMap, songs: songMap };
 }

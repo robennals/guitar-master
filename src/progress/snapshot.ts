@@ -14,6 +14,8 @@ export interface ProgressSnapshot {
 
 export type ProgressChange =
   | { kind: 'skill'; id: string; done: boolean }
+  /** Marks several skills done at once, for passing a level's test. */
+  | { kind: 'skills'; ids: string[] }
   | { kind: 'songPart'; songId: string; part: string; done: boolean }
   | { kind: 'target'; songId: string; part: string; on: boolean }
   | { kind: 'score'; key: string; score: number };
@@ -29,6 +31,7 @@ const snapshotSchema = z.object({
 
 export const changeSchema: z.ZodType<ProgressChange> = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('skill'), id: z.string(), done: z.boolean() }),
+  z.object({ kind: z.literal('skills'), ids: z.array(z.string()) }),
   z.object({ kind: z.literal('songPart'), songId: z.string(), part: z.string(), done: z.boolean() }),
   z.object({ kind: z.literal('target'), songId: z.string(), part: z.string(), on: z.boolean() }),
   z.object({ kind: z.literal('score'), key: z.string(), score: z.number().int().min(0) }),
@@ -49,6 +52,8 @@ export function applyChange(s: ProgressSnapshot, c: ProgressChange): ProgressSna
   switch (c.kind) {
     case 'skill':
       return { ...s, skills: toggle(s.skills, c.id, c.done) };
+    case 'skills':
+      return { ...s, skills: [...new Set([...s.skills, ...c.ids])] };
     case 'songPart':
       return { ...s, songParts: toggle(s.songParts, `${c.songId}:${c.part}`, c.done) };
     case 'target': {

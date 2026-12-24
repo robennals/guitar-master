@@ -36,3 +36,7 @@ export function PrintCleanStrums({ name, frets, fingers, barre, count = 10 }: Co
     </div>
   );
 }
+
+export function PrintTuner() {
+  return <AppOnlyNote>use the tuner</AppOnlyNote>;
+}

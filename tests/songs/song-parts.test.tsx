@@ -20,7 +20,7 @@ test("each way to play a song links only to its own tabs; depths link to none", 
   }]);
   const html = renderToStaticMarkup(
     <CatalogProvider catalog={buildCatalog(content)}>
-      <ProgressProvider account={null}><SongParts songId="s" /></ProgressProvider>
+      <ProgressProvider account={null}><SongParts songId="s" newChords={{ strum: ['D6/9'], solo: [] }} /></ProgressProvider>
     </CatalogProvider>,
   );
   const cards = html.split('<li class="rounded-2xl').slice(1);
@@ -30,4 +30,7 @@ test("each way to play a song links only to its own tabs; depths link to none", 
   expect(cards[1]).toContain('Full tab: Solo tab ↗');
   expect(cards[1]).not.toContain('example.com/chords');
   expect(cards[2]).not.toContain('Full tab');
+  // Chords no lesson teaches are named on the way to play that needs them.
+  expect(cards[0]).toContain('D6/9');
+  expect(cards[1]).not.toContain('New chords');
 });

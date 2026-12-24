@@ -5,9 +5,11 @@ import { CleanStrums } from './CleanStrums';
 import { EarQuiz } from './EarQuiz';
 import { Fretboard } from './Fretboard';
 import { Beats, Picture } from './Pictures';
+import { PlayAlong } from './PlayAlong';
 import { StrumPattern } from './StrumPattern';
 import type { WidgetName } from './names';
 import { TabPlayer } from './TabPlayer';
+import { Tuner } from './Tuner';
 
 /** Every widget a lesson can use. docs/content-guide.md documents their props. */
 export const mdxComponents = {
@@ -20,7 +22,9 @@ export const mdxComponents = {
   EarQuiz,
   Fretboard,
   Picture,
+  PlayAlong,
   StrumPattern,
   TabPlayer,
+  Tuner,
   YouTube,
 } satisfies Record<WidgetName, unknown>;

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { checkTuning, noiseLevel, openStringNear, silenceFor, tunerReading } from '@/music/calibrate';
+import { checkTuning, nearestString, noiseLevel, OUT_OF_TUNE_CENTS, openStringNear, silenceFor, tunerPitch, tunerReading } from '@/music/calibrate';
 import { SILENCE_RMS } from '@/music/pitch';
+import { guitar, RATE } from '../helpers/guitar-audio';
 
 test('silence is a few times the background noise, so a quiet room lets quiet playing through', () => {
   expect(silenceFor(null)).toBe(SILENCE_RMS);
@@ -47,4 +48,24 @@ describe('checkTuning', () => {
   test('nothing measured yet', () => {
     expect(checkTuning(new Map())).toBeNull();
   });
+});
+
+test('tunes every string through a phone microphone in a noisy room, low E included', () => {
+  for (const [string, midi] of [[6, 40], [5, 45], [4, 50], [3, 55], [2, 59], [1, 64]])
+    for (let seed = 1; seed <= 20; seed++) {
+      const heard = tunerPitch(guitar([midi], { seed, cents: -30, bassCut: 300, noise: 0.008, volume: 0.7 }), RATE, SILENCE_RMS);
+      expect(heard, `string ${string}, seed ${seed}`).not.toBeNull();
+      expect(nearestString(heard ?? 0).string).toBe(string);
+      // Closer than the ear, or the sound check, would call out of tune.
+      expect(Math.abs(nearestString(heard ?? 0).cents + 30)).toBeLessThan(OUT_OF_TUNE_CENTS);
+    }
+});
+
+test('a tuner shows nothing for noise', () => {
+  expect(tunerPitch(guitar([], { noise: 0.03 }), RATE, SILENCE_RMS)).toBeNull();
+});
+
+test('a string is found however far out of tune it is', () => {
+  expect(nearestString(37)).toEqual({ string: 6, cents: -300 });
+  expect(nearestString(56.5)).toEqual({ string: 3, cents: 150 });
 });

@@ -7,9 +7,10 @@ import { songPartProgress } from '@/tree/state';
 
 /**
  * The ways to play a song (easiest first) and the ways to go deeper, each with its skills and a "done" toggle.
- * Each way to play it links to full tabs that need only its listed skills.
+ * Each way to play it links to full tabs that need only its listed skills, and names the chords (`newChords`, by
+ * arrangement) that no lesson teaches first, so it never looks playable without them.
  */
-export function SongParts({ songId }: { songId: string }) {
+export function SongParts({ songId, newChords }: { songId: string; newChords: Record<string, string[]> }) {
   const { songs, skills } = useCatalog();
   const { done, songDone, snapshot, apply } = useProgress();
   const song = songs.get(songId)!;
@@ -34,6 +35,9 @@ export function SongParts({ songId }: { songId: string }) {
               </li>
             ))}
           </ul>
+        )}
+        {newChords[part]?.length > 0 && (
+          <p className="mt-2 text-sm text-stone-700"><span className="font-medium">New chords, taught below:</span> {newChords[part].join(', ')}</p>
         )}
         {tabs.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-2 text-sm">

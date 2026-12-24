@@ -28,6 +28,12 @@ describe('skills', () => {
     await setSkillDone(db, 'u1', 'a', true);
     expect(await getDoneSkills(db, 'u1')).toEqual(new Set(['a']));
   });
+  test('several can be marked at once, whether or not they were done before', async () => {
+    await setSkillDone(db, 'u1', 'a', true);
+    await applyChangeToDb(db, 'u1', { kind: 'skills', ids: ['a', 'b'] });
+    await applyChangeToDb(db, 'u1', { kind: 'skills', ids: [] });
+    expect(await getDoneSkills(db, 'u1')).toEqual(new Set(['a', 'b']));
+  });
   test("users don't see each other's progress", async () => {
     await setSkillDone(db, 'u1', 'a', true);
     expect(await getDoneSkills(db, 'u2')).toEqual(new Set());

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { AREA_LABELS } from '@/content/types';
 import { loadContent } from '@/content/load';
 import { readLesson } from '@/lesson/cards';
+import { knowsChartNotes } from '@/lesson/chart-notes';
+import { ChartNotesProvider } from '@/widgets/ChordDiagram';
 import { renderMdx } from '@/lib/mdx';
 import { printPages } from '@/print/pages';
 import { printComponents } from '@/print/print-components';
@@ -20,7 +22,8 @@ const render = (source: string) => (source ? renderMdx(source, printComponents) 
 /** A lesson laid out for paper: a sideways page for each exercise, then the checklist. */
 export default async function PrintableLesson({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const skill = loadContent().skills.get(id);
+  const content = loadContent();
+  const skill = content.skills.get(id);
   if (!skill || skill.outline) notFound();
 
   const h = await headers();
@@ -32,6 +35,7 @@ export default async function PrintableLesson({ params }: { params: Promise<{ id
   return (
     <main className="print-layout mx-auto max-w-5xl px-4 py-8 print:max-w-none print:p-0">
       <PrintToolbar lessonHref={`/skills/${id}`} />
+      <ChartNotesProvider show={knowsChartNotes(content, skill)}>
       <div className="overflow-x-auto print:overflow-visible">
         {pages.map(async ({ explanations, exercise }, i) => (
           <PrintSheet key={exercise?.title ?? 'checklist'}>
@@ -89,6 +93,7 @@ export default async function PrintableLesson({ params }: { params: Promise<{ id
           </PrintSheet>
         ))}
       </div>
+      </ChartNotesProvider>
     </main>
   );
 }
