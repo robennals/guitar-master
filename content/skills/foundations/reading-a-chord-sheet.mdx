@@ -1,42 +1,45 @@
 ---
 id: reading-a-chord-sheet
 title: "Reading a chord sheet"
-level: 1
 area: foundations
-summary: "Read the chord sheets on tab sites: chords over lyrics, bar charts, and shapes typed as numbers."
-requires: ["reading-tabs-online", "strumming-quarter-notes", "open-chord-c", "open-chord-g"]
+summary: "Turn a page of words and chord names into a sea shanty, then into any song you like."
+requires: ["reading-tabs-online", "missing-strums"]
+tunes: ["Drunken Sailor (with new words)"]
 outline: false
 ---
 
 <Explain title="Chords over the words">
 
-A **chord sheet** is a song's words with chord names above them. Each chord starts on the word or syllable right under it. Keep strumming it until the next name.
+A **chord sheet** is a song's words with chord names above them. Change chord on the word right under the name, and keep strumming it until the next one.
 
-The sheet doesn't say how long a chord lasts. Listen to the record. Most changes land on beat 1.
+It doesn't say how long a chord lasts. You get that from knowing the tune, or from the record.
 
 | You see | It means |
 |---|---|
 | `[Verse]` `[Chorus]` | the section of the song |
-| a line of chords, no words | often the intro, a bar each |
-| `(words in brackets)` | usually backing vocals |
+| a line of chords, no words | often the intro |
 
 </Explain>
 
-<Exercise title="Play a verse">
+<Exercise title="Sing it like a sailor">
 
-Give each chord one bar of four strums. Say the words in time, changing chord on the word underneath.
+These are our words, to the tune of "Drunken Sailor". Eight quick strums to each line. The last line has two chords, so four each.
 
 ```
 [Verse]
-Em                    Am
-  Walking down the road at night,
-Em                Am
-  counting every star
+Em
+Who's got a pick for my rusty six-string?
+D
+Who's got a pick for my rusty six-string?
+Em
+Who's got a pick for my rusty six-string?
+D                Em
+Play it till the morning!
 ```
 
-<More title="If you lose the words">
+<More title="If you'd rather not sing">
 
-Hum, or say only the word each chord lands on. Keep the strum going whatever happens.
+Hum it, or say the words in time. Keep the strum going whatever happens.
 
 </More>
 
@@ -50,7 +53,7 @@ Turn it sideways. When long lines wrap, the chords slide away from their words.
 
 <Explain title="Bar charts">
 
-Some sheets write the chords in bars, with bar lines like the ones in tab. This does show how long each chord lasts.
+Some sheets leave out the words and write the chords in bars. Now you can see how long each one lasts.
 
 They use the same repeat marks as [typed tab](/skills/reading-tabs-online).
 
@@ -64,32 +67,32 @@ They use the same repeat marks as [typed tab](/skills/reading-tabs-online).
 
 </Explain>
 
-<Exercise title="Play the chart">
+<Exercise title="Same song, as a chart">
 
-`| Em | % | Am / / / | N.C. | C | G |`
+`| Em | % | D | % |` `| Em | % | D | Em |`
 
-Strum on every beat, reading the chart instead of the tab.
+Read the chart, not the tab. Sing along if you like.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Em, %, Am / / /, N.C., C, G" speed={70} loop tex="\tempo 80 .
+<TabPlayer title="Drunken Sailor, the chords" speed={50} loop tex="\tempo 200 .
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-r.1 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Explain title="A chord in six characters">
 
-Sheets often write a chord's shape as six characters, one for each string, **low E first**.
+Sheets often write a chord's shape as six characters, one for each string, **thickest first**.
 
 A number is the fret to press, **0** is open and **x** means don't play that string. So Em is `022000` and C is `x32010`. It doesn't say which fingers to use.
 
@@ -100,23 +103,23 @@ A number is the fret to press, **0** is open and **x** means don't play that str
 
 </Explain>
 
-<Exercise title="From text to shape">
+<Exercise title="Crack the codes">
 
-Work these out one string at a time, using any fingers that reach.
+Make each shape one string at a time. You know all three chords. Then strum them in a row.
 
-1. Make `x02210`. Which chord is it?
-2. Make `022100`. How is it different from Em?
-3. Write `320003` as a chord chart on paper.
+1. `x02210`
+2. `320003`
+3. `x02220`
 
 <More title="Answers">
 
-1 is Am. 2 is E: it's Em with fret 1 added on the G string. 3 is G: low E fret 3, A fret 2, high E fret 3, and the rest open.
+Am, G and A.
 
 </More>
 
 <More title="If it's written as a column">
 
-Some sheets stack the numbers like tab, with low E at the bottom. Read it from the bottom up. This is C again:
+Some sheets stack the numbers like tab, so read from the bottom up. This is C again:
 
 ```
 e|-0-
@@ -133,31 +136,30 @@ E|-x-
 
 <Explain title="Around the edges of the page">
 
-Read the top first. It says if you need a different tuning, or a **capo**: a clamp that goes across the strings.
+Read the top first. It says if the song needs another tuning, or a **capo**: a clamp that goes across the strings.
 
-The chord boxes on tab sites show just one way to play each chord, often a hard one. Use the shape you know. The strumming pattern is one person's guess, so trust the record.
+The chord boxes on tab sites show just one way to play each chord, often a hard one. Use the shape you know.
 
 | You see | It means |
 |---|---|
 | `Capo 2` | put a [capo](/skills/capo-basics) at fret 2 |
 | `Eb`, `1/2 step down` | [tune down](/skills/tuning-down-a-half-step) first |
 | `Standard` | normal tuning |
-| `*` by a chord | there's a note about it at the bottom |
 
 </Explain>
 
-<Exercise title="Read a real one">
+<Exercise title="Now a song you love">
 
-Pick a song you like from [the songs here](/songs) and open one of its chord sheets.
+Pick one from [the songs here](/songs), or search for its name and "chords".
 
-1. Find the tuning, and the capo if there is one.
-2. Find each section's label.
-3. Count how many different chords it uses. How many do you know?
-4. Play the record and point to each chord name as it changes.
+1. Check the top: normal tuning, no capo?
+2. How many of its chords do you know? Find a song where it's all of them.
+3. Play the record and point to each chord name as it changes.
+4. Strum the first verse on your own, and sing or hum it.
 
 <More title="If you get lost">
 
-Count bars as you listen, and write the verse out as a bar chart. Songs repeat, so one verse usually gives you all of them.
+Count the bars as you listen, and write the verse as a bar chart. Songs repeat, so one verse usually gives you all of them.
 
 </More>
 
@@ -171,9 +173,9 @@ Those are riffs or intros. Skip them for now and keep to the chords.
 
 <Done>
 
-- Play "Play the chart" at 100%, silent all through the N.C. bar
+- Play and sing (or hum) "Sing it like a sailor"
 - Say what `%`, `/` and `N.C.` mean in a bar chart
-- Make a chord shape from six characters, and write one down from a chart
-- Follow a real chord sheet while the record plays
+- Make a chord shape from six characters
+- Strum a verse of a song you love from its chord sheet
 
 </Done>

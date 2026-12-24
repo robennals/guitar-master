@@ -1,170 +1,133 @@
 ---
 id: writing-a-chord-progression
 title: "Write your first progression"
-level: 2
 area: creativity
-summary: "Use chords from one key to make a four-chord loop of your own."
+summary: "Change one chord in a famous loop, and you've started writing your own song."
 requires: ["progression-i-v-vi-iv", "progression-i-iv-v", "open-chord-dm"]
+tunes: ["A song of your own"]
 outline: false
 videos:
   - { title: "JustinGuitar — Songwriting for beginners: write your first song now", url: "https://www.youtube.com/watch?v=6ZSt-6D9wVo" }
 ---
 
-<Exercise title="A loop to steal from">
+<Exercise title="Steal a loop, change one chord">
 
-Four chords in G, one bar each. Play it until you can hum the bass. You'll soon be changing it.
+First G, D, Em, C, the loop from "Let It Be". Then one chord changes, and it's nobody's but yours.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="I, IV, vi, V in G" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+<TabPlayer title="One chord different" speed={65} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'Theirs'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'Yours'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+
+<More title="Is that allowed?">
+
+Yes. Songwriters have always borrowed progressions. The tune and the words are what make a song yours.
+
+</More>
 
 </Exercise>
 
 <Explain title="Your palette">
 
-Any of these chords sounds right next to the others, because one key makes them all. So there are no wrong chords here. You're only choosing an order.
+These all come from one key, so nothing here is wrong. You're only choosing an order.
 
-All-major loops sound bright and simple. Each minor chord you add makes it moodier.
+All major sounds sunny. Each minor chord adds some shade.
 
-| | I | ii | iii | IV | V | vi |
-|---|---|---|---|---|---|---|
-| **G** | G | Am | (Bm) | C | D | Em |
-| **C** | C | Dm | Em | F | G | Am |
+| | I | ii | IV | V | vi |
+|---|---|---|---|---|---|
+| **G** | G | Am | C | D | Em |
+| **C** | C | Dm | F | G | Am |
 
 </Explain>
 
 <Exercise title="Let a die write it">
 
-In G, one bar per chord.
+Start on G. Roll for the next three chords, and play what you get, a bar each.
 
-1. Start on G and end on D.
-2. Roll for chords 2 and 3: 1 or 2 is Am, 3 is C, 4 is D, 5 is Em, 6 is your choice.
-3. Play it four times round.
-4. Roll twice more. Which loop is better?
+1. 1 or 2 is Am, 3 is C, 4 is D, 5 is Em. 6 is your choice.
+2. Play it four times round before you judge it.
+3. Roll again. Which one made you hum?
 
 <More title="No die?">
 
-Put your finger on the table with your eyes closed. Any limit will do. It's easier to write when you can't choose everything.
+Point at the palette with your eyes shut.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Only the ending changes">
+<Exercise title="The last chord decides">
 
-The same loop twice, but the last chord is D, then C. Which one pulls you harder back to the start?
+The same loop, ending on D and then on C. D throws you back to the start. C lets you drift there.
 
 <ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="G, Em, Am, D, then G, Em, Am, C" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |" />
+<TabPlayer title="Two ways to end a loop" speed={70} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
-
-<Explain title="The last chord sends you back">
-
-A loop starts again well when its last chord wants to go home.
-
-Starting on I helps too: it tells the listener where home is.
-
-| Last chord | What it does |
-|---|---|
-| **V** | pulls hard back to I |
-| **IV** | leads back gently |
-| **I** | sounds finished, so the loop stops. Good for a last line. |
-
-</Explain>
 
 <Exercise title="Write your verse">
 
-Now choose on purpose.
+Four chords, on purpose this time.
 
-1. Pick G or C.
-2. Start on I. End on IV or V.
-3. Choose chords 2 and 3, with at least one minor chord.
-4. Play it four times. Swap one chord if a change feels wrong.
-5. Write it down in names and in numbers.
-
-<More title="What to write">
-
-Something like: I – vi – IV – V = G – Em – C – D. The numbers let you move it to any key.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Same chords, new song">
-
-Keep your verse exactly as it is and change one thing at a time.
-
-1. **Length:** hold one of the chords for two bars.
-2. **Strum:** quiet downstrokes, then your full pattern.
-3. **Tempo:** 60 bpm, then 120.
-
-Keep the version that feels most like yours.
+1. Start on I. End on IV or V.
+2. Choose the two in the middle, with at least one minor.
+3. Hum over it. Swap one chord if a change feels wrong.
+4. Write it down in numbers, so you can move it to any key.
 
 </Exercise>
 
 <Exercise title="Write a chorus that lifts">
 
-Four more chords in the same key.
+Four more chords from the same key. You want it to feel as if the lights came up.
 
-1. Start on IV or vi, not I.
-2. End on V, so it leads back to the verse.
-3. Play verse, then chorus. Does it feel like the lights came up?
+1. Start on IV or vi, not at home.
+2. End on V, to lead back into the verse.
+3. Play verse, then chorus, and strum the chorus louder.
 
 <More title="If it doesn't lift">
 
-Start on IV instead of vi, or play the verse more quietly.
+Play the verse more quietly. Or hold the first chorus chord for two bars.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Play the whole song">
+<Exercise title="Play your song">
 
-Verse, verse, chorus, verse, chorus, without stopping. Record it on your phone, humming anything that comes.
+Verse, verse, chorus, verse, chorus, and finish at home. Record it on your phone.
 
-1. Verse, twice
-2. Chorus
-3. Verse
-4. Chorus, ending on I
-
-<More title="If you lose the beat">
-
-Slow down, or swap in a chord you can reach in time. The beat matters more than the perfect chord.
-
-</More>
-
-<More title="Listen tomorrow">
-
-You'll hear it more clearly the next day. A tune you hummed without thinking may be the best thing on it.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Move it to another key">
-
-Use your numbers to rewrite the verse in the other key, G to C or C to G. Then play it.
-
-| | I | ii | iii | IV | V | vi |
-|---|---|---|---|---|---|---|
-| **G** | G | Am | (Bm) | C | D | Em |
-| **C** | C | Dm | Em | F | G | Am |
+1. Hum anything that comes.
+2. Don't stop for mistakes.
+3. Give it a name.
+4. Listen tomorrow. The bit you remember is the best bit.
 
 </Exercise>
 
@@ -172,8 +135,7 @@ Use your numbers to rewrite the verse in the other key, G to C or C to G. Then p
 
 - Write a verse and a chorus, in names and in numbers
 - Say why you chose each last chord
-- Play verse, verse, chorus, verse, chorus without stopping
-- Record it
-- Play your verse in a second key
+- Play your whole song without stopping
+- Record it, and give it a name
 
 </Done>

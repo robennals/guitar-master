@@ -1,141 +1,119 @@
 ---
 id: chord-embellishments
 title: "Decorating chords as you strum"
-level: 5
 area: chords
-summary: "Hammer sus and add9 notes on and off between strums, to make a held chord sparkle."
+summary: "Flick one finger on and off between strums, and dress up Sweet Home Alabama."
 requires: ["add9-chords", "hammer-ons-and-pull-offs", "strumming-through-changes", "what-a-key-is"]
+tunes: ["Sweet Home Alabama (with decorations)"]
 newChords: []
 outline: false
 ---
 
 <Exercise title="Just the flick">
 
-Hold D and pick only the high E string. Hammer on from the sus2 note, then pull off from the sus4 note. Your middle finger stays down while your little finger adds fret 3.
+Hold D. Pull off from the sus4 note, then hammer on from the sus2 note. You pick only half of what you hear.
 
 <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
-<TabPlayer title="The D decorations on their own" speed={50} loop tex="\tempo 70 .
-0.1{h}.8{txt 'Hold' ch 'D'} 2.1.8 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 3.1{h}.8 2.1.8 |" />
+<TabPlayer title="Flicks on D" hand="chord" speed={60} loop tex="\tempo 80 .
+3.1{h}.8{ch 'D' txt 'Little off'} 2.1.8 0.1{h}.8{txt 'Middle on'} 2.1.8 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 |" />
 
 </Exercise>
 
-<Exercise title="Strum, then hammer on">
+<Exercise title="Strum and flick">
 
-On beats 2 and 4, strum with your middle finger lifted, then hammer it down. One strum gives you two sounds.
+Now put the flicks between strums. Keep your picking arm swinging through them, so the next strum lands on time.
+
+<ChordDiagram name="D" frets="xx0232" fingers="000132" />
+
+<TabPlayer title="D, strummed and flicked" hand="chord" speed={60} loop tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Flick low on C and G">
+
+C and G sound best with a flick on the thick strings. Lift your middle finger, pick, and hammer it back.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
+
+<TabPlayer title="C and G with a low flick" hand="chord" speed={60} loop tex="\tempo 90 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8{txt 'Middle on'} 2.4.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8{txt 'Middle on'} 2.5.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Sweet Home Alabama, dressed up">
+
+You've strummed this one plain. Now D, C and G each get a flick.
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Dsus2 hammered into D" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="Sweet Home Alabama, decorated" hand="chord" speed={60} loop tex="\tempo 98 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 (0.4 2.3 3.2 2.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8 2.4.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+
+<More title="What we changed">
+
+The chords are the song's. The decorations are ours: the record's are busier, and different every time.
+
+</More>
+
+</Exercise>
+
+<Exercise title="One strum, two sounds">
+
+Strum with a finger already lifted, then hammer it down while everything rings. It sounds as if the chord opens.
+
+<ChordRow>
+  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="Dsus2 hammered into D" hand="chord" speed={60} loop tex="\tempo 90 .
 (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4{lr} 2.3{lr} 3.2{lr} 0.1{h}).8{bd} 2.1.8 (0.4 2.3 3.2 2.1).4{bd} (0.4{lr} 2.3{lr} 3.2{lr} 0.1{h}).8{bd} 2.1.8 |" />
 
 </Exercise>
 
-<Exercise title="Strum, then pull off">
+<Exercise title="A jangly loop">
 
-The same from above: strum with your little finger down, then pull it off to land on D.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-</ChordRow>
-
-<TabPlayer title="Dsus4 pulled off to D" speed={60} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4{lr} 2.3{lr} 3.2{lr} 3.1{h}).8{bd} 2.1.8 (0.4 2.3 3.2 2.1).4{bd} (0.4{lr} 2.3{lr} 3.2{lr} 3.1{h}).8{bd} 2.1.8 |" />
-
-</Exercise>
-
-<Exercise title="Strum and flick D">
-
-Now the flicks go between the strums. Keep your picking arm swinging through them, so the next strum lands on time.
-
-<ChordDiagram name="D" frets="xx0232" fingers="000132" />
-
-<TabPlayer title="D with flicks on beats 3 and 4" speed={60} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="The same on A">
-
-A's 3rd is on the B string, so the flicks move there.
-
-<ChordDiagram name="A" frets="x02220" fingers="001230" />
-
-<TabPlayer title="A with flicks on beats 3 and 4" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} 3.2{h}.8 2.2.8 0.2{h}.8 2.2.8 |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Flick a 9th onto C">
-
-Keep your index finger down on the B string. On beat 3, your little finger plays the 9th above it and pulls off.
+A's flicks are on string 2, and so is C's: your little finger adds the 9th and pulls off.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Cadd9" frets="x32030" fingers="032040" />
-</ChordRow>
-
-<TabPlayer title="C with the 9th pulled off" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 3.2{h}.8 1.2.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Hammer with your middle finger">
-
-These decorations are low down. On C, lift your middle finger off the D string and hammer it back. On G, do the same on the A string.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-</ChordRow>
-
-<TabPlayer title="C and G with a low hammer-on" speed={50} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8 2.4.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="One flick in every bar">
-
-D, A, C, G, each with a decoration on beat 3. Make it as loud as the strums around it.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="D – A – C – G, decorated" speed={50} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 (0.4 2.3 3.2 2.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} 3.2{h}.8 2.2.8 (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8 2.4.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+<TabPlayer title="A, C and D with flicks" hand="chord" speed={60} loop tex="\tempo 90 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} 3.2{h}.8 2.2.8 0.2{h}.8 2.2.8 | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 3.2{h}.8 1.2.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Decorate a song">
+<Exercise title="Decorate a song of your own">
 
-Now use them in something you already strum.
+Take any song you strum with D, A, C or G in it.
 
-1. Pick a song with D, A, C or G in it.
-2. Find a place where that chord lasts a whole bar.
-3. Swap the strums on beat 3 for a flick.
-4. Leave the next bar plain. A few decorations sound better than one in every bar.
+1. Find a chord that lasts a whole bar.
+2. Swap the strums on beat 3 for a flick.
+3. Leave the next bar plain. A few flicks sound better than one in every bar.
+4. Change your mind each time round.
 
 </Exercise>
 
 <Done>
 
-- Play "Strum, then hammer on" and "Strum, then pull off" at 100%, with both sounds clear
-- Play "Strum and flick D" and "The same on A" at 100%, with the flicks as loud as the strums
-- Keep "One flick in every bar" going for two minutes
+- Make the hammered notes as loud as the picked ones in "Just the flick"
+- Play "Sweet Home Alabama, dressed up" at 100% without the strum stopping
+- Play "One strum, two sounds" at 100%
 - Play a song you know with two decorations of your own
 
 </Done>

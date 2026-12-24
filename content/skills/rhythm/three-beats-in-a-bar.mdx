@@ -1,19 +1,19 @@
 ---
 id: three-beats-in-a-bar
 title: "Three beats in a bar"
-level: 2
 area: rhythm
-summary: "Count and strum in 3/4, the rhythm of a waltz: bass, strum, strum."
-requires: ["bass-note-then-strum", "open-chord-g", "open-chord-c", "open-chord-d"]
+summary: "Sway instead of march: bass, strum, strum, and you can play Happy Birthday."
+requires: ["bass-note-then-strum", "open-chord-g", "open-chord-c", "open-chord-d", "one-finger-per-fret", "two-chords-in-a-bar"]
+tunes: ["Amazing Grace", "Happy Birthday"]
 newChords: []
 outline: false
 ---
 
-<Explain title="Three beats in a bar">
+<Explain title="Counting in threes">
 
-Some music counts in threes, like a waltz: "**1**, 2, 3, **1**, 2, 3".
+Some music sways: "**1**, 2, 3, **1**, 2, 3". That's a **waltz**.
 
-Two numbers at the start of written music say which. That's the **time signature**. The top number is how many beats are in a bar: **4/4** ("four-four") has four, and **3/4** has three.
+The two numbers at the start of the music tell you. **4/4** ("four-four") has four beats in a bar, and **3/4** has three.
 
 <Beats label="4/4" pattern=">1 1 1 1" />
 
@@ -21,132 +21,119 @@ Two numbers at the start of written music say which. That's the **time signature
 
 </Explain>
 
-<Exercise title="Count in threes">
+<Exercise title="Boom, chick, chick">
 
-"1, 2, 3, 1, 2, 3." Pluck low E on 1, and the A string on 2 and 3.
-
-<TabPlayer title="Three beats per bar (3/4)" speed={100} loop tex="\tempo 80 \ts 3 4 .
-0.6.4 0.5.4 0.5.4 |
-0.6.4 0.5.4 0.5.4 |" />
-
-<More title="If you count a fourth beat">
-
-Everyone does at first. Say "one, two, three" out loud, with a big "one".
-
-</More>
-
-</Exercise>
-
-<Exercise title="Strum in threes">
-
-Three downstrokes in each bar. The bars go by faster than you're used to.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Em, three strums a bar" speed={80} loop tex="\tempo 80 \ts 3 4 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Change every three beats">
-
-The next chord comes a beat sooner than it would in 4/4.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Em and Am in 3/4" speed={60} loop tex="\tempo 80 \ts 3 4 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Bass, strum, strum">
-
-Pick the chord's lowest note on 1, then strum the thinner strings on 2 and 3. That's the sound of a waltz.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Bass, strum, strum on Em" speed={80} loop tex="\tempo 80 \ts 3 4 .
-0.6.4{ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} |
-0.6.4{ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Three chords in a waltz">
-
-Each bass note is on a different string: low E for G, A for C, and D for D.
+Bass note on 1, then two light strums. Every waltz there is runs on this.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Waltz pattern: G, C, D, G" speed={60} loop tex="\tempo 100 \ts 3 4 .
+<TabPlayer title="Waltzing on G and C" hand="chord" speed={70} loop tex="\tempo 100 \ts 3 4 .
 3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
-3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} |
-0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
 3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |" />
 
-<More title="If you pick the wrong string">
+<More title="If a fourth beat creeps in">
 
-Hold each chord and pick only its bass note, right through the loop. Add the strums once your pick finds each one without looking.
+Your hand is used to fours. Say "one, two, three" out loud, with a big "one".
 
 </More>
 
 </Exercise>
 
-<Exercise title="A whole waltz">
+<Exercise title="Amazing Grace">
 
-Eight bars, with a last chord that rings. Keep it going for two minutes.
+Sing it if you know it. The tune starts one beat before the first G, so the first long word lands with your bass note.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="An eight-bar waltz" speed={70} loop tex="\tempo 100 \ts 3 4 .
+<TabPlayer title="Amazing Grace, bass and strums" hand="chord" speed={65} loop tex="\tempo 90 \ts 3 4 .
 3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
-0.6.4{ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} |
-3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
 0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
 3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
-3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
 0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{d bd txt 'Let it ring' ch 'G'} |" />
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Threes or fours?">
+<Exercise title="The tune itself">
 
-Put on five songs you know, without your guitar.
+Now play what you were singing. Index finger at fret 1, and two beats of silence before you come in.
 
-1. Tap your foot until it lands evenly with the music.
-2. Find the beat that feels like a landing, and call it 1.
-3. Count from there. Do you land on 1 again after three beats, or four?
+<TabPlayer title="Amazing Grace, the tune" hand="fret 1" speed={60} loop tex="\tempo 90 \ts 3 4 .
+r.2 0.4.4 |
+0.3.2 0.2.8 0.3.8 |
+0.2.2 2.3.4 |
+0.3.2 2.4.4 |
+0.4.2 0.4.4 |
+0.3.2 0.2.8 0.3.8 |
+0.2.2 2.3.4 |
+3.2.2{d} |" />
 
-<More title="If neither fits">
+</Exercise>
 
-Most songs are in four, so try that first. Slow ballads that sway from side to side often count in threes, or in sixes.
+<Exercise title="Happy Birthday">
+
+The most useful waltz you'll ever learn. "Happy" comes before the first bar, and "birth" lands on it.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="Happy Birthday, bass and strums" hand="chord" speed={65} loop tex="\tempo 100 \ts 3 4 .
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 0.3 0.2 3.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{d bd ch 'G'} |" />
+
+<More title="The quick change">
+
+D arrives on beat 3 of bar 7, near the end. If it won't come, stay on G for that bar and nobody will mind.
 
 </More>
+
+</Exercise>
+
+<Exercise title="A waltz of your own">
+
+Loop any three or four of G, Em, C and D as boom, chick, chick.
+
+1. Give each chord two bars, and hum over it.
+2. Pick one place for a chord that lasts a single bar.
+3. End on the chord that feels like home, and let it ring.
+4. Now play it for someone who can dance.
 
 </Exercise>
 
 <Done>
 
-- Say what the top number in 3/4 tells you
-- Play "Change every three beats" at 100% without adding a fourth beat
-- Play "Three chords in a waltz" at 100%, picking the right bass string every time
-- Keep "A whole waltz" going for two minutes at 100%
-- Tell a song in three from a song in four
+- Tell 3/4 from 4/4 by counting
+- Play "Amazing Grace" at 100%, picking the right bass string each time
+- Play "Happy Birthday" while someone sings it
+- Make up a waltz
 
 </Done>

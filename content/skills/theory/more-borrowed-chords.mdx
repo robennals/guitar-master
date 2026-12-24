@@ -1,34 +1,40 @@
 ---
 id: more-borrowed-chords
 title: "More borrowed chords"
-level: 6
 area: theory
 summary: "The ♭VII, ♭VI and ♭III: big rock chords borrowed from the minor key."
 requires: ["borrowed-chords", "moving-chord-shapes"]
+tunes: ["Hey Jude (the ending)", "Super Mario (the end-of-level fanfare)", "Purple Haze (the verse chords)"]
 outline: false
 ---
 
-<Exercise title="Two ways home">
+<Exercise title="Hey Jude, the long goodbye">
 
-B7 tugs you back to E. D walks back in with a swagger. Listen to how each one arrives.
+I, ♭VII, IV, I. The Beatles went round this for four minutes. Start quietly, and get louder each time.
 
 <ChordRow>
   <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
-<TabPlayer title="E, B7, E, D" speed={80} loop tex="\tempo 80 . (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} | (2.5 1.4 2.3 0.2 2.1).2{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |" />
+<TabPlayer title="Hey Jude, the ending" speed={70} loop tex="\tempo 75 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
+
+<More title="What we changed">
+
+The record is in F. In E, every chord is one you know.
+
+</More>
 
 </Exercise>
 
 <Explain title="♭VII, the rock chord">
 
-D isn't in E major. It's borrowed from E minor.
-
-It's built on the key's 7th note, lowered one fret: D♯ becomes D. So it's called **♭VII**, "flat seven".
-
-B7 has the D♯, a fret below home, and that's the tug. D doesn't. It just steps up two frets to E.
+D isn't in E major. It's borrowed from E minor, and built on the key's 7th note, one fret lower. So it's **♭VII**, "flat seven".
 
 | | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|
@@ -37,29 +43,9 @@ B7 has the D♯, a fret below home, and that's the tug. D doesn't. It just steps
 
 </Explain>
 
-<Exercise title="Stomp home">
+<Exercise title="The Mario fanfare">
 
-I – ♭VII – IV – I: the long singalong ending of *Hey Jude* goes round like this. Play it louder each time.
-
-<ChordRow>
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-</ChordRow>
-
-<TabPlayer title="E, D, A, E" speed={80} loop tex="\tempo 80 . (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |" />
-
-<More title="Not the same as vii°">
-
-The key's own seventh chord is D♯ diminished: tense and rare. ♭VII is a plain major chord a fret lower, and it's everywhere in rock.
-
-</More>
-
-</Exercise>
-
-<Exercise title="The fanfare">
-
-The bass climbs C, D, E in even steps. Let the last chord ring for two bars.
+Mario reaches the flag. C, D, then a huge E that rings for two bars.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
@@ -67,11 +53,14 @@ The bass climbs C, D, E in even steps. Let the last chord ring for two bars.
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="C, D, E" speed={80} loop tex="\tempo 80 . (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} | (0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} |" />
+<TabPlayer title="The end-of-level chords" speed={80} loop tex="\tempo 100 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} | (-.6 -.5 -.4 -.3 -.2 -.1).1 |" />
 
-<More title="Where you've heard it">
+<More title="What we changed">
 
-It's often called the Mario cadence: it plays when Mario finishes a level.
+The game runs up and down the notes of each chord, in another key. The three chords climb in the same way.
 
 </More>
 
@@ -79,33 +68,17 @@ It's often called the Mario cadence: it plays when Mario finishes a level.
 
 <Explain title="♭VI, the epic chord">
 
-C is **♭VI** in E: a major chord built on the lowered 6th note.
+C is **♭VI** in E: a major chord on the lowered 6th note. It's further from home than ♭VII, so it sounds bigger.
 
-Two of its notes, C and G, are outside E major, so it's darker than ♭VII. But it's still a major chord, so it sounds grand, not sad.
-
-**♭VI – ♭VII – I** is the classic big ending.
+**♭VI – ♭VII – I** is the classic grand ending.
 
 <Fretboard notes="5:3,4:2,3:0,2:1,1:0" from={0} to={4} labels="names" />
 
 </Explain>
 
-<Exercise title="Straight home from C">
+<Exercise title="Purple Haze">
 
-Skip the D. Pick the two inside notes: G rises a fret to G♯, and C falls a fret to B.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-</ChordRow>
-
-<TabPlayer title="C to E, with the notes that move" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} 0.3.4 1.2.4 | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} 1.3.4 0.2.4 |" />
-
-</Exercise>
-
-<Exercise title="A shot of grit">
-
-One new chord, G. Strum it hard and hear the song turn bluesy for a bar.
+Two bars of E, then G and A. Hit the G hard: that's where Jimi Hendrix's verse gets its grit.
 
 <ChordRow>
   <ChordDiagram name="E" frets="022100" fingers="023100" />
@@ -113,74 +86,57 @@ One new chord, G. Strum it hard and hear the song turn bluesy for a bar.
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
-<TabPlayer title="E, G, A, E" speed={80} loop tex="\tempo 80 . (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |" />
+<TabPlayer title="Purple Haze, the verse chords" speed={70} loop tex="\tempo 108 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
+
+<More title="What we changed">
+
+Hendrix plays a crunchier kind of E, with his own rhythm. The chords move in the same order.
+
+</More>
 
 </Exercise>
 
-<Explain title="♭III, and the whole family">
+<Explain title="The whole family">
 
-G is **♭III**, built on the lowered 3rd, the same note that makes the blues sound bluesy. It usually moves on to IV or ♭VI.
+G is **♭III**, on the lowered 3rd. With the minor iv you know, that's everyone.
 
-With the minor iv you already know, that's the whole family.
-
-| In E | Number | Sounds |
-|---|---|---|
-| G | ♭III | gritty, suddenly darker |
-| Am | iv | tender, sad |
-| C | ♭VI | big, dramatic |
-| D | ♭VII | loose, confident |
+| Number | In E | In A | Sounds |
+|---|---|---|---|
+| ♭III | G | C | gritty |
+| iv | Am | Dm | tender |
+| ♭VI | C | F | big, dramatic |
+| ♭VII | D | G | loose, confident |
 
 </Explain>
 
-<Exercise title="The lights go out">
+<Exercise title="Hey Jude meets Mario">
 
-Four bright bars, then ♭III and ♭VI twice. Drop to a quiet strum when G arrives.
-
-<ChordRow>
-  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="E, A, B7, E, then G, C, G, C" speed={70} loop tex="\tempo 90 .
-(0.6 2.5 2.4 1.3 0.2 0.1).2{bd txt 'I' ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd txt 'IV' ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (2.5 1.4 2.3 0.2 2.1).2{bd txt 'V7' ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd txt 'I' ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt '♭III' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd txt '♭VI' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt '♭III' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd txt '♭VI' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |" />
-
-</Exercise>
-
-<Explain title="Find them in any key">
-
-Lower the key's 3rd, 6th or 7th note by a fret, and build a major chord on it.
-
-E and A are the friendly keys: nearly all of these are open chords. That's one reason rock guitarists love them.
-
-| Key | ♭III | iv | ♭VI | ♭VII |
-|---|---|---|---|---|
-| **E** | G | Am | C | D |
-| **A** | C | Dm | F | G |
-| **D** | F | Gm | B♭ | C |
-| **G** | B♭ | Cm | E♭ | F |
-| **C** | E♭ | Fm | A♭ | B♭ |
-
-</Explain>
-
-<Exercise title="Now home is A">
-
-Two loops you've played in E, or nearly. Say each chord's number as you change.
+Both loops, now in A. Say each chord's number as you change.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="A, G, D, A, then A, F, G, A" speed={70} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |" />
+<TabPlayer title="Two borrowed loops in A" speed={70} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
+(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
+(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
+(3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |" />
 
 <More title="The numbers">
 
-I – ♭VII – IV – I, then I – ♭VI – ♭VII – I.
+I, ♭VII, IV, I. Then I, ♭VI, ♭VII, I.
 
 </More>
 
@@ -188,12 +144,12 @@ I – ♭VII – IV – I, then I – ♭VI – ♭VII – I.
 
 <Exercise title="Write a borrowed loop">
 
-Four bars in E or A, with at least two different borrowed chords.
+Four bars in E or A, with two borrowed chords in them.
 
 1. Start on I.
-2. Choose two from ♭III, iv, ♭VI and ♭VII.
+2. Pick two from the family.
 3. Fill the last space with IV or V.
-4. Swap the order until you like it, then write it down in numbers.
+4. Swap them around until you find the one you'd put in a song.
 
 <More title="If you're stuck">
 
@@ -203,33 +159,11 @@ End on ♭VII. It leads back to I every time.
 
 </Exercise>
 
-<Exercise title="Circle the outsiders">
-
-Take a chord sheet for any song in a major key.
-
-1. Find home, and list the key's own chords.
-2. Circle every chord that isn't on the list.
-3. Name each one: ♭III, iv, ♭VI or ♭VII?
-
-<More title="Only when home is major">
-
-In E minor, G, C and D are the key's own chords, so nothing is borrowed.
-
-</More>
-
-<More title="Is it a minor song, then?">
-
-No. A song that feels at home on E major and uses D is still in E major.
-
-</More>
-
-</Exercise>
-
 <Done>
 
-- Say how D to E feels different from B7 to E
-- Play "The fanfare" and "The lights go out" at 100%
-- Name ♭III, ♭VI and ♭VII in E, A, D and G without the table
+- Play "Hey Jude, the long goodbye" at 100%
+- Play "Hey Jude meets Mario" and name each number
+- Name ♭III, ♭VI and ♭VII in E and in A without looking
 - Play a loop of your own with two borrowed chords in it
 
 </Done>

@@ -1,196 +1,150 @@
 ---
 id: seeing-the-shape-in-tab
 title: "Seeing the shape behind a tab"
-level: 5
 area: technique
-summary: "Tell at a glance whether a tab is a held chord, a chord with a moving finger, a scale position or a line that moves."
-requires: ["riffs-that-add-a-finger", "power-chords", "minor-pentatonic-box-1", "hammer-ons-and-pull-offs"]
+summary: "Look at any tab and know what your hand should do, using four famous riffs."
+requires: ["riffs-that-add-a-finger", "power-chords", "minor-pentatonic-box-1", "hammer-ons-and-pull-offs", "six-eight-time"]
+tunes: ["Everybody Hurts (the picking)", "Billie Jean (the bass line)", "Iron Man (the riff)"]
 outline: false
 ---
 
-<Explain title="What the numbers don't say">
+<Explain title="What online tabs leave out">
 
-Tab shows where the notes are, but not what your hand should be doing. Nearly every bar is one of these five kinds. Spot which, and set your hand up before you play.
+Our tabs say how to hold your hand. Most others don't, but the numbers give it away.
 
-| Kind | The clue |
+| What your hand does | The clue |
 |---|---|
-| Held chord | One fret per string |
-| Chord, one finger moving | One string changes fret |
-| Scale position | Two frets on most strings |
-| Moving shape | One grip, new frets |
-| Moving line | Spreads over five frets or more |
+| Holds a chord | One fret per string |
+| Holds it, moves one finger | One string changes |
+| Stays in a scale box | Two frets a string |
+| Moves one shape | Same grip, new frets |
+| Travels | Frets far apart |
 
 </Explain>
 
-<Exercise title="Kind 1: a held chord">
+<Exercise title="Everybody Hurts">
 
-Hold Am and pick through it. Nothing in your fretting hand moves, and the notes ring together.
+Each string keeps the same fret for a whole bar. So hold the chord, and let it ring.
 
-<ChordDiagram name="Am" frets="x02210" fingers="002310" />
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
 
-<TabPlayer title="Hold Am and pick" speed={70} loop tex="\tempo 80 . 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |" />
+<TabPlayer title="Everybody Hurts, D and G" hand="chord" speed={60} loop tex="\tempo 95 \ts 6 8 .
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 |" />
+
+<More title="What we changed">
+
+These are R.E.M.'s chords and rocking feel. The order of the strings is simplified.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Kind 2: one finger moves">
+<Exercise title="One string disagrees">
 
-Hold D throughout. In bar 2, only the high E string changes: little finger on, off, then middle finger off and on.
+Here only the thinnest string changes fret. Hold D, and let one finger do the moving.
 
 <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
-<TabPlayer title="Hold D, move one finger" speed={70} loop tex="\tempo 80 .
-0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
-0.4{lr}.8 2.3{lr}.8 3.2{lr}.8 3.1{lr}.8{txt 'Little finger on'} 2.1{lr}.8 0.1{lr}.8{txt 'Middle finger off'} 2.1{lr}.8 3.2{lr}.8 |" />
-
-</Exercise>
-
-<Explain title="Read the label">
-
-A chord's name is written large above its first note. Words in italics say what your hand does, from that note until the next label.
-
-Tabs from elsewhere won't have them. Print the tab and pencil in your own, and you'll thank yourself a week later.
-
-| Label | Means |
-|---|---|
-| Hold | Keep the named chord down |
-| Index at fret 5 | One finger per fret from there |
-| Shift | Move your whole hand |
-
-</Explain>
-
-<Exercise title="Kind 3: a scale position">
-
-Index at fret 5, one finger per fret. Lift each finger as the next note sounds, so they don't ring together.
-
-<TabPlayer title="A minor pentatonic, one finger per fret" speed={70} loop tex="\tempo 80 .
-5.4.8{txt 'A minor pentatonic, index at fret 5'} 7.4.8 5.3.8 7.3.8 5.2.8 8.2.8 5.1.8 8.1.8 |
-5.1.8 8.2.8 5.2.8 7.3.8 5.3.8 7.4.8 5.4.4 |" />
-
-</Exercise>
-
-<Exercise title="Kind 4: a shape that moves">
-
-A two-note power chord. After the first one, which has an open string, the grip stays the same and your whole hand moves.
-
-<TabPlayer title="One power chord grip, three places" speed={70} loop tex="\tempo 90 . (0.6 2.5).4{txt 'Power chord grip, moving'} (3.6 5.5).4 (5.6 7.5).4 (3.6 5.5).4 |" />
-
-</Exercise>
-
-<Exercise title="Kind 5: a line that moves">
-
-This tune won't fit under one hand position. Move up during the open string, and back during the silent beat.
-
-<TabPlayer title="A melody with two shifts" speed={70} loop tex="\tempo 80 .
-1.2.8{txt 'Index at fret 1'} 0.1.8 1.1.8 3.1.8 1.1.4 0.1.4 |
-5.1.8{txt 'Shift: index to fret 5'} 7.1.8 8.1.8 7.1.8 5.1.4 r.4 |
-3.1.8{txt 'Back to fret 1'} 1.1.8 0.1.8 1.2.8 1.2.2 |" />
-
-<More title="Finding places to shift">
-
-Split the line into chunks that each fit under your hand. Open strings, gaps and slides are the easiest places to move.
-
-</More>
+<TabPlayer title="D, with one string moving" hand="chord" speed={70} loop tex="\tempo 90 .
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.1{lr}.8{txt 'Little on'} 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 |
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 0.1{lr}.8{txt 'Middle off'} 3.2{lr}.8 2.3{lr}.8 2.1{lr}.4 |" />
 
 </Exercise>
 
 <Explain title="Squash the bar">
 
-Not sure? Imagine every note in the bar played at once.
+Not sure? Imagine every note in the bar played at once. If that makes a chord you know, hold it. If most strings have two frets, it's no chord.
 
-If that makes a chord you know, hold it. If one string disagrees, hold the chord and move a finger for that string. If most strings disagree, it isn't a chord.
-
-These notes squash into Am:
+This bar squashes into Am:
 
 <Fretboard notes="5:0,4:2,3:2,2:1,1:0" from={0} to={4} labels="names" />
 
 </Explain>
 
-<Exercise title="Mystery A">
+<Exercise title="Billie Jean">
 
-Decide which kind this is and set your hand up before you press play. The answer is under More.
+You know this one. Now read it: frets 2 and 4 on the same string, then the next. No chord does that. It's a box, with your index finger at fret 2.
 
-<TabPlayer title="Which kind is this?" speed={70} loop tex="\tempo 80 . 3.5{lr}.8 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |" />
+<TabPlayer title="Billie Jean, the bass line" hand="fret 2" speed={50} loop tex="\tempo 117 .
+2.6.8 4.5.8 2.4.8 4.4.8 2.4.8 4.5.8 2.5.8 4.5.8 |" />
 
-<More title="Answer">
+<More title="On the record">
 
-Kind 1. Squashed together it's x32010, so hold C and let it ring.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Mystery B">
-
-Which kind, and which fingers?
-
-<TabPlayer title="Which kind is this one?" speed={70} loop tex="\tempo 80 .
-3.1.8 0.1.8 3.2.8 0.2.8 2.3.8 0.3.8 2.4.8 0.4.8 |
-2.5.8 0.5.8 3.6.8 0.6.8 0.6.2 |" />
-
-<More title="Answer">
-
-Kind 3. Every string has two frets: open, and 2 or 3. It's E minor pentatonic in open position, with your middle finger for fret 2 and ring finger for fret 3.
+Bass and synth play this, an octave lower than your guitar.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Mystery C">
+<Exercise title="Iron Man">
 
-Squash this one before you decide.
+Every pair is two frets apart on the same two strings. That's one power chord grip, and your whole hand moves.
 
-<TabPlayer title="What stays still, and what moves?" speed={70} loop tex="\tempo 80 . 0.5{lr}.8 2.4{lr}.8 2.3{lr}.8 2.2{lr}.8 3.2{lr}.8 2.2{lr}.8 0.2{lr}.8 2.2{lr}.8 |" />
+<TabPlayer title="Iron Man, the riff" hand="shape" speed={60} loop tex="\tempo 76 .
+(7.6 9.5).2{ch 'B5'} (10.6 12.5).2{ch 'D5'} | (10.6 12.5).4{ch 'D5'} (12.6 14.5).4{ch 'E5'} (12.6 14.5).2 |
+(15.6 17.5).8{ch 'G5'} (14.6 16.5).8 (15.6 17.5).8 (14.6 16.5).8 (15.6 17.5).8 (14.6 16.5).8 (10.6 12.5).4{ch 'D5'} | (10.6 12.5).4{ch 'D5'} (12.6 14.5).4{ch 'E5'} (12.6 14.5).2 |" />
 
-<More title="Answer">
+<More title="What we changed">
 
-Kind 2. It's A, except that the B string goes 2, 3, 2, 0, 2. Hold A with index, middle and ring. Add your little finger for fret 3, and lift your ring finger for the open string.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Mystery D">
-
-What stays the same from one pair to the next?
-
-<TabPlayer title="What stays the same?" speed={70} loop tex="\tempo 90 . (2.5 4.4).4 (4.5 6.4).4 (5.5 7.4).4 (4.5 6.4).4 |" />
-
-<More title="Answer">
-
-Kind 4. It's one power chord grip on the A and D strings, with your index at frets 2, 4, 5 and 4.
+The wobble in bar 3 goes by twice as fast on the record.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Label a real tab">
+<Exercise title="In the Hall of the Mountain King">
 
-Use a tab of a song you want to learn.
+You've played this in one place. Here it runs up one string, frets 0 to 7 in a single bar, so your hand has to travel. Tiptoe, then speed up.
 
-1. Print or copy out four bars.
-2. Squash each bar and decide its kind.
-3. Pencil a label where each one starts, and mark any shifts.
-4. Play it slowly, with your hand set up before each bar.
+<TabPlayer title="In the Hall of the Mountain King" hand="frets 2, 4" speed={40} loop tex="\tempo 130 .
+0.6.8 2.6.8 3.6.8 5.6.8 7.6.8 3.6.8 7.6.4 | 6.6.8 2.6.8 6.6.4 5.6.8 1.6.8 5.6.4 |
+0.6.8 2.6.8 3.6.8 5.6.8 7.6.8 3.6.8 7.6.8 7.5.8 | 5.5.8 7.6.8 3.6.8 7.6.8 5.5.2 |" />
 
-<More title="Two more clues">
+</Exercise>
 
-If the chord chart says Am there, try holding Am first. And listen to the recording: notes that ring into each other usually mean a held chord.
+<Exercise title="Three mystery bars">
+
+Typed tab, with no help. What does your hand do in each bar? Decide, then play it.
+
+```
+e|-------0---------|---------|-------------5-8-|
+B|-----1---1-------|---------|---------5-8-----|
+G|---0-------0-----|---------|-----5-7---------|
+D|-----------------|-4-6-7-6-|-5-7-------------|
+A|-3---------------|-2-4-5-4-|-----------------|
+E|-----------------|---------|-----------------|
+```
+
+<More title="Answers">
+
+Bar 1: hold C. Bar 2: one power chord grip, moving. Bar 3: box 1 of A minor pentatonic, index finger at fret 5.
 
 </More>
 
-<More title="If you run out of fingers">
+</Exercise>
 
-You're in the wrong position. Look for a shift, or for a chord that covers more of the notes.
+<Exercise title="One chord, three riffs">
 
-</More>
+Start from Am and invent a bar of each kind.
+
+1. Hold it and pick any strings you like.
+2. Pick again, lifting or adding one finger.
+3. Let go, and answer with notes from box 1 at fret 5.
+4. Play all three in a row. That's a piece of music.
 
 </Exercise>
 
 <Done>
 
-- Name the five kinds and the clue for each
-- Get all four mystery tabs right
-- Say when notes should ring together, and when they shouldn't
-- Label four bars of a real tab and play them with your hand set up before each bar
+- Say what your hand does in each of the "Three mystery bars"
+- Play "Billie Jean" at 80% without your hand moving
+- Play "Iron Man" at 100%
+- Take a tab of a song you like, and pencil in what your hand does in four bars
 
 </Done>

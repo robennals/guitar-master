@@ -1,0 +1,176 @@
+# The test for skipping each level, in the order of course.yaml. docs/content-guide.md ("Level tests") explains the parts.
+
+# 0: First sounds
+- - kind: tab
+    title: Pick around E minor
+    proves: reading tab, and one string at a time
+    hand: chord
+    tex: "\\tempo 110 . 0.6{lr}.4{ch 'Em'} 0.3{lr}.4 0.1{lr}.4 0.2{lr}.4 | 2.5{lr}.4{ch 'Em'} 2.4{lr}.4 0.2{lr}.4 0.3{lr}.4 | 2.4{lr}.4{ch 'Em'} 0.1{lr}.4 0.3{lr}.4 0.2{lr}.4 | 0.6{lr}.2{ch 'Em'} r.2 |"
+  - kind: tab
+    title: Bass note, then strum
+    proves: aiming at some of the strings
+    hand: chord
+    tex: "\\tempo 120 . 0.6.4{ch 'Em'} (0.3 0.2 0.1).4{bd} 2.5.4 (0.3 0.2 0.1).4{bd} | 0.6.4{ch 'Em'} (0.3 0.2 0.1).4{bd} 2.5.4 (0.3 0.2 0.1).4{bd} |"
+  - kind: questions
+    title: Reading charts and tab
+    proves: strings, frets and fingers
+    pass: 4
+    questions:
+      - { ask: "From thickest to thinnest, what are the strings called?", answers: ["E A D G B E", "E B G D A E", "E A D B G E"] }
+      - { ask: "Which string is the bottom line of a tab?", answers: ["The thickest", "The thinnest"] }
+      - { ask: "What does 0 mean in tab?", answers: ["Play the string open", "Don't play the string", "Mute the string"] }
+      - { ask: "On a chord chart, what is the number inside a dot?", answers: ["The finger to use", "The fret to press", "The string to pick"] }
+
+# 1: First tunes
+- - kind: tab
+    title: Twinkle, Twinkle
+    proves: a tune with one finger per fret
+    hand: fret 1
+    tex: "\\tempo 140 . 3.5.4 3.5.4 0.3.4 0.3.4 | 2.3.4 2.3.4 0.3.2 | 3.4.4 3.4.4 2.4.4 2.4.4 | 0.4.4 0.4.4 3.5.2 |"
+  - kind: tab
+    title: Pick through four chords
+    proves: changing chords without a gap
+    hand: chord
+    tex: "\\tempo 110 . 3.5{lr}.4{ch 'C'} 0.3{lr}.4 1.2{lr}.4 0.1{lr}.4 | 0.5{lr}.4{ch 'Am'} 2.3{lr}.4 1.2{lr}.4 0.1{lr}.4 | 0.4{lr}.4{ch 'D'} 2.3{lr}.4 3.2{lr}.4 2.1{lr}.4 | 3.6{lr}.4{ch 'G'} 0.3{lr}.4 0.2{lr}.4 3.1{lr}.4 |"
+  - { kind: changes, title: G to D and back, proves: quick changes, from: G, to: D, seconds: 30, pass: 12 }
+  - { kind: ear, title: Major or minor?, proves: hearing the difference, quiz: chord-quality, options: [major, minor], rounds: 8, pass: 7 }
+  - kind: questions
+    title: Notes and symbols
+    proves: the notes on the neck, and how to read tab
+    pass: 5
+    questions:
+      - { ask: "Which fret on the A string plays the same note as the open D string?", answers: ["5", "4", "7"] }
+      - { ask: "Which two letters have no fret between them?", answers: ["E and F", "A and B", "G and A"] }
+      - { ask: "How many semitones is it from the root of a major chord up to its 3rd?", answers: ["4", "3", "5"] }
+      - { ask: "How many beats does a half note last?", answers: ["2", "1", "4"] }
+      - { ask: "What does 5h7 mean?", answers: ["Pick fret 5, then hammer a finger onto fret 7", "Hold fret 5 for seven beats", "Bend fret 5 up to fret 7"] }
+
+# 2: Riffs and songs
+- - kind: tab
+    title: Yankee Doodle
+    proves: down and up picking, in eighth notes
+    hand: fret 1
+    tex: "\\tempo 100 . 3.5.8 3.5.8 0.4.8 2.4.8 3.5.8 2.4.8 0.4.8 3.6.8 | 3.5.8 3.5.8 0.4.8 2.4.8 3.5.4 2.5.4 | 3.5.8 3.5.8 0.4.8 2.4.8 3.4.8 2.4.8 0.4.8 3.5.8 | 2.5.8 3.6.8 0.5.8 2.5.8 3.5.4 3.5.4 |"
+  - { kind: changes, title: C to F and back, proves: the first hard chord, from: C, to: F, seconds: 30, pass: 10 }
+  - { kind: ear, title: "Hear I, IV and V", proves: following a song by ear, quiz: chord-change, options: [I, IV, V], rounds: 8, pass: 7 }
+  - kind: questions
+    title: Keys and capos
+    proves: which chords belong together
+    pass: 4
+    questions:
+      - { ask: "What are I, IV and V in the key of G?", answers: ["G, C and D", "G, B and D", "G, C and E"] }
+      - { ask: "What is the vi chord in the key of C?", answers: ["Am", "Em", "Dm"] }
+      - { ask: "With a capo at fret 2, which chord does a G shape play?", answers: ["A", "F", "B"] }
+      - { ask: "Which notes are in E7 but not in E?", answers: ["D", "C♯", "D♯"] }
+      - { ask: "How many beats are in a bar of 3/4?", answers: ["3", "4", "7"] }
+
+# 3: Barre chords and picking
+- - kind: tab
+    title: Power chord riff
+    proves: one shape, moved cleanly
+    hand: shape
+    tex: "\\tempo 120 . (3.6 5.5).8 (3.6 5.5).8 (3.6 5.5).8 (3.6 5.5).8 (1.6 3.5).8 (1.6 3.5).8 (1.6 3.5).8 (1.6 3.5).8 | (3.5 5.4).8 (3.5 5.4).8 (3.5 5.4).8 (3.5 5.4).8 (3.6 5.5).2 |"
+  - kind: tab
+    title: The Can-Can
+    proves: fast, even picking
+    hand: fret 1
+    tex: "\\tempo 180 . 3.5.2 0.4.8 3.4.8 2.4.8 0.4.8 | 0.3.4 0.3.4 0.3.8 2.3.8 2.4.8 3.4.8 | 0.4.4 0.4.4 0.4.8 3.4.8 2.4.8 0.4.8 | 3.5.8 1.2.8 0.2.8 2.3.8 0.3.8 3.4.8 2.4.8 0.4.8 | 3.5.1 |"
+  - { kind: changes, title: F to Bm and back, proves: two barre shapes, from: F, to: Bm, seconds: 30, pass: 8 }
+  - { kind: ear, title: "Hear I, IV, V and vi", proves: following most pop songs, quiz: chord-change, options: [I, IV, V, vi], rounds: 10, pass: 8 }
+  - kind: questions
+    title: Shapes that move
+    proves: naming barre chords anywhere
+    pass: 4
+    questions:
+      - { ask: "An E-shape barre at fret 5 is which chord?", answers: ["A", "B", "D"] }
+      - { ask: "An A-shape barre at fret 3 is which chord?", answers: ["C", "G", "D"] }
+      - { ask: "What is the minor iv in the key of C?", answers: ["Fm", "Gm", "Am"] }
+      - { ask: "Which notes does a power chord have?", answers: ["The root and the 5th", "The root and the 3rd", "The 3rd and the 5th"] }
+      - { ask: "Where does the pulse fall in 6/8?", answers: ["On 1 and 4", "On 1, 3 and 5", "On 2 and 5"] }
+
+# 4: Lead and blues
+- - kind: tab
+    title: A minor pentatonic lick
+    proves: the first box, with pull-offs
+    hand: fret 5
+    tex: "\\tempo 100 . 8.1{h}.8 5.1.8 8.2{h}.8 5.2.8 7.3{h}.8 5.3.8 7.4.4 | 5.3.8 7.3.8 5.2.8 8.2.8 5.1.4 5.2.4 | 7.3{h}.8 5.3.8 7.4.8 5.4.8 7.4.2 |"
+  - kind: tab
+    title: Shuffle in A
+    proves: swinging on two strings
+    hand: fret 1
+    tex: "\\tempo 110 . \\tf triplet8th (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 | (0.4 2.3).8 (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 2.4).4 |"
+  - { kind: ear, title: Name the interval, proves: picking out tunes by ear, quiz: interval, options: [minor 3rd, major 3rd, perfect 4th, perfect 5th, octave], rounds: 10, pass: 8 }
+  - kind: questions
+    title: Blues and lead
+    proves: knowing where you are
+    pass: 4
+    questions:
+      - { ask: "Which chord does bar 9 of a 12-bar blues in A start on?", answers: ["E", "D", "A"] }
+      - { ask: "Bend fret 7 up a whole step. Which fret should it sound like?", answers: ["9", "8", "10"] }
+      - { ask: "Which fret does the first box of C minor pentatonic start at, on the low E string?", answers: ["8", "3", "5"] }
+      - { ask: "What are the notes of A minor pentatonic?", answers: ["A C D E G", "A B C E G", "A C D F G"] }
+      - { ask: "In swung eighths, which of each pair is longer?", answers: ["The first", "The second", "They're equal"] }
+
+# 5: All over the neck
+- - kind: tab
+    title: Up through two boxes
+    proves: the pentatonic past the first box
+    hand: frets 5, 8
+    tex: "\\tempo 90 . 5.6.8 8.6.8 5.5.8 7.5.8 5.4.8 7.4.8 5.3.8 7.3.8 | 9.3.8 8.2.8 10.2.8 8.1.8 10.1.4 12.1.4 | 10.1.8 8.1.8 10.2.8 8.2.8 9.3.8 7.3.8 7.4.4 |"
+  - kind: tab
+    title: G, C and D on three strings
+    proves: triads up the neck
+    hand: shape
+    tex: "\\tempo 100 . (4.3 3.2 3.1).4{bd ch 'G'} (4.3 3.2 3.1).4{bd} (5.3 5.2 3.1).4{bd ch 'C'} (5.3 5.2 3.1).4{bd} | (7.3 7.2 5.1).4{bd ch 'D'} (7.3 7.2 5.1).4{bd} (4.3 3.2 3.1).2{bd ch 'G'} |"
+  - { kind: ear, title: Name the 7th chord, proves: hearing richer chords, quiz: chord-quality, options: [dominant 7, major 7, minor 7], rounds: 10, pass: 8 }
+  - kind: questions
+    title: Richer chords
+    proves: knowing what's in them
+    pass: 4
+    questions:
+      - { ask: "What does a sus4 chord have instead of its 3rd?", answers: ["The 4th", "The 2nd", "The 7th"] }
+      - { ask: "What is the lowest note of D/F♯?", answers: ["F♯", "D", "A"] }
+      - { ask: "Which minor pentatonic has the same notes as G major pentatonic?", answers: ["E minor", "G minor", "B minor"] }
+      - { ask: "What kind of 7th chord is built on the 2nd note of a major scale?", answers: ["Minor 7", "Major 7", "Dominant 7"] }
+      - { ask: "What are the notes of Cmaj7?", answers: ["C E G B", "C E G B♭", "C E♭ G B♭"] }
+
+# 6: Your own music
+- - kind: tab
+    title: The First Noel
+    proves: a tune in a major scale shape
+    hand: fret 7
+    tex: "\\ts 3 4 \\tempo 100 . r.2 7.5.8 10.6.8 | 8.6.4{d} 10.6.8 7.5.8 8.5.8 | 10.5.2 7.4.8 9.4.8 | 10.4.4 9.4.4 7.4.4 | 10.5.2 r.4 |"
+  - { kind: changes, title: A7 to Dm and back, proves: a chord that leads home, from: A7, to: Dm, seconds: 30, pass: 10 }
+  - { kind: ear, title: Name any chord in the key, proves: working out songs by ear, quiz: chord-change, options: [I, ii, iii, IV, V, vi], rounds: 10, pass: 8 }
+  - kind: questions
+    title: Modes and borrowed chords
+    proves: choosing notes on purpose
+    pass: 4
+    questions:
+      - { ask: "In C, which chord pulls most strongly to Am?", answers: ["E7", "G7", "D7"] }
+      - { ask: "Which note makes Dorian different from the natural minor scale?", answers: ["A raised 6th", "A raised 7th", "A lowered 2nd"] }
+      - { ask: "Which note makes Mixolydian different from the major scale?", answers: ["A flat 7th", "A flat 3rd", "A sharp 4th"] }
+      - { ask: "What is the ♭VII chord in the key of G?", answers: ["F", "E♭", "B♭"] }
+      - { ask: "The chord changes to F. Which note is its 3rd?", answers: ["A", "C", "G"] }
+
+# 7: Going deep
+- - kind: tab
+    title: Three notes on every string
+    proves: fast legato
+    hand: fret 3
+    tex: "\\tempo 90 . 3.6{h}.8{tu 3} 5.6{h}.8{tu 3} 7.6.8{tu 3} 3.5{h}.8{tu 3} 5.5{h}.8{tu 3} 7.5.8{tu 3} 4.4{h}.8{tu 3} 5.4{h}.8{tu 3} 7.4.8{tu 3} 4.3{h}.8{tu 3} 5.3{h}.8{tu 3} 7.3.8{tu 3} | 5.4.1 |"
+  - kind: tab
+    title: A jazz ending
+    proves: 9th and 13th chords
+    tex: "\\tempo 90 . (5.5 3.4 5.3 5.2).4{bd ch 'Dm9'} (5.5 3.4 5.3 5.2).4{bd} (3.6 3.4 4.3 5.2).4{bd ch 'G13'} (3.6 3.4 4.3 5.2).4{bd} | (3.5 2.4 4.3 3.2).1{bd ch 'Cmaj9'} |"
+  - { kind: ear, title: Name every interval, proves: writing down what you hear, quiz: interval, options: [minor 2nd, major 2nd, minor 3rd, major 3rd, perfect 4th, perfect 5th, minor 7th, major 7th, octave], rounds: 12, pass: 9 }
+  - kind: questions
+    title: The whole neck
+    proves: notes, tunings and big chords
+    pass: 4
+    questions:
+      - { ask: "Which note is at fret 9 of the D string?", answers: ["B", "A", "C"] }
+      - { ask: "What are the notes of C9?", answers: ["C E G B♭ D", "C E G B D", "C E♭ G B♭ D"] }
+      - { ask: "What are ii, V and I in the key of B♭?", answers: ["Cm7, F7 and B♭maj7", "Dm7, G7 and B♭maj7", "Cm7, G7 and B♭maj7"] }
+      - { ask: "In drop D, how do you play a D power chord on the lowest three strings?", answers: ["All three open", "Barre fret 2", "Barre fret 5"] }
+      - { ask: "Which chord starts a ii–V–i in A minor?", answers: ["Bm7♭5", "Bm7", "Dm7"] }

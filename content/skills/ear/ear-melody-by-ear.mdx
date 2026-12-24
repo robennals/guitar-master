@@ -1,52 +1,20 @@
 ---
 id: ear-melody-by-ear
 title: "Playing a melody by ear"
-level: 4
 area: ear
 summary: "Find a simple tune on one string, note by note."
 requires: ["ear-intervals", "picking-single-strings", "the-major-scale"]
+tunes: ["London Bridge", "Row, Row, Row Your Boat", "Amazing Grace (found by you)"]
 outline: false
 ---
 
 <Explain title="One string, any tune">
 
-On one string, higher notes are always further up the neck, so you can find a tune just by going up and down.
+On one string, higher notes are always further up the neck. So you can find any tune by going up and down.
 
-Most simple tunes use only the notes of one major key. These are the notes of D major on the D string. If your tune is in D, nearly every note is one of these.
+Most simple tunes stay inside one major key. These are the notes of D major on the D string.
 
 <Fretboard notes="4:0,4:2,4:4,4:5,4:7,4:9,4:11,4:12" from={0} to={12} labels="names" />
-
-</Explain>
-
-<Exercise title="Sing the map">
-
-Up the D major scale and back down, on one string. Sing along.
-
-<TabPlayer title="D major on the D string" speed={70} loop tex="\tempo 80 .
-0.4.4 2.4.4 4.4.4 5.4.4 | 7.4.4 9.4.4 11.4.4 12.4.4 | 11.4.4 9.4.4 7.4.4 5.4.4 | 4.4.4 2.4.4 0.4.2 |" />
-
-</Exercise>
-
-<Exercise title="Step or skip?">
-
-Most tunes move by **steps** (2nds) and small **skips** (3rds). Here's a new one too: a minor 2nd is a single fret.
-
-<EarQuiz kind="interval" options={["minor 2nd", "major 2nd", "minor 3rd", "major 3rd"]} rounds={10} scoreKey="ear:melody-steps" />
-
-</Exercise>
-
-<Explain title="Find the next note">
-
-Sing the tune all the way through first. If you can't sing it, you can't find it.
-
-Then take two notes at a time. Get the notes right before you worry about rhythm.
-
-| Ask | Then |
-|---|---|
-| Up, down or the same? | Go that way |
-| A step? | Try the next note on the map |
-| A skip or a leap? | 3rd: 3 or 4 frets. 4th: 5. 5th: 7 |
-| Nearly right? | Try the fret next door |
 
 </Explain>
 
@@ -54,7 +22,7 @@ Then take two notes at a time. Get the notes right before you worry about rhythm
 
 *Mary Had a Little Lamb*, starting on fret 4. It's all steps until the last line. Can you hear the skip before you play it?
 
-<TabPlayer title="Mary Had a Little Lamb on the D string" speed={70} loop tex="\tempo 90 .
+<TabPlayer title="Mary Had a Little Lamb on one string" hand="any" speed={70} loop tex="\tempo 90 .
 4.4.4 2.4.4 0.4.4 2.4.4 | 4.4.4 4.4.4 4.4.2 | 2.4.4 2.4.4 2.4.2 | 4.4.4 7.4.4 7.4.2 |" />
 
 <More title="How you'd find it">
@@ -65,21 +33,34 @@ The second note is a step down. Fret 3 sounds sour and fret 2 fits. The skip at 
 
 </Exercise>
 
-<Exercise title="Two tunes, mostly steps">
+<Explain title="Find the next note">
 
-Find the start of *Frère Jacques*, from the open string, and *Ode to Joy*, from fret 4. Write down the frets.
+Sing the tune first. If you can't sing it, you can't find it. Then go two notes at a time, and leave the rhythm for later.
+
+| Ask | Then |
+|---|---|
+| Up, down or the same? | Go that way |
+| A step? | Try the next dot |
+| A bigger jump? | Skip a dot or two |
+| Nearly right? | Try the fret next door |
+
+</Explain>
+
+<Exercise title="London Bridge">
+
+Your turn. Start on fret 7 and find the first two lines. It's nearly all steps.
 
 <Fretboard notes="4:0,4:2,4:4,4:5,4:7,4:9,4:11,4:12" from={0} to={12} labels="names" />
 
-<More title="Check Frère Jacques">
+<More title="Check the first line">
 
-First phrase: 0 2 4 0. Second phrase: 4 5 7. You sing each one twice.
+7 9 7 5, 4 5 7.
 
 </More>
 
-<More title="Check Ode to Joy">
+<More title="Check the second line">
 
-4 4 5 7, 7 5 4 2, 0 0 2 4, 4 2 2.
+2 4 5, 4 5 7.
 
 </More>
 
@@ -91,27 +72,33 @@ Go back and sing from the start each time, then play up to the note you're looki
 
 </Exercise>
 
-<Exercise title="One with a drop in it">
+<Exercise title="Row, Row, Row Your Boat">
 
-Find the first line of the *Jingle Bells* chorus, starting on fret 4. It repeats, skips up, then drops a long way.
+Start on the open string. It climbs in steps, then takes one big leap and tumbles all the way down.
 
 <Fretboard notes="4:0,4:2,4:4,4:5,4:7,4:9,4:11,4:12" from={0} to={12} labels="names" />
 
-<More title="Check your answer">
+<More title="Check the climb">
 
-4 4 4, 4 4 4, 4 7 0 2 4. The drop from 7 to 0 is a perfect 5th.
+0 0 0 2 4, then 4 2 4 5 7.
+
+</More>
+
+<More title="Check the tumble">
+
+12 12 12, 7 7 7, 4 4 4, 0 0 0, then 7 5 4 2 0. The leap from 7 up to 12 is a perfect 4th.
 
 </More>
 
 </Exercise>
 
-<Exercise title="One that starts with a leap">
+<Exercise title="Amazing Grace">
 
-Find the first line of *Amazing Grace*, starting on the open string. Name the first interval before you look for it.
+Find the first line, starting on the open string. Name the first jump before you look for it.
 
 <Fretboard notes="4:0,4:2,4:4,4:5,4:7,4:9,4:11,4:12" from={0} to={12} labels="names" />
 
-<More title="Check the first leap">
+<More title="Check the first jump">
 
 A perfect 4th, from the open string to fret 5.
 
@@ -125,7 +112,7 @@ A perfect 4th, from the open string to fret 5.
 
 <More title="Where's home?">
 
-It settles on fret 5, which is G. So this one is in G, not D. It never plays the one note where the two keys differ, so the same map still works.
+It settles on fret 5, which is G. So this one is in G, not D. It never plays the one note where the two keys differ, so the same dots still work.
 
 </More>
 
@@ -133,18 +120,12 @@ It settles on fret 5, which is G. So this one is in G, not D. It never plays the
 
 <Exercise title="Any tune you like">
 
-Choose a nursery rhyme, a carol or a TV theme.
+A carol, a TV theme, whatever's in your head.
 
 1. Sing the first phrase.
-2. Hum its first note, and slide up a string until you match it.
+2. Match its first note on any string.
 3. Find the rest, two notes at a time.
-4. Play it from the start in the rhythm you sang.
-
-<More title="If you can't match the first note">
-
-It may be too high or low for that string. Try the same note an octave away, 12 frets up or down.
-
-</More>
+4. Play it in the rhythm you sang.
 
 <More title="If you run out of string">
 
@@ -156,9 +137,8 @@ If the tune goes below the open string, start it higher up the neck or move to t
 
 <Done>
 
-- Play *Mary Had a Little Lamb* from memory at 100%
-- Score 8 out of 10 on "Step or skip?"
-- Find the openings of *Frère Jacques*, *Ode to Joy*, *Jingle Bells* and *Amazing Grace*
+- Find *London Bridge*, *Row, Row, Row Your Boat* and *Amazing Grace* before you check
+- Play one of them all the way through, in rhythm
 - Find the first phrase of a tune you choose in under five minutes
 
 </Done>

@@ -1,10 +1,10 @@
 ---
 id: open-chord-c
 title: "C major"
-level: 1
 area: chords
-summary: "Stretch one finger from A minor to make C."
-requires: ["open-chord-d"]
+summary: "One finger from A minor, and Eleanor Rigby is yours."
+requires: ["strumming-quarter-notes"]
+tunes: ["Eleanor Rigby (the verse chords)"]
 newChords: ["x32010/032010"]
 outline: false
 videos:
@@ -13,108 +13,84 @@ videos:
 
 <Exercise title="Stretch from Am">
 
-Make Am. Move only your ring finger, from the G string to fret 3 of the A string. That's **C**. The other two never lift.
+Hold Am. Move only your ring finger, to fret 3 of string 5. That's **C**. The other two fingers stay where they are.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<More title="If you can't reach">
+</Exercise>
 
-Your fingers now cover three frets. Drop your thumb lower and bring your elbow in slightly. The stretch feels big for a week or two, then normal.
+<Exercise title="Find it from nothing">
+
+Take your time with this one: it's a stretch. Start each strum on string 5.
+
+<CleanStrums name="C" frets="x32010" fingers="032010" count={8} />
+
+<More title="If string 4 is dead">
+
+Your ring finger is leaning on it. Come down on its very tip.
+
+</More>
+
+<More title="If string 1 is dead">
+
+The palm of your hand is touching it. Bring your wrist forward a little.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Ten clean strums of C">
+<Exercise title="One finger moves">
 
-The open G string is the one to listen for: your middle finger likes to lean on it.
-
-<CleanStrums name="C" frets="x32010" fingers="032010" count={10} />
-
-</Exercise>
-
-<Exercise title="Four bars of C">
-
-Five strings every time.
-
-<ChordDiagram name="C" frets="x32010" fingers="032010" />
-
-<TabPlayer title="C, four strums a bar" speed={60} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Am to C, with time to move">
-
-Only your ring finger moves, in the two silent beats.
+Pick around Am, then around C. Only the ring finger goes anywhere.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="Am to C, two silent beats" speed={60} loop tex="\tempo 70 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} r.2 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} r.2 |" />
+<TabPlayer title="Am and C, picked" hand="chord" speed={60} loop tex="\tempo 90 .
+0.5{lr}.4{ch 'Am'} 2.4{lr}.4 1.2{lr}.4 0.1{lr}.4 | 3.5{lr}.4{ch 'C' txt 'Move ring'} 2.4{lr}.4 1.2{lr}.4 0.1{lr}.4 |" />
 
 </Exercise>
 
-<Exercise title="Em to C, with time to move">
+<Exercise title="Em to C">
 
-A harder one: your middle and ring fingers both move over a string. Take the whole silent bar.
+Your middle finger moves one string over, and the others follow. Two beats to get there.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="Em to C, with a silent bar" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-r.1 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-r.1 |" />
+<TabPlayer title="Em and C, two silent beats" speed={70} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.2 | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="One-minute changes: Em and C">
+<Exercise title="Eleanor Rigby">
 
-Move all three fingers as one shape.
-
-<ChangeTimer from="Em" to="C" scoreKey="changes:em-c" />
-
-</Exercise>
-
-<Exercise title="Put it together">
-
-Two bars each. Your strum starts on the A string for C and Am, and on the low E for Em.
+The Beatles built this verse on two chords. Em for three bars, C for one: stay on the beat like the string players do.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="C, Am and Em, two bars each" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="Eleanor Rigby, verse chords" speed={50} loop tex="\tempo 135 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd}|
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd}|
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd}|
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd}|" />
 
 </Exercise>
 
 <Done>
 
-- Ring all five strings of C, especially the open G
-- Point to C's root, 3rd and 5th on its chart
-- Do 20 clean Em ↔ C changes in a minute
-- Keep "Put it together" going for two minutes at 100%
+- Go from Am to C by moving one finger
+- Strum C from string 5 with all five strings ringing
+- Play "Eleanor Rigby" at 80%
 
 </Done>

@@ -3,18 +3,18 @@ id: iron-man
 title: "Iron Man"
 artist: "Black Sabbath"
 key: B minor
-level: 1
+level: 3
 unlocksAfter: ["smoke-on-the-water"]
 outline: false
 arrangements:
   - id: single-note-riff
     title: "The main riff as single notes on the low strings"
-    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats", "reading-tabs-online"]
+    requires: ["reading-tab", "picking-single-strings", "reading-tabs-online", "one-finger-per-fret", "higher-positions", "strumming-eighth-notes", "sixteenth-note-picking"]
     tabs:
       - { label: "Ultimate Guitar — two beginner versions of the riff in single notes: on the A and D strings in the record's key, and on the low E string alone (version 2, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/black-sabbath/iron-man-tabs-2260743" }
   - id: power-chord-riff
     title: "The main riff as sliding power chords"
-    requires: ["power-chords", "slides", "muting-unused-strings"]
+    requires: ["power-chords", "slides", "muting-unused-strings", "sixteenth-note-picking"]
     tabs:
       - { label: "Ultimate Guitar — the intro bend, the main riff as power chords on the two low strings with its slides, and the verse riff (version 2, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/black-sabbath/iron-man-tabs-21301" }
       - { label: "Ultimate Guitar — the main riff and verse riff only, same positions, with a key to the symbols (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/black-sabbath/iron-man-tabs-1706882" }
@@ -42,15 +42,16 @@ the spot in a rehearsal room, playing along to Bill Ward's pounding drums.
 It is only five different notes, and the first half of it is just four
 big, slow steps.
 
-That makes it a great first riff. The slow notes give you time to find
-each fret, and the tune is so well known that you'll hear straight away
-whether you've got it right. This page teaches it three ways:
+The slow notes give you time to find each fret, and the tune is so well
+known that you'll hear straight away whether you've got it right. The second
+half has a quick run of [sixteenth notes](/skills/sixteenth-note-picking),
+and that's the part to practise. This page teaches it three ways:
 
-- **As single notes** on two strings, using only what you already know:
-  reading tab, picking one string, fretting a clean note and counting.
-- **As power chords** up the neck, the way Iommi plays it, with slides
+- **As single notes** on two strings, with
+  [one finger per fret](/skills/one-finger-per-fret).
+- **As [power chords](/skills/power-chords)** up the neck, the way Iommi plays it, with slides
   between some of the chords.
-- **Iommi's first solo**, for later, once you know the minor pentatonic
+- **Iommi's first solo**, for later, once you know the minor [pentatonic](/skills/minor-pentatonic-box-1)
   scale and string bending.
 
 ## Key and progression
@@ -59,7 +60,7 @@ whether you've got it right. This page teaches it three ways:
   B, D, E, F♯ and G. Chord sheets and analysis sites disagree on what to
   call the song's key (see the warning at the end), because the fast
   middle section and the solos move to other keys.
-- **Tuning:** **standard tuning** (E A D G B E), no capo. *Paranoid* was
+- **Tuning:** **standard tuning** (E A D G B E), no [capo](/skills/capo-basics). *Paranoid* was
   recorded before Iommi started tuning his guitar down. He began doing that
   on the next album, *Master of Reality* (1971), so you don't need to retune
   to play along. Some players say the record sounds very slightly sharp,
@@ -138,6 +139,7 @@ on fret 4 and just put your little finger on and off fret 5.
 
 <TabPlayer
   title="Iron Man riff, step 1: the notes in order (our simplified version)"
+  hand="fret 2"
   speed={70}
   loop
   tex="\tempo 76 . 2.5.2{txt 'One finger per fret, index at fret 2'} 0.4.2 | 0.4.4 2.4.4 2.4.2 | 5.4.4 4.4.4 5.4.4 4.4.4 | 5.4.4 0.4.4 2.4.2 |"
@@ -159,6 +161,7 @@ Count "1 and 2 and 3 and 4 and" if it helps.
 
 <TabPlayer
   title="Iron Man riff, step 2: the record's rhythm (our simplified version)"
+  hand="fret 2"
   speed={50}
   loop
   tex="\tempo 76 . 2.5.4 0.4.4 0.4.8 2.4.8 2.4.4 | 5.4.16 4.4.16 5.4.16 4.4.16 5.4.4 0.4.8 0.4.8 2.4.8 2.4.8 |"
@@ -183,7 +186,7 @@ rest (keep counting) through the parts you don't know yet.
 ## Playing it: the main riff as sliding power chords
 
 Iommi plays the riff as **two-note [power chords](/skills/power-chords)**
-with the root on the low E string, starting at the 7th fret. Every chord is
+with the [root](/skills/why-major-and-minor-sound-different) on the low E string, starting at the 7th fret. Every chord is
 the same shape: index finger on the low E string, ring finger two frets up
 on the A string. Only the shape's position changes.
 
@@ -207,6 +210,7 @@ shape the whole time and move your whole arm.
 
 <TabPlayer
   title="Iron Man riff as power chords with slides (our simplified version)"
+  hand="shape"
   speed={50}
   loop
   tex="\tempo 76 . (7.6 9.5).4{txt 'Power chord grip, moving' ch 'B5'} (10.6 12.5).4{ch 'D5'} (10.6{sl} 12.5{sl}).8 (12.6 14.5).8{ch 'E5'} (12.6 14.5).4 | (15.6{sl} 17.5{sl}).16{ch 'G5'} (14.6 16.5).16 (15.6{sl} 17.5{sl}).16 (14.6 16.5).16 (15.6 17.5).4 (10.6 12.5).8{ch 'D5'} (10.6{sl} 12.5{sl}).8 (12.6 14.5).8{ch 'E5'} (12.6 14.5).8 |"
@@ -262,9 +266,10 @@ note two frets higher.
 
 <TabPlayer
   title="C# minor pentatonic at fret 9: hammer-ons, pull-offs and bends (our own drill)"
+  hand="fret 9"
   speed={50}
   loop
-  tex="\tempo 76 . 9.4{h}.8{txt 'C# minor pentatonic, index at fret 9'} 11.4.8 9.3.4 11.3{b (0 4)}.2 | 12.2{p}.8 9.2.8 9.1.4 12.1{b (0 4)}.2 |"
+  tex="\tempo 76 . 9.4{h}.8{txt 'C# minor pentatonic, index at fret 9'} 11.4.8 9.3.4 11.3{b (0 4)}.2 | 12.2{h}.8 9.2.8 9.1.4 12.1{b (0 4)}.2 |"
 />
 
 ## Improvise over it

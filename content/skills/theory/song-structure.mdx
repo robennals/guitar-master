@@ -1,166 +1,128 @@
 ---
 id: song-structure
 title: "Verse, chorus and bridge"
-level: 2
 area: theory
-summary: "How songs are built from sections, and how to map one out."
-requires: ["chords-in-a-key", "strumming-eighth-notes"]
+summary: "Play the verse and chorus of Let It Be, then map any song on one line."
+requires: ["chords-in-a-key", "strumming-eighth-notes", "progression-i-v-vi-iv", "open-chord-dm"]
+tunes: ["Let It Be (verse and chorus)", "What's Up?"]
 outline: false
 videos:
   - { title: "GuitarZoom — How song structure works: intro, verse, chorus and bridge", url: "https://www.youtube.com/watch?v=JUszn04txes" }
 ---
 
-<Exercise title="Two sections">
+<Exercise title="Let It Be, both halves">
 
-Four bars of plain downstrokes, then four with new chords and down-up strums. Which half sounds like the big moment?
+You know the first four bars. The next four are new: they start on Am. Which half would a crowd join in with?
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="Two sections in G" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'First section' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).8{bd txt 'Second section' ch 'C'} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd ch 'D'} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+<TabPlayer title="Let It Be, verse then chorus" speed={65} loop tex="\tempo 74 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'Verse'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am' txt 'Chorus'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Explain title="Verse and chorus">
 
-You just played a **verse** and a **chorus**. Songs are built from a few **sections** like these, which come back again and again.
+The **verse** tells the story, with new words each time. The **chorus** is the big moment, and it always comes back the same.
 
-Your chorus felt like an arrival for two reasons: the strumming got busier, and it started on IV instead of I.
+Here the verse starts at home, on I. The chorus starts away from it, on vi, so you notice.
 
 | | Verse | Chorus |
 |---|---|---|
-| **Job** | Tells the story | The big moment |
-| **Words** | New each time | The same each time |
-| **Music** | Often calmer | Often busier or higher |
+| **Words** | change | stay the same |
+| **Feel** | calmer | bigger |
 
 </Explain>
 
-<Exercise title="Same chords, two sections">
+<Exercise title="Same chords, bigger chorus">
 
-Some songs never change chords. Here the chorus arrives just because you strum twice as often.
+"What's Up?" never changes its chords. Strum twice as often and it still feels like a chorus.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="One progression, verse then chorus" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'Verse' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Chorus' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Go somewhere new">
-
-Four bars that start on a minor chord, then back to your first verse. How does the verse sound now?
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="A bridge, then the verse" speed={70} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Bridge' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Verse' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
+<TabPlayer title="What's Up?, verse then chorus" speed={50} loop tex="\tempo 130 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G' txt 'Verse'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'Chorus'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
+
+<More title="What we changed">
+
+On the record each chord lasts two bars.
+
+</More>
 
 </Exercise>
-
-<Explain title="The bridge, and the rest">
-
-That was a **bridge**: something new, played once or twice, so the verse or chorus sounds fresh when it comes back. The Beatles called it the **middle eight**, because it was often eight bars long.
-
-| Section | What it does |
-|---|---|
-| **Intro** | Sets the key and the mood |
-| **Pre-chorus** | Builds up to the chorus |
-| **Solo** | No singing, often over the verse chords |
-| **Outro** | Ends the song |
-
-</Explain>
 
 <Explain title="Draw a map">
 
-Sections usually last **4, 8, 12 or 16 bars**. Count them and you'll know when the next one is coming.
+Some songs add a **bridge**: something new, played once, so the chorus sounds fresh when it returns.
 
-Write a song as one line, with the bars in brackets. Two shapes are very common. In the second, there's no chorus: the verse has the catchy part.
+Sections usually last 4 or 8 bars, so a whole song fits on one line.
 
-| Shape | Map |
+| Part | Job |
 |---|---|
-| **Verse–chorus** | Verse (8), Chorus (8), Verse (8), Chorus (8), Bridge (8), Chorus (8) |
-| **AABA** | Verse (8), Verse (8), Bridge (8), Verse (8) |
+| **Intro** | sets the mood |
+| **Verse** | tells the story |
+| **Chorus** | the big moment |
+| **Bridge** | somewhere new |
+| **Outro** | the ending |
 
 </Explain>
 
-<Exercise title="Play a song from its map">
+<Exercise title="Play the map">
 
-Four strums a bar. Say the bar number on each beat 1, so you always know where you are.
+A whole short song, with a bridge of our own. Don't stop between sections.
 
-1. Verse (4): G, D, G, D
-2. Verse (4)
-3. Chorus (4): C, G, C, D
-4. Verse (4)
-5. Chorus (4)
-6. Bridge (4): Em, Am, C, D
-7. Chorus (4), then end on G
+1. Verse, 4 bars: C G, Am F, C G, F C.
+2. Chorus, 4 bars: Am G, F C, C G, F C.
+3. Verse, then chorus.
+4. Bridge, 4 bars: Dm, F, Dm, G.
+5. Chorus, and one last C.
 
-<More title="How to count bars">
+<More title="If you get lost">
 
-"**1**, 2, 3, 4, **2**, 2, 3, 4, **3**, 2, 3, 4, **4**, 2, 3, 4." Then start again at 1 for the next section.
+Count the bar number on each beat 1: "**1**, 2, 3, 4, **2**, 2, 3, 4". After four bars, move on.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Map a real song">
+<Exercise title="Steal a song's shape">
 
-Pick one you know well. You'll need a pencil.
+Put on a favourite song, with a pencil in your hand.
 
-1. Listen once. Write a letter each time the music starts something new. If an idea comes back, use its old letter.
-2. Listen again and count the bars in each section.
-3. Write the map in one line.
-4. Look up the chords, and write them once for each letter.
-
-<More title="Why bother?">
-
-A song that fills three pages is often just three short ideas. Learn each one once, then learn the order.
-
-</More>
+1. Write a letter each time something new starts. When it comes back, use its old letter.
+2. Count the bars in each part.
+3. Now play chords of your own to that map.
 
 </Exercise>
 
 <Done>
 
 - Say what a verse, a chorus and a bridge are for
-- Make a chorus stand out, with new chords or without
-- Play "Play a song from its map" without losing your place
-- Map one real song in a single line, with bar counts
+- Play "Let It Be, both halves" at 100%
+- Play "Play the map" without losing your place
+- Map one real song in a single line
 
 </Done>

@@ -1,74 +1,88 @@
 ---
 id: reading-strum-arrows
 title: "Reading strum arrows"
-level: 1
 area: rhythm
-summary: "Play a rhythm written as arrows over the count."
-requires: ["strumming-quarter-notes", "long-and-short-notes"]
+summary: "Read a strum from a row of arrows, and play some Bob Marley with it."
+requires: ["strumming-quarter-notes", "long-and-short-notes", "open-chord-a"]
+tunes: ["Three Little Birds (the chords)"]
 newChords: []
 outline: false
 ---
 
 <Explain title="Arrows over the count">
 
-Strumming is often written as arrows over the beats, without any strings.
+Strums are often written as arrows over the beats. **↓** is a strum down. No arrow means don't strum.
 
-**↓** is a downstroke. The numbers are the beats, and **&** (say "and") is halfway to the next one. No arrow means don't strum.
+The numbers are beats, and **&** (say "and") is halfway to the next one.
 
-Here the arrows match your hand: down is down. That's the opposite of tab.
+Here, down points down. That's the opposite of tab.
 
-<StrumPattern pattern="D-D-D-D-" frets="022000" tempo={70} />
+<StrumPattern pattern="D-D-D-D-" frets="022000" tempo={90} />
 
 </Explain>
 
-<Exercise title="Leave out beat 4">
+<Exercise title="Short, short, long">
 
-Press "Hear it" and strum Em along with it. Count the 4 out loud, even though you don't play it.
+You know this one from "Jingle Bells". It's also the stamp, stamp, clap of "We Will Rock You". Press "Hear it" and strum Em along with it.
 
-<StrumPattern pattern="D-D-D---" frets="022000" tempo={70} />
-
-</Exercise>
-
-<Exercise title="Leave out beat 2">
-
-Read it first and clap it. Then strum it.
-
-<StrumPattern pattern="D---D-D-" frets="022000" tempo={70} />
+<StrumPattern pattern="D-D-D---" frets="022000" tempo={100} />
 
 </Exercise>
 
-<Exercise title="Leave out beat 3">
+<Exercise title="The reggae one">
 
-This one has a gap in the middle. Let the second strum ring through it.
+Nothing on 1 or 3. Hold A, tap your foot on every beat, and strum only on 2 and 4.
 
-<StrumPattern pattern="D-D---D-" frets="022000" tempo={70} />
-
-</Exercise>
-
-<Exercise title="The same thing in tab">
-
-Here's "Leave out beat 3" as tab. The strum on beat 2 is twice as wide, because it lasts for two beats.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Leave out beat 3, written as tab" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<StrumPattern pattern="--D---D-" frets="x02220" tempo={110} />
 
 </Exercise>
 
-<Exercise title="Use it on two chords">
+<Exercise title="Three Little Birds">
 
-Strum the pattern on E for one round, then on Am for the next. Keep going until the change doesn't bother you.
+That strum on A and D is the chorus of Bob Marley's song. Every bar starts with a silent beat, just right for changing chord.
 
-<StrumPattern pattern="D-D---D-" frets="022100" tempo={70} />
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="Three Little Birds, the chorus" speed={60} loop tex="\tempo 150 .
+r.4 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} |
+r.4 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} |
+r.4 (0.4 2.3 3.2 2.1).4{bd ch 'D'} r.4 (0.4 2.3 3.2 2.1).4{bd} |
+r.4 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
+
+<More title="Make it bounce">
+
+Loosen your fingers right after each strum, without lifting them off. The chord stops short, like on the record.
+
+</More>
+
+</Exercise>
+
+<Exercise title="One you haven't heard">
+
+Read it, clap it, then strum it on D. Only press "Hear it" when you're ready to check.
+
+<StrumPattern pattern="D---D-D-" frets="xx0232" tempo={100} />
+
+</Exercise>
+
+<Exercise title="Write your own">
+
+Write 1 2 3 4 on paper, and draw an arrow over any two or three of them.
+
+1. Strum it on one chord until it feels easy.
+2. Play it on a loop of chords you like, such as Em, C, G, D.
+3. Move one arrow. Does the song feel different?
 
 </Exercise>
 
 <Done>
 
 - Say what ↓, & and a missing arrow mean
-- Play "Leave out beat 2" and "Leave out beat 3" just from the arrows
-- Clap a pattern you haven't seen before, then strum it
+- Play "Three Little Birds" at 80%, with 1 and 3 silent
+- Play "One you haven't heard" just from the arrows
+- Write a strum and play it on two chords
 
 </Done>

@@ -1,49 +1,69 @@
 ---
 id: chord-tone-soloing
 title: "Targeting chord tones"
-level: 6
 area: lead
 summary: "Land on notes of the current chord so solos follow the changes."
 requires: ["triads-up-the-neck", "first-improvisation", "riff-into-a-chord"]
+tunes: ["Pachelbel's Canon"]
 outline: false
 ---
 
-<Exercise title="Pick through the triads">
+<Exercise title="Pachelbel's Canon">
 
-You know these four shapes. Pick each one up and down. The chords change even though you never strum.
+Eight slow notes over eight chords. You've heard it at a wedding. Let each note ring until the next.
 
-<ChordRow>
-  <ChordDiagram name="Am" frets="xxx555" fingers="000111" />
-  <ChordDiagram name="F" frets="xxx565" fingers="000121" />
-  <ChordDiagram name="C" frets="xxx553" fingers="000341" />
-  <ChordDiagram name="G" frets="xxx433" fingers="000211" />
-</ChordRow>
+<TabPlayer title="Pachelbel's Canon, in C" hand="fret 5" speed={80} loop tex="\tempo 70 .
+5.2.2{ch 'C'} 7.3.2{ch 'G'} | 5.3.2{ch 'Am'} 4.3.2{ch 'Em'} | 7.4.2{ch 'F'} 5.4.2{ch 'C'} | 7.4.2{ch 'F'} 4.3.2{ch 'G'} |" />
 
-<TabPlayer title="Triads over Am – F – C – G" speed={60} loop tex="\tempo 80 .
-5.3.8{ch 'Am'} 5.2.8 5.1.4 5.2.8 5.3.8 r.4 |
-5.3.8{ch 'F'} 6.2.8 5.1.4 6.2.8 5.3.8 r.4 |
-5.3.8{ch 'C'} 5.2.8 3.1.4 5.2.8 5.3.8 r.4 |
-4.3.8{ch 'G'} 3.2.8 3.1.4 3.2.8 4.3.8 r.4 |" />
+<More title="What we changed">
+
+He wrote it in D. In C it uses chords you know, and it sits around box 1.
+
+</More>
 
 </Exercise>
 
-<Explain title="Chord tones">
+<Explain title="Why it fits so well">
 
-A chord's root, 3rd and 5th are its **chord tones**. Any other note is a **passing note**: good on the way somewhere, less settled to stop on.
+Every note belongs to the chord under it: its root, 3rd or 5th. Those are the **chord tones**.
 
-So land on a chord tone when the chord changes and when a phrase ends.
+Anything else is a **passing note**: good on the way, less settled to stop on.
 
-These are Am's chord tones in box 1. Only D and G are missing.
-
-<Fretboard notes="6:5,6:8,5:7,4:7,3:5,2:5,1:5,1:8" from={5} to={8} labels="names" />
+| Chord | Tune plays | Which is its |
+|---|---|---|
+| C | E | 3rd |
+| G | D | 5th |
+| Am | C | 3rd |
+| Em | B | 5th |
 
 </Explain>
 
+<Exercise title="The second violin">
+
+Pachelbel's next line picks different chord tones from the same chords. Play it after the first one: they fit together.
+
+<TabPlayer title="Canon, the second line" hand="fret 5" speed={80} loop tex="\tempo 70 .
+5.3.2{ch 'C'} 4.3.2{ch 'G'} | 7.4.2{ch 'Am'} 5.4.2{ch 'Em'} | 8.5.2{ch 'F'} 7.5.2{ch 'C'} | 8.5.2{ch 'F'} 5.5.2{ch 'G'} |" />
+
+</Exercise>
+
+<Exercise title="Decorate the Canon">
+
+The first line again. Now each note steps away and comes back before the chord changes.
+
+<TabPlayer title="Canon, decorated" hand="fret 5" speed={60} loop tex="\tempo 70 .
+5.2.4{ch 'C'} 8.2.8 5.2.8 7.3.4{ch 'G'} 5.2.8 7.3.8 |
+5.3.4{ch 'Am'} 7.3.8 5.3.8 4.3.4{ch 'Em'} 5.3.8 4.3.8 |
+7.4.4{ch 'F'} 4.3.8 7.4.8 5.4.4{ch 'C'} 7.4.8 5.4.8 |
+7.4.4{ch 'F'} 5.3.8 7.4.8 4.3.4{ch 'G'} 7.3.8 4.3.8 |" />
+
+</Exercise>
+
 <Explain title="Aim for the 3rd">
 
-The root is safe but a bit plain. The **3rd** is the note that says major or minor, so landing on it lights up the chord.
+The root is safe but plain. The **3rd** says major or minor, so landing on it lights up the chord.
 
-These four are all within a fret of each other.
+Here are four, all close together.
 
 | Chord | Its 3rd | Where |
 |---|---|---|
@@ -54,32 +74,11 @@ These four are all within a fret of each other.
 
 </Explain>
 
-<Exercise title="Only the 3rds">
-
-One long note per chord. It already sounds like a tune, and the B pulls you back to C.
-
-<TabPlayer title="The 3rds: C – A – E – B" speed={80} loop tex="\tempo 80 .
-5.3.1{ch 'Am'} | 5.1.1{ch 'F'} | 5.2.1{ch 'C'} | 4.3.1{ch 'G'} |" />
-
-</Exercise>
-
-<Explain title="When the scale lacks a note">
-
-B isn't in A minor pentatonic. It still sounds great over G, because it's in the chord. F, the root of the F chord, is another: B string, fret 6.
-
-When the scale and the chord disagree, trust the chord.
-
-Here are G's chord tones around box 1.
-
-<Fretboard notes="6:7,5:5,4:5,3:4,3:7,2:8,1:7" from={4} to={8} labels="names" />
-
-</Explain>
-
 <Exercise title="Step into each 3rd">
 
-The note on beat 4 sits right next to the coming 3rd. Aiming early like this stops you arriving late.
+A rock progression this time. The last note of each bar leads you into the next 3rd.
 
-<TabPlayer title="A step into every 3rd" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="A step into every 3rd" hand="fret 5" speed={60} loop tex="\tempo 80 .
 5.3.2{ch 'Am'} r.4 8.2.4 |
 5.1.2{ch 'F'} r.4 7.3.4 |
 5.2.2{ch 'C'} r.4 5.3.4 |
@@ -87,21 +86,9 @@ The note on beat 4 sits right next to the coming 3rd. Aiming early like this sto
 
 </Exercise>
 
-<Exercise title="Fill in the gaps">
-
-Every bar still starts on its 3rd. Now passing notes walk you from one to the next.
-
-<TabPlayer title="Chord-tone line over Am – F – C – G" speed={60} loop tex="\tempo 80 .
-5.3.4{ch 'Am'} 7.3.8 5.3.8 7.4.4 5.2.8 8.2.8 |
-5.1.2{ch 'F'} 6.2.4 8.2.8 6.2.8 |
-5.2.2{ch 'C'} 5.3.8 7.3.8 5.3.4 |
-4.3.2{ch 'G'} 7.3.8 5.3.8 4.3.4 |" />
-
-</Exercise>
-
 <Exercise title="Strum, then fill">
 
-Strum each triad twice, then play four notes that lead to the next chord's 3rd.
+Your triads from up the neck, with four notes leading to the next chord.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="xxx555" fingers="000111" />
@@ -110,50 +97,19 @@ Strum each triad twice, then play four notes that lead to the next chord's 3rd.
   <ChordDiagram name="G" frets="xxx433" fingers="000211" />
 </ChordRow>
 
-<TabPlayer title="Strummed triads with fills into the next chord" speed={50} loop tex="\tempo 80 .
-(5.3 5.2 5.1).4{bd txt 'Triad' ch 'Am'} (5.3 5.2 5.1).4{bd} 7.3.8 5.3.8 5.2.8 8.2.8 |
-(5.3 6.2 5.1).4{bd txt 'Triad' ch 'F'} (5.3 6.2 5.1).4{bd} 5.1.8 8.1.8 5.1.8 7.3.8 |
-(5.3 5.2 3.1).4{bd txt 'Triad' ch 'C'} (5.3 5.2 3.1).4{bd} 5.2.8 7.3.8 5.2.8 5.3.8 |
-(4.3 3.2 3.1).4{bd txt 'Triad' ch 'G'} (4.3 3.2 3.1).4{bd} 3.1.8 5.1.8 3.2.8 4.3.8 |" />
-
-</Exercise>
-
-<Exercise title="The same targets, higher up">
-
-The same four chords at frets 7 to 10. Pick each one so that it ends on its 3rd.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x-x-x-9-10-8" fingers="000231" />
-  <ChordDiagram name="F" frets="x-x-x-10-10-8" fingers="000341" />
-  <ChordDiagram name="C" frets="xxx988" fingers="000211" />
-  <ChordDiagram name="G" frets="xxx787" fingers="000121" />
-</ChordRow>
-
-<TabPlayer title="Ending on the 3rd in the higher triads" speed={60} loop tex="\tempo 80 .
-9.3.8{txt 'Hold' ch 'Am'} 10.2.8 8.1.2 r.4 |
-8.1.8{txt 'Hold' ch 'F'} 10.3.8 10.2.2 r.4 |
-8.1.8{txt 'Hold' ch 'C'} 8.2.8 9.3.2 r.4 |
-7.3.8{txt 'Hold' ch 'G'} 8.2.8 7.1.2 r.4 |" />
-
-</Exercise>
-
-<Exercise title="Two positions, one line">
-
-Am and F low down, then C and G higher up. Move your hand in the rest at the end of bar 2.
-
-<TabPlayer title="Chord-tone line in two positions" speed={50} loop tex="\tempo 80 .
-5.3.4{txt 'Triads at frets 3–6' ch 'Am'} 7.3.8 5.3.8 5.2.4 8.2.4 |
-5.1.2{ch 'F'} 8.1.4 r.4 |
-9.3.4{ch 'C'} 8.2.8 10.2.8 8.1.4 10.2.4 |
-7.1.2{ch 'G'} 8.2.8 7.3.8 7.1.4 |" />
+<TabPlayer title="Triads, with notes into the next chord" hand="chord, then fret 5" speed={50} loop tex="\tempo 80 .
+(5.3 5.2 5.1).4{bd ch 'Am'} (5.3 5.2 5.1).4{bd} 7.3.8 5.3.8 5.2.8 8.2.8 |
+(5.3 6.2 5.1).4{bd ch 'F'} (5.3 6.2 5.1).4{bd} 5.1.8 8.1.8 5.1.8 7.3.8 |
+(5.3 5.2 3.1).4{bd ch 'C'} (5.3 5.2 3.1).4{bd} 5.2.8 7.3.8 5.2.8 5.3.8 |
+(4.3 3.2 3.1).4{bd ch 'G'} (4.3 3.2 3.1).4{bd} 3.1.8 5.1.8 3.2.8 4.3.8 |" />
 
 </Exercise>
 
 <Exercise title="Solo with a target">
 
-Solo in box 1, starting every bar on a note of its chord. When that's easy, make it the 3rd.
+Start every bar on a note of its chord. In between, play whatever you like in box 1.
 
-<TabPlayer title="Backing: Am – F – C – G" backing speed={80} loop tex="\tempo 80 .
+<TabPlayer title="Backing: Am, F, C, G" backing speed={80} loop tex="\tempo 80 .
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
 (1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
 (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
@@ -161,13 +117,13 @@ Solo in box 1, starting every bar on a note of its chord. When that's easy, make
 
 <More title="If you lose the chords">
 
-Loop it and say their names as they change: "A minor, F, C, G." Then pick up the guitar again.
+Loop it and say their names as they change. Then pick up the guitar again.
 
 </More>
 
 <More title="If it sounds stiff">
 
-Chord tones are where you land, not all you play. Put passing notes and gaps between them.
+Chord tones are where you land, not all you play. Leave gaps, and use passing notes between them.
 
 </More>
 
@@ -175,11 +131,9 @@ Chord tones are where you land, not all you play. Put passing notes and gaps bet
 
 <Done>
 
+- Play "Pachelbel's Canon" and "Decorate the Canon" at 100%
 - Name the 3rd of Am, F, C and G, and find each near box 1
-- Play "Fill in the gaps" at 100%
-- Play "Strum, then fill" at 100% with no gap between chords and notes
-- Play the four triads at frets 7 to 10, ending on the 3rd
+- Play "Strum, then fill" at 80%
 - Solo for two minutes, starting every bar on a chord tone
-- Hear the chords change in a recording of your solo alone
 
 </Done>

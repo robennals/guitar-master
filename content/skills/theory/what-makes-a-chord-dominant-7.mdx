@@ -1,32 +1,28 @@
 ---
 id: what-makes-a-chord-dominant-7
 title: "What makes a dominant 7th chord"
-level: 3
 area: theory
-summary: "A major chord plus the note 10 semitones above its root."
-requires: ["why-major-and-minor-sound-different", "open-seventh-chords"]
+summary: "The fourth note that makes a chord restless, found inside two famous songs."
+requires: ["why-major-and-minor-sound-different", "open-seventh-chords", "riff-into-a-chord"]
+tunes: ["Oh, Pretty Woman (the riff)", "Twist and Shout (the build-up)"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="A fourth note">
+<Exercise title="Pretty Woman, one more time">
 
-Three of these notes make E major. The last one is new. You get a silent bar to put E7 on, then hear them together.
+You know this riff. Now listen to its notes: E, E, G♯, B, D. It is a chord, one note at a time.
 
-<ChordDiagram name="E7" frets="020100" fingers="020100" />
-
-<TabPlayer title="Four notes, then E7" speed={60} loop tex="\tempo 80 .
-0.6.4 4.6.4 7.6.4 10.6.4 |
-r.1 |
-(0.6 2.5 0.4 1.3 0.2 0.1).1{bd ch 'E7'} |" />
+<TabPlayer title="Oh, Pretty Woman, the riff" hand="fret 1" speed={60} loop tex="\tempo 127 .
+0.6.8 0.6.8 4.6.8 2.5.8 0.4.2 |" />
 
 </Exercise>
 
 <Explain title="The dominant 7th recipe">
 
-Take a major chord and add one more note, the **7th**, 10 semitones above the root. It's quicker to find by going down: 2 semitones below the next root up.
+Major chord, plus the **7th**: the note 10 semitones above the root. It's quicker to go down: 2 semitones below the next root up.
 
-Its full name is a **dominant 7th** chord. On a chord sheet it's just a 7: E7.
+That's a **dominant 7th**. On a chord sheet it's just a 7.
 
 | | Root | 3rd | 5th | 7th |
 |---|---|---|---|---|
@@ -35,117 +31,87 @@ Its full name is a **dominant 7th** chord. On a chord sheet it's just a 7: E7.
 
 </Explain>
 
-<Exercise title="Find all four in E7">
+<Exercise title="The riff is hiding in E7">
 
-Hold E7 and pick its root, 5th, 7th and 3rd, then strum. The 7th is the open D string.
+Hold the chord, and pick the same four notes out of it. Then let them all ring at once.
 
 <ChordDiagram name="E7" frets="020100" fingers="020100" />
 
-<TabPlayer title="Root, 5th, 7th, 3rd, then the chord" speed={60} loop tex="\tempo 80 .
-0.6.4{txt 'Root' ch 'E7'} 2.5.4{txt '5th'} 0.4.4{txt '7th'} 1.3.4{txt '3rd'} |
+<TabPlayer title="Root, 3rd, 5th, 7th, then E7" hand="chord" speed={70} loop tex="\tempo 100 .
+0.6{lr}.4{ch 'E7' txt 'Root'} 1.3{lr}.4{txt '3rd'} 2.5{lr}.4{txt '5th'} 0.4{lr}.4{txt '7th'} |
 (0.6 2.5 0.4 1.3 0.2 0.1).1{bd ch 'E7'} |" />
 
 </Exercise>
 
-<Exercise title="Check every string of A7">
+<Exercise title="Twist and Shout">
 
-From A, count 4, 7 and 10 semitones: C♯, E and G. Hold the chord and name each string's job as you pick it.
+The Beatles stack up an A7, one voice at a time: A, C♯, E, G. Then it bursts into D.
 
-<ChordDiagram name="A7" frets="x02020" fingers="001030" />
+<ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
-<TabPlayer title="A7, one string at a time" speed={50} loop tex="\tempo 80 .
-0.5.4{ch 'A7'} 2.4.4 0.3.4 2.2.4 |
-0.1.2 r.2 |
-(0.5 2.4 0.3 2.2 0.1).1{bd ch 'A7'} |" />
+<TabPlayer title="The build-up in Twist and Shout" hand="any" speed={60} loop tex="\tempo 124 .
+2.3.1{txt 'Root'} |
+(2.3 2.2).1{txt '3rd'} |
+(2.3 2.2 0.1).1{txt '5th'} |
+(2.3 2.2 3.1).1{txt '7th'} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
 
-<More title="Check">
+<More title="Which fingers?">
 
-Root, 5th, 7th, 3rd, 5th.
+Lay your index finger flat across strings 3 and 2 at fret 2. Your ring finger adds fret 3 on string 1.
 
 </More>
 
 </Exercise>
 
-<Exercise title="A root becomes the 7th">
+<Exercise title="Find the restless note">
 
-A has two roots. Lift your middle finger, and the one on the G string drops 2 semitones to G. Hear the chord turn restless.
+Every 7th chord has one note that wants to move. Find it: 2 semitones below the root.
 
 <ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-</ChordRow>
-
-<TabPlayer title="A, then A7" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} 2.3.2{txt 'Root'} |
-(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} 0.3.2{txt '7th'} |
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).1{bd ch 'A7'} |" />
-
-</Exercise>
-
-<Exercise title="Find the 7th">
-
-Work out each chord's 7th: 2 semitones below its root. Then find it on the chart. Which string plays it?
-
-<ChordRow>
   <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
   <ChordDiagram name="G7" frets="320001" fingers="320001" />
   <ChordDiagram name="B7" frets="x21202" fingers="021304" />
 </ChordRow>
 
-<More title="Check">
-
-D7: C, on the B string. G7: F, on the high E string. B7: A, on the G string.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Build two from scratch">
-
-Play each chord's four notes one at a time, on one string, and name them.
-
-1. **C7:** the root is fret 3 on the A string. Count up 4, 7 and 10.
-2. **F7:** the root is fret 1 on the low E string.
-
-<More title="Check C7">
-
-Frets 3, 7, 10 and 13: C, E, G and B♭.
-
-</More>
-
-<More title="Check F7">
-
-Frets 1, 5, 8 and 11: F, A, C and E♭.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Pick out the restless note">
-
-Strum each chord, then pick its 7th. Each one leads to the next, until C has no 7th and everything settles.
-
-<ChordRow>
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="A7, D7, G7, C" speed={50} loop tex="\tempo 80 .
+<TabPlayer title="A7, D7, G7, C, and the 7th in each" hand="chord" speed={60} loop tex="\tempo 90 .
 (0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} 0.3.2{txt '7th'} |
 (0.4 2.3 1.2 2.1).2{bd ch 'D7'} 1.2.2{txt '7th'} |
 (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} 1.1.2{txt '7th'} |
 (3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
 
+<More title="And B7?">
+
+Its 7th is A, on string 3.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Take the riff for a walk">
+
+The same recipe from A and from D. Now you have the riff on three chords, and you can put them in any order.
+
+<TabPlayer title="The Pretty Woman recipe on E7, A7 and D7" hand="fret 1" speed={45} loop tex="\tempo 127 .
+0.6.8{txt 'E7'} 0.6.8 4.6.8 2.5.8 0.4.2 |
+0.5.8{txt 'A7'} 0.5.8 4.5.8 2.4.8 0.3.2 |
+0.4.8{txt 'D7'} 0.4.8 4.4.8 2.3.8 1.2.2 |
+0.5.8{txt 'A7'} 0.5.8 4.5.8 2.4.8 0.3.2 |" />
+
+<More title="Then make it yours">
+
+Go backwards, miss a note, or stay on one chord until you are ready to leave.
+
+</More>
+
 </Exercise>
 
 <Done>
 
-- Say the dominant 7th recipe: root, 4, 7 and 10 semitones up
-- Point to the 7th in E7, A7, D7 and G7
-- Work out the four notes of any 7 chord by counting frets
-- Play "Pick out the restless note" at 100%
+- Say the recipe: root, 4, 7 and 10 semitones up
+- Point to the 7th in E7, A7 and D7
+- Play the build-up in "Twist and Shout"
+- Play "Take the riff for a walk" at 60%, in an order of your own
 
 </Done>

@@ -1,16 +1,41 @@
 ---
 id: writing-in-a-style
 title: "Writing a song in a given style"
-level: 6
 area: creativity
 summary: "Take the ideas from a song you love and write your own."
 requires: ["more-borrowed-chords", "writing-a-chord-progression", "song-structure", "secondary-dominants"]
+tunes: ["Creep (picked, then in disguise)", "A Horse with No Name (with one chord changed)"]
 outline: false
 ---
 
-<Exercise title="A song in disguise">
+<Exercise title="Creep, picked">
 
-A bass note, then three strums. Watch the G string climb and fall: open, fret 1, fret 2, fret 1. It comes from a famous song.
+Radiohead's whole song is these four chords. Listen for one voice creeping up a fret at a time, then back down.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="B" frets="x24442" fingers="012341" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Cm" frets="x35543" fingers="013421" barre={3} />
+</ChordRow>
+
+<TabPlayer title="Creep, one bar of each chord" hand="chord" speed={60} loop tex="\tempo 92 .
+3.6{lr}.8{ch 'G'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |
+2.5{lr}.8{ch 'B'} 4.4{lr}.8 4.3{lr}.8 4.2{lr}.8 2.1{lr}.8 4.2{lr}.8 4.3{lr}.8 4.4{lr}.8 |
+3.5{lr}.8{ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+3.5{lr}.8{ch 'Cm'} 5.4{lr}.8 5.3{lr}.8 4.2{lr}.8 3.1{lr}.8 4.2{lr}.8 5.3{lr}.8 5.4{lr}.8 |" />
+
+<More title="What we changed">
+
+The record gives each chord two bars, with its own picking pattern.
+
+</More>
+
+</Exercise>
+
+<Exercise title="The same song in disguise">
+
+Creep's best idea in a new song. Watch the G string: open, fret 1, fret 2, fret 1.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
@@ -19,45 +44,48 @@ A bass note, then three strums. Watch the G string climb and fall: open, fret 1,
   <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C, E, Am, Fm" speed={70} loop tex="\tempo 90 .
+<TabPlayer title="C, E, Am, Fm" hand="chord" speed={70} loop tex="\tempo 90 .
 3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} | 0.6.4{ch 'E'} (2.4 1.3 0.2 0.1).4{bd} (2.4 1.3 0.2 0.1).4{bd} (2.4 1.3 0.2 0.1).4{bd} | 0.5.4{ch 'Am'} (2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).4{bd} | 1.6.4{ch 'Fm'} (3.4 1.3 1.2 1.1).4{bd} (3.4 1.3 1.2 1.1).4{bd} (3.4 1.3 1.2 1.1).4{bd} |" />
 
 </Exercise>
 
-<Explain title="Where it came from">
+<Explain title="Keep three things, change the rest">
 
-It's [Creep](/songs/creep), taken apart. We kept its heart, one voice creeping up and down by single frets, and changed nearly everything else.
+That's the whole method. **List** what a song is made of, **keep** two or three things, **change** everything else.
 
-That's the method: **list** what a song is made of, **keep** two or three things, **change** the rest.
-
-| | Creep | Our version |
+| | Creep | Ours |
 |---|---|---|
-| **Kept** | inner voice, major III, minor iv | the same |
+| **Kept** | creeping voice, major III, minor iv | the same |
 | **Key** | G | C |
 | **Chords** | I – III – IV – iv | I – III – vi – iv |
-| **Rhythm** | picked, then loud strums | bass note, then strums |
+| **Rhythm** | picked | bass, then strums |
 
 </Explain>
 
-<Exercise title="List the ingredients">
+<Exercise title="A horse with a new name">
 
-Pick a song you love and can play. Listen to it three times and fill this in.
+*A Horse with No Name* rocks between Em and a mysterious D. Keep the rocking, but make the second chord A. Now the desert looks hopeful.
 
-| Ingredient | Ask |
-|---|---|
-| **Chords** | What are they, in numbers? |
-| **Odd ones** | Any borrowed, or a V7 of something? |
-| **Rhythm** | How fast? Which strum? |
-| **Sound** | Strummed, picked or a riff? Loud where? |
-| **Map** | Which sections, how many bars? |
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+</ChordRow>
+
+<TabPlayer title="Em and A" speed={80} loop tex="\tempo 120 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).4{bu} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |" />
+
+<More title="Why hopeful?">
+
+A brings in C♯, a bright note that E minor doesn't have. It's the sound of the [Dorian mode](/skills/dorian-mode).
+
+</More>
 
 </Exercise>
 
 <Explain title="What you may take">
 
-Chords, rhythms, tempo, structure and mood belong to nobody. The melody, the words and a distinctive riff belong to the song.
-
-If someone could mistake your tune for the original, change it.
+Chords, rhythms and moods belong to nobody. The tune, the words and a famous riff belong to the song.
 
 | Free to borrow | Never copy |
 |---|---|
@@ -67,114 +95,47 @@ If someone could mistake your tune for the original, change it.
 
 </Explain>
 
-<Exercise title="Keep the drone, change a chord">
+<Exercise title="Take your favourite song apart">
 
-[A Horse with No Name](/songs/horse-with-no-name) rocks between two chords while the top strings ring. Here the second chord is A, so the mood turns hopeful.
+Pick a song you love and can play. Fill this in, then circle the two or three things that give you goosebumps.
 
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-</ChordRow>
-
-<TabPlayer title="Em and A" speed={80} loop tex="\tempo 110 . (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} | (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).4{bu} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |" />
-
-<More title="Why hopeful?">
-
-A brings in C♯, a bright note that E minor doesn't have. It's the sound of the [Dorian mode](/skills/dorian-mode).
-
-</More>
-
-<More title="Only two chords?">
-
-Then the interest has to come from the tune, the words and how the song builds. That leaves you a lot of room.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Keep the detour, move home">
-
-[Dreams](/songs/dreams) breaks its bright loop with two borrowed chords. This verse does it in A, and its detour climbs back home: ♭VI – ♭VII – I.
-
-<ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-</ChordRow>
-
-<TabPlayer title="A, D, A, E, then F, G, A" speed={80} loop tex="\tempo 100 .
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
-(3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |" />
-
-</Exercise>
-
-<Exercise title="Choose what to keep">
-
-Go back to your list.
-
-1. Which moment gives you goosebumps? Circle what causes it.
-2. Circle one or two more. Stop at three.
-3. Say in a sentence why each one matters.
-
-<More title="Too many or too few?">
-
-Keep everything and you have a copy. Keep one thing and nobody hears the link.
-
-</More>
+| Ingredient | Ask |
+|---|---|
+| **Chords** | What are they, in numbers? |
+| **Odd ones** | Any borrowed, or a V7 of something? |
+| **Rhythm** | How fast? Which strum? |
+| **Sound** | Picked, strummed, a riff? |
 
 </Exercise>
 
 <Exercise title="Change the rest, and play it">
 
-Build your first section now, guitar in hand.
+Guitar in hand. Keep what you circled.
 
 1. Move it to a new key.
-2. Change one more big thing: the tempo, strum or chord order.
-3. Loop it for two minutes, and adjust until you like it.
-4. Write the chords in numbers and names.
-
-</Exercise>
-
-<Exercise title="Write a contrasting section">
-
-Four or eight bars that don't start on I. Use one of these:
-
-1. a borrowed chord
-2. a secondary dominant that leads into it
-3. a much quieter or louder strum
-
-Then go from one section to the other and back.
-
-</Exercise>
-
-<Exercise title="Hum a tune over it">
-
-This part has to be all yours.
-
-1. Loop your first section and hum until a phrase comes back twice.
-2. Do the same over the second section, a little higher.
-3. Add words, even silly ones.
-4. Record it before you forget it.
+2. Change one more big thing: tempo, strum or chord order.
+3. Loop it until you find yourself humming.
+4. Record what you hum. That's your tune.
 
 <More title="If you drift into the original">
 
-Leave it for a day. Or start your tune on a different note of the chord.
+Start your tune on a different note of the chord, or leave it for a day.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Finish it and test it">
+<Exercise title="Give it somewhere to go">
 
-Put your sections in order and let somebody hear it.
+Four or eight bars that don't start on I. Try one of these, then go back to your first section.
 
-1. Write a map, such as Intro(4) Verse(8) Chorus(8) Verse(8) Chorus(8).
-2. Play it right through and record it.
-3. Play it to a friend. Don't say what inspired it. Ask what it reminds them of.
+1. A borrowed chord.
+2. A secondary dominant to lead you in.
+3. A much quieter or louder strum.
 
-<More title="Next time, blend two">
+<More title="Test it on a friend">
 
-Take the chords from one song and the rhythm from another. Two influences sound much newer than one.
+Don't say what inspired it. Ask what it reminds them of. A family likeness is good. If they name the song, change more.
 
 </More>
 
@@ -182,10 +143,9 @@ Take the chords from one song and the rhythm from another. Two influences sound 
 
 <Done>
 
-- Fill in a full ingredient list for a song you love
-- Play all three worked examples at 100%
-- Write a song with two sections that keeps two or three named ingredients and changes the key
-- Record it all the way through
-- Have a listener hear the family likeness, but not mistake it for the original
+- Play "The same song in disguise" at 100%
+- Name the ingredients of a song you love, and the ones you'd keep
+- Write two sections of your own, in a new key
+- Record them, with a tune over the top
 
 </Done>

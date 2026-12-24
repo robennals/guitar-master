@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: one-string-riff
     title: "The riff, one note at a time on one string"
-    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats", "reading-tabs-online"]
+    requires: ["reading-tab", "picking-single-strings", "reading-tabs-online", "one-finger-per-fret", "higher-positions", "long-and-short-notes", "strumming-eighth-notes"]
     tabs:
       - { label: "Ultimate Guitar — beginner tab: the riff on one string, on the low E string and on the G string in the record's key (intro version 3, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/deep-purple/smoke-on-the-water-tabs-2921213" }
   - id: fourths-riff
@@ -46,28 +46,32 @@ in Montreux, Switzerland, burned down during a concert in December 1971, and
 smoke drifted out over Lake Geneva. Ritchie Blackmore's riff is what everyone
 remembers.
 
-This page starts at the very beginning. You need only
-[reading tab](/skills/reading-tab), [picking single strings](/skills/picking-single-strings),
-[fretting a clean note](/skills/fretting-a-clean-note) and
-[counting the beat](/skills/counting-beats) for the first version. Later, you
+This page starts at the very beginning. For the first version you need to
+[read tab](/skills/reading-tab), [pick single strings](/skills/picking-single-strings),
+use [one finger per fret](/skills/one-finger-per-fret)
+[higher up the neck](/skills/higher-positions), and count the
+["and" between the beats](/skills/strumming-eighth-notes). Later, you
 can play it the way Blackmore did, as pairs of notes, and eventually tackle
 his solo.
 
 ## Key and progression
 
-- **Key:** G minor. Standard tuning, no capo.
+- **Key:** G minor. Standard tuning, no [capo](/skills/capo-basics).
 - **Tempo:** about 114 beats per minute, four beats to the bar. Live versions
   (such as *Made in Japan*) are faster.
 - **The riff:** four bars, built from just four notes: **G, B♭, C and D♭**.
   It's not really a chord progression; it's a melody played over a held
   G.
-- **Verse:** a steady, palm-muted **G5** (a G power chord), dropping to **F5**
+- **Verse:** a steady, [palm-muted](/skills/palm-muting) **G5** (a G [power chord](/skills/power-chords)), dropping to **F5**
   now and then. In Roman numerals that's **i**, with a **♭VII** passing
   through.
 - **Chorus:** **C5 – A♭5 – G5**: that's **iv – ♭II – i** in G minor. The A♭
-  is a half step above G, so the chorus slides down onto home.
+  is a [half step](/skills/semitones) above G, so the chorus slides down onto home.
 - **Song form:** riff (intro) → verse → chorus → riff → verse → chorus → riff
   → solo → riff → verse → chorus → riff to the end.
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Section | What the guitar plays |
 |---|---|
@@ -124,7 +128,7 @@ will fall over frets 5 and 6 without moving your hand.
 
 ### The rhythm
 
-Count "1 & 2 & 3 & 4 &" steadily (see [counting the beat](/skills/counting-beats)).
+Count "1 & 2 & 3 & 4 &" steadily (see [strumming down and up](/skills/strumming-eighth-notes)).
 The riff is four bars:
 
 1. **Bar 1:** G on **1**, B♭ on **2**, C on **3** (let it ring), then G on
@@ -143,6 +147,7 @@ what gives the riff its swagger.
 
 <TabPlayer
   title="Bar 1 on the G string (our simplified version)"
+  hand="fret 3"
   speed={60}
   loop
   tex="\tempo 114 . 0.3.4{txt 'G string only'} 3.3.4 5.3.4{d} 0.3.8 |"
@@ -153,6 +158,7 @@ work up to 100%, then play along with the record.
 
 <TabPlayer
   title="The whole riff on the G string (our simplified version)"
+  hand="fret 3"
   speed={60}
   loop
   tex="\tempo 114 . 0.3.4{txt 'Index at fret 3'} 3.3.4 5.3.4{d} 0.3.8 | r.8 3.3.8 r.8 6.3.8 5.3.2 | 0.3.4 3.3.4 5.3.4{d} 3.3.8 | r.8 0.3.2{d} r.8 |"
@@ -187,7 +193,7 @@ just hit only the two strings.
 
 It's the same skill as [strumming just two
 strings](/skills/two-string-strums), done with your fingers. The shape is a
-[power chord](/skills/power-chords) upside down: a power chord has the root on
+[power chord](/skills/power-chords) upside down: a power chord has the [root](/skills/why-major-and-minor-sound-different) on
 the bottom, here the root is on top.
 
 ### 1. The riff in fourths
@@ -209,6 +215,7 @@ nothing else rings.
 
 <TabPlayer
   title="The riff in fourths (our simplified version)"
+  hand="fret 3"
   speed={60}
   loop
   tex="\tempo 114 . (5.5 5.4).4{txt 'Ring flat on fret 5' ch 'G5'} (3.4 3.3).4{ch 'B♭5'} (5.4 5.3).4{d ch 'C5'} (5.5 5.4).8{ch 'G5'} | r.8 (3.4 3.3).8{ch 'B♭5'} r.8 (6.4 6.3).8{ch 'D♭5'} (5.4 5.3).2{ch 'C5'} | (5.5 5.4).4{ch 'G5'} (3.4 3.3).4{ch 'B♭5'} (5.4 5.3).4{d ch 'C5'} (3.4 3.3).8{ch 'B♭5'} | r.8 (5.5 5.4).2{d ch 'G5'} r.8 |"
@@ -240,6 +247,7 @@ which picks the notes of G5 one at a time.
 
 <TabPlayer
   title="Verse: palm-muted G5 and F5 (our simplified version)"
+  hand="shape"
   speed={70}
   loop
   tex="\tempo 114 . (3.6{pm} 5.5{pm}).8{txt 'Power chord grip, moving' ch 'G5'} (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 | (3.6{pm} 5.5{pm}).8{ch 'G5'} (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (3.6{pm} 5.5{pm}).8 (1.6{pm} 3.5{pm}).8{ch 'F5'} (1.6{pm} 3.5{pm}).8 |"
@@ -261,6 +269,7 @@ Keep the same grip and move your whole hand.
 
 <TabPlayer
   title="Chorus changes (our simplified version)"
+  hand="shape"
   speed={70}
   loop
   tex="\tempo 114 . (3.5 5.4 5.3).2{txt 'Power chord grip, moving' ch 'C5'} (3.5 5.4 5.3).2 | (4.6 6.5 6.4).2{ch 'Ab5'} (4.6 6.5 6.4).2 | (3.6 5.5 5.4).1{ch 'G5'} | (3.6 5.5 5.4).1{ch 'G5'} |"
@@ -301,6 +310,7 @@ middle finger behind it helping push.
 
 <TabPlayer
   title="Bend and vibrato in G minor pentatonic (our own drill)"
+  hand="fret 10"
   speed={50}
   loop
   tex="\tempo 114 . 10.3.8{txt 'G minor pentatonic, index at fret 10'} 12.3.8 11.2.8 13.2{b (0 4)}.4 11.2.8 12.3.4 | 12.3{v}.1 |"

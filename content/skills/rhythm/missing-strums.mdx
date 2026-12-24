@@ -1,48 +1,54 @@
 ---
 id: missing-strums
 title: "Missing strums on purpose"
-level: 1
 area: rhythm
-summary: "Leave strums out while your hand keeps swinging, the secret of every strum pattern."
+summary: "Leave strums out while your hand keeps swinging, and Brown Eyed Girl starts to dance."
 requires: ["strumming-eighth-notes"]
+tunes: ["Brown Eyed Girl (the verse chords)"]
 newChords: []
 outline: false
 ---
 
 <Explain title="Miss on purpose">
 
-You can leave a strum out without stopping your hand. Swing as usual, but pass just above the strings.
+Down-up on every beat gets busy. To leave a strum out, don't stop your hand. Swing past, just above the strings.
 
-Your hand never paused, so the next strum lands in time. Every strum pattern works this way: the swing stays the same, and you choose which strokes touch.
+Every strum pattern works this way. The swing never changes. You choose which strokes touch.
 
 | Count | 1 | & | 2 | & | 3 | & | 4 | & |
 |---|---|---|---|---|---|---|---|---|
-| Your hand | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
-| Touches? | yes | **miss** | yes | yes | yes | yes | yes | yes |
+| Hand | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
+| Touch? | yes | **no** | yes | yes | yes | **no** | yes | yes |
 
 </Explain>
 
-<Exercise title="Miss one upstroke">
+<Exercise title="Down, down-up">
 
-Miss the "and" after 1. Watch your hand: it should still come up.
+Miss the "and" after 1 and after 3. Watch your hand on the misses: it should still come up.
 
-<StrumPattern pattern="D-DUDUDU" frets="022000" tempo={60} />
+<StrumPattern pattern="D-DUD-DU" frets="320003" tempo={70} />
 
 </Exercise>
 
-<Exercise title="Miss two">
+<Exercise title="Brown Eyed Girl">
 
-Now miss the "and" after 3 as well. Say "1, 2 and 3, 4 and" as you play.
+Van Morrison's verse: G, C, G, D. "Down, down-up, down, down-up" gives it the bounce.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
 
-<TabPlayer title="Down, down up, down, down up, on Em" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
+<TabPlayer title="Brown Eyed Girl, the verse" speed={45} loop tex="\tempo 148 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 <More title="Where are the misses?">
 
-The tab shows a longer note where you miss, because the chord keeps ringing. Your hand still moves through it.
+There's a wider space after a strum when you miss the next one, because the chord keeps ringing. Your hand still moves through it.
 
 </More>
 
@@ -50,9 +56,9 @@ The tab shows a longer note where you miss, because the chord keeps ringing. You
 
 <Exercise title="Miss a downstroke">
 
-The hard one. Your hand goes down past the strings on 3, and catches them on the way back up.
+The cool one. Your hand goes down past the strings on 3, and catches them on the way back up.
 
-<StrumPattern pattern="D-D--UD-" frets="022000" tempo={50} />
+<StrumPattern pattern="D-D--UD-" frets="320003" tempo={60} />
 
 <More title="If your hand stops at 3">
 
@@ -62,46 +68,40 @@ Tap your foot on every beat, and make your hand go down whenever your foot does.
 
 </Exercise>
 
-<Exercise title="Two chords">
+<Exercise title="Brown Eyed Girl, with a hole in it">
 
-"Miss two", with a change every other bar.
+The same chords with the new strum. Nothing touches on beat 3, and suddenly it wants to dance.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Missing two upstrokes, on Em and Am" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
+<TabPlayer title="Brown Eyed Girl, missing beat 3" speed={45} loop tex="\tempo 148 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd d} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd d} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd d} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd d} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Put it together">
+<Exercise title="Invent a strum">
 
-Now a change every bar. Keep it going for two minutes.
+Write 1 & 2 & 3 & 4 & with an arrow over each one: down, up, all the way along.
 
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-</ChordRow>
-
-<TabPlayer title="Em, Am, E, Am with missed upstrokes" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
+1. Cross out any two or three arrows.
+2. Play what's left on Em. Your hand still makes all eight moves.
+3. Cross out different ones, until you find one you love.
+4. Use it on G, C, G, D.
 
 </Exercise>
 
 <Done>
 
 - Miss a stroke without your hand pausing
-- Play "Miss two" at 100% for a minute
+- Play "Brown Eyed Girl" at 70%
 - Play "Miss a downstroke" with your hand still going down on beat 3
-- Keep "Put it together" going for two minutes at 100%
+- Invent a strum, and use it on two chords
 
 </Done>

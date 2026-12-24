@@ -1,109 +1,101 @@
 ---
 id: strumming-fewer-strings
-title: "Starting a strum on a thinner string"
-level: 1
+title: "Aiming your strum"
 area: technique
-summary: "Aim your strum so it starts on the A string or the D string."
-requires: ["first-strum"]
+summary: "Hit only the strings the chord wants, on a riff that shows you up if you don't."
+requires: ["open-chord-d"]
+tunes: ["Sweet Home Alabama (the chords)"]
 newChords: ["x22000/023000", "xx2000/003000"]
 outline: false
 ---
 
-<Explain title="Not every string, every time">
+<Exercise title="Do it wrong first">
 
-Many chords leave out the thickest string, or the thickest two. On a chart, a **×** above a string means don't play it.
-
-Your fretting hand has nothing to do with it. You just start the strum further in.
-
-You'll practise on Em, because it sounds fine from any string.
+Strum D with all six strings, then with four. Hear the mud in the first one? The open thick string doesn't belong in D.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Em (from A)" frets="x22000" fingers="023000" />
-  <ChordDiagram name="Em (from D)" frets="xx2000" fingers="003000" />
+  <ChordDiagram name="Muddy D" frets="000232" fingers="000132" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-</Explain>
+<More title="Why Em never did this">
 
-<Exercise title="Rest, then strum">
-
-Place the pick against the A string before every strum. Then sweep the last five strings.
-
-<ChordDiagram name="Em (from A)" frets="x22000" fingers="023000" />
-
-<TabPlayer title="Five strings, from the A string" speed={70} loop tex="\tempo 70 .
-(2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).2{bd} |
-(2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="Five strings on every beat">
-
-There's no time to rest the pick now. Make your arm's swing a little smaller instead.
-
-<ChordDiagram name="Em (from A)" frets="x22000" fingers="023000" />
-
-<TabPlayer title="Five strings, four strums a bar" speed={60} loop tex="\tempo 70 .
-(2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} |
-(2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} |" />
-
-<More title="If the low E slips in">
-
-Everyone hits it now and then. Start the strum closer to the strings, so there's less distance to go wrong.
+All six strings belong to Em, so you couldn't miss.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Four strings">
+<Exercise title="Clean it up">
 
-Start on the D string. The strum is even shorter.
+Rest the pick on string 4 before each strum. This listens for the thick string, and won't count a muddy one.
 
-<ChordDiagram name="Em (from D)" frets="xx2000" fingers="003000" />
-
-<TabPlayer title="Four strings, from the D string" speed={60} loop tex="\tempo 70 .
-(2.4 0.3 0.2 0.1).2{bd ch 'Em'} (2.4 0.3 0.2 0.1).2{bd} |
-(2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} |" />
+<CleanStrums name="D" frets="xx0232" fingers="000132" count={10} />
 
 </Exercise>
 
-<Exercise title="Six, then five">
+<Exercise title="Six, five, four">
 
-A bar of each. Look at your picking hand for the first strum of a bar, then look away.
+G uses six strings, C five and D four. Say where you're aiming: "six, five, four, five".
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Em (from A)" frets="x22000" fingers="023000" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Six strings, then five" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="G, C, D, C" speed={70} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd}|
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd}|
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd}|
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd}|" />
+
+<More title="A safety net">
+
+Let the tip of your thumb creep over the top of the neck and touch the thick string. If you do hit it, it only clicks.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Six, five, four, five">
+<Exercise title="Sweet Home Alabama">
 
-Say the string you're aiming for as each bar starts: "E, A, D, A".
+D, C, then two bars of G. The strum gets wider with each chord, and that's why it feels like it opens up.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Em (from A)" frets="x22000" fingers="023000" />
-  <ChordDiagram name="Em (from D)" frets="xx2000" fingers="003000" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="A new starting string every bar" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} |
-(2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).4{bd} |
-(2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="Sweet Home Alabama, the chords" speed={50} loop tex="\tempo 190 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd}|
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd}|
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd}|
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd}|" />
+
+</Exercise>
+
+<Exercise title="Pick it, then strum it">
+
+One low string, then the rest. Aim for the bass note each chord is named after.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
+
+<TabPlayer title="Bass note and strum on D, C and G" hand="chord" speed={50} loop tex="\tempo 150 .
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} | 3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} | 3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Say what × means on a chart
-- Start a strum on the A string without looking, most of the time
-- Play "Six, five, four, five" at 100%
+- Hear the difference between a muddy D and a clean one
+- Get ten clean strums of D with the app listening
+- Play "Sweet Home Alabama" at 80%, with no thick string under D
 
 </Done>

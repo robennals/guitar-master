@@ -1,139 +1,141 @@
 ---
 id: ear-hearing-chord-changes
 title: "Hearing when the chord changes"
-level: 2
 area: ear
-summary: "Notice the moment the harmony shifts while listening to a song."
-requires: ["strumming-eighth-notes"]
+summary: "Find the moment a song has to move, then name songs from their chords alone."
+requires: ["strumming-eighth-notes", "four-chord-song", "same-note-different-string"]
+tunes: ["When the Saints Go Marching In", "Two mystery songs"]
 outline: false
 videos:
   - { title: "JustinGuitar — Why you need ear training, and how to get started", url: "https://www.youtube.com/watch?v=bqUdZdhHGVI" }
 ---
 
+<Exercise title="One chord isn't enough">
+
+Strum only G, and hum "When the Saints Go Marching In". Something goes sour. Where?
+
+<ChordDiagram name="G" frets="320003" fingers="320004" />
+
+<TabPlayer title="Just G, all the way" speed={70} loop tex="\tempo 150 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+
+<More title="If you can't find the first note">
+
+Pick string 3 open, which is G. The tune starts there and climbs.
+
+</More>
+
+<More title="Check">
+
+It clashes at the end of the second line, on "in". Your ear just told you the chord has to change.
+
+</More>
+
+</Exercise>
+
 <Explain title="Listen to the bass">
 
-Before you can work out *which* chord a song moves to, you need to hear *when* it moves.
+Your ear hears a change in two ways. The lowest note jumps, and the mood shifts: brighter, darker, or restless.
 
-The biggest clue is the lowest note. The bass usually plays the note the chord is named after, so when it jumps, the chord has almost always changed.
+Most changes land on beat 1, so count bars and you'll know when to expect one.
 
-| Clue | What you hear |
-|---|---|
-| Bass | the lowest note jumps |
-| Mood | it gets darker, brighter or tenser |
-| Timing | it happens on beat 1, or sometimes beat 3 |
+<Beats label="Say the bar number on each loud beat" pattern=">1 1 1 1 >1 1 1 1" />
 
 </Explain>
 
-<Exercise title="Same or changed?">
+<Exercise title="The Saints, with their changes">
 
-Six pairs of strums, with a silent bar after each. Did the chord change on the second strum, or stay the same?
+Now play it with the chords the tune was asking for. Hum along, and feel each clash disappear.
 
-<TabPlayer title="Six mystery pairs" listenOnly tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} | r.1 | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | r.1 | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} | r.1 |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | r.1 | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} | r.1 | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |" />
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
 
-<More title="Check your answer">
-
-Changed, same, changed, same, changed, same.
-
-</More>
+<TabPlayer title="When the Saints" speed={55} loop tex="\tempo 150 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="When the bass stays put">
+<Exercise title="Mystery song 1">
 
-Four more pairs. In some of them only the mood changes, so listening to the bass isn't enough.
+Shut your eyes and count bars. You've played this one. How long does each chord last, and what's the song?
 
-<TabPlayer title="Four mystery pairs" listenOnly tex="\tempo 80 .
-(0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} | r.1 | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | r.1 | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} | r.1 | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} |" />
-
-<More title="Check your answer">
-
-Changed (E to Em), same, changed (Em to E), changed (Am to Em). E and Em share the same bass note.
-
-</More>
-
-</Exercise>
-
-<Explain title="Count the bars">
-
-Say the bar number on each beat 1: "**1**, 2, 3, 4, **2**, 2, 3, 4, **3**, 2, 3, 4".
-
-Now when the chord changes you know which bar you're in. In many songs every chord lasts the same time. Once you've found how long, you can hear the next change coming.
-
-<Beats label="Say the bar number on the louder beat" pattern=">1 1 1 1 >1 1 1 1" />
-
-</Explain>
-
-<Exercise title="How long is each chord?">
-
-Press play and shut your eyes, so you can't see the tab. Count the bars, and say "change" each time the chord moves.
-
-<TabPlayer title="Mystery 1" listenOnly tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+<TabPlayer title="Mystery song 1" speed={100} listenOnly tex="\tempo 118 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
-<More title="Check your answer">
+<More title="Check">
 
-Two bars each. The changes come at bars 3, 5 and 7. The chords are Am, Em, E and Am.
-
-</More>
-
-<More title="If you miss one">
-
-Bar 5 is the hard one: Em turns into E, and the bass doesn't move. Listen for the mood there.
+G for two bars, Em for two, C and D for one each, then G for two. It's "Stand By Me".
 
 </More>
 
 </Exercise>
 
-<Exercise title="Uneven changes">
+<Exercise title="Mystery song 2">
 
-These chords don't all last the same time, and one doesn't change on beat 1. Write down each bar and beat where it changes.
+Another one you've played. Say "change" each time the bass moves. Which bar sounds different the second time round?
 
-<TabPlayer title="Mystery 2" listenOnly tex="\tempo 80 .
+<TabPlayer title="Mystery song 2" speed={100} listenOnly tex="\tempo 130 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
-<More title="Check your answer">
+<More title="Check">
 
-Bar 3, bar 4, beat 3 of bar 4, and bar 5. The chords are Am for two bars, Em, half a bar each of Am and E, then Am.
+G, D, then Am for two bars. The second time, C replaces Am in bar 7. It's "Knockin' on Heaven's Door".
 
 </More>
 
 </Exercise>
 
-<Exercise title="Now a real song">
+<Exercise title="Hands up">
 
-Pick a song with one singer and a guitar or piano.
+Put on any song and catch its changes. No guitar until step 4.
 
-1. Count until you're steady, saying each bar number on beat 1.
-2. Raise a hand every time the chord changes.
-3. Work out how many bars, or beats, each chord lasts.
-4. Try a song with a full band. Follow the bass guitar.
-
-<More title="If you lose count">
-
-Count every beat out loud. Start again from the next chord change, which is probably a beat 1.
-
-</More>
+1. Tap the beat, and count bars.
+2. Raise your hand each time the chord changes.
+3. How many bars does each chord last?
+4. Now tap the beat on your guitar, and tap harder on every change.
 
 </Exercise>
 
 <Done>
 
-- Get every pair right in "Same or changed?" and "When the bass stays put"
-- Say how long each chord lasts in "How long is each chord?"
-- Find all four changes in "Uneven changes" before you look
-- Raise your hand on every change in the first verse of a real song
+- Hear the spot where one chord stops fitting a tune
+- Play "When the Saints" with its changes at 80%
+- Name both mystery songs from their chords
+- Catch every change in one verse of a real song
 
 </Done>

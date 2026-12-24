@@ -1,158 +1,108 @@
 ---
 id: travis-picking
 title: "Travis picking"
-level: 5
 area: technique
-summary: "An alternating-bass fingerpicking pattern for folk and pop."
-requires: ["fingerpicking-patterns"]
+summary: "Your thumb plays the bass, your fingers play the tune: one guitar that sounds like two."
+requires: ["fingerpicking-patterns", "open-seventh-chords"]
+tunes: ["Skip to My Lou (tune and bass together)"]
 outline: false
 ---
 
 <Explain title="A thumb that never stops">
 
-In **Travis picking**, named after the guitarist Merle Travis, your thumb plays on every beat, swapping between two strings. Your fingers play in between. It sounds like two guitarists.
+In **Travis picking**, named after Merle Travis, your thumb plays every beat, swapping between two strings. Your fingers add a tune on top.
 
 | Chord | Beats 1 and 3 | Beats 2 and 4 |
 |---|---|---|
-| C, Am | A string | D string |
-| G, Em | Low E string | D string |
+| C, Am, A | string 5 | string 4 |
+| G, G7, Em, E | string 6 | string 4 |
+| D, F | string 4 | string 3 |
 
 </Explain>
 
-<Exercise title="Just the thumb">
+<Exercise title="Fingers in between">
 
-One note on every beat. Keep going until you can say the chord names out loud as you play.
+Thumb on the beats. Middle finger, then index finger, in the gaps. It rolls like a train.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="Thumb only: alternating bass" speed={60} loop tex="\tempo 80 .
-3.5.4{ch 'C'} 2.4.4 3.5.4 2.4.4 |
-0.5.4{ch 'Am'} 2.4.4 0.5.4 2.4.4 |
-0.6.4{ch 'Em'} 2.4.4 0.6.4 2.4.4 |
-3.6.4{ch 'G'} 0.4.4 3.6.4 0.4.4 |" />
-
-<More title="For a softer thump">
-
-Rest the side of your picking hand lightly on the thick strings, right next to the bridge. The bass turns short and soft, and leaves room for your fingers.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Fingers in between">
-
-Middle finger after beats 1 and 3, index after 2 and 4. Say it as you play: "1 m 2 i 3 m 4 i".
-
-<ChordDiagram name="C" frets="x32010" fingers="032010" />
-
-<TabPlayer title="Basic Travis pattern on C" speed={50} loop tex="\tempo 80 . :8 3.5{lr}.8{ch 'C'} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} |" />
+<TabPlayer title="Travis picking on C and G7" hand="chord" speed={50} loop tex="\tempo 100 .
+3.5{lr}.8{ch 'C'} 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 3.5{lr}.8 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 |
+3.6{lr}.8{ch 'G7'} 0.2{lr}.8 0.4{lr}.8 0.3{lr}.8 3.6{lr}.8 0.2{lr}.8 0.4{lr}.8 0.3{lr}.8 |" />
 
 <More title="If your thumb stops">
 
-Go back to the thumb alone. Add one finger note to each bar, then two, until all four are in.
+Play the thumb alone until you can talk over it. Then add one finger note to each bar, then two.
 
 </More>
 
-<More title="If fingers land with the thumb">
+<More title="For a softer thump">
 
-Say "1 and 2 and". The fingers only ever play on "and".
+Rest the side of your picking hand on the thick strings, right next to the bridge.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Pinch on beat 1">
+<Exercise title="Skip to My Lou, the tune">
 
-Your middle finger joins the thumb on beat 1. That swaps the fingers round: now index comes first, then middle.
+Hold C, then G7, then C again. Your little finger takes fret 3 whenever the tune needs it.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="Travis pattern with a pinch: C, Am, Em, G" speed={50} loop tex="\tempo 80 .
-:8 (3.5{lr} 1.2{lr}).8{ch 'C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.5{lr} 0.3{lr} 2.4{lr} 1.2{lr} |
-(0.5{lr} 1.2{lr}).8{ch 'Am'} 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} |
-(0.6{lr} 0.2{lr}).8{ch 'Em'} 0.3{lr} 2.4{lr} 0.2{lr} 0.6{lr} 0.3{lr} 2.4{lr} 0.2{lr} |
-(3.6{lr} 0.2{lr}).8{ch 'G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} |" />
+<TabPlayer title="Skip to My Lou, tune only" hand="chord" speed={60} loop tex="\tempo 100 .
+0.1.4{ch 'C'} 1.2.4 0.1.4 3.1.4 | 3.2.4{ch 'G7'} 0.2.4 3.2.4 1.1.4 |
+0.1.4{ch 'C'} 1.2.4 0.1.4 3.1.4 | 3.2.8{ch 'G7'} 1.1.8 0.1.8 3.2.8 1.2.4{ch 'C'} 1.2.4 |" />
 
 </Exercise>
 
-<Exercise title="A tune on top">
+<Exercise title="Add the thumb">
 
-Your ring finger plays the high E, in the pinch and just before beat 3. The thumb shouldn't notice.
+Pinch every tune note together with a bass note. You're playing two parts now.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="Ring finger on the high E: C and Am" speed={50} loop tex="\tempo 80 .
-:8 (3.5{lr} 0.1{lr}).8{txt 'Hold' ch 'C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} |
-(0.5{lr} 0.1{lr}).8{txt 'Hold' ch 'Am'} 1.2{lr} 2.4{lr} 0.1{lr} 0.5{lr} 1.2{lr} 2.4{lr} 2.3{lr} |" />
+<TabPlayer title="Skip to My Lou, tune and bass" hand="chord" speed={50} loop tex="\tempo 100 .
+(3.5 0.1).4{ch 'C'} (2.4 1.2).4 (3.5 0.1).4 (2.4 3.1).4 | (3.6 3.2).4{ch 'G7'} (0.4 0.2).4 (3.6 3.2).4 (0.4 1.1).4 |
+(3.5 0.1).4{ch 'C'} (2.4 1.2).4 (3.5 0.1).4 (2.4 3.1).4 | (3.6 3.2).8{ch 'G7'} 1.1.8 (0.4 0.1).8 3.2.8 (3.5 1.2).4{ch 'C'} (2.4 1.2).4 |" />
 
 </Exercise>
 
-<Exercise title="Three bass strings">
+<Exercise title="Skip to My Lou, rolling">
 
-On beat 3, hop your ring finger from the A string to the low E, then back for beat 1. The bass goes C, E, G, E.
-
-<ChordDiagram name="C" frets="x32010" fingers="032010" />
-
-<TabPlayer title="C with a three-string bass" speed={50} loop tex="\tempo 80 . :8 (3.5{lr} 1.2{lr}).8{txt 'Hold' ch 'C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.6{lr}.8{txt 'Ring finger to low E'} 0.3{lr} 2.4{lr} 1.2{lr} |" />
-
-</Exercise>
-
-<Exercise title="New thumb pairs">
-
-D's root is on a thinner string, so everything moves over by one: thumb on D and G, fingers on B and high E.
+Your index finger fills the gaps on the open string 3. That's a whole folk band.
 
 <ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="Basic pattern on D, A, E, A" speed={50} loop tex="\tempo 80 .
-:8 0.4{lr}.8{txt 'Hold' ch 'D'} 2.1{lr} 2.3{lr} 3.2{lr} 0.4{lr} 2.1{lr} 2.3{lr} 3.2{lr} |
-0.5{lr}.8{txt 'Hold' ch 'A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |
-0.6{lr}.8{txt 'Hold' ch 'E'} 0.2{lr} 2.4{lr} 1.3{lr} 0.6{lr} 0.2{lr} 2.4{lr} 1.3{lr} |
-0.5{lr}.8{txt 'Hold' ch 'A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |" />
+<TabPlayer title="Skip to My Lou, Travis picked" hand="chord" speed={45} loop tex="\tempo 100 .
+(3.5 0.1).8{ch 'C'} 0.3{lr}.8 (2.4 1.2).8 0.3{lr}.8 (3.5 0.1).8 0.3{lr}.8 (2.4 3.1).8 0.3{lr}.8 |
+(3.6 3.2).8{ch 'G7'} 0.3{lr}.8 (0.4 0.2).8 0.3{lr}.8 (3.6 3.2).8 0.3{lr}.8 (0.4 1.1).8 0.3{lr}.8 |
+(3.5 0.1).8{ch 'C'} 0.3{lr}.8 (2.4 1.2).8 0.3{lr}.8 (3.5 0.1).8 0.3{lr}.8 (2.4 3.1).8 0.3{lr}.8 |
+(3.6 3.2).8{ch 'G7'} 1.1.8 (0.4 0.1).8 3.2.8 (3.5 1.2).8{ch 'C'} 0.3{lr}.8 (2.4 1.2).8 0.3{lr}.8 |" />
 
-<More title="The other two">
+<More title="If the tune gets lost">
 
-A uses the same pair as C and Am. E uses the same pair as G and Em.
+Play the bass softer, and pluck the tune a little harder than everything else.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Two chords in a bar">
-
-A bar of Am, then F and G for two beats each. The easy F uses the same strings as D. Don't let the thumb wait on beat 3.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-</ChordRow>
-
-<TabPlayer title="Am, then F and G in one bar" speed={50} loop tex="\tempo 80 .
-:8 (0.5{lr} 1.2{lr}).8{txt 'Hold' ch 'Am'} 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} |
-(3.4{lr} 1.1{lr}).8{txt 'Hold' ch 'F'} 1.2{lr} 2.3{lr} 1.1{lr} 3.6{lr}.8{txt 'Hold' ch 'G'} 0.2{lr} 0.4{lr} 0.3{lr} |" />
 
 </Exercise>
 
 <Exercise title="A folk loop">
 
-The pinches and high notes make a small tune over the thumb. Keep it going for two minutes.
+On D, everything moves over by one string. The pinches and high notes make a tune of their own.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
@@ -160,27 +110,30 @@ The pinches and high notes make a small tune over the thumb. Keep it going for t
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Folk loop: G, C, D, G" speed={50} loop tex="\tempo 80 .
-:8 (3.6{lr} 3.1{lr}).8{txt 'Hold' ch 'G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} |
-(3.5{lr} 0.1{lr}).8{txt 'Hold' ch 'C'} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
-(0.4{lr} 2.1{lr}).8{txt 'Hold' ch 'D'} 3.2{lr} 2.3{lr} 2.1{lr} 0.4{lr} 3.2{lr} 2.3{lr} 3.2{lr} |
-(3.6{lr} 0.2{lr}).8{txt 'Hold' ch 'G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 3.1{lr} |" />
+<TabPlayer title="Folk loop: G, C, D, G" hand="chord" speed={50} loop tex="\tempo 100 .
+(3.6{lr} 3.1{lr}).8{ch 'G'} 0.3{lr}.8 0.4{lr}.8 0.2{lr}.8 3.6{lr}.8 0.3{lr}.8 0.4{lr}.8 0.2{lr}.8 |
+(3.5{lr} 0.1{lr}).8{ch 'C'} 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 3.5{lr}.8 1.2{lr}.8 2.4{lr}.8 0.1{lr}.8 |
+(0.4{lr} 2.1{lr}).8{ch 'D'} 3.2{lr}.8 2.3{lr}.8 2.1{lr}.8 0.4{lr}.8 3.2{lr}.8 2.3{lr}.8 3.2{lr}.8 |
+(3.6{lr} 0.2{lr}).8{ch 'G'} 0.3{lr}.8 0.4{lr}.8 0.2{lr}.8 3.6{lr}.8 0.3{lr}.8 0.4{lr}.8 3.1{lr}.8 |" />
 
-<More title="If the tune gets lost">
+</Exercise>
 
-Play the bass softer, and pluck the notes on the high E a little harder than the rest.
+<Exercise title="Your own folk song">
 
-</More>
+Keep the thumb going, and let your fingers find a tune.
+
+1. Hold C and start the thumb.
+2. Pluck any thin string, whenever you like.
+3. Change to G or Am, and keep going.
+4. When you stumble on a tune, play it again.
 
 </Exercise>
 
 <Done>
 
-- Play "Just the thumb" while talking
-- Name the thumb's two strings for C, Am, A, G, Em, E, D and F
-- Play "Pinch on beat 1" at 100% without the thumb missing a beat
-- Play "Two chords in a bar" at 100% with no gap
-- Keep "A folk loop" going for two minutes at 100%
+- Keep "Fingers in between" going while you talk
+- Play "Add the thumb" at 80%
+- Play "Skip to My Lou, rolling" at 70%, with the tune louder than the rest
 - Travis pick a song you usually strum
 
 </Done>

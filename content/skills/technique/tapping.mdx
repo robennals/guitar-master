@@ -1,10 +1,10 @@
 ---
 id: tapping
 title: "Tapping"
-level: 7
 area: technique
-summary: "Fret notes with the picking hand too, for fast arpeggios that span the neck."
+summary: "Bring your picking hand onto the neck, for Bach at speed and rock triplets."
 requires: ["legato", "notes-on-every-string", "sixteenth-note-picking"]
+tunes: ["Toccata and Fugue in D minor (Bach's fugue)"]
 outline: false
 ---
 
@@ -12,21 +12,18 @@ outline: false
 
 **Tapping** is a hammer-on made by your picking hand. It reaches notes your fretting hand never could.
 
-Keep hold of the pick and tap with your middle finger. Rest the side of your palm on the low strings to steady it.
+Keep hold of the pick and tap with your middle finger. Rest your palm on the thick strings to keep them quiet. Tab puts a **T** above a tapped note.
 
-Tab puts a **T** above a tapped note. The tap starts the sound, so you don't pick.
-
-<Fretboard notes="2:5,2:8,2:12" from={4} to={13} labels="names" />
+<Fretboard notes="2:5,2:10" from={3} to={12} labels="names" />
 
 </Explain>
 
 <Exercise title="Tap, then pull off">
 
-Hold fret 5 with your index. Tap fret 12, then flick the tapping finger off sideways so fret 5 sounds. Bar 2 taps fret 13.
+Hold fret 5 with your index finger. Tap fret 10, then flick the tapping finger off sideways so fret 5 sounds. You never pick.
 
-<TabPlayer title="Tap and pull off" speed={60} loop tex="\tempo 80 .
-12.2{h}.8{tt} 5.2.8 12.2{h}.8{tt} 5.2.8 12.2{h}.8{tt} 5.2.8 12.2{h}.8{tt} 5.2.8 |
-13.2{h}.8{tt} 5.2.8 13.2{h}.8{tt} 5.2.8 13.2{h}.8{tt} 5.2.8 13.2{h}.8{tt} 5.2.8 |" />
+<TabPlayer title="Tap and pull off" hand="tap" speed={60} loop tex="\tempo 80 .
+10.2{h}.8{tt} 5.2.8 10.2{h}.8{tt} 5.2.8 10.2{h}.8{tt} 5.2.8 10.2{h}.8{tt} 5.2.8 |" />
 
 <More title="If the tap is quiet">
 
@@ -40,19 +37,35 @@ You're lifting straight off. Snap the finger sideways so that it plucks the stri
 
 </More>
 
-<More title="Another finger to tap with">
+<More title="If other strings ring">
 
-Some players tuck the pick away and tap with the index finger, which is stronger. Try both and stick with one.
+Thick strings: your tapping hand's palm. Thin strings: the underside of your fretting index finger. Plenty of players also tie a hair band round the neck near the nut.
 
 </More>
 
 </Exercise>
 
-<Exercise title="The tapping triplet">
+<Exercise title="Bach's fugue">
 
-Tap 12, pull off to 5, hammer on to 8. Lift your ring finger off fret 8 as you tap, or the pull-off will land there instead.
+The tap stays on fret 10. The tune is underneath: it steps down to fret 2 and climbs back. Have the next fret held before you pull off.
 
-<TabPlayer title="Tapping triplet on E minor" speed={50} loop tex="\tempo 80 .
+<TabPlayer title="Toccata and Fugue: the fugue's tune" hand="tap" speed={50} loop tex="\tempo 100 .
+10.2{h}.8{tt txt 'Index at 5'} 8.2.8 10.2{h}.8{tt} 6.2.8 10.2{h}.8{tt} 5.2.8 10.2{h}.8{tt txt 'Shift: index to 2'} 3.2.8 |
+10.2{h}.8{tt} 2.2.8 10.2{h}.8{tt} 3.2.8 10.2{h}.8{tt txt 'Back to 5'} 5.2.8 10.2{h}.8{tt} 6.2.8 |" />
+
+<More title="Where it's from">
+
+It follows the famous scary organ opening. Bach's organist plays it with ordinary fingers, one note after another, twice as fast as this. The tune goes on from here: we've made it a loop.
+
+</More>
+
+</Exercise>
+
+<Exercise title="The rock triplet">
+
+This is the move Eddie Van Halen made famous: tap 12, pull off to 5, hammer on to 8. Lift your little finger off fret 8 as you tap.
+
+<TabPlayer title="Tapping triplet on E minor" hand="tap" speed={50} loop tex="\tempo 80 .
 :8{tu 3} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} |" />
 
 <More title="What chord is it?">
@@ -63,86 +76,35 @@ The three notes are B, E and G: an E minor chord, one note at a time.
 
 </Exercise>
 
-<Explain title="Keep the rest quiet">
+<Exercise title="Tap through the chords">
 
-Nothing rests on the strings the way it usually does, so tapping is noisy. Give each part of the neck its own mute.
+For C, only the tap moves, to fret 13. For D, your fretting hand jumps to 7 and 10, and the tap to 15. Look at each fret before you go.
 
-| What rings | What stops it |
-|---|---|
-| Thicker strings | Your tapping hand's palm |
-| Thinner strings | The underside of your fretting index |
-| Open strings | A hair tie around the neck near the nut (plenty of players use one) |
-
-</Explain>
-
-<Exercise title="Move the tap">
-
-Your fretting hand repeats itself. The tap moves every beat: 12, 15, 17, 15. Look at each fret before you tap it.
-
-<TabPlayer title="Tapping triplet with a moving tap" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 12.2{h}.8{tt} 5.2{h} 8.2{h} 15.2{h}.8{tt} 5.2{h} 8.2{h} 17.2{h}.8{tt} 5.2{h} 8.2{h} 15.2{h}.8{tt} 5.2{h} 8.2{h} |" />
+<TabPlayer title="Tapping triplets: Em, C, D, C" hand="tap" speed={50} loop tex="\tempo 80 .
+:8{tu 3} 12.2{h}.8{tt ch 'Em'} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} |
+13.2{h}.8{tt ch 'C'} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} |
+15.2{h}.8{tt ch 'D'} 7.2{h} 10.2{h} 15.2{h}.8{tt} 7.2{h} 10.2{h} 15.2{h}.8{tt} 7.2{h} 10.2{h} 15.2{h}.8{tt} 7.2{h} 10.2{h} |
+13.2{h}.8{tt ch 'C'} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} |" />
 
 </Exercise>
 
-<Exercise title="Same shape, new string">
+<Exercise title="Your own fireworks">
 
-Move every finger to the high E string for bar 2. The same frets change E minor into A minor.
+Keep the triplet going with your fretting hand on 5 and 8. Only the tap wanders.
 
-<TabPlayer title="Em on the B string, Am on the high E" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} |
-12.1{h}.8{tt} 5.1{h} 8.1{h} 12.1{h}.8{tt} 5.1{h} 8.1{h} 12.1{h}.8{tt} 5.1{h} 8.1{h} 12.1{h}.8{tt} 5.1{h} 8.1{h} |" />
-
-</Exercise>
-
-<Exercise title="Through the chords">
-
-For C, only the tap moves, to fret 13. For D, your fretting hand jumps to 7 and 10, and the tap to 15.
-
-<TabPlayer title="Tapping triplets: Em, C, D, C" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} 12.2{h}.8{tt} 5.2{h} 8.2{h} |
-13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} |
-15.2{h}.8{tt} 7.2{h} 10.2{h} 15.2{h}.8{tt} 7.2{h} 10.2{h} 15.2{h}.8{tt} 7.2{h} 10.2{h} 15.2{h}.8{tt} 7.2{h} 10.2{h} |
-13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} 13.2{h}.8{tt} 5.2{h} 8.2{h} |" />
-
-</Exercise>
-
-<Exercise title="Four-note groups">
-
-Tap, pull off, hammer on, pull off. Your ring finger now pulls off too. Lean on the tap to mark each beat.
-
-<TabPlayer title="Four-note tapping pattern" speed={50} loop tex="\tempo 80 .
-12.2{h}.16{tt} 5.2{h}.16 8.2{h}.16 5.2{h}.16 12.2{h}.16{tt} 5.2{h}.16 8.2{h}.16 5.2{h}.16 13.2{h}.16{tt} 5.2{h}.16 8.2{h}.16 5.2{h}.16 13.2{h}.16{tt} 5.2{h}.16 8.2{h}.16 5.2{h}.16 |" />
-
-</Exercise>
-
-<Exercise title="Tap into a run">
-
-This time the pull-off should land on fret 8, so put that finger down as you tap. In bar 2, pick once per string down box 1.
-
-<TabPlayer title="Tapped groups into a pentatonic pull-off run" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 12.1{h}.8{tt txt 'Fretting hand: A minor pentatonic box 1'} 8.1{h} 5.1{h} 12.1{h}.8{tt} 8.1{h} 5.1 13.2{h}.8{tt} 8.2{h} 5.2{h} 13.2{h}.8{tt} 8.2{h} 5.2 |
-:16 7.3{h} 5.3 7.4{h} 5.4 7.5{h} 5.5 8.6{h} 5.6 :2 7.4 |" />
-
-</Exercise>
-
-<Exercise title="Make your own">
-
-Build a tapping pattern from any chord.
-
-1. Choose a chord and name its three notes.
-2. Find all three on one string: two your fretting hand can hold, and one higher up to tap.
-3. Loop them as a triplet.
-4. Start a solo with a few picked notes, then drop your pattern in.
+1. Tap 12, 13, 15 or 17, in any order.
+2. Stay on each for a beat, then for a whole bar.
+3. Move everything to string 1. The same frets work there.
+4. Finish with one long note, shaken hard.
 
 </Exercise>
 
 <Done>
 
 - Make taps and pull-offs as loud as picked notes
-- Play "The tapping triplet" for two minutes at 100%, with no other string ringing
-- Play "Move the tap" at 100%, landing on every fret
-- Play "Through the chords" at 100% with no gap at the changes
-- Go from tapping into a picked run in time
-- Make up a tapping pattern for a chord you choose
+- Play "Bach's fugue" at 100%
+- Play "The rock triplet" for a minute with no other string ringing
+- Play "Tap through the chords" at 80% with no gap at the changes
+- Make up a tapping pattern of your own
 
 </Done>

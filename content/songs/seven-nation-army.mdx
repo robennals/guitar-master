@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: riff
     title: "The riff and power chords"
-    requires: ["low-string-riffs", "power-chords", "slides", "riff-into-a-chord"]
+    requires: ["low-string-riffs", "power-chords", "slides", "riff-into-a-chord", "sixteenth-note-picking"]
     tabs:
       - { label: "Ultimate Guitar — tab of the riff, the G5–A5 build and the chorus as sliding power chords (version 4, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-white-stripes/seven-nation-army-tabs-50735" }
   - id: solo
@@ -45,7 +45,7 @@ section; what changes is how loud and how thick they are.
 
 ## Key and progression
 
-- **Key:** E minor. Standard tuning, no capo.
+- **Key:** E minor. Standard tuning, no [capo](/skills/capo-basics).
 - **Tempo:** about 124 beats per minute, four beats to the bar.
 - **The riff:** two bars, E – G – D – C – B. Chord sheets harmonise it as
   **Em – G – C – B**, that's **i – III – VI – V** in E minor.
@@ -53,6 +53,9 @@ section; what changes is how loud and how thick they are.
   **A** → the riff again, loud, as big sliding chords (this is the "chorus":
   the song has no sung chorus) → G and A again → back to the quiet riff. The
   solo goes over the loud version of the riff.
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Section | What the guitar plays |
 |---|---|
@@ -62,7 +65,7 @@ section; what changes is how loud and how thick they are.
 
 ## Why it sounds like this
 
-- **It walks down the scale.** After the first jump up from E to G, every note
+- **It walks down the [scale](/skills/the-major-scale).** After the first jump up from E to G, every note
   steps down through the E minor scale: G, E, D, C, B. Falling lines sound
   heavy and inevitable, like something marching towards you.
 - **It ends on B, not E.** B is the fifth note of E minor, and the chord on it
@@ -94,6 +97,7 @@ speed. Let the long notes ring for their full length.
 
 <TabPlayer
   title="The riff (our simplified version)"
+  hand="frets 5, 2"
   speed={70}
   loop
   tex="\tempo 124 . 7.5.4{d} 7.5.8 5.4.8{d} 7.5.8{d} 5.5.8 | 3.5.2 2.5.2 |"
@@ -108,7 +112,7 @@ speed. Let the long notes ring for their full length.
 ### 2. The build: G and A
 
 Before and after the loud riff, the band hammers eighth notes on G, then A.
-Play them as [power chords](/skills/power-chords) with the root on the low E
+Play them as [power chords](/skills/power-chords) with the [root](/skills/why-major-and-minor-sound-different) on the low E
 string, and **slide** the shape up two frets to change. Keep your fingers
 pressed as you move, as in [slides](/skills/slides).
 
@@ -128,7 +132,7 @@ pressed as you move, as in [slides](/skills/slides).
 On the record, the loud riff is played with a metal slide on distorted guitar,
 so every chord glides into the next. Here's **our own simplified version**:
 the same riff and rhythm, but each note becomes a power chord with its root
-on the A string. The jump from E5 up to G5 is a legato slide (pick once and
+on the A string. The jump from E5 up to G5 is a [legato](/skills/legato) slide (pick once and
 glide); the rest are picked.
 
 <ChordRow>
@@ -144,6 +148,7 @@ arm. Start at 60% and aim for 100%.
 
 <TabPlayer
   title="The loud riff: power chords and slides"
+  hand="shape"
   speed={60}
   loop
   tex="\tempo 124 . (7.5 9.4 9.3).4{d ch 'E5'} (7.5{sl} 9.4{sl} 9.3{sl}).8 (10.5 12.4 12.3).8{d ch 'G5'} (7.5 9.4 9.3).8{d ch 'E5'} (5.5 7.4 7.3).8{ch 'D5'} | (3.5 5.4 5.3).2{ch 'C5'} (2.5 4.4 4.3).2{ch 'B5'} |"
@@ -198,6 +203,7 @@ with vibrato on the B string.
 
 <TabPlayer
   title="Slides, a bend and vibrato in E minor pentatonic (our own drill)"
+  hand="fret 12"
   speed={60}
   loop
   tex="\tempo 124 . 12.3{sl}.4 14.3{v}.2 12.3.4 | 15.1{b (0 4)}.4 12.1.4 15.2.4 12.2{v}.4 |"

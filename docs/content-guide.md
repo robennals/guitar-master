@@ -16,22 +16,54 @@ files and parses every tab snippet.
   and stalled. Never assume knowledge a lesson's prerequisites don't give:
   every term, symbol, chord and technique must be explained in place or taught
   by a lesson in `requires` (or one those require).
-- **People doing the lessons in order.** "Next lesson" buttons follow level,
-  then area, then file name, with prerequisites always first. When you add a
-  lesson or change a `level`, check where it lands on `/skills`. Refer to other
-  lessons by link, not as "the next lesson": the order can change.
+- **People doing the lessons in order.** [content/course.yaml](../content/course.yaml)
+  lists every lesson in order, and decides its level and what "Next" leads to. A
+  lesson comes after everything it requires. Refer to other lessons by link, not
+  as "the next lesson": the order can change.
 - **People with a guitar in their hands.** They learn by playing, so get to
   something to play within a card or two, and never go more than two
   explanations without an exercise. Say *why* briefly, where it helps.
 - **Voice:** warm, plain English, short sentences, second person ("you").
   Explain a term the first time it appears. No filler, no hype.
 
+## Every lesson is a tune
+
+**A lesson exists so someone can have fun playing something they couldn't play
+before.** Technique is how they get there, never the point.
+
+- **Real music, soon.** By the second or third card the learner plays something
+  they'd recognise, or something that sounds good on its own. A few bars of a real
+  riff or chord loop is right: enough to show the skill at work in a tune they
+  know, never enough to play the song. For anything longer, use tunes nobody
+  owns ("Ode to Joy", "When the Saints", "Greensleeves").
+- **Get the notes right.** Only name a song if you're sure of its riff or chords.
+  If you simplified it, say so in a More note. If you're not sure, use a tune you
+  know or write your own and don't put a famous name on it.
+- **No busywork.** No scale run, finger exercise or "play this four times" that
+  isn't on the way to a tune on the next card. One small drill for the hard moment
+  of a tune is fine: "Just the jump".
+- **End by making something.** The last exercise lets the learner noodle: change
+  the riff, choose the order, find a tune. Give a start and one or two ideas, and
+  make sure it can't sound bad.
+- **Say why it's fun, not that it is.** "A detective riff with one F♯ in it", not
+  "This is a fun exercise!"
+- **`tunes`** in the frontmatter lists the one to three tunes people will play, and
+  shows on the lesson's row as "You'll play: …".
+
 ## One skill per lesson
 
 **A lesson teaches exactly one new thing, and its title says what.** Everything
-else in it comes from lessons it requires, directly or through others. The
-tests check chords, tab techniques, strum arrows and Roman numerals; you check
-the rest.
+else in it comes from lessons it requires, directly or through others. **Nothing
+may ever rely on something untaught.** The tests (`src/content/sequence.ts`) check
+chord shapes, tab techniques, how far up the neck and how far apart the notes are,
+and a list of jargon. You check the rest.
+
+- **A word that's taught later** may appear only where the learner will meet it
+  anyway, such as in a tab online. Say in plain words what it means and link to its
+  lesson: "**PM** means palm mute, a soft chug you'll learn in [Palm muting](/skills/palm-muting)".
+- **Frets above 4** need [higher up](../content/skills/technique/higher-positions.mdx).
+  **More than four frets from lowest to highest** needs
+  [moving your hand](../content/skills/technique/shifting.mdx).
 
 - **If an exercise needs something untaught, cut it.** Don't explain it on the
   side, and don't quietly add a hard prerequisite to an easy lesson. If it's worth
@@ -62,10 +94,10 @@ technique, lead, ear, theory, creativity.
 ---
 id: open-chord-em            # lowercase-with-dashes, never change once used (progress is stored by id)
 title: "Your first chord: E minor"
-level: 1                     # 0 = absolute basics; higher = later
 area: chords
-summary: "Read a chord chart, put two fingers down, and strum in time."
-requires: ["picking-single-strings"]
+summary: "Two fingers, all six strings, and it already sounds like a song."
+requires: ["tuning-the-guitar"]
+tunes: ["We Will Rock You (the beat)"]  # 1–3 things they'll play that they'd know, in plain words
 newChords: ["022000/023000"]  # chord shapes it teaches, as frets/fingers; [] or left out if none
 outline: false               # true = in the tree but no lesson yet (body must then be empty)
 videos:                      # optional: 0–2 genuinely good external lessons, URLs checked
@@ -78,7 +110,7 @@ videos:                      # optional: 0–2 genuinely good external lessons, 
 A lesson's body is only `<Explain>` and `<Exercise>` cards, ending with one
 `<Done>`. [open-chord-em](../content/skills/chords/open-chord-em.mdx) is the
 model. The tests check the format and the limits below, which are what fits on a
-phone held sideways.
+phone.
 
 ```mdx
 <Explain title="Space is time">
@@ -144,9 +176,12 @@ forgotten. In particular:
 
 | Taught in | Don't explain again |
 |---|---|
-| [fretting-a-clean-note](../content/skills/technique/fretting-a-clean-note.mdx) | Pressing close behind the fret, how hard to press, a buzzing note, sore fingers |
-| [open-chord-em](../content/skills/chords/open-chord-em.mdx) | Reading chord charts, dead or buzzing strings in a chord |
-| [first-strum](../content/skills/rhythm/first-strum.mdx) | How to strum, which way tab's arrows point |
+| [open-chord-em](../content/skills/chords/open-chord-em.mdx) | Reading chord charts, pressing close behind the fret, dead or buzzing strings, sore fingers |
+| [first-strum](../content/skills/rhythm/first-strum.mdx) | Holding the pick, counting beats and bars |
+| [reading-tab](../content/skills/foundations/reading-tab.mdx) | Tab's lines and numbers, stacks, which way its arrows point, Listen |
+| [riffs-that-lift-a-finger](../content/skills/technique/riffs-that-lift-a-finger.mdx) | What a riff is |
+| [one-finger-per-fret](../content/skills/technique/one-finger-per-fret.mdx), [higher up](../content/skills/technique/higher-positions.mdx) | Which finger plays which fret, and what "index finger at fret 5" means |
+| [same-note-different-string](../content/skills/theory/same-note-different-string.mdx) | The fret 5 rule |
 | [strumming-fewer-strings](../content/skills/technique/strumming-fewer-strings.mdx) | × on a chart, where to start a strum |
 | [changing-chords](../content/skills/technique/changing-chords.mdx) | Moving fingers together, how one-minute changes work |
 | [strumming-quarter-notes](../content/skills/rhythm/strumming-quarter-notes.mdx) | Never stopping the strum for a change |
@@ -154,7 +189,7 @@ forgotten. In particular:
 | [reading-strum-arrows](../content/skills/rhythm/reading-strum-arrows.mdx) | `StrumPattern` arrows, "and" |
 | [strumming-eighth-notes](../content/skills/rhythm/strumming-eighth-notes.mdx) | Down-up strumming |
 | [the-musical-alphabet](../content/skills/theory/the-musical-alphabet.mdx) | Note names, sharps and flats |
-| [why-major-and-minor-sound-different](../content/skills/theory/why-major-and-minor-sound-different.mdx) | Root, 3rd and 5th, and why a chord repeats its notes. Charts already show a chord's notes, so don't spend a card listing them |
+| [why-major-and-minor-sound-different](../content/skills/theory/why-major-and-minor-sound-different.mdx) | Root, 3rd and 5th, and why a chord repeats its notes. From this lesson on, charts show a chord's notes, so don't spend a card listing them |
 
 - **Not which finger goes where.** After open-chord-em the chart says it. Only
   mention a finger when there's something the chart can't show: which one stays
@@ -162,8 +197,8 @@ forgotten. In particular:
 - **Not general practice advice.** "Start slow", "aim for 100%", "loop it" and
   "count out loud" are left out: the player opens at the `speed` you give it and
   the checklist says how fast is fast enough.
-- **Not the app's songs.** Mention a song only if it does something unusual that
-  this lesson is about. The app already lists the songs that use each skill.
+- **Not lists of songs.** Name a tune because the learner is playing it on this
+  card. The app already lists the songs that use each skill.
 
 ### Keeping text and diagrams together
 
@@ -223,6 +258,12 @@ chords, not one full of barre chords; a riff arrangement links to a tab of
 the riff. Check the tab's content (its chords, positions and techniques)
 before linking it. If no tab fits, change the arrangement's skills to match
 the best tab rather than linking one the learner can't yet play.
+
+**`requires` must cover every note we show.** The tests check each `## Playing it`
+section, in order, against its arrangement's skills. A riff that reaches fret 5
+needs `higher-positions`; one that travels needs `shifting`.
+A chord shape no required lesson teaches is allowed only if the song page charts
+it. The page then lists it by itself, under "New chords, taught below".
 
 **The learner must also be able to read everything on the page.** Read the
 whole tab, not just the part you want, and check each thing on it against
@@ -288,10 +329,12 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." speed={70} loop />` | `tex` (alphaTex, required), `title`, `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays. |
+| `<TabPlayer tex="..." title="..." hand="fret 5" speed={70} loop />` | `tex` (alphaTex, required), `title`, `hand` (how the fretting hand plays it, see [below](#saying-how-to-play-it)), `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name` (also spells the notes written under the strings), `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
+| `<PlayAlong name="Em" frets="022000" fingers="023000" pattern="6 3 2 1 2 3" tempo={140} count={4} />` | `name`, `frets`, `fingers` as `ChordDiagram`; `pattern`: what to hit on each beat, as string numbers (`6` is the thickest, `321` strums three, `-` is silent); `tempo`; `count` (beats in a bar, to number them) | Picking and strumming before the learner can read tab. After reading-tab, use a `TabPlayer` unless it's for noodling. |
+| `<Tuner />` | — | Hears any string and shows how far to turn it. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
-| `<CleanStrums name="Em" frets="022000" fingers="023000" count={10} />` | as `ChordDiagram`, and `count` (default 10) | "Strum it cleanly ten times". Listens and counts the strums where the whole chord rang, naming the string it didn't hear; or the learner counts. Good early in a new chord's lesson. |
+| `<CleanStrums name="Em" frets="022000" fingers="023000" count={10} />` | as `ChordDiagram`, and `count` (default 10) | "Strum it cleanly ten times". Listens and counts the strums where the whole chord rang, naming the string it didn't hear, or a string marked × that rang and clashes; or the learner counts. Good early in a new chord's lesson. |
 | `<Beats label="Half notes" pattern="2 2" />` | `pattern`: lengths in beats, adding up to whole bars; `r1` is a silent beat, `>1` a louder one; `label`; `beats` in a bar (default 4) | A picture of how long notes last. Stack two to compare. |
 | `<Picture name="strum-direction" />` | `guitar-parts`, `finger-numbers`, `behind-the-fret`, `chord-chart`, `strum-direction`, `tab-lines` | Drawings, in `src/widgets/Pictures.tsx`. |
 | `<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />` | `scale` ("<root> <major \| minor \| dorian \| mixolydian \| minor pentatonic \| major pentatonic \| blues>") **or** `notes="6:3,5:2"` (string:fret, 6 = low E), `from`, `to`, `labels` ("intervals" \| "names" \| "none") | Scales, note locations, chord tones. |
@@ -355,6 +398,25 @@ silently breaks `\tempo` (the tests reject it).
   that beat on (`ppp` to `fff`), for quiet-verse / loud-chorus exercises.
 - **Example:** `tex="\tempo 70 . 0.6.8 3.6.8 0.5.8 2.5.8 0.4.8 2.4.8 0.3.8 2.3.8 |"`
 
+### Saying how to play it
+
+**Every tab says how the fretting hand plays it,** in a line above it. Set `hand`
+on each `TabPlayer`, in lessons and songs. Leave it out only when the tab is all
+strums or all open strings, which the app can tell.
+
+| `hand` | Shows | Use for |
+|---|---|---|
+| `chord` | Picking around a chord you hold | The chord stays down; a finger may lift, or one may be added |
+| `fret 5` | One finger per fret, index finger at fret 5 | A tune in one place |
+| `frets 7, 5, 2` | …index finger at fret 7, then 5, then 2 | A tune that shifts |
+| `chord, then fret 1` | A chord you hold, then: one finger per fret… | A riff that mixes them |
+| `shape` | One hand shape that moves | Power chords, barre chords, thirds |
+| `any` | Any finger you like | Finding notes, before one finger per fret |
+| `open`, `strum` | Open strings; strumming chords | When the app can't tell |
+| `slide`, `tap` | With a slide; both hands on the neck | Those lessons |
+
+The tests check that every fret is within reach of the ones you give.
+
 ### Labelling how to think about the notes
 
 **Label a passage whenever the right way to play it isn't obvious from the
@@ -379,6 +441,15 @@ Keep labels to a few words, one per idea, at the note where it starts. Don't
 label what the paragraph above already makes obvious in a simple exercise.
 
 Keep exercises short (1–4 bars, loopable) and give a sensible starting tempo.
+
+## Level tests
+
+[content/level-tests.yaml](../content/level-tests.yaml) has one list of parts per
+level, in order. Passing them all marks every lesson up to that level done, for
+someone who can already play. Each part is judged by the app: `tab` (Listen grades
+it at full speed), `changes` (counted by ear), `ear` (a quiz) or `questions` (the
+right answer first; the app shuffles them). Test what the level teaches, with music
+the lessons don't already use, and `proves` in a few words.
 
 ## Checking your work
 

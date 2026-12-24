@@ -1,0 +1,187 @@
+# Every lesson, in the order to learn them. This list decides a lesson's level and what "Next" leads to.
+# A lesson must come after everything it requires. docs/content-guide.md says how to choose where one goes.
+- title: First sounds
+  lessons:
+    - holding-the-guitar
+    - tuning-the-guitar
+    - open-chord-em
+    - first-strum
+    - picking-single-strings
+    - bass-note-then-strum
+    - reading-tab
+- title: First tunes
+  lessons:
+    - riffs-that-lift-a-finger
+    - open-chord-e
+    - open-chord-am
+    - changing-chords
+    - strumming-quarter-notes
+    - open-chord-c
+    - open-chord-g
+    - open-chord-d
+    - strumming-fewer-strings
+    - four-chord-song
+    - arpeggio-picking
+    - the-musical-alphabet
+    - same-note-different-string
+    - one-finger-per-fret
+    - higher-positions
+    - shifting
+    - semitones
+    - why-major-and-minor-sound-different
+    - ear-major-vs-minor
+    - open-chord-a
+    - long-and-short-notes
+    - reading-strum-arrows
+    - playing-with-a-metronome
+    - strumming-eighth-notes
+    - missing-strums
+    - reading-tabs-online
+    - reading-a-chord-sheet
+    - anchor-fingers
+    - lifting-off-early
+    - playing-along-with-songs
+    - g-without-the-little-finger
+    - tuning-down-a-half-step
+- title: Riffs and songs
+  lessons:
+    - riffs-that-add-a-finger
+    - chord-and-finger-per-fret
+    - common-strum-pattern
+    - alternate-picking
+    - low-string-riffs
+    - easy-f-chord
+    - open-chord-dm
+    - strumming-through-changes
+    - two-chords-in-a-bar
+    - stopping-the-strings
+    - two-string-strums
+    - rock-rhythm-riff
+    - first-seventh-chords
+    - guide-fingers
+    - a-that-shares-a-finger
+    - g-with-four-fingers
+    - accents
+    - accents-and-dynamics
+    - three-beats-in-a-bar
+    - alternating-bass
+    - open-seventh-chords
+    - notes-on-low-strings
+    - what-a-key-is
+    - the-major-scale
+    - chords-that-belong
+    - chords-in-a-key
+    - capo-basics
+    - chord-names-you-dont-know
+    - progression-i-iv-v
+    - progression-i-v-vi-iv
+    - ear-hearing-chord-changes
+    - ear-i-iv-v
+    - song-structure
+    - writing-a-chord-progression
+- title: Barre chords and picking
+  lessons:
+    - riff-into-a-chord
+    - bass-walks
+    - power-chords
+    - arpeggios-through-changes
+    - picking-and-strumming
+    - barring-basics
+    - barre-e-shape
+    - barre-a-minor-shape
+    - barre-a-shape
+    - muting-unused-strings
+    - changing-to-barre-chords
+    - moving-chord-shapes
+    - pushed-chords
+    - six-eight-time
+    - sixteenth-note-picking
+    - still-finger-chords
+    - minor-iv
+    - ear-minor-iv
+    - borrowed-chords
+    - what-makes-a-chord-dominant-7
+    - ear-strum-patterns
+- title: Lead and blues
+  lessons:
+    - hammer-ons
+    - hammer-ons-and-pull-offs
+    - slides
+    - minor-pentatonic-box-1
+    - first-improvisation
+    - string-bending
+    - vibrato
+    - palm-muting
+    - writing-a-riff
+    - swing
+    - swing-and-shuffle
+    - twelve-bar-blues
+    - sixteenth-note-strumming
+    - percussive-muting
+    - double-stops-in-thirds
+    - double-stops
+    - combining-lead-techniques
+    - fingerpicking-patterns
+    - riffs-and-chords
+    - ear-intervals
+    - ear-melody-by-ear
+    - ear-finding-root-notes
+- title: All over the neck
+  lessons:
+    - pentatonic-across-the-neck
+    - major-pentatonic
+    - seeing-the-shape-in-tab
+    - sus-chords
+    - add9-chords
+    - chord-embellishments
+    - caged-system
+    - triads-up-the-neck
+    - funk-rhythm-guitar
+    - hendrix-style-chords
+    - travis-picking
+    - string-skipping
+    - what-makes-a-chord-major-7
+    - what-makes-a-chord-minor-7
+    - seventh-chords-theory
+    - ear-seventh-chords
+    - slash-chords
+    - ear-common-progressions
+- title: Your own music
+  lessons:
+    - call-and-response
+    - phrasing
+    - major-scale-shapes
+    - mixing-major-and-minor-pentatonic
+    - chord-tone-soloing
+    - soloing-over-changes
+    - more-borrowed-chords
+    - secondary-dominants
+    - dorian-mode
+    - modes-dorian-mixolydian
+    - writing-melodies
+    - writing-in-a-style
+    - transcribing-a-song
+    - transcribing-a-solo
+    - your-own-arrangement
+- title: Going deep
+  lessons:
+    - drop-d-tuning
+    - open-g-tuning
+    - open-d-tuning
+    - alternate-tunings
+    - slide-guitar
+    - legato
+    - notes-on-every-string
+    - tapping
+    - reading-notes-on-the-staff
+    - reading-standard-notation
+    - hybrid-picking
+    - ninth-chords
+    - extended-chords
+    - major-ii-v-i
+    - ii-v-i-progression
+    - arpeggios-across-the-neck
+    - ear-sus-chords
+    - ear-slash-chords
+    - ear-extended-chords
+    - solo-guitar-arrangements

@@ -1,18 +1,18 @@
 ---
 id: reading-standard-notation
 title: "Reading written rhythm"
-level: 7
 area: foundations
-summary: "Read note lengths, dots and rests from the staff, then put rhythm and notes together."
+summary: "Read note lengths, dots and rests, and play tunes with the rhythm their composer wrote."
 requires: ["reading-notes-on-the-staff", "sixteenth-note-picking"]
+tunes: ["William Tell Overture", "Beethoven's Fifth", "Ode to Joy (as he wrote it)"]
 outline: false
 ---
 
 <Explain title="A note's shape is its length">
 
-You know these lengths already. Here's how they're written.
+You know these lengths. Here's how they look on the staff.
 
-Each step down the table lasts half as long, and adds something: a stem, a filled-in head, then flags. Short notes in a row swap their flags for a joining line, called a **beam**.
+Short notes in a row swap their flags for a joining line, a **beam**. A beamed group usually fills one beat.
 
 | Note | Looks | Beats |
 |---|---|---|
@@ -24,46 +24,44 @@ Each step down the table lasts half as long, and adds something: a stem, a fille
 
 </Explain>
 
-<Exercise title="Whole, half and quarter notes">
+<Exercise title="William Tell">
 
-It's all the open G string. Clap it from the staff while you count, then play it.
+The Lone Ranger's gallop. One beam, then two: long, short-short. Clap it from the staff first, then play it.
 
-<TabPlayer title="Whole, half and quarter notes" notation speed={70} loop tex="\tempo 70 . 0.3.4 0.3.4 0.3.4 0.3.4 | 0.3.2 0.3.4 0.3.4 | 0.3.4 0.3.4 0.3.2 | 0.3.1 |" />
+<TabPlayer title="William Tell Overture" hand="fret 1" notation speed={50} loop tex="\tempo 110 .
+0.3.8 0.3.16 0.3.16 0.3.8 0.3.16 0.3.16 1.2.8 3.2.8 0.1.8 0.3.16 0.3.16 |
+0.3.8 0.3.16 0.3.16 1.2.8 0.1.16 0.1.16 3.2.8 0.2.8 0.3.4 |" />
 
-</Exercise>
+<More title="What we changed">
 
-<Exercise title="Beams">
+Rossini's tune starts with two quick notes before the first beat. We start on the beat, so the beams are easier to see.
 
-One beam means eighths, two beams means sixteenths. Look at how they're grouped: each group fills one beat.
-
-<TabPlayer title="Eighth and sixteenth notes" notation speed={60} loop tex="\tempo 70 . 0.3.4 0.3.8 0.3.8 0.3.4 0.3.8 0.3.8 | 0.3.8 0.3.8 0.3.8 0.3.8 0.3.2 | 0.3.4 0.3.16 0.3.16 0.3.16 0.3.16 0.3.4 0.3.4 | 0.3.16 0.3.16 0.3.16 0.3.16 0.3.8 0.3.8 0.3.2 |" />
+</More>
 
 </Exercise>
 
 <Explain title="Silence is written too">
 
-Every length has a matching **rest**: that many beats of silence.
-
-In each bar, the notes and rests add up to the time signature. If your count doesn't fit, read the bar again.
+Every length has a **rest**: that many beats of silence. Notes and rests together always fill the bar.
 
 | Rest | Looks |
 |---|---|
-| Whole | a block hanging under the 4th line up |
-| Half | a block sitting on the middle line |
+| Whole | a block hanging from a line |
+| Half | a block sitting on a line |
 | Quarter | a squiggle |
 | Eighth | like a small 7 |
 
 </Explain>
 
-<Exercise title="Count the rests">
+<Exercise title="Beethoven's Fifth">
 
-Touch the string to stop it wherever there's a rest. Keep counting through the silence.
+The most famous rest in music. Beat 1 starts with silence, so count "1" and come in on the "and".
 
-<TabPlayer title="Notes and rests" notation speed={60} loop tex="\tempo 70 . 0.3.4 r.4 0.3.4 r.4 | 0.3.4 0.3.4 r.2 | r.4 0.3.4 0.3.4 r.4 | 0.3.8 r.8 0.3.8 r.8 0.3.2 |" />
+<TabPlayer title="Beethoven's Fifth, the opening" hand="fret 1" notation speed={60} loop tex="\tempo 100 . r.8 0.1.8 0.1.8 0.1.8 1.2.2 | r.8 3.2.8 3.2.8 3.2.8 0.2.2 |" />
 
-<More title="Counting bar 4">
+<More title="What we changed">
 
-Two short notes, on 1 and 2, with silence on each "and". Then a half note on 3.
+He wrote it in C minor, with three flats. In A minor it needs none. Orchestras also hold the long notes for as long as the conductor dares.
 
 </More>
 
@@ -71,60 +69,55 @@ Two short notes, on 1 and 2, with silence on each "and". Then a half note on 3.
 
 <Explain title="A dot adds half">
 
-A **dot** after a note makes it half as long again.
+A **dot** after a note makes it half as long again. A dotted half lasts 3 beats, and a dotted quarter lasts 1½.
 
-So a dotted half note lasts 3 beats, and a dotted quarter lasts 1½. An eighth note usually follows a dotted quarter to fill up the second beat.
-
-<Beats label="Dotted half, then a quarter" pattern="3 1" />
+An eighth note usually follows a dotted quarter, to fill up the second beat.
 
 <Beats label="Dotted quarter, eighth, half" pattern="1.5 0.5 2" />
 
 </Explain>
 
-<Exercise title="Read the dots">
+<Exercise title="Ode to Joy, as he wrote it">
 
-Find the dots before you play. There's one in each of the first three bars.
+You've been playing the easy version. Look at bar 4: that dot is the little skip everybody sings.
 
-<TabPlayer title="Dotted notes" notation speed={60} loop tex="\tempo 70 . 0.3.2{d} 0.3.4 | 0.3.4{d} 0.3.8 0.3.2 | 0.3.4{d} 0.3.8 0.3.4 0.3.4 | 0.3.1 |" />
+<TabPlayer title="Ode to Joy, with the dots" hand="fret 1" notation speed={60} loop tex="\tempo 110 .
+0.1.4 0.1.4 1.1.4 3.1.4 | 3.1.4 1.1.4 0.1.4 3.2.4 | 1.2.4 1.2.4 3.2.4 0.1.4 | 0.1.4{d} 3.2.8 3.2.2 |
+0.1.4 0.1.4 1.1.4 3.1.4 | 3.1.4 1.1.4 0.1.4 3.2.4 | 1.2.4 1.2.4 3.2.4 0.1.4 | 3.2.4{d} 1.2.8 1.2.2 |" />
 
-<More title="Counting bar 2">
+</Exercise>
 
-Pluck on 1 and let it ring through 2. The eighth note comes on the "and" after 2, and the half note on 3.
+<Exercise title="Name it from the rhythm">
+
+One note all the way through, and you still know the song. Clap it from the staff before you press play. What is it?
+
+<TabPlayer title="A mystery rhythm" notation speed={60} loop tex="\tempo 130 . 0.3.4 0.3.4 0.3.2 | 0.3.4 0.3.4 0.3.2 | 0.3.4 0.3.4 0.3.4{d} 0.3.8 | 0.3.1 |" />
+
+<More title="The answer">
+
+"Jingle Bells", the start of the chorus. The dot is on "all".
 
 </More>
 
 </Exercise>
 
-<Exercise title="Rhythm and notes together">
+<Exercise title="Set your own puzzle">
 
-Look at the key signature first. Clap the rhythm, then name the notes, then play. Cover the tab if you can.
+Write a rhythm for someone to guess, or for you to read tomorrow.
 
-<TabPlayer title="A tune in G major, with mixed rhythm" notation speed={50} loop tex="\tempo 70 \ks G . 0.3.4{d} 2.3.8 0.2.4 2.3.4 | 0.3.4 4.4.4 0.3.2 | 0.2.8 1.2.8 3.2.4 0.2.4 r.4 | 2.3.8 0.3.8 4.4.4 0.3.2 |" />
-
-</Exercise>
-
-<Exercise title="Read something new">
-
-Find a melody in a songbook, or the notation above the tab in a guitar book. Cover any tab.
-
-1. Say the key signature and the time signature.
-2. Clap the rhythm of the first four bars.
-3. Name the notes.
-4. Play them slowly, then read the next four.
-
-<More title="How to get faster">
-
-Read a few new bars every day. A tune you've already played twice is memory, not reading.
-
-</More>
+1. Choose a song you can clap. Four bars is plenty.
+2. Write it as one note, with stems, beams and dots.
+3. Check that every bar adds up to four beats.
+4. Clap it exactly as written. Is it still the song?
 
 </Exercise>
 
 <Done>
 
 - Say how many beats each kind of note and rest lasts
-- Clap "Read the dots" while counting, without the player
-- Play "Rhythm and notes together" at 100%, reading only the staff
-- Read four bars you've never seen before
+- Play "William Tell" at 80%, reading only the staff
+- Come in on time after both rests in "Beethoven's Fifth"
+- Play "Ode to Joy, as he wrote it" at 100%
+- Write down the rhythm of a song you know
 
 </Done>

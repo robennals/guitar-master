@@ -1,145 +1,106 @@
 ---
 id: what-makes-a-chord-major-7
 title: "What makes a major 7th chord"
-level: 5
 area: theory
-summary: "A major chord plus the note one semitone below its root: soft and dreamy."
-requires: ["what-makes-a-chord-dominant-7", "chords-in-a-key"]
+summary: "The dreamy chord behind Gymnopédie No. 1 and Imagine, and why it floats."
+requires: ["what-makes-a-chord-dominant-7", "chords-in-a-key", "three-beats-in-a-bar", "easy-f-chord"]
+tunes: ["Gymnopédie No. 1 (Satie)", "Imagine (the verse chords)"]
 newChords: ["x02120/002130", "x32000/032000", "xx0222/000123", "xx3210/003210", "320002/320001"]
 outline: false
 ---
 
-<Exercise title="One fret higher">
+<Exercise title="Gymnopédie No. 1">
 
-Bar 1 is A7, one note at a time. In bar 2 the last note is one fret higher. How does it sound different?
+Erik Satie's piano piece from 1888 is mostly these two chords. Bass note, then a soft strum. Don't hurry.
 
-<TabPlayer title="A7, then Amaj7, on one string" speed={60} loop tex="\tempo 80 .
-0.5.4{ch 'A7'} 4.5.4 7.5.4 10.5.4 |
-0.5.4{ch 'Amaj7'} 4.5.4 7.5.4 11.5.4 |" />
+<ChordRow>
+  <ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
+  <ChordDiagram name="Dmaj7" frets="xx0222" fingers="000123" />
+</ChordRow>
+
+<TabPlayer title="Gymnopédie No. 1, the chords" hand="chord" speed={70} loop tex="\tempo 76 \ts 3 4 .
+3.6{lr}.4{ch 'Gmaj7'} (0.3 0.2 2.1).2{bd ch 'Gmaj7'} | 0.4{lr}.4{ch 'Dmaj7'} (2.3 2.2 2.1).2{bd ch 'Dmaj7'} |" />
 
 </Exercise>
 
-<Explain title="The major 7th recipe">
+<Explain title="A major chord, plus one">
 
-A **major 7th** chord is a major chord plus the note 11 semitones above the root. That's one semitone below the next root up.
+A **major 7th** chord is a major chord plus the note one semitone below its root. That's 11 semitones up.
 
-It's soft and dreamy, not restless. It's written **maj7**, because a plain 7 already means dominant.
+It's written **maj7**, because a plain 7 already means dominant.
 
 | | Root | 3rd | 5th | 7th |
 |---|---|---|---|---|
-| **A7** | 0 | 4 | 7 | **10** |
-| **Amaj7** | 0 | 4 | 7 | **11** |
-| **Notes** | A | C♯ | E | **G♯** |
+| **G7** | G | B | D | **F** |
+| **Gmaj7** | G | B | D | **F♯** |
 
 </Explain>
 
-<Exercise title="Find all four in Amaj7">
+<Exercise title="Satie's tune">
 
-Hold the chord and pick its root, 5th, 7th and 3rd, then strum. The 7th is on the G string.
+The melody that floats over those chords. Leave space: every note can ring.
 
-<ChordDiagram name="Amaj7" frets="x02120" fingers="002130" />
+<TabPlayer title="Gymnopédie No. 1, the tune" hand="fret 2" speed={70} loop tex="\tempo 76 \ts 3 4 .
+r.4{ch 'Gmaj7'} 2.1.4 5.1.4 | 3.1.4{ch 'Dmaj7'} 2.1.4 2.2.4 | 0.2.4{ch 'Gmaj7'} 2.2.4 3.2.4 | 2.3.2{d ch 'Dmaj7'} |" />
 
-<TabPlayer title="Root, 5th, 7th, 3rd, then the chord" speed={60} loop tex="\tempo 80 .
-0.5.4{txt 'Root' ch 'Amaj7'} 2.4.4{txt '5th'} 1.3.4{txt '7th'} 2.2.4{txt '3rd'} |
-(0.5 2.4 1.3 2.2 0.1).1{bd ch 'Amaj7'} |" />
+<More title="With a friend">
+
+One of you plays the chords while the other plays the tune. Each chord lasts one bar.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Lift a finger off C">
+<Exercise title="Imagine">
 
-Lift your index finger. The root on the B string drops one semitone to B, and C becomes Cmaj7.
+Lift your index finger off C at the end of the bar. That's the drift in John Lennon's verse.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C, then Cmaj7" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} 1.2.2{txt 'Root'} |
-(3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} 0.2.2{txt '7th'} |
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(3.5 2.4 0.3 0.2 0.1).1{bd ch 'Cmaj7'} |" />
+<TabPlayer title="Imagine, the verse chords" speed={60} loop tex="\tempo 76 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 0.2 0.1).4{bd ch 'Cmaj7'} | (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Check Dmaj7 and Fmaj7">
+<Exercise title="One note falls">
 
-Work out each chord's notes: root, then 4, 7 and 11 semitones up. Then give every string its job.
-
-<ChordRow>
-  <ChordDiagram name="Dmaj7" frets="xx0222" fingers="000123" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-</ChordRow>
-
-<More title="Check Dmaj7">
-
-D, F♯, A and C♯. From the D string: root, 5th, 7th, 3rd.
-
-</More>
-
-<More title="Check Fmaj7">
-
-F, A, C and E. From the D string: root, 3rd, 5th, 7th.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Root, major 7th, 7th">
-
-Follow the G string: fret 2, fret 1, open. One note slides down and the chord changes type twice.
+Follow string 3 as it slides down a fret at a time: A, **Amaj7**, A7. Then D catches it.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="Amaj7" frets="x02120" fingers="002130" />
   <ChordDiagram name="A7" frets="x02020" fingers="001030" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="A, Amaj7, A7" speed={60} loop tex="\tempo 70 .
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-(0.5 2.4 1.3 2.2 0.1).2{bd ch 'Amaj7'} (0.5 2.4 1.3 2.2 0.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |" />
+<TabPlayer title="A, Amaj7, A7, D" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} | (0.5 2.4 1.3 2.2 0.1).4{bd ch 'Amaj7'} (0.5 2.4 1.3 2.2 0.1).4{bd} (0.5 2.4 1.3 2.2 0.1).4{bd} (0.5 2.4 1.3 2.2 0.1).4{bd} | (0.5 2.4 0.3 2.2 0.1).4{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Build Gmaj7">
+<Exercise title="Float about">
 
-Count 4, 7 and 11 semitones up from G. Then compare the charts. Which string changed, and what does it play now?
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
-</ChordRow>
-
-<More title="Check">
-
-G, B, D and F♯. The high E string drops from G to F♯, one semitone below the root.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Float between two">
-
-Neither chord pulls anywhere. Let every strum ring into the next.
+Major 7ths don't pull anywhere, so any order works. Start with these two, then add Gmaj7 or Amaj7.
 
 <ChordRow>
   <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
   <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
 </ChordRow>
 
-<TabPlayer title="Cmaj7 and Fmaj7" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).2{bd} |
-(3.4 2.3 1.2 0.1).2{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).2{bd} |" />
+<TabPlayer title="Cmaj7 and Fmaj7" speed={70} loop tex="\tempo 84 .
+(3.5 2.4 0.3 0.2 0.1).4{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).8{bd} (3.5 2.4 0.3 0.2 0.1).8{bu} (3.5 2.4 0.3 0.2 0.1).2{bd} | (3.4 2.3 1.2 0.1).4{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).8{bd} (3.4 2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 0.1).2{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Say the major 7th recipe: root, 4, 7 and 11 semitones up
-- Say how it differs from a dominant 7th
-- Point to the 7th in Amaj7, Cmaj7, Dmaj7 and Fmaj7
-- Play "Root, major 7th, 7th" and "Float between two" at 100%
+- Say what a major 7th chord adds, and how that differs from a dominant 7th
+- Play the chords and the tune of "Gymnopédie No. 1" at 100%
+- Play "Imagine" at 100%
+- Make a loop of three major 7ths in an order you like
 
 </Done>

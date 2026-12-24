@@ -1,76 +1,80 @@
 ---
 id: secondary-dominants
 title: "Secondary dominants"
-level: 6
 area: theory
 summary: "The 'V of' chords that pull strongly toward the next chord."
 requires: ["seventh-chords-theory", "open-chord-dm", "easy-f-chord", "two-chords-in-a-bar"]
+tunes: ["Hey, Good Lookin'", "Five Foot Two, Eyes of Blue"]
 outline: false
 ---
 
-<Exercise title="One finger adds a push">
+<Exercise title="Hey, Good Lookin'">
 
-The second time round, A7 replaces Am. Listen to how much more Dm sounds like somewhere you've arrived.
+Hank Williams sits on C for four bars. Then D7 turns up, though the key's own chord is Dm. Hear it push.
 
 <ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="C, Am, Dm, G7, then C, A7, Dm, G7" speed={80} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} | (0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} |" />
+<TabPlayer title="Hey, Good Lookin', the verse" hand="chord" speed={60} loop tex="\tempo 140 .
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} | 3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} | 3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} | 3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} |
+0.4.4{ch 'D7'} (2.3 1.2 2.1).4{bd} 0.4.4 (2.3 1.2 2.1).4{bd} | 3.6.4{ch 'G7'} (0.3 0.2 1.1).4{bd} 3.6.4 (0.3 0.2 1.1).4{bd} | 3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} | 3.6.4{ch 'G7'} (0.3 0.2 1.1).4{bd} 3.6.4 (0.3 0.2 1.1).4{bd} |" />
 
 </Exercise>
 
 <Explain title="A V7 for any chord">
 
-V7 pulls to I. A7 is the V7 of D, so it pulls to Dm just as hard.
+G7 is the V7 of C, so it pulls to C. D7 is the V7 of **G**, so it pulls to G just as hard.
 
-A7 brings in **C♯**, which isn't in C major. It's one fret below D and wants to rise into it. That's a **leading note**.
+Its **F♯** isn't in the key. It sits a fret below G and wants to rise. That's a **secondary dominant**, written **V7/V**: "five of five".
 
-A7 here is a **secondary dominant**, written **V7/ii**: "five of two".
-
-<Fretboard notes="2:2,2:3" from={0} to={4} labels="names" />
+<Fretboard notes="1:2,1:3" from={0} to={4} labels="names" />
 
 </Explain>
 
-<Exercise title="Home turns into a push">
+<Exercise title="With the push, and without">
 
-In G this time. The second bar turns home itself into a 7 chord. Now G7 leans towards C.
+The first line uses plain Dm. The second swaps in D7. One finger of difference, and the song leans forward.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="G, G7, C" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
-
-</Exercise>
-
-<Exercise title="Follow the moving note">
-
-After each pair of chords, pick the 7 chord's outside note and the note it moves to. Sing the two.
-
-<ChordRow>
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-  <ChordDiagram name="E7" frets="020100" fingers="020100" />
+  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
   <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
   <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="A7 to Dm, E7 to Am, D7 to G, G7 to C" speed={60} loop tex="\tempo 70 .
-(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.4 2.3 3.2 1.1).2{bd ch 'Dm'} | 2.2.4 3.2.4 r.2 |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} | 1.3.4 2.3.4 r.2 |
-(0.4 2.3 1.2 2.1).2{bd ch 'D7'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} | 2.1.4 3.1.4 r.2 |
-(3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} | 1.1.4 0.1.4 r.2 |" />
+<TabPlayer title="C, Dm, G7, C, then C, D7, G7, C" speed={70} loop tex="\tempo 100 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.4 2.3 1.2 2.1).2{bd ch 'D7'} (0.4 2.3 1.2 2.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |" />
 
-<More title="Outside which key?">
+</Exercise>
 
-The first three pairs are in C. G7 to C is the push in G that you just played, where F is the outside note. It's the only one that falls.
+<Exercise title="Five Foot Two">
+
+A 1925 dance tune. After C, every chord is the V7 of the next, tumbling all the way home.
+
+<ChordRow>
+  <ChordDiagram name="E7" frets="020100" fingers="020100" />
+  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
+</ChordRow>
+
+<TabPlayer title="Five Foot Two, Eyes of Blue" hand="chord" speed={60} loop tex="\tempo 150 .
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} | 0.6.4{ch 'E7'} (1.3 0.2 0.1).4{bd} 0.6.4 (1.3 0.2 0.1).4{bd} | 0.5.4{ch 'A7'} (0.3 2.2 0.1).4{bd} 0.5.4 (0.3 2.2 0.1).4{bd} | 0.5.4{ch 'A7'} (0.3 2.2 0.1).4{bd} 0.5.4 (0.3 2.2 0.1).4{bd} |
+0.4.4{ch 'D7'} (2.3 1.2 2.1).4{bd} 0.4.4 (2.3 1.2 2.1).4{bd} | 3.6.4{ch 'G7'} (0.3 0.2 1.1).4{bd} 3.6.4 (0.3 0.2 1.1).4{bd} | 3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.5.4 (0.3 1.2 0.1).4{bd} | 3.6.4{ch 'G7'} (0.3 0.2 1.1).4{bd} 3.6.4 (0.3 0.2 1.1).4{bd} |" />
+
+<More title="Why it rolls">
+
+Each root is five notes below the last: E, A, D, G, C. Ragtime runs on this.
 
 </More>
 
@@ -78,28 +82,27 @@ The first three pairs are in C. G7 to C is the push in G that you just played, w
 
 <Explain title="Five signposts in C">
 
-To find a chord's V7, count five notes up, with the chord itself as one. For Dm: D, E, F, G, **A**.
-
-Four of the outside notes rise a fret. C7's falls.
+To find a chord's V7, count up five notes, with the chord itself as one. For Dm: D, E, F, G, **A**.
 
 | To reach | Play | Outside note |
 |---|---|---|
-| Dm (ii) | A7 | C♯, up to D |
-| Em (iii) | B7 | D♯, up to E |
-| F (IV) | C7 | B♭, down to A |
-| G (V) | D7 | F♯, up to G |
-| Am (vi) | E7 | G♯, up to A |
+| Dm (ii) | A7 | C♯ |
+| Em (iii) | B7 | D♯ |
+| F (IV) | C7 | B♭ |
+| G (V) | D7 | F♯ |
+| Am (vi) | E7 | G♯ |
 
 </Explain>
 
 <Exercise title="Squeeze one in">
 
-There's no spare bar here, so B7 takes the last two beats before Em. Don't be late for it.
+No spare bar? Give it the last two beats. B7 pushes into Em here, and G7 pushes home.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="B7" frets="x21202" fingers="021304" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
 <TabPlayer title="C and B7, Em, F and G7, C" speed={60} loop tex="\tempo 80 .
@@ -107,79 +110,11 @@ There's no spare bar here, so B7 takes the last two beats before Em. Don't be la
 
 </Exercise>
 
-<Exercise title="The ragtime chain">
-
-Every chord is the V7 of the next, all the way home. Hear each one promise the next.
-
-<ChordRow>
-  <ChordDiagram name="E7" frets="020100" fingers="020100" />
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
-</ChordRow>
-
-<TabPlayer title="E7, A7, D7, G7, C" speed={70} loop tex="\tempo 90 . (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} | (0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} | (0.4 2.3 1.2 2.1).2{bd ch 'D7'} (0.4 2.3 1.2 2.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
-
-<More title="Why it rolls">
-
-Each root is five notes below the last: E, A, D, G, C. It's the engine of ragtime and a lot of old swing songs.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Targets in G">
-
-Three pushes in four bars. Each target arrives on beat 1. Name it as you land.
-
-<ChordRow>
-  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
-  <ChordDiagram name="E7" frets="020100" fingers="020100" />
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-</ChordRow>
-
-<TabPlayer title="G and B7, Em and E7, Am and A7, D7" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (2.5 1.4 2.3 0.2 2.1).2{bd ch 'B7'} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} | (0.4 2.3 1.2 2.1).2{bd ch 'D7'} (0.4 2.3 1.2 2.1).2{bd} |" />
-
-<More title="The rest of G">
-
-G7 leads to C (IV), as you played earlier. F♯7 leads to Bm (iii), but both of those are barre chords.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Break the promise">
-
-B7 goes to Em, as it should. The second time it goes to C instead. Hear how that catches you out.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="G, B7, Em, D, then G, B7, C, D" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (2.5 1.4 2.3 0.2 2.1).2{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (2.5 1.4 2.3 0.2 2.1).2{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |" />
-
-<More title="Why it works">
-
-The outside note, D♯, still rises to E, because C contains an E. Your ear gets the note it wanted, inside a chord it didn't expect.
-
-</More>
-
-</Exercise>
-
 <Explain title="Spot one on a chord sheet">
 
-Look for a **major or 7 chord where the key has a minor one**, or home turned into a 7. Then check the next chord. Is its root five notes below?
+Look for a **major or 7 chord where the key has a minor one**. Then check that the next chord's root is five notes below. The 7 is often left off.
 
-The 7 is often left off: E still pulls to Am.
-
-It isn't a key change, just a passing visit.
-
-| In C, the key has | You see | It's leading to |
+| In C, the key has | You see | It leads to |
 |---|---|---|
 | Am | A or A7 | Dm |
 | Em | E or E7 | Am |
@@ -187,40 +122,22 @@ It isn't a key change, just a passing visit.
 
 </Explain>
 
-<Exercise title="Build them in D">
+<Exercise title="Push your own song along">
 
-Count up five from each target and name its V7. Then play the first three pairs.
+Strum C, Am, F, G, a bar each. Then give it a shove.
 
-| Target | Em (ii) | G (IV) | A (V) | Bm (vi) |
-|---|---|---|---|---|
-| **Its V7** | ? | ? | ? | ? |
-
-<More title="Check">
-
-B7, D7, E7 and F♯7.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Put one in your own song">
-
-Start from a progression you know, or one you've made up.
-
-1. Pick a chord to aim for. Not the first one.
-2. Find its V7.
-3. Swap it for the chord just before, or squeeze it into the last two beats.
-4. Try it on a different target. Keep the one you like.
-5. Write it in numbers, such as I – V7/vi – vi – IV.
+1. Play E7 for the last two beats of the C bar.
+2. Swap F for D7.
+3. Try both, then neither. Keep the version you'd sing over.
+4. Do the same to a loop of your own.
 
 </Exercise>
 
 <Done>
 
-- Name the V7 that leads to each of Dm, Em, F, G and Am
-- Point to the outside note in each, and say which way it moves
-- Play "The ragtime chain" at 100% with no gaps
-- Play "Targets in G" and name every target
-- Play a progression of your own with a secondary dominant in it
+- Play "Hey, Good Lookin'" at 80%
+- Play "Five Foot Two" at 80% with no gaps
+- Name the V7 that leads to each of Dm, Em, G and Am
+- Play a loop of your own with a secondary dominant in it
 
 </Done>

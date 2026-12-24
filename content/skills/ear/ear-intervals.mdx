@@ -1,41 +1,39 @@
 ---
 id: ear-intervals
 title: "Hearing intervals"
-level: 4
 area: ear
 summary: "Recognise 3rds, 5ths and octaves — the building blocks of melody."
-requires: ["ear-major-vs-minor", "why-major-and-minor-sound-different"]
+requires: ["ear-major-vs-minor", "why-major-and-minor-sound-different", "shifting"]
+tunes: ["Twinkle, Twinkle", "Smoke on the Water", "When the Saints (one jump from each)"]
 outline: false
 ---
 
 <Explain title="Name the jump">
 
-An **interval** is the distance between two notes. The easy way to know one by ear is to tie it to a tune you already know.
+An **interval** is the distance between two notes. Tie each one to a tune you know.
 
-If your own tune starts with the same jump, use that instead.
-
-| Interval | Frets | A tune that starts with it |
+| Interval | Frets | Starts |
 |---|---|---|
-| major 2nd | 2 | *Frère Jacques* |
-| minor 3rd | 3 | *Greensleeves* |
-| major 3rd | 4 | *When the Saints Go Marching In* |
+| major 2nd | 2 | *Happy Birthday* |
+| minor 3rd | 3 | *Smoke on the Water* |
+| major 3rd | 4 | *When the Saints* |
 | perfect 4th | 5 | *Here Comes the Bride* |
-| perfect 5th | 7 | *Twinkle, Twinkle* (1st note to 3rd) |
-| octave | 12 | *Take Me Out to the Ball Game* |
+| perfect 5th | 7 | *Twinkle, Twinkle* |
+| octave | 12 | *Over the Rainbow* |
 
 </Explain>
 
-<Exercise title="Six jumps from open A">
+<Exercise title="Six tunes from one string">
 
-Each bar plays the open A string and a higher note, twice. Sing the tune that starts that way.
+Each bar gives you a tune's first two different notes. Play the jump, then sing on.
 
-<TabPlayer title="Six intervals on the A string" speed={80} loop tex="\tempo 70 .
-0.5.4{txt 'Major 2nd'} 2.5.4 0.5.4 2.5.4 |
-0.5.4{txt 'Minor 3rd'} 3.5.4 0.5.4 3.5.4 |
-0.5.4{txt 'Major 3rd'} 4.5.4 0.5.4 4.5.4 |
-0.5.4{txt 'Perfect 4th'} 5.5.4 0.5.4 5.5.4 |
-0.5.4{txt 'Perfect 5th'} 7.5.4 0.5.4 7.5.4 |
-0.5.4{txt 'Octave'} 12.5.4 0.5.4 12.5.4 |" />
+<TabPlayer title="Six jumps, six tunes" hand="any" speed={80} loop tex="\tempo 80 .
+0.5.4{txt 'Happy Birthday: major 2nd'} 2.5.4 r.2 |
+0.5.4{txt 'Smoke on the Water: minor 3rd'} 3.5.4 r.2 |
+0.5.4{txt 'When the Saints: major 3rd'} 4.5.4 r.2 |
+0.5.4{txt 'Here Comes the Bride: perfect 4th'} 5.5.4 r.2 |
+0.5.4{txt 'Twinkle, Twinkle: perfect 5th'} 7.5.4 r.2 |
+0.5.4{txt 'Over the Rainbow: octave'} 12.5.4 r.2 |" />
 
 <More title="Why “perfect”?">
 
@@ -45,29 +43,70 @@ Each bar plays the open A string and a higher note, twice. Sing the tune that st
 
 </Exercise>
 
-<Exercise title="5th or octave?">
+<Exercise title="Twinkle or Rainbow?">
 
-Start with the two widest. An octave sounds like the same note, higher. A 5th is a different note, open and strong.
+An octave sounds like the same note, higher. A 5th is a different note, open and strong.
 
 <EarQuiz kind="interval" options={["perfect 5th", "octave"]} rounds={10} scoreKey="ear:intervals-5th-octave" />
 
 </Exercise>
 
-<Exercise title="Add the major 3rd">
+<Explain title="Two sizes of 3rd">
 
-Now there's a third choice, the smallest and brightest of the three.
+You've heard these inside chords. On their own, they're distances. A **major 3rd** is four frets, and bright. A **minor 3rd** is three frets, and darker.
 
-<EarQuiz kind="interval" options={["major 3rd", "perfect 5th", "octave"]} rounds={10} scoreKey="ear:intervals-3rd-5th-octave" />
+Play the open string, then each dot. That one fret is the difference between the Saints and the Smoke.
+
+<Fretboard notes="5:0,5:3,5:4" from={0} to={5} labels="names" />
+
+</Explain>
+
+<Exercise title="Saints or Smoke?">
+
+Hum both tunes first. Then listen: bright is major, dark is minor.
+
+<EarQuiz kind="interval" options={["minor 3rd", "major 3rd"]} rounds={10} scoreKey="ear:intervals-3rds" />
 
 </Exercise>
 
-<Exercise title="Sing first, then check">
+<Exercise title="Two mystery tunes">
 
-Do this for a 5th, an octave and a 4th, all from the open low E string.
+Two famous openings, with a silent bar between. Name the jump between the first two *different* notes in each.
 
-1. Play the open string.
-2. Sing the interval above it, using its tune.
-3. Check on the same string: the 5th is at fret 7, the octave at fret 12 and the 4th at fret 5.
+<TabPlayer title="Mystery tunes 1 and 2" listenOnly tex="\tempo 110 .
+0.4.4 0.4.4 7.4.4 7.4.4 | 9.4.4 9.4.4 7.4.2 | r.1 |
+0.4.4 4.4.4 5.4.4 7.4.4 | 7.4.1 |" />
+
+<More title="Check your answer">
+
+A perfect 5th, *Twinkle, Twinkle, Little Star*. Then a major 3rd, *When the Saints Go Marching In*.
+
+</More>
+
+</Exercise>
+
+<Exercise title="All six">
+
+Sing each tune over what you hear, until one fits.
+
+<EarQuiz kind="interval" options={["major 2nd", "minor 3rd", "major 3rd", "perfect 4th", "perfect 5th", "octave"]} rounds={15} scoreKey="ear:intervals-six" />
+
+<More title="4th or 5th?">
+
+*Here Comes the Bride* fits a 4th and *Twinkle, Twinkle* fits a 5th.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Sing it, then find it">
+
+Now with your own songs.
+
+1. Play any open string.
+2. Choose a tune from the list, and sing its jump from that note.
+3. Find the note you sang, on the same string.
+4. Now a song you love: what's its first jump?
 
 <More title="If the note is too low to sing">
 
@@ -77,63 +116,11 @@ Sing it an octave higher. The jump is the same size.
 
 </Exercise>
 
-<Exercise title="All six">
-
-The tricky pairs are the two 3rds, and the 4th against the 5th.
-
-<EarQuiz kind="interval" options={["major 2nd", "minor 3rd", "major 3rd", "perfect 4th", "perfect 5th", "octave"]} rounds={15} scoreKey="ear:intervals-six" />
-
-<More title="4th or 5th?">
-
-Sing both tunes over it. *Here Comes the Bride* fits a 4th and *Twinkle, Twinkle* fits a 5th.
-
-</More>
-
-<More title="Which 3rd?">
-
-It's the note that makes a chord major or minor. Bright is major, dark is minor.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Two mystery tunes">
-
-You'll hear two famous openings with a silent bar between. Name the jump between the first two *different* notes in each.
-
-<TabPlayer title="Mystery tunes 1 and 2" listenOnly tex="\tempo 110 .
-0.4.4 0.4.4 7.4.4 7.4.4 | 9.4.4 9.4.4 7.4.2 | r.1 |
-0.4.2 5.4.4 5.4.4 | 5.4.1 |" />
-
-<More title="Check your answer">
-
-A perfect 5th, *Twinkle, Twinkle, Little Star*. Then a perfect 4th, *Here Comes the Bride*.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Two more">
-
-Same again, and both jumps are small this time.
-
-<TabPlayer title="Mystery tunes 3 and 4" listenOnly tex="\tempo 110 .
-0.4.4 4.4.4 5.4.4 7.4.4 | 7.4.1 | r.1 |
-0.4.4 2.4.4 4.4.4 0.4.4 | 0.4.4 2.4.4 4.4.4 0.4.4 |" />
-
-<More title="Check your answer">
-
-A major 3rd, *When the Saints Go Marching In*. Then a major 2nd, *Frère Jacques*.
-
-</More>
-
-</Exercise>
-
 <Done>
 
-- Score 9 out of 10 on "5th or octave?" and "Add the major 3rd"
+- Score 9 out of 10 on "Twinkle or Rainbow?" and 8 on "Saints or Smoke?"
 - Score 12 out of 15 on "All six"
-- Name the opening jump of all four mystery tunes
-- Sing a 5th and an octave above the open low E, then check both on the string
+- Name the opening jump of both mystery tunes
+- Name the first jump of a song you love
 
 </Done>

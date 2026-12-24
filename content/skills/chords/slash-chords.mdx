@@ -1,17 +1,17 @@
 ---
 id: slash-chords
 title: "Slash chords"
-level: 5
 area: chords
-summary: "Put a different note at the bottom of a chord, like G/B or D/F♯, to make the bass move smoothly."
-requires: ["bass-walks", "chords-that-belong", "what-makes-a-chord-minor-7"]
+summary: "Change a chord's lowest note and the bass walks, as in Landslide."
+requires: ["bass-walks", "chords-that-belong", "what-makes-a-chord-minor-7", "travis-picking"]
+tunes: ["Landslide (the verse)", "While My Guitar Gently Weeps (the verse)"]
 newChords: ["x20003/010003", "332010/342010", "2x0232/100243", "3x2210/402310"]
 outline: false
 ---
 
 <Explain title="The note after the slash">
 
-**G/B** is said "G over B". It's a G chord, but the lowest note you play is B instead of G.
+**G/B** is said "G over B". It's a G chord, but the lowest note you play is B.
 
 The letter before the slash is the chord. The letter after it is the **bass note**.
 
@@ -22,25 +22,25 @@ The letter before the slash is the chord. The letter after it is the **bass note
 
 </Explain>
 
-<Exercise title="G/B on the way to Am">
+<Exercise title="Landslide">
 
-Start each strum on the A string. The bass steps down from C to B to A. Hum it as you play.
+Stevie Nicks picks this one in a Travis pattern. The bass steps down C, B, A, then back up.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G/B" frets="x20003" fingers="010003" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
 </ChordRow>
 
-<TabPlayer title="C – G/B – Am" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(2.5 0.4 0.3 0.2 3.1).4{bd ch 'G/B'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
+<TabPlayer title="Landslide, the verse" hand="chord" speed={50} loop tex="\tempo 150 .
+3.5{lr}.8{ch 'C'} 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 3.5{lr}.8 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 |
+2.5{lr}.8{ch 'G/B'} 0.2{lr}.8 0.4{lr}.8 0.3{lr}.8 2.5{lr}.8 0.2{lr}.8 0.4{lr}.8 0.3{lr}.8 |
+0.5{lr}.8{ch 'Am7'} 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 0.5{lr}.8 1.2{lr}.8 2.4{lr}.8 0.3{lr}.8 |
+2.5{lr}.8{ch 'G/B'} 0.2{lr}.8 0.4{lr}.8 0.3{lr}.8 2.5{lr}.8 0.2{lr}.8 0.4{lr}.8 0.3{lr}.8 |" />
 
-<More title="Why not plain G?">
+<More title="What we changed">
 
-Play C, G, Am and listen to the bass. It jumps down to G and back up to A. G/B keeps it moving one step at a time.
+The chords are the song's, in a plain Travis pattern. The record sounds higher: use a [capo](/skills/capo-basics), a clamp across the strings, at fret 3.
 
 </More>
 
@@ -48,122 +48,92 @@ Play C, G, Am and listen to the bass. It jumps down to G and back up to A. G/B k
 
 <Exercise title="Ten clean strums of D/F♯">
 
-It's D with an F♯ at the bottom. Let the tip of your index finger touch the A string, so it stays silent.
+It's D with an F♯ at the bottom. Let the tip of your index finger touch string 5, so it stays silent.
 
 <CleanStrums name="D/F#" frets="2x0232" fingers="100243" count={10} />
 
 <More title="Another way to hold it">
 
-Many players keep their normal D and hook their thumb over the top of the neck for the F♯. Use whichever your hand prefers.
+Many players keep their normal D and hook their thumb over the neck for the F♯. Use whichever your hand prefers.
 
 </More>
-
-<More title="If it's too big a stretch">
-
-Leave the high E string out. The chord is complete without it.
-
-</More>
-
-</Exercise>
-
-<Exercise title="D/F♯ on the way to Em">
-
-This time the bass steps down G, F♯, E, all on the low E string.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="D/F#" frets="2x0232" fingers="100243" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-</ChordRow>
-
-<TabPlayer title="G – D/F# – Em" speed={50} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(2.6 0.4 2.3 3.2 2.1).4{bd ch 'D/F#'} (2.6 0.4 2.3 3.2 2.1).4{bd} (2.6 0.4 2.3 3.2 2.1).4{bd} (2.6 0.4 2.3 3.2 2.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
-
-</Exercise>
-
-<Explain title="Which notes go in the bass?">
-
-Any note of the chord, or a new one. Am has no G in it, so Am/G adds one. G is A's +10, so this is an Am7 with its 7th at the bottom.
-
-| Chord | Its bass note is | It feels |
-|---|---|---|
-| G/B, D/F♯ | the 3rd | on its way somewhere |
-| C/G | the 5th | full, but not quite settled |
-| Am/G | the minor 7th | sliding downwards |
-
-</Explain>
-
-<Exercise title="A bigger C">
-
-C/G lets you strum all six strings. Your index and middle fingers stay down while the other two move.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="C/G" frets="332010" fingers="342010" />
-</ChordRow>
-
-<TabPlayer title="C – C/G" speed={50} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 3.5 2.4 0.3 1.2 0.1).4{bd ch 'C/G'} (3.6 3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 3.5 2.4 0.3 1.2 0.1).1{bd ch 'C/G'} |" />
 
 </Exercise>
 
 <Exercise title="Add a G below Am">
 
-Hold Am and reach your little finger to the low E string. Its underside should touch the A string to silence it.
+Hold Am and stretch your little finger to string 6. Its underside should silence string 5.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Am/G" frets="3x2210" fingers="402310" />
 </ChordRow>
 
-<TabPlayer title="Am – Am/G" speed={50} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.4 2.3 1.2 0.1).4{bd ch 'Am/G'} (3.6 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.4 2.3 1.2 0.1).1{bd ch 'Am/G'} |" />
+<TabPlayer title="Am and Am/G" speed={60} loop tex="\tempo 100 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} | (3.6 2.4 2.3 1.2 0.1).4{bd ch 'Am/G'} (3.6 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).8{bd} (3.6 2.4 2.3 1.2 0.1).8{bu} (3.6 2.4 2.3 1.2 0.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} | (3.6 2.4 2.3 1.2 0.1).4{bd ch 'Am/G'} (3.6 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).8{bd} (3.6 2.4 2.3 1.2 0.1).8{bu} (3.6 2.4 2.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
+<Exercise title="While My Guitar Gently Weeps">
+
+The Beatles hold on to Am while the bass sinks under it: A, G, F♯, F.
+
+<ChordRow>
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="Am/G" frets="3x2210" fingers="402310" />
+  <ChordDiagram name="D/F#" frets="2x0232" fingers="100243" />
+  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
+</ChordRow>
+
+<TabPlayer title="While My Guitar Gently Weeps, the verse" speed={50} loop tex="\tempo 114 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} | (3.6 2.4 2.3 1.2 0.1).4{bd ch 'Am/G'} (3.6 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).8{bd} (3.6 2.4 2.3 1.2 0.1).8{bu} (3.6 2.4 2.3 1.2 0.1).4{bd} | (2.6 0.4 2.3 3.2 2.1).4{bd ch 'D/F#'} (2.6 0.4 2.3 3.2 2.1).4{bd} (2.6 0.4 2.3 3.2 2.1).8{bd} (2.6 0.4 2.3 3.2 2.1).8{bu} (2.6 0.4 2.3 3.2 2.1).4{bd} | (3.4 2.3 1.2 0.1).4{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).8{bd} (3.4 2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Explain title="What the bass note does">
+
+It can be a note of the chord, or a new one. Am has no G, so Am/G is really Am7 with its 7th at the bottom.
+
+| Chord | Bass note | It feels |
+|---|---|---|
+| G/B, D/F♯ | the 3rd | on its way |
+| C/G | the 5th | big and wide |
+| Am/G | the 7th | sinking |
+
+</Explain>
+
 <Exercise title="One long walk down">
 
-The bass goes C, B, A, G, F♯, then up to G to finish. Let it be the clearest note in every chord.
+The bass goes C, B, A, G, F♯, G. End on C/G, which fills all six strings.
 
 <ChordRow>
   <ChordDiagram name="G/B" frets="x20003" fingers="010003" />
   <ChordDiagram name="Am/G" frets="3x2210" fingers="402310" />
   <ChordDiagram name="D/F#" frets="2x0232" fingers="100243" />
+  <ChordDiagram name="C/G" frets="332010" fingers="342010" />
 </ChordRow>
 
-<TabPlayer title="C – G/B – Am – Am/G – D/F# – G" speed={50} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd ch 'G/B'} (2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).4{bd ch 'Am/G'} (3.6 2.4 2.3 1.2 0.1).4{bd} |
-(2.6 0.4 2.3 3.2 2.1).4{bd ch 'D/F#'} (2.6 0.4 2.3 3.2 2.1).4{bd} (2.6 0.4 2.3 3.2 2.1).4{bd} (2.6 0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |" />
+<TabPlayer title="C all the way down to G, and home" speed={50} loop tex="\tempo 90 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd ch 'G/B'} (2.5 0.4 0.3 0.2 3.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.6 2.4 2.3 1.2 0.1).4{bd ch 'Am/G'} (3.6 2.4 2.3 1.2 0.1).4{bd} |
+(2.6 0.4 2.3 3.2 2.1).4{bd ch 'D/F#'} (2.6 0.4 2.3 3.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (3.6 3.5 2.4 0.3 1.2 0.1).1{bd ch 'C/G'} |" />
 
 </Exercise>
 
 <Exercise title="Smooth out a song">
 
-Find a song you play with one of these changes, and put a slash chord in the gap.
+Find a song with one of these changes, and slip a slash chord in between.
 
 1. **C to Am:** play G/B for the last two beats of C.
 2. **G to Em:** play D/F♯ for the last two beats of G.
-3. Hum the bass. It should move by step.
+3. Hum the bass. If it moves by step, it'll sound right.
 
 </Exercise>
 
 <Done>
 
-- Say what G/B, D/F♯, C/G and Am/G mean, and name the bass note's job in each
-- Get D/F♯ and G/B clean, with no extra strings ringing
-- Play "D/F♯ on the way to Em" at 100%
-- Play "One long walk down" at 100%, humming the bass
+- Say what G/B and D/F♯ mean
+- Play "Landslide" at 80%
+- Play "While My Guitar Gently Weeps" at 80%, with the bass clear
 - Add a slash chord to a song you know
 
 </Done>

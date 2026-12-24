@@ -1,30 +1,30 @@
 ---
 id: palm-muting
 title: "Palm muting"
-level: 4
 area: rhythm
 summary: "Rest your picking hand on the strings for a tight, chugging sound."
 requires: ["power-chords", "low-string-riffs", "accents"]
+tunes: ["Peter Gunn (palm-muted)", "Eye of the Tiger (the intro)"]
 outline: false
 ---
 
 <Explain title="Rest your palm on the strings">
 
-**Palm muting** makes notes short, dark and punchy: the "chug" of rock and punk.
+**Palm muting** makes notes short, dark and punchy: the "chug" of rock.
 
-Use the outer edge of your picking hand, below the little finger. Rest it on the thick strings, right where they leave the bridge. Its own weight is enough.
+Rest the outer edge of your picking hand on the thick strings, right by the bridge. Don't press.
 
-| Where your hand rests | What you hear |
+| Where it rests | What you hear |
 |---|---|
-| On the bridge itself | normal, ringing notes |
-| Just in front of the bridge | a short chunk with a clear note in it |
-| Further towards the neck | a dull thud with no note |
+| On the bridge | normal, ringing notes |
+| Just in front | a chunk with a clear note in it |
+| Further along | a dull thud |
 
 </Explain>
 
 <Exercise title="Find the sweet spot">
 
-A bar open, then a bar muted, all downstrokes. In the muted bar, slide your hand back and forth until you hear a short chunk and a clear note.
+A bar open, then a bar muted. Slide your hand back and forth until you hear a short chunk and a clear note.
 
 <TabPlayer title="Open, then palm-muted" speed={80} loop tex="\tempo 100 .
 0.6.8 0.6.8 0.6.8 0.6.8 0.6.8 0.6.8 0.6.8 0.6.8 |
@@ -44,36 +44,37 @@ You're pushing the strings down, which bends them sharp. Rest your hand without 
 
 </Exercise>
 
-<Exercise title="Change under your palm">
+<Exercise title="Peter Gunn, undercover">
 
-Your palm stays put while your other hand changes chord. For C5, check that it covers the A, D and G strings too.
+Your palm stays down for the whole riff. Suddenly the detective is wearing a leather jacket.
 
-<ChordRow>
-  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
-</ChordRow>
-
-<TabPlayer title="Palm-muted E5, G5, A5, C5" speed={60} loop tex="\tempo 120 .
-(0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp ch 'E5'} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (3.6{pm} 5.5{pm} 5.4{pm}).8{bd dy mp ch 'G5'} (3.6{pm} 5.5{pm} 5.4{pm}).8{bd dy mp} (3.6{pm} 5.5{pm} 5.4{pm}).8{bd dy mp} (3.6{pm} 5.5{pm} 5.4{pm}).8{bd dy mp} |
-(5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp ch 'A5'} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp ch 'C5'} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp} |" />
+<TabPlayer title="Peter Gunn, palm-muted" hand="fret 2" speed={60} loop tex="\tempo 120 .
+0.6{pm}.8 0.6{pm}.8 2.6{pm}.8 0.6{pm}.8 3.6{pm}.8 0.6{pm}.8 5.6{pm}.8 4.6{pm}.8 |" />
 
 </Exercise>
 
-<Exercise title="Chug, then ring">
+<Exercise title="Eye of the Tiger">
 
-Lift your palm a millimetre or two for G5 and A5, then rest it in the same spot again.
+Chug with your palm down, then lift it a millimetre so the big chords ring.
 
 <ChordRow>
-  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
   <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
+  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
+  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
+  <ChordDiagram name="F5" frets="133xxx" fingers="134000" />
 </ChordRow>
 
-<TabPlayer title="Muted E5 with open G5 and A5" speed={60} loop tex="\tempo 110 .
-(0.6{pm} 2.5{pm}).8{bd ch 'E5'} (0.6{pm} 2.5{pm}).8{bd} (0.6{pm} 2.5{pm}).8{bd} (0.6{pm} 2.5{pm}).8{bd} (0.6{pm} 2.5{pm}).8{bd} (0.6{pm} 2.5{pm}).8{bd} (3.6 5.5 5.4).8{bd ch 'G5'} (5.6 7.5 7.4).8{bd ch 'A5'} |
-(0.6{pm} 2.5{pm}).8{bd ch 'E5'} (0.6{pm} 2.5{pm}).8{bd} (0.6{pm} 2.5{pm}).8{bd} (0.6{pm} 2.5{pm}).8{bd} (3.6 5.5 5.4).4{bd ch 'G5'} (5.6 7.5 7.4).4{bd ch 'A5'} |" />
+<TabPlayer title="Eye of the Tiger, the intro" hand="shape" speed={60} loop tex="\tempo 109 .
+(5.6 7.5 7.4).4{bd dy f ch 'A5'} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6 7.5 7.4).8{bd dy f} (3.6 5.5 5.4).8{bd dy f ch 'G5'} |
+(5.6 7.5 7.4).4{bd dy f ch 'A5'} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6 7.5 7.4).8{bd dy f} (3.6 5.5 5.4).8{bd dy f ch 'G5'} |
+(5.6 7.5 7.4).4{bd dy f ch 'A5'} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6{pm} 7.5{pm} 7.4{pm}).8{bd dy mp} (5.6 7.5 7.4).8{bd dy f} (0.6 2.5 2.4).8{bd dy f ch 'E5'} |
+(1.6 3.5 3.4).1{bd dy f ch 'F5'} |" />
+
+<More title="What we changed">
+
+Survivor play it three frets higher, with a snappier rhythm and faster chugs. The pattern of chords is the same.
+
+</More>
 
 <More title="If you lose the spot">
 
@@ -81,55 +82,11 @@ You're lifting too far. Your hand should hover, not leave.
 
 </More>
 
-<More title="If your arm gets tired">
-
-Make the strokes smaller, from the wrist. Your hand pivots on the spot where it rests.
-
-</More>
-
-<More title="Why all downstrokes?">
-
-They sound heavier and more even. Go down-up only when a song is too fast for downs.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Open up on the “and”">
-
-The ringing chords now come off the beat, on the "and" after 2 and the "and" after 4. Mute again straight afterwards.
-
-<ChordRow>
-  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
-</ChordRow>
-
-<TabPlayer title="Open accents on the off-beat" speed={60} loop tex="\tempo 110 .
-(0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp ch 'E5'} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6 2.5 2.4).4{bd dy f} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6 2.5 2.4).8{bd dy f} |
-(0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp ch 'E5'} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (3.6 5.5 5.4).4{bd dy f ch 'G5'} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp ch 'E5'} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (5.6 7.5 7.4).8{bd dy f ch 'A5'} |" />
-
-</Exercise>
-
-<Exercise title="Muted riff, open chords">
-
-A single-note riff under your palm, then three chords that ring. Your picking goes from one string to three.
-
-<ChordRow>
-  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
-</ChordRow>
-
-<TabPlayer title="Palm-muted riff into open power chords" speed={60} loop tex="\tempo 110 .
-0.6{pm}.8{bd} 0.6{pm}.8{bd} 3.6{pm}.8{bd} 0.6{pm}.8{bd} 0.6{pm}.8{bd} 5.6{pm}.8{bd} 0.6{pm}.8{bd} 3.6{pm}.8{bd} |
-(0.6 2.5 2.4).4{bd dy f ch 'E5'} (3.6 5.5 5.4).4{bd dy f ch 'G5'} (5.6 7.5 7.4).2{bd dy f ch 'A5'} |" />
-
 </Exercise>
 
 <Exercise title="Muted verse, open chorus">
 
-The same chords twice: chugging eighths, then loud quarter notes with your palm off. Don't rush when it opens up.
+The same chords twice: chugging, then loud with your palm off. Don't rush when it opens up.
 
 <ChordRow>
   <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
@@ -137,7 +94,7 @@ The same chords twice: chugging eighths, then loud quarter notes with your palm 
   <ChordDiagram name="D5" frets="x577xx" fingers="013400" />
 </ChordRow>
 
-<TabPlayer title="Muted verse, open chorus: E5, C5, D5" speed={60} loop tex="\tempo 130 .
+<TabPlayer title="Muted verse, open chorus" hand="shape" speed={60} loop tex="\tempo 130 .
 (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp ch 'E5'} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} (0.6{pm} 2.5{pm} 2.4{pm}).8{bd dy mp} |
 (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp ch 'C5'} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp} (3.5{pm} 5.4{pm} 5.3{pm}).8{bd dy mp} (5.5{pm} 7.4{pm} 7.3{pm}).8{bd dy mp ch 'D5'} (5.5{pm} 7.4{pm} 7.3{pm}).8{bd dy mp} (5.5{pm} 7.4{pm} 7.3{pm}).8{bd dy mp} (5.5{pm} 7.4{pm} 7.3{pm}).8{bd dy mp} |
 (0.6 2.5 2.4).4{bd dy f ch 'E5'} (0.6 2.5 2.4).4{bd dy f} (0.6 2.5 2.4).4{bd dy f} (0.6 2.5 2.4).4{bd dy f} |
@@ -151,22 +108,27 @@ The muted verse holds the energy in, so the chorus sounds huge even though the c
 
 </Exercise>
 
-<Exercise title="Mute a verse of your own">
+<Exercise title="Chug, chug, bang">
 
-Try it on a song you can already play with power chords.
+Make your own.
 
-1. Palm-mute the verse in steady eighth notes.
-2. Lift your palm on beat 1 of the chorus and let everything ring.
-3. Get your palm back in place for the next verse without a gap.
+1. Chug the open low string in steady eighth notes.
+2. Lift your palm for one chord: E5, G5 or A5.
+3. Move the bang to a different beat. Which place hits hardest?
+
+<ChordRow>
+  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
+  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
+  <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
+</ChordRow>
 
 </Exercise>
 
 <Done>
 
-- Hear a clear note in every palm-muted chug, with no thuds and no ringing
-- Play "Change under your palm" at 100% without your palm leaving the strings
-- Play "Chug, then ring" at 100% for a minute
-- Play "Muted riff, open chords" at 100%
-- Keep "Muted verse, open chorus" going for two minutes at 100%
+- Hear a clear note in every chug
+- Play "Peter Gunn, undercover" at 100%
+- Play "Eye of the Tiger" at 80%, with the chugs short and the chords ringing
+- Keep "Muted verse, open chorus" going for two minutes
 
 </Done>

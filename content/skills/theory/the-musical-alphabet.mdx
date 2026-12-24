@@ -1,128 +1,74 @@
 ---
 id: the-musical-alphabet
 title: "The musical alphabet"
-level: 1
 area: theory
-summary: "The 12 notes, sharps and flats, and why moving up one fret is one half step."
-requires: ["reading-tab"]
+summary: "What the notes are called, and why one fret can sound like a shark."
+requires: ["arpeggio-picking"]
+tunes: ["Jaws (the shark)", "Peter Gunn (the riff)"]
 outline: false
 videos:
   - { title: "Lauren Bateman — Learn the musical alphabet in 5 minutes", url: "https://www.youtube.com/watch?v=QMGS3yGMXiw" }
 ---
 
-<Explain title="Seven letters, then again">
+<Exercise title="The shark">
 
-Notes are named with seven letters: **A B C D E F G**. After G comes A again.
+Two notes, one fret apart. Start slowly, and speed up as it gets closer. Any finger will do.
 
-The new A sounds like the old one, only higher. They're so alike that they share a name. The distance between them is an **octave**.
-
-You've played one already: an open string and its 12th fret.
-
-<Fretboard notes="5:0,5:12" from={0} to={12} labels="names" />
-
-</Explain>
-
-<Explain title="The gaps aren't all the same">
-
-One fret is a **half step**, the smallest gap between two notes. Two frets make a **whole step**.
-
-Most letters are a whole step apart. Two pairs are only a half step apart: **B to C** and **E to F**. If you remember one thing from this lesson, make it that.
-
-<Fretboard notes="6:0,6:1,6:3,6:5,6:7,6:8,6:10,6:12" from={0} to={12} labels="names" />
-
-</Explain>
-
-<Exercise title="The plain letters">
-
-Climb the low E string: E, F, G, A, B, C, D, E. Say each name as you play it, and notice the two short jumps.
-
-<TabPlayer title="Natural notes on the low E string" speed={60} loop tex="\tempo 80 . 0.6.4 1.6.4 3.6.4 5.6.4 | 7.6.4 8.6.4 10.6.4 12.6.4 |" />
-
-<More title="Which finger?">
-
-Any you like. Using just your index finger is fine, because this one is about names.
-
-</More>
+<TabPlayer title="Jaws" hand="any" speed={70} loop tex="\tempo 100 .
+0.6.4 1.6.4 r.2 | 0.6.4 1.6.4 r.2 | 0.6.4 1.6.4 0.6.4 1.6.4 | 0.6.4 1.6.4 0.6.4 1.6.4 |" />
 
 </Exercise>
 
-<Explain title="The notes in between">
+<Explain title="Seven letters, twelve notes">
 
-**Sharp** (♯) means a half step higher. **Flat** (♭) means a half step lower.
+Notes are named **A B C D E F G**, then A again. Each fret is the next note up.
 
-The note between F and G is **F♯** or **G♭**: one sound with two names. For now, use either. Websites often type them as `#` and `b`.
+Most letters are two frets apart. Two pairs are next-door neighbours: **B and C**, and **E and F**. That's what makes the shark so creepy: it's E and F.
 
-That makes 12 notes in all. This is the low E string with its sharp names.
-
-<Fretboard notes="6:0,6:1,6:2,6:3,6:4,6:5,6:6,6:7,6:8,6:9,6:10,6:11,6:12" from={0} to={12} labels="names" />
+<Fretboard notes="6:0,6:1,6:3" from={0} to={4} labels="names" />
 
 </Explain>
 
-<Exercise title="All 12 notes">
+<Exercise title="Say it as you play it">
 
-One fret at a time, saying every name: E, F, F sharp, G… There's nothing between E and F, or between B and C.
+E, F, G on string 6. A, B, C on string 5. D, E, F on string 4. Then an open G. Say each letter out loud.
 
-<TabPlayer title="Every note on the low E string, open to 12th fret" speed={60} loop tex="\tempo 80 . 0.6.4 1.6.4 2.6.4 3.6.4 | 4.6.4 5.6.4 6.6.4 7.6.4 | 8.6.4 9.6.4 10.6.4 11.6.4 | 12.6.1 |" />
-
-<More title="Try the flat names">
-
-Next time round, call them by their other names: G flat, A flat, B flat, D flat, E flat.
-
-</More>
+<TabPlayer title="Letters on the thick strings" hand="any" speed={70} loop tex="\tempo 80 .
+0.6.4 1.6.4 3.6.4 r.4 | 0.5.4 2.5.4 3.5.4 r.4 | 0.4.4 2.4.4 3.4.4 0.3.4 |" />
 
 </Exercise>
 
-<Exercise title="Work it out">
+<Explain title="The ones in between">
 
-Count up from the open string, one half step per fret.
+The note between F and G is **F sharp** (F♯), one fret above F. It's also **G flat** (G♭), one fret below G. One sound, two names.
 
-- Which fret on the low E string is G? Which is C?
-- What are the two names for low E, fret 6?
-- What's at fret 5 on the A string? And at fret 4?
+That makes twelve notes. After twelve frets you're back at the same letter, only higher: an **octave**.
+
+<Fretboard notes="6:0,6:1,6:2,6:3,6:4" from={0} to={4} labels="names" />
+
+</Explain>
+
+<Exercise title="Peter Gunn">
+
+A detective riff with one F♯ in it. E, E, F♯, E, G, E, A, G. Can you say the letters at speed?
+
+<TabPlayer title="Peter Gunn" hand="any" speed={50} loop tex="\tempo 220 .
+0.6.4 0.6.4 2.6.4 0.6.4 | 3.6.4 0.6.4 0.5.4 3.6.4 |" />
+
+</Exercise>
+
+<Exercise title="Name that note">
+
+Your chords are made of these. Hold G and pick it slowly, and work out each letter from its open string. Then look it up.
+
+1. String 6, fret 3: count up from E.
+2. String 5, fret 2: count up from A.
+3. Now the three open strings, and string 1, fret 3.
+4. Check them on [every note on the neck](/fretboard).
 
 <More title="Answers">
 
-G is fret 3 and C is fret 8. Low E, fret 6 is A♯ or B♭. On the A string, fret 5 is D, and fret 4 is C♯ or D♭.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Climb the A string">
-
-The plain letters again, starting from A. The short jumps come in new places. Say each name before you play it.
-
-<TabPlayer title="Natural notes on the A string" speed={60} loop tex="\tempo 80 . 0.5.4 2.5.4 3.5.4 5.5.4 | 7.5.4 8.5.4 10.5.4 12.5.4 |" />
-
-</Exercise>
-
-<Explain title="The same rule on every string">
-
-These are all the plain letters, called **natural notes**, up to fret 12. The gaps are the sharps and flats.
-
-Where two notes sit side by side, they're always B and C, or E and F. At fret 12 every string starts over. You can look up [every note on the neck](/fretboard) at any time.
-
-<Fretboard scale="C major" from={0} to={12} labels="names" />
-
-</Explain>
-
-<Exercise title="Find every C">
-
-There's one C on each string between the open string and fret 11.
-
-1. Start on low E and count up from its open note.
-2. Play each C you find, and check it sounds like the others, higher or lower.
-3. Then find every F the same way.
-
-<More title="Where the Cs are">
-
-Low E fret 8, A fret 3, D fret 10, G fret 5, B fret 1, high E fret 8.
-
-</More>
-
-<More title="Where the Fs are">
-
-Low E fret 1, A fret 8, D fret 3, G fret 10, B fret 6, high E fret 1.
+G, B, D, G, B, G. Only three different letters, however many strings you hit.
 
 </More>
 
@@ -130,10 +76,8 @@ Low E fret 1, A fret 8, D fret 3, G fret 10, B fret 6, high E fret 1.
 
 <Done>
 
-- Say all 12 notes in order, starting from A
-- Name the two pairs of letters with nothing between them
-- Name any note on the low E string within five seconds
-- Work out any note on another string by counting up from the open one
-- Say why fret 12 has the same name as the open string
+- Say the letters from A to G, and the two pairs with no fret between them
+- Say what F♯ and G♭ have in common
+- Play "Peter Gunn" at 80%
 
 </Done>

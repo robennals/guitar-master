@@ -1,114 +1,121 @@
 ---
 id: bass-walks
 title: "Walking the bass between chords"
-level: 3
 area: technique
-summary: "Link two chords with a few low notes that step from one to the next."
-requires: ["riff-into-a-chord", "bass-note-then-strum", "open-chord-c", "open-chord-am"]
+summary: "A few low notes that step from one chord to the next, as country players do."
+requires: ["riff-into-a-chord", "bass-note-then-strum", "open-chord-c", "open-chord-am", "open-chord-d"]
+tunes: ["Will the Circle Be Unbroken"]
 newChords: []
 outline: false
 ---
 
-<Explain title="Steps between two chords">
+<Exercise title="Up to Am, down to Em">
 
-A **bass walk** is a few low notes that step from one chord's lowest note to the next one's. The last step is so close that the new chord feels as if it had to come.
-
-From Em to Am, start on the open low E, step up through frets 2 and 3, and arrive at the open A.
-
-<Fretboard notes="6:0,6:2,6:3,5:0" from={0} to={3} labels="names" />
-
-</Explain>
-
-<Exercise title="Just the walk">
-
-Low notes only, up to A and back down to E. Middle finger on fret 2, ring finger on fret 3.
-
-<TabPlayer title="From E up to A and back" speed={60} loop tex="\tempo 70 .
-0.6.2 2.6.4{txt 'Walk up'} 3.6.4 |
-0.5.2 3.6.4{txt 'Walk down'} 2.6.4 |" />
-
-</Exercise>
-
-<Exercise title="Walk up to Am, walk back to Em">
-
-Now strum the chord each time you arrive. Lift the chord as you start to walk.
+Strum the chord, let it go, and take two low steps to the next one.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Em to Am with a bass walk" speed={50} loop tex="\tempo 70 .
+<TabPlayer title="Em to Am and back, on foot" hand="chord, then fret 1" speed={60} loop tex="\tempo 80 .
 (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} 2.6.4{txt 'Walk up'} 3.6.4 |
 (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} 3.6.4{txt 'Walk down'} 2.6.4 |" />
 
 <More title="If the chord comes late">
 
-Play the chord's lowest string alone on beat 1 and leave out the strum. Add the strum back once that note is on time.
+Play only the chord's lowest string on beat 1. Add the strum back once that note is on time.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Two bars, then walk">
+<Explain title="Steps between two chords">
 
-Bass note and strums first, with a walk at the end of every second bar.
+That's a **bass walk**: a few low notes that step from one chord's lowest note to the next one's. The last step is so close that the new chord sounds as if it had to come.
 
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
+Here are the steps from G up to C.
 
-<TabPlayer title="Em and Am, two bars each" speed={50} loop tex="\tempo 70 .
-0.6.4{txt 'Hold' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-0.6.4{ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 2.6.4{txt 'Walk up'} 3.6.4 |
-0.5.4{txt 'Hold' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-0.5.4{ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} 3.6.4{txt 'Walk down'} 2.6.4 |" />
+<Fretboard notes="6:3,5:0,5:2,5:3" from={0} to={3} labels="names" />
 
-</Exercise>
+</Explain>
 
-<Exercise title="Walk from G to C and back">
+<Exercise title="G to C and back">
 
-Strum once, then walk for three beats: up through the A string to C, and back down it to G.
+Two steps up to C, and the same two back down. Country music runs on this.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="Bass walk: G up to C, C down to G" speed={50} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} 3.6.4{txt 'Walk up'} 0.5.4 2.5.4 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} 3.5.4{txt 'Walk down'} 2.5.4 0.5.4 |" />
+<TabPlayer title="G and C, with a walk each way" hand="chord, then fret 1" speed={60} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} 0.5.4{txt 'Walk up'} 2.5.4 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} 2.5.4{txt 'Walk down'} 0.5.4 |" />
 
-<More title="Use the chord's own fingers">
+<More title="Which finger?">
 
-Ring finger for every fret 3 and middle finger for fret 2. They're already close to where each chord needs them.
+Middle finger for fret 2, as in both chords. It hardly has to move.
 
 </More>
 
 </Exercise>
 
-<Exercise title="A quick walk on beat 4">
+<Exercise title="Will the Circle Be Unbroken">
 
-Two fast notes now, at the end of a strummed bar. They come just before C, and just before G.
+An old gospel song that everyone has walked through. Listen for the bass telling you what comes next.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Walks on beat 4: G, C, Em, G" speed={50} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} 0.5.8{txt 'Walk'} 2.5.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 0.6.8{txt 'Walk'} 2.6.8 |
+<TabPlayer title="Will the Circle Be Unbroken" hand="chord, then fret 1" speed={50} loop tex="\tempo 120 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} 0.5.4{txt 'Walk to C'} 2.5.4 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} 2.5.4{txt 'Walk to G'} 0.5.4 |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} 2.6.4{txt 'Step to Em'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} 2.5.4{txt 'Walk to G'} 0.5.4 |
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
+<More title="What we changed">
+
+Many players squeeze a G and a D into the seventh bar. Here D gets all of it, so you have time to walk home.
+
+</More>
+
 </Exercise>
 
-<Exercise title="A walk into every chord">
+<Exercise title="Bass, strum, walk">
 
-Up to C, down to Am, down again to Em, then up to G where you began. Keep it going for two minutes.
+The same song, with a bass note under each bar. One guitar, and it sounds like a band.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="The Circle, with bass notes" hand="chord, then fret 1" speed={50} loop tex="\tempo 120 .
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.5.4{txt 'Walk to C'} 2.5.4 |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 2.5.4{txt 'Walk to G'} 0.5.4 |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} 2.6.4{txt 'Step to Em'} |
+0.6.4{ch 'Em'} (0.3 0.2 0.1).4{bd} (0.3 0.2 0.1).4{bd} (0.3 0.2 0.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} 2.5.4{txt 'Walk to G'} 0.5.4 |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Take your own walk">
+
+G, C, Am, Em: a walk into every chord. Play it as written, then leave some walks out, or start one a beat early.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
@@ -117,7 +124,7 @@ Up to C, down to Am, down again to Em, then up to G where you began. Keep it goi
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
 </ChordRow>
 
-<TabPlayer title="G, C, Am, Em, with walks" speed={50} loop tex="\tempo 80 .
+<TabPlayer title="G, C, Am, Em, with walks" hand="chord, then fret 1" speed={60} loop tex="\tempo 90 .
 (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} 0.5.4{txt 'Walk up'} 2.5.4 |
 (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} 3.5.4{txt 'Walk down'} 2.5.4 |
 (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} 3.6.4{txt 'Walk down'} 2.6.4 |
@@ -127,9 +134,9 @@ Up to C, down to Am, down again to Em, then up to G where you began. Keep it goi
 
 <Done>
 
-- Play "Walk up to Am, walk back to Em" at 100% with each chord on beat 1
-- Play "Walk from G to C and back" at 100% without looking for the next string
-- Play "A quick walk on beat 4" at 100% without rushing the two fast notes
-- Keep "A walk into every chord" going for two minutes at 100%
+- Walk from G to C and back without a gap
+- Play "Will the Circle Be Unbroken" at 80%
+- Play "Bass, strum, walk" at 80%
+- Play "Take your own walk" with a walk you moved or left out
 
 </Done>

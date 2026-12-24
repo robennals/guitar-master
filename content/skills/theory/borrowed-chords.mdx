@@ -1,32 +1,34 @@
 ---
 id: borrowed-chords
 title: "The major III"
-level: 3
 area: theory
-summary: "Turn the iii chord major, and it pushes up to IV or vi."
-requires: ["minor-iv", "open-seventh-chords"]
+summary: "Turn the iii chord major, and it lifts you into the next one."
+requires: ["minor-iv", "open-seventh-chords", "two-chords-in-a-bar"]
+tunes: ["Don't Look Back in Anger (the verse)", "Creep (moved to C)"]
 outline: false
 ---
 
-<Exercise title="A chord that climbs">
+<Exercise title="Don't Look Back in Anger">
 
-E major isn't in the key of C. Listen to it push up into F.
+Oasis start this verse like a hundred other songs. Then E arrives, out of the key, and lifts you into F.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C, E, F" speed={60} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |" />
+<TabPlayer title="Don't Look Back in Anger, the verse chords" speed={60} loop tex="\tempo 82 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
-<More title="Getting from E to F">
+<More title="What we changed">
 
-F is the E shape moved up a fret, with your index finger as the barre. The two shapes use different fingers, so use the bar of E to plan the change.
+The record slips Am and G into the last bar, to lead back to the start.
 
 </More>
 
@@ -34,9 +36,9 @@ F is the E shape moved up a fret, with your index finger as the barre. The two s
 
 <Explain title="The major III">
 
-In C, the iii chord is E minor. Raise its 3rd by one semitone, from G to G♯, and it becomes E major: the **major III**.
+In C, the iii chord is Em. Raise its 3rd from G to G♯ and it's E: the **major III**.
 
-G♯ isn't in the key. It's one semitone below A, so it pulls up. Go next to a chord with an A in it: F, the IV, or Am, the vi.
+G♯ is one semitone below A, so it pulls up, to a chord with an A in it.
 
 | Chord | Notes |
 |---|---|
@@ -49,7 +51,7 @@ G♯ isn't in the key. It's one semitone below A, so it pulls up. Go next to a c
 
 <Exercise title="Follow the climbing note">
 
-Strum each chord, then pick its G string. That one note steps up a fret at a time.
+Strum each chord, then pick string 3. Open, 1, 2: it climbs a fret at a time.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
@@ -57,7 +59,7 @@ Strum each chord, then pick its G string. That one note steps up a fret at a tim
   <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C, E, F, and the note that climbs" speed={60} loop tex="\tempo 70 .
+<TabPlayer title="C, E, F, and the note that climbs" hand="chord" speed={70} loop tex="\tempo 80 .
 (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} 0.3.2{txt 'G'} |
 (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} 1.3.2{txt 'G♯'} |
 (1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} 2.3.2{txt 'A'} |
@@ -65,108 +67,73 @@ Strum each chord, then pick its G string. That one note steps up a fret at a tim
 
 </Exercise>
 
-<Exercise title="Or climb to the vi">
+<Exercise title="With and without">
 
-This time E goes to Am. It's the darker way out.
-
-<ChordRow>
-  <ChordDiagram name="C (I)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="E (III)" frets="022100" fingers="023100" />
-  <ChordDiagram name="Am (vi)" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G (V)" frets="320003" fingers="320004" />
-</ChordRow>
-
-<TabPlayer title="I – III – vi – V in C" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'III' ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'vi' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'V' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="The same push in G">
-
-In G, the major III is B. B7 does the same job, with a seventh added, and you already know it. Its D♯ pushes up to the E in C.
+First with Em, which belongs. Then with E, which doesn't. Only one note is different.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="G, B7, C" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(2.5 1.4 2.3 0.2 2.1).2{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |" />
+<TabPlayer title="C, Em, F, then C, E, F" speed={60} loop tex="\tempo 90 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Up, up, down, down">
+<Exercise title="Creep, in C">
 
-Now add the [minor iv](/skills/minor-iv). The III climbs and the iv sinks, all on one string: G, G♯, A, A♭, G.
-
-<TabPlayer title="The moving note in C, E, F, Fm, C" speed={70} loop tex="\tempo 70 .
-0.3.1{ch 'C'} |
-1.3.1{ch 'E'} |
-2.3.1{ch 'F'} |
-1.3.1{ch 'Fm'} |
-0.3.1{ch 'C'} |" />
-
-</Exercise>
-
-<Exercise title="Both in one loop">
-
-I – III – IV – iv. *Creep* plays this same loop in G. Listen for that moving note inside the chords.
+Radiohead's loop is I, III, IV, iv. The III climbs, the minor iv sinks, and it all happens on string 3.
 
 <ChordRow>
-  <ChordDiagram name="C (I)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="E (III)" frets="022100" fingers="023100" />
-  <ChordDiagram name="F (IV)" frets="133211" fingers="134211" barre={1} />
-  <ChordDiagram name="Fm (iv)" frets="133111" fingers="134111" barre={1} />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
 </ChordRow>
 
-<TabPlayer title="I – III – IV – iv in C" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'III' ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd txt 'IV' ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |
-(1.6 3.5 3.4 1.3 1.2 1.1).4{bd txt 'iv' ch 'Fm'} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} |" />
+<TabPlayer title="Creep, with the chords moved to C" speed={60} loop tex="\tempo 92 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |
+(1.6 3.5 3.4 1.3 1.2 1.1).4{bd ch 'Fm'} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} |" />
+
+<More title="What we changed">
+
+The record is in G, where the chords are G, B, C and Cm, for two bars each. The pull between them is the same.
+
+</More>
 
 </Exercise>
 
-<Explain title="Spot one in a chord sheet">
+<Exercise title="Drop one in">
 
-List the key's own chords. Anything else is an outside chord, and it's there on purpose.
+Put the major III in a loop of your own, and let it push you somewhere.
 
-If it's a major chord where you expected the minor iii, it's the major III. Look at what comes next: it's nearly always IV or vi.
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
 
-| Key | Usual iii | Major III | Goes to |
-|---|---|---|---|
-| **C** | Em | E | F or Am |
-| **G** | Bm | B | C or Em |
-| **D** | F♯m | F♯ | G or Bm |
-| **A** | C♯m | C♯ | D or F♯m |
-
-</Explain>
-
-<Exercise title="Write one">
-
-Let the outside chord do its work: follow it with a chord it leans towards.
-
-1. Use the key of C, or G with B7.
-2. Start on I and put the major III second.
-3. Go to IV or vi.
-4. Choose a last chord. Try the minor iv.
-5. Keep the version you like, and write its numbers down.
+1. Start on C, then play E.
+2. Go where it pulls: F, or the darker Am.
+3. Add one more chord, such as G.
 
 </Exercise>
 
 <Done>
 
-- Say why E pushes to F in the key of C: its G♯ wants to climb to A
-- Name the major III in C, G, D and A
-- Play "Or climb to the vi" at 100%
-- Play "Both in one loop" at 100% for two minutes
-- Finish a short progression of your own with a major III in it
+- Play "Don't Look Back in Anger" at 80%
+- Say why E pushes to F: its G♯ wants to climb to A
+- Hear the difference in "With and without"
+- Play a loop of your own with a major III in it
 
 </Done>

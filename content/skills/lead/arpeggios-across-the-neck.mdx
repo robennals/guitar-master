@@ -1,204 +1,119 @@
 ---
 id: arpeggios-across-the-neck
 title: "Arpeggios across the neck"
-level: 7
 area: lead
-summary: "Major, minor, 7 and m7 arpeggios built on CAGED shapes, so solos spell out the changes."
-requires: ["caged-system", "chord-tone-soloing", "seventh-chords-theory"]
+summary: "Swing riffs and solos made from nothing but chords, one note at a time."
+requires: ["caged-system", "chord-tone-soloing", "seventh-chords-theory", "swing", "twelve-bar-blues", "changing-to-barre-chords"]
+tunes: ["In the Mood (the riff)"]
 newChords: ["575555/131111", "x57575/013141"]
 outline: false
 ---
 
-<Explain title="From chord to arpeggio">
+<Exercise title="In the Mood">
 
-An **arpeggio** is a chord played one note at a time.
+Glenn Miller's riff is a barre chord, one note at a time. Hold A at fret 5 and roll through its three thinnest strings, long-short.
 
-Every CAGED shape is a cluster of chord tones. Add the ones just around it, and you have an arpeggio across all six strings.
+<TabPlayer title="In the Mood, over A" hand="chord" speed={60} loop tex="\tempo 140 .
+\tf triplet8th 6.3.8{ch 'A'} 5.2.8 5.1.8 6.3.8 5.2.8 5.1.8 6.3.8 5.2.8 | 5.1.4 5.1.4 r.2 |" />
 
-This is the E-shape A barre chord at fret 5, plus one extra note: C♯ on the A string, fret 4.
+<More title="Why it bounces">
 
-<Fretboard notes="6:5,5:4,5:7,4:7,3:6,2:5,1:5" from={4} to={8} labels="names" />
+You play three notes, over and over, against four beats. The high note keeps landing somewhere new.
+
+</More>
+
+<More title="What we changed">
+
+The horns play it a fret lower, in A♭, and end each line their own way. The rolling three notes are the riff.
+
+</More>
+
+</Exercise>
+
+<Exercise title="The band changes chord">
+
+Now four bars. For D, keep your hand at fret 5 and roll the A-shape barre instead. That's how the riff gets round a blues.
+
+<TabPlayer title="In the Mood, over A and D" hand="chord" speed={60} loop tex="\tempo 140 .
+\tf triplet8th 6.3.8{ch 'A'} 5.2.8 5.1.8 6.3.8 5.2.8 5.1.8 6.3.8 5.2.8 | 5.1.4 5.1.4 r.2 |
+7.3.8{ch 'D'} 7.2.8 5.1.8 7.3.8 7.2.8 5.1.8 7.3.8 7.2.8 | 5.1.4 5.1.4 r.2 |" />
+
+</Exercise>
+
+<Explain title="A chord is a map">
+
+Every CAGED shape is a patch of chord notes. Together they cover the neck.
+
+These are A's three notes, A, C♯ and E, on the three thinnest strings. The riff can live in any of the three clusters.
+
+<Fretboard notes="3:2,2:2,1:0,3:6,2:5,1:5,3:9,2:10,1:9" from={0} to={11} labels="names" />
 
 </Explain>
 
-<Exercise title="A, then A minor">
+<Exercise title="Climb the neck">
 
-Up and down each one. Every C♯ drops a fret to C. The one on the A string moves to the low E, fret 8.
+The same roll, higher each time: fret 2, fret 5, fret 9. Move on the last note of each bar. It's a whole horn section standing up.
 
-<TabPlayer title="A and Am arpeggios (E shape)" speed={60} loop tex="\tempo 100 .
-5.6.8{ch 'A'} 4.5.8 7.5.8 7.4.8 6.3.8 5.2.8 5.1.4 |
-5.2.8 6.3.8 7.4.8 7.5.8 4.5.8 5.6.8 r.4 |
-5.6.8{ch 'Am'} 8.6.8 7.5.8 7.4.8 5.3.8 5.2.8 5.1.8 8.1.8 |
-5.1.8 5.2.8 5.3.8 7.4.8 7.5.8 8.6.8 5.6.4 |" />
-
-<More title="If the notes blur together">
-
-Lift each finger as the next note sounds. Where two strings share a fret, roll your fingertip across instead of barring.
-
-</More>
+<TabPlayer title="The A riff in three places" hand="frets 2, 5, 9" speed={50} loop tex="\tempo 140 .
+\tf triplet8th 2.3.8{ch 'A'} 2.2.8 0.1.8 2.3.8 2.2.8 0.1.8 2.3.8 2.2.8 |
+6.3.8{ch 'A' txt 'Fret 5'} 5.2.8 5.1.8 6.3.8 5.2.8 5.1.8 6.3.8 5.2.8 |
+9.3.8{ch 'A' txt 'Fret 9'} 10.2.8 9.1.8 9.3.8 10.2.8 9.1.8 9.3.8 10.2.8 | 9.1.4 9.1.4 r.2 |" />
 
 </Exercise>
 
 <Explain title="Add the 7th">
 
-The 7th in a 7 or m7 chord is two frets below the root. On A, that's G: D string, fret 5, and B string, fret 8.
+The 7th in an m7 or 7 chord is two frets below the root. Add G to A minor's notes and you get this **Am7** arpeggio.
 
-Add it to A minor and you have the Am7 arpeggio below. Look familiar? It's minor pentatonic box 1 without the D's.
+Look familiar? It's minor pentatonic box 1, without the D's.
 
 <Fretboard notes="6:5,6:8,5:7,4:5,4:7,3:5,2:5,2:8,1:5,1:8" from={4} to={8} labels="names" />
 
 </Explain>
 
-<Exercise title="A7, then Am7">
-
-The same two arpeggios with the G's added. Say "seven" each time you play one.
-
-<TabPlayer title="A7 and Am7 arpeggios (E shape)" speed={60} loop tex="\tempo 100 .
-5.6.8{ch 'A7'} 4.5.8 7.5.8 5.4.8 7.4.8 6.3.8 5.2.8 8.2.8 |
-5.1.4 8.2.8 5.2.8 6.3.8 7.4.8 5.4.8 7.5.8 |
-5.6.8{ch 'Am7'} 8.6.8 7.5.8 5.4.8 7.4.8 5.3.8 5.2.8 8.2.8 |
-5.1.8 8.1.8 5.1.8 8.2.8 5.2.8 5.3.8 7.4.8 5.4.8 |" />
-
-</Exercise>
-
-<Explain title="D without moving your hand">
-
-The A-shape D chord is at fret 5 too, with its root on the A string. So D's arpeggios live in the same frets as A's.
-
-This is **D7**. Leave out the C's and it's plain D. Drop each F♯ a fret to F and it's **Dm7**.
-
-<Fretboard notes="6:5,6:8,5:5,4:4,4:7,3:5,3:7,2:7,1:5,1:8" from={4} to={8} labels="names" />
-
-</Explain>
-
-<Exercise title="D7, then Dm7">
-
-Start from the root on the A string. In Dm7, listen for the F's, one fret lower.
-
-<TabPlayer title="D7 and Dm7 arpeggios (A shape)" speed={60} loop tex="\tempo 100 .
-5.5.8{ch 'D7'} 4.4.8 7.4.8 5.3.8 7.3.8 7.2.8 5.1.8 8.1.8 |
-5.1.8 7.2.8 7.3.8 5.3.8 7.4.8 4.4.8 5.5.4 |
-5.5.8{ch 'Dm7'} 8.5.8 7.4.8 5.3.8 7.3.8 6.2.8 5.1.8 8.1.8 |
-5.1.8 6.2.8 7.3.8 5.3.8 7.4.8 8.5.8 5.5.4 |" />
-
-</Exercise>
-
-<Exercise title="Both shapes at fret 3">
-
-Move the same two shapes down two frets. The E shape gives you G, and the A shape gives you C.
-
-<TabPlayer title="G (E shape) and C (A shape) arpeggios at fret 3" speed={60} loop tex="\tempo 100 .
-3.6.8{ch 'G'} 2.5.8 5.5.8 5.4.8 4.3.8 3.2.8 3.1.4 |
-3.2.8 4.3.8 5.4.8 5.5.8 2.5.8 3.6.8 r.4 |
-3.5.8{ch 'C'} 2.4.8 5.4.8 5.3.8 5.2.8 3.1.8 5.2.8 5.3.8 |
-5.4.8 2.4.8 3.5.8 3.6.8 3.5.2 |" />
-
-</Exercise>
-
-<Exercise title="Find the nearest note">
-
-When Am7 turns into D7, don't jump to the root. G falls one fret to F♯, D7's 3rd.
-
-<TabPlayer title="Arpeggio line over Am7 – D7" speed={60} loop tex="\tempo 90 .
-5.6.8{ch 'Am7'} 8.6.8 7.5.8 5.4.8 5.3.8 5.2.8 5.1.8 8.2.8 |
-7.2.8{ch 'D7'} 5.1.8 8.1.8 5.1.8 7.2.8 7.3.8 5.3.8 7.4.8 |" />
-
-</Exercise>
-
 <Exercise title="Chord stab, then arpeggio">
 
-A soul groove. Strum the chord on beat 1, then pick notes out of the same shape. Your hand stays put.
+A soul groove. Strum on beat 1, then pick notes from the same shape. Your little finger adds fret 8.
 
 <ChordRow>
-  <ChordDiagram name="Am7 (E shape)" frets="575555" fingers="131111" barre={5} />
-  <ChordDiagram name="D7 (A shape)" frets="x57575" fingers="013141" barre={5} />
+  <ChordDiagram name="Am7" frets="575555" fingers="131111" barre={5} />
+  <ChordDiagram name="D7" frets="x57575" fingers="013141" barre={5} />
 </ChordRow>
 
-<TabPlayer title="Am7 and D7 stabs with arpeggio fills" speed={60} loop tex="\tempo 90 .
+<TabPlayer title="Am7 and D7 stabs with arpeggio answers" hand="chord" speed={60} loop tex="\tempo 90 .
 (5.6 7.5 5.4 5.3 5.2 5.1).4{bd ch 'Am7'} 5.3.8 5.2.8 8.2.8 5.1.8 8.1.8 5.1.8 |
 (5.5 7.4 5.3 7.2 5.1).4{bd ch 'D7'} 7.2.8 5.1.8 8.1.8 5.1.8 7.2.8 7.3.8 |" />
 
-<More title="Two chords you nearly know">
-
-Am7 is the E-shape Am barre without your little finger. D7 is the A-shape D barre, but the barre alone holds the G string.
-
-</More>
-
 </Exercise>
 
-<Exercise title="A's five arpeggios">
+<Exercise title="A blues line in one place">
 
-This is every A, C♯ and E up to fret 12. Find each of the five CAGED A chords, then pick the notes around it.
+Three arpeggios, joined by the smallest steps there are: G falls to F♯, and G♯ rises home to A.
 
-<Fretboard notes="6:0,6:5,6:9,6:12,5:0,5:4,5:7,5:12,4:2,4:7,4:11,3:2,3:6,3:9,2:2,2:5,2:10,1:0,1:5,1:9,1:12" from={0} to={12} labels="names" />
-
-<More title="Where they are">
-
-A shape, open. G shape, fret 2. E shape, fret 5. D shape, fret 7. C shape, fret 9.
-
-</More>
-
-</Exercise>
-
-<Explain title="A third chord, still at fret 5">
-
-A7, D7 and **E7** are the three chords of a blues in A. E7 lives in these frets too, as a C shape with its root on the A string, fret 7.
-
-Now you can follow a whole blues without moving your hand.
-
-<Fretboard notes="6:4,6:7,5:5,5:7,4:6,3:4,3:7,2:5,1:4,1:7" from={4} to={8} labels="names" />
-
-</Explain>
-
-<Exercise title="Only the 3rds and 7ths">
-
-Two notes from each arpeggio are enough to spell out the chords: the 3rd and the 7th.
-
-<TabPlayer title="3rds and 7ths through A7 – D7 – E7 – A7" speed={70} loop tex="\tempo 90 .
-6.3.2{ch 'A7'} 8.2.2 |
-7.2.2{ch 'D7'} 5.3.2 |
-7.3.2{ch 'E7'} 4.1.2 |
-5.1.2{ch 'A7'} 6.3.2 |" />
-
-<More title="Listen to the joins">
-
-G falls a fret to F♯. C rises two frets to D. G♯ rises a fret to A, the root, and you're home.
-
-</More>
-
-</Exercise>
-
-<Exercise title="A blues in arpeggios">
-
-Three arpeggios, joined by the smallest moves you can make. The last G♯ rises one fret, home to A.
-
-<TabPlayer title="Arpeggios over A7 – D7 – E7 – A7" speed={60} loop tex="\tempo 90 .
+<TabPlayer title="Arpeggios over A7 – D7 – E7 – A7" hand="fret 4" speed={50} loop tex="\tempo 100 .
 5.6.8{ch 'A7'} 4.5.8 7.5.8 5.4.8 7.4.8 6.3.8 5.2.8 8.2.8 |
 7.2.8{ch 'D7'} 7.3.8 5.3.8 7.4.8 4.4.8 5.5.8 r.4 |
 5.5.8{ch 'E7'} 7.5.8 6.4.8 4.3.8 7.3.8 5.2.8 7.1.8 4.1.8 |
 5.1.2{ch 'A7'} r.2 |" />
 
-</Exercise>
+<More title="Where E7 comes from">
 
-<Exercise title="Solo with only chord tones">
-
-A minute with arpeggio notes only. Then add passing notes from A minor pentatonic, keeping chord tones on the beats.
-
-<TabPlayer title="Backing: A7 – D7 – E7 – A7" backing speed={80} loop tex="\tempo 90 .
-(5.6 7.5 5.4 6.3 5.2 5.1).2{bd ch 'A7'} (5.6 7.5 5.4 6.3 5.2 5.1).2{bd} |
-(5.5 7.4 5.3 7.2 5.1).2{bd ch 'D7'} (5.5 7.4 5.3 7.2 5.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(5.6 7.5 5.4 6.3 5.2 5.1).2{bd ch 'A7'} (5.6 7.5 5.4 6.3 5.2 5.1).2{bd} |" />
-
-<More title="If it sounds like an exercise">
-
-Skip strings, repeat a note, leave gaps. The arpeggio is the map, not the tune.
+It's the open C shape, moved up four frets, with its 7th added. The root is on the A string, fret 7. That puts all three chords of the blues within reach.
 
 </More>
 
-<More title="If you lose a shape">
+</Exercise>
 
-Strum its chord once, silently pick out the root, and build the arpeggio around it again.
+<Exercise title="Solo with only chord notes">
+
+Roll the riff, then break it up. Change to the new chord's notes when the backing does.
+
+<TabPlayer title="Backing: A7 – D7 – E7 – A7" backing speed={80} loop tex="\tempo 100 .
+(5.6 7.5 5.4 6.3 5.2 5.1).4{bd ch 'A7'} (5.6 7.5 5.4 6.3 5.2 5.1).4{bd} (5.6 7.5 5.4 6.3 5.2 5.1).4{bd} (5.6 7.5 5.4 6.3 5.2 5.1).4{bd} | (5.5 7.4 5.3 7.2 5.1).4{bd ch 'D7'} (5.5 7.4 5.3 7.2 5.1).4{bd} (5.5 7.4 5.3 7.2 5.1).4{bd} (5.5 7.4 5.3 7.2 5.1).4{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} | (5.6 7.5 5.4 6.3 5.2 5.1).4{bd ch 'A7'} (5.6 7.5 5.4 6.3 5.2 5.1).4{bd} (5.6 7.5 5.4 6.3 5.2 5.1).4{bd} (5.6 7.5 5.4 6.3 5.2 5.1).4{bd} |" />
+
+<More title="If it sounds like an exercise">
+
+Skip strings, repeat a note, leave gaps. Then let in a few notes from A minor pentatonic, and keep the chord notes for the beats.
 
 </More>
 
@@ -206,11 +121,10 @@ Strum its chord once, silently pick out the root, and build the arpeggio around 
 
 <Done>
 
-- Play the A, Am, A7 and Am7 arpeggios at 100%
-- Play D7 and Dm7 at 100%, and turn them into plain D and Dm
-- Move both shapes to another key without tab
+- Play "In the Mood" at 100%, over A and D
+- Play "Climb the neck" at 80%, landing each shift on the beat
 - Play "Chord stab, then arpeggio" at 100% with your hand still
-- Name the first note of each new chord in "A blues in arpeggios"
-- Solo over the blues, landing on a chord tone at every change
+- Name the first note of each new chord in "A blues line in one place"
+- Solo over the backing, changing notes with every chord
 
 </Done>

@@ -1,10 +1,10 @@
 ---
 id: barre-a-minor-shape
 title: "A-minor-shape barre chords"
-level: 3
 area: chords
-summary: "The open A minor shape with a barre: Bm, Cm and more."
-requires: ["barre-e-shape", "open-chord-am", "open-chord-d"]
+summary: "The open Am shape with a barre, and at last you can play Hotel California."
+requires: ["barre-e-shape", "open-chord-am", "open-chord-d", "open-chord-a", "shifting"]
+tunes: ["With or Without You", "Hotel California (the verse)"]
 newChords: ["x24432/013421"]
 outline: false
 videos:
@@ -13,106 +13,142 @@ videos:
 
 <Explain title="The root moves to the A string">
 
-Open Am can move too, with your index as the nut.
+Open Am can move too, with your index finger as the barre. This time the root is on the **A string**: B at fret 2, C at fret 3.
 
-This time the root is on the **A string**: B at fret 2, C at fret 3, D at fret 5.
-
-The low E string isn't played. Let the tip of your index touch it to keep it quiet.
-
-<Fretboard notes="5:2,5:3,5:5" from={0} to={6} labels="names" />
-
-</Explain>
-
-<Exercise title="Cm, string by string">
-
-It's the Am shape, played with your other three fingers. Pick each string, then strum.
+Let the tip of your index finger touch the low E string to keep it quiet.
 
 <ChordRow>
   <ChordDiagram name="Am (open)" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Cm" frets="x35543" fingers="013421" barre={3} />
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
 </ChordRow>
 
-<TabPlayer title="Cm: one string at a time" speed={60} loop tex="\tempo 70 .
-3.5.4{ch 'Cm'} 5.4.4 5.3.4 4.2.4 |
-3.1.4 r.4 (3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} |" />
+</Explain>
+
+<Exercise title="Clean strums of Bm">
+
+Start each strum on string 5.
+
+<CleanStrums name="Bm" frets="x24432" fingers="013421" barre={2} count={8} />
 
 <More title="If the barre isn't ready">
 
-Press only the A string with your index, and leave out the high E. Those four strings are still a full Cm.
+Press only string 5 with your index finger, and leave out string 1. Those four strings are still a full Bm.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Ten clean strums of Bm">
-
-The same shape, one fret lower. Start each strum on the A string.
-
-<CleanStrums name="Bm" frets="x24432" fingers="013421" barre={2} count={10} />
-
-</Exercise>
-
-<Exercise title="Slide it: Bm, Cm, Dm">
-
-Keep your fingers touching the strings as you slide. Say each chord's name, reading it from the A string.
-
-<ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
-
-<TabPlayer title="Bm, Cm, Dm, Cm" speed={60} loop tex="\tempo 70 .
-(2.5 4.4 4.3 3.2 2.1).2{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).2{bd} |
-(3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).2{bd} |
-(5.5 7.4 7.3 6.2 5.1).2{bd ch 'Dm'} (5.5 7.4 7.3 6.2 5.1).2{bd} |
-(3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).2{bd} |" />
-
-</Exercise>
-
 <Exercise title="D to Bm, with time to move">
 
-Open D is close by: both chords are at frets 2 to 4. Use the two silent beats to lay the barre down.
+Both chords sit at frets 2 to 4. Lay the barre down in the two silent beats.
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
 </ChordRow>
 
-<TabPlayer title="D and Bm, two silent beats" speed={60} loop tex="\tempo 70 .
+<TabPlayer title="D and Bm, two silent beats" speed={70} loop tex="\tempo 80 .
 (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} r.2 |
 (2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="One-minute changes: D and Bm">
+<Exercise title="With or Without You">
 
-The same change without the silence.
-
-<ChangeTimer from="D" to="Bm" scoreKey="changes:d-bm" />
-
-</Exercise>
-
-<Exercise title="Put it together">
-
-Three open chords and one barre. D gives your hand a rest before Bm. Keep it going for two minutes.
+U2 play D, A, Bm and G from start to finish. One barre, and three chords to rest on.
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
-<TabPlayer title="D, Bm, G, A" speed={50} loop tex="\tempo 70 .
+<TabPlayer title="With or Without You, the chords" speed={50} loop tex="\tempo 110 .
 (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
 (2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+
+<More title="If Bm is late">
+
+Put the barre down first. The other three fingers can follow a moment later.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Bm to F♯">
+
+Your barre stays at fret 2. Lift the other fingers, and swap one shape for the other.
+
+<ChordRow>
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
+  <ChordDiagram name="F#" frets="244322" fingers="134211" barre={2} />
+</ChordRow>
+
+<TabPlayer title="Bm and F♯, with the barre still" speed={60} loop tex="\tempo 75 .
+(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} |
+(2.6 4.5 4.4 3.3 2.2 2.1).4{bd ch 'F#'} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Hotel California">
+
+The whole verse: eight chords, a bar each. All open but Bm and F♯.
+
+<ChordRow>
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
+  <ChordDiagram name="F#" frets="244322" fingers="134211" barre={2} />
+</ChordRow>
+
+<TabPlayer title="Hotel California, the verse chords" speed={60} loop tex="\tempo 75 .
+(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} |
+(2.6 4.5 4.4 3.3 2.2 2.1).4{bd ch 'F#'} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(2.6 4.5 4.4 3.3 2.2 2.1).4{bd ch 'F#'} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} (2.6 4.5 4.4 3.3 2.2 2.1).4{bd} |" />
+
+<More title="Where to rest">
+
+A, E, G, D and Em are open chords. Shake out the squeeze there, before F♯ comes round.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Slide into the dark">
+
+A minor shape sounds moody wherever it stops. Strum Bm, slide up to Cm or Dm, and come home.
+
+<ChordRow>
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
+  <ChordDiagram name="Cm" frets="x35543" fingers="013421" barre={3} />
+  <ChordDiagram name="Dm" frets="x57765" fingers="013421" barre={5} />
+</ChordRow>
+
+<TabPlayer title="Bm, Cm, Dm, Cm" hand="shape" speed={60} loop tex="\tempo 80 .
+(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).2{bd} |
+(3.5 5.4 5.3 4.2 3.1).4{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} |
+(5.5 7.4 7.3 6.2 5.1).4{bd ch 'Dm'} (5.5 7.4 7.3 6.2 5.1).4{bd} (5.5 7.4 7.3 6.2 5.1).2{bd} |
+(3.5 5.4 5.3 4.2 3.1).4{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).2{bd} |" />
+
+<More title="Then change it">
+
+Miss one out, stay longer on another, or pick the strings one at a time. End on Bm.
+
+</More>
 
 </Exercise>
 
 <Done>
 
-- Ring all five strings of Bm and Cm
-- Play "Slide it: Bm, Cm, Dm" at 100%
-- Do 25 clean D ↔ Bm changes in a minute
-- Keep "Put it together" going for two minutes at 100%
+- Ring all five strings of Bm
+- Play "With or Without You" at 80%
+- Play "Hotel California" at 100%
+- Slide the shape to Cm and Dm, and back
 
 </Done>

@@ -1,142 +1,128 @@
 ---
 id: what-a-key-is
 title: "What a key is"
-level: 2
 area: theory
-summary: "Most music has a home: one note and chord where it feels finished."
-requires: ["why-major-and-minor-sound-different", "open-chord-g"]
+summary: "Stop a tune one note early and you'll feel it: music has a home."
+requires: ["why-major-and-minor-sound-different", "open-chord-g", "open-chord-d"]
+tunes: ["Shave and a Haircut", "Knockin' on Heaven's Door", "Eleanor Rigby (the verse chords)"]
 outline: false
 ---
 
-<Exercise title="Stop short, then finish">
+<Exercise title="Leave them hanging">
 
-Bars 1 and 2 stop one note early. Bars 3 and 4 go all the way. Listen to the difference.
+You know this one: "Shave and a haircut…" Stop where the tab stops. Can you stand it?
 
-<TabPlayer title="Seven notes, then eight" speed={80} loop tex="\tempo 80 .
-3.5.4 0.4.4 2.4.4 3.4.4 |
-0.3.4 2.3.4 0.2.2 |
-3.5.4 0.4.4 2.4.4 3.4.4 |
-0.3.4 2.3.4 0.2.4 1.2.4 |" />
+<TabPlayer title="Shave and a Haircut, unfinished" hand="fret 1" speed={60} tex="\tempo 200 .
+1.2.2 0.3.4 0.3.4 |
+2.3.2 0.3.2 |
+r.2 0.2.2 |
+r.1 |" />
+
+</Exercise>
+
+<Exercise title="Two bits!">
+
+Now give it the last note. Feel the itch go away?
+
+<TabPlayer title="Shave and a Haircut" hand="fret 1" speed={60} loop tex="\tempo 200 .
+1.2.2 0.3.4 0.3.4 |
+2.3.2 0.3.2 |
+r.2 0.2.2 |
+1.2.2 r.2 |" />
 
 </Exercise>
 
 <Explain title="Home">
 
-The last note felt finished because it's **home**. The tune can wander, but your ear waits for it to come back.
+That last note is **home**. A tune can wander, but your ear is waiting for it to come back.
 
-A **key** is named after its home. That tune starts and ends on C, so it's in the **key of C**. Musicians also call the home note the **tonic**.
+A **key** is named after its home. This tune comes home to C, so it's in the **key of C**.
 
-<Fretboard notes="5:3,2:1" from={0} to={4} labels="names" />
+<Fretboard notes="2:1" from={0} to={4} labels="names" />
 
 </Explain>
 
+<Exercise title="Move the house">
+
+The same joke with G as home. Every note is different, but the itch is the same. Now you're in the key of G.
+
+<TabPlayer title="Shave and a Haircut in G" hand="fret 1" speed={60} loop tex="\tempo 200 .
+0.3.2 0.4.4 0.4.4 |
+2.4.2 0.4.2 |
+r.2 4.4.2 |
+0.3.2 r.2 |" />
+
+</Exercise>
+
 <Exercise title="Chords have a home too">
 
-The first ending stops on E, and the second stops on A. Which one sounds finished?
+"Knockin' on Heaven's Door" chords, with two endings: one on D, one on G. Which could be the end of the song?
 
 <ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="Two endings" speed={80} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} |
+<TabPlayer title="Two endings" speed={60} loop tex="\tempo 130 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D' txt 'Stop here?'} |
 r.1 |
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
-(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G' txt 'Or here?'} |
 r.1 |" />
 
 <More title="Check">
 
-A does. This is in the key of A, so A is home, and E leaves you waiting to go back there.
+G. The song is in the key of G, so D leaves you standing at the door.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Home can be minor">
+<Exercise title="A darker home">
 
-Which of these three chords feels like home?
+"Eleanor Rigby" lives on Em. Drift away to C, and feel the pull back. This home is minor, so the key is E minor.
 
 <ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-</ChordRow>
-
-<TabPlayer title="A minor home" speed={70} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
-
-<More title="Check">
-
-Am. The music is in the **key of A minor**. A key with a major chord as home is just called by its letter, like "the key of A".
-
-</More>
-
-</Exercise>
-
-<Exercise title="Question and answer">
-
-Hum a long G while you play this. Bar 2 leaves you hanging, and bar 4 comes home.
-
-<TabPlayer title="A tune that comes home to G" speed={70} loop tex="\tempo 80 .
-3.6.4 0.5.4 2.5.4 0.4.4 |
-2.5.2 0.5.2 |
-3.6.4 0.5.4 2.5.4 0.4.4 |
-0.5.2 3.6.2 |" />
-
-</Exercise>
-
-<Exercise title="Hum your way home">
-
-Loop these chords and hum until one note feels finished. Find that note on your low E string. What key is this?
-
-<ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Which key is it?" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |" />
-
-<More title="Check">
-
-The note is G, at fret 3, so this is in the key of G. It starts on C, but only G feels like the end.
-
-</More>
+<TabPlayer title="Eleanor Rigby, coming home" speed={60} loop tex="\tempo 135 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
 
 </Exercise>
 
-<Exercise title="Find a song's key">
+<Exercise title="Cliffhanger">
 
-Do this with three songs you like.
+Play any tune or chords you know, and stop just before home.
 
-1. Play the end of the song and hum the note that feels finished.
-2. Look up its chords. The last one is usually home, and often the first one is too.
-3. Does your note match that chord's name? Then that's the key.
-
-<More title="If they disagree">
-
-Trust the chord that feels like rest. Some songs start away from home on purpose, and some fade out before they get back.
-
-</More>
+1. Leave it there until somebody groans.
+2. Hum the note they're waiting for, and find it on a string.
+3. Its name is the key you're in.
+4. Then be kind, and play it.
 
 </Exercise>
 
 <Done>
 
-- Say what a key is in one sentence
-- Hear when a tune or some chords have come home
-- Play "Question and answer" at 100% while humming G
-- Name the key of three songs
+- Hear when a tune has come home, and when it hasn't
+- Play "Shave and a Haircut" ending on C, and ending on G
+- Name the key of one song by finding its home note
 
 </Done>

@@ -1,19 +1,21 @@
 ---
 id: solo-guitar-arrangements
 title: "Solo guitar arrangements"
-level: 7
 area: creativity
-summary: "Melody on top with bass and chords underneath, all on one guitar."
-requires: ["travis-picking", "triads-up-the-neck", "your-own-arrangement"]
+summary: "A tune, its bass and its chords, all at once on one guitar."
+requires: ["travis-picking", "triads-up-the-neck", "your-own-arrangement", "secondary-dominants", "three-beats-in-a-bar"]
+tunes: ["Greensleeves"]
 newChords: ["3xx433/200311"]
 outline: false
 ---
 
 <Exercise title="First, only the tune">
 
-*Amazing Grace*, on the top three strings. It starts with a single note before bar 1. Pick with your fingers.
+*Greensleeves* is over 400 years old. It starts with one note before bar 1. Pluck with your fingers.
 
-<TabPlayer title="Amazing Grace, first phrase: melody" speed={70} loop tex="\tempo 80 \ts 3 4 . \ac 0.3.4 | 1.2.2 0.1.8 1.2.8 | 0.1.2 3.2.4 | 1.2.2 2.3.4 | 0.3.2 0.3.4 | 1.2.2 0.1.8 1.2.8 | 0.1.2 3.2.4 | 3.1.2{d} | r.2 r.4 |" />
+<TabPlayer title="Greensleeves: the tune" hand="fret 1" speed={60} loop tex="\tempo 100 \ts 3 4 . \ac 2.3.4 |
+1.2.2 3.2.4 | 0.1.4{d} 1.1.8 0.1.4 | 3.2.2 0.2.4 | 0.3.4{d} 2.3.8 0.2.4 |
+1.2.4{d} 0.2.8 2.3.4 | 1.3.4{d} 4.4.8 1.3.4 | 2.3.2{d} | 2.3.2 |" />
 
 </Exercise>
 
@@ -21,11 +23,11 @@ outline: false
 
 A **solo arrangement** plays the tune and its backing on one guitar.
 
-The tune must be the highest note you hear, and a little louder than the rest. When something has to go, drop the middle first, then the bass. Never the tune.
+The tune is the highest note, and a little louder. When something has to go, drop the middle first, then the bass. Never the tune.
 
 | Layer | What it plays |
 |---|---|
-| **Melody, on top** | the tune, a bit louder |
+| **Tune, on top** | a bit louder |
 | **Middle** | chord notes, in the gaps |
 | **Bass** | the root, thumb, beat 1 |
 
@@ -33,26 +35,48 @@ The tune must be the highest note you hear, and a little louder than the rest. W
 
 <Exercise title="Add the bass">
 
-Hold each chord and pinch its root with the tune on beat 1. The Ds on the B string need your little finger.
+Hold each chord, and pinch its root with the tune on beat 1. Your little finger plays the Ds.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="Amazing Grace: melody and bass" speed={60} loop tex="\tempo 80 \ts 3 4 . \ac 0.3.4 | (3.5 1.2).2 0.1.8 1.2.8 | (3.5 0.1).2 3.2.4 | (3.4 1.2).2 2.3.4 | (3.5 0.3).2 0.3.4 | (3.5 1.2).2 0.1.8 1.2.8 | (0.5 0.1).2 3.2.4 | (3.6 3.1).2{d} | r.2 r.4 |" />
+<TabPlayer title="Greensleeves: tune and bass" hand="chord" speed={50} loop tex="\tempo 100 \ts 3 4 . \ac 2.3.4 |
+(0.5 1.2).2{ch 'Am'} 3.2.4 | (3.5 0.1).4{d ch 'C'} 1.1.8 0.1.4 | (3.6 3.2).2{ch 'G'} 0.2.4 | (3.6 0.3).4{d ch 'G'} 2.3.8 0.2.4 |
+(0.5 1.2).4{d ch 'Am'} 0.2.8 2.3.4 | (0.6 1.3).4{d ch 'E'} 4.4.8 1.3.4 | (0.5 2.3).2{d ch 'Am'} | (0.5 2.3).2{ch 'Am'} |" />
 
-<More title="If the tune gets lost">
+<More title="Which fingers stay down?">
 
-Pluck the top string of each pinch harder, and let your thumb go soft.
+Only the ones you hear. The bass finger stays for the bar. Lift any other to reach a tune note, then put it back.
 
 </More>
 
-<More title="If the changes stumble">
+<More title="Why A minor?">
 
-Move during the last tune note of the bar, bass finger first.
+The key decides how hard the job is. Here the tune sits on the thin strings, over open chords, and nearly every note is already under your hand.
+
+</More>
+
+</Exercise>
+
+<Exercise title="A sunny ending">
+
+Old tunes like this often end on a surprise: A major instead of A minor. Play a small A chord at fret 5, with its bass on string 6.
+
+<CleanStrums name="A" frets="5xx655" fingers="200311" count={6} />
+
+<More title="How to play it">
+
+Pluck it: thumb on string 6, three fingers on the thin strings. The two strings between stay silent.
+
+</More>
+
+<More title="When else to use it">
+
+It's a [triad](/skills/triads-up-the-neck) with its root added in the bass. When a tune climbs past the first few frets, find a triad with the tune note on top.
 
 </More>
 
@@ -60,28 +84,24 @@ Move during the last tune note of the bar, bass finger first.
 
 <Exercise title="Fill the long notes">
 
-On beat 2, pluck chord notes on the strings below the tune. Bar 3 stays empty. Let everything ring.
+On beat 2, pluck chord notes below the tune. Let everything ring, and jump to the sunny chord at the end.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="A" frets="5xx655" fingers="200311" />
 </ChordRow>
 
-<TabPlayer title="Amazing Grace: full arrangement" speed={50} loop tex="\tempo 80 \ts 3 4 . \ac 0.3{lr}.4 |
-(3.5{lr} 1.2{lr}).4 (2.4{lr} 0.3{lr}).4 0.1{lr}.8 1.2{lr}.8 |
-(3.5{lr} 0.1{lr}).4 (2.4{lr} 0.3{lr}).4 3.2{lr}.4 |
-(3.4{lr} 1.2{lr}).2 2.3{lr}.4 |
-(3.5{lr} 0.3{lr}).4 2.4{lr}.4 0.3{lr}.4 |
-(3.5{lr} 1.2{lr}).4 (2.4{lr} 0.3{lr}).4 0.1{lr}.8 1.2{lr}.8 |
-(0.5{lr} 0.1{lr}).4 (2.4{lr} 2.3{lr}).4 3.2{lr}.4 |
-(3.6{lr} 3.1{lr}).4 (0.4{lr} 0.3{lr}).4 0.2{lr}.4 |
-(3.6{lr} 2.5{lr} 0.4{lr} 0.3{lr} 0.2{lr} 3.1{lr}).2{ch 'G'} r.4 |" />
+<TabPlayer title="Greensleeves: the whole arrangement" hand="chord" speed={50} loop tex="\tempo 100 \ts 3 4 . \ac 2.3.4 |
+(0.5{lr} 1.2{lr}).4{ch 'Am'} (2.4{lr} 2.3{lr}).4 3.2{lr}.4 | (3.5{lr} 0.1{lr}).4{ch 'C'} (2.4{lr} 0.3{lr}).8 1.1.8 0.1{lr}.4 |
+(3.6{lr} 3.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).4 0.2{lr}.4 | (3.6{lr} 0.3{lr}).4{ch 'G'} 0.4{lr}.8 2.3{lr}.8 0.2{lr}.4 |
+(0.5{lr} 1.2{lr}).4{ch 'Am'} (2.4{lr} 2.3{lr}).8 0.2{lr}.8 2.3{lr}.4 | (0.6{lr} 1.3{lr}).4{ch 'E'} 2.5{lr}.8 4.4.8 1.3{lr}.4 |
+(0.5{lr} 2.3{lr}).4{ch 'Am'} 2.4{lr}.4 0.5{lr}.4 | (5.6{lr} 6.3{lr} 5.2{lr} 5.1{lr}).2{ch 'A'} |" />
 
 <More title="If the tune disappears">
 
-Check that every middle note is on a thicker string than the tune, and softer.
+Pluck the top note of each pinch harder, and let your thumb go soft. Middle notes are softest of all.
 
 </More>
 
@@ -91,117 +111,47 @@ You don't have to fill every gap. Leave some long notes ringing alone.
 
 </More>
 
-<More title="If notes cut off">
-
-Keep the whole shape down for the whole bar, and arch the fingers next to the tune.
-
-</More>
-
 </Exercise>
 
 <Exercise title="Make it yours">
 
-Loop the full version, then change it as you go.
+Loop the whole thing, and change it as you go.
 
 1. Leave the middle out of two bars.
-2. Split one beat-2 pluck into two notes, one after the other.
-3. Swap the Am in bar 6 for C. Which do you prefer?
+2. Split a beat-2 pluck into two notes, one after the other.
+3. Try the sad ending: plain Am instead of A.
+4. Slow right down for the last two bars.
 
 </Exercise>
 
-<Explain title="Why C?">
+<Exercise title="Arrange a tune you love">
 
-The key decides how hard the job is. You want the tune on the top three strings, with open chords under it.
+Any tune you can sing. The slower it moves, the more room you have.
 
-In C, this tune runs from the open G string to fret 3 on the high e. Nearly every note is already in the chord you're holding.
+1. Find it on your thin strings, in a key with open chords.
+2. Add a bass note on each beat 1. Its chord should contain the tune note.
+3. Fill a few long notes, on lower strings.
+4. Play it to someone. Don't tell them what it is.
 
-<Fretboard notes="3:0,3:2,2:1,2:3,1:0,1:3" from={0} to={4} labels="names" />
+<More title="If it's in 4/4">
 
-</Explain>
-
-<Exercise title="Find the next phrase">
-
-It starts on the open high e string and ends on C, the B string's fret 1. Work out the tune by ear and write it down.
-
-1. Sing it first.
-2. Find the notes on the top three strings.
-3. Play both phrases in a row.
-
-<More title="A hint">
-
-The second note leaps up to the high G, fret 3. After that it comes down much as the first phrase did.
+Let your Travis thumb keep the bass going, and hang the tune on top.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Choose its chords">
-
-You have the tune. Now give every bar a chord from the key.
-
-1. Look at the tune note on beat 1 of each bar.
-2. Find a chord in C that contains it.
-3. Try two different chords where more than one fits.
-4. Play the tune with a pinched bass note on each beat 1.
-
-<More title="If you're stuck">
-
-One bar each: C, C, F, C, then Am, then C for two beats and G for one, and C for the last two bars.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Fill it and join it up">
-
-The last layer, and then the whole tune.
-
-1. Mark the long tune notes. Those are your gaps.
-2. Add chord notes on beat 2, on lower strings.
-3. End on a full, slow C chord.
-4. Play both phrases without stopping, and record them.
 
 <More title="If you can't reach a note">
 
-Add a finger, try another shape of the chord, or drop the middle notes there.
+Try another shape of the chord, or drop the middle notes there.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Take the ending up the neck">
-
-The last high G of the first phrase is also the top of a small G triad. Try it there, with the low G underneath.
-
-<ChordRow>
-  <ChordDiagram name="G triad" frets="xxx433" fingers="000211" />
-  <ChordDiagram name="G triad with bass" frets="3xx433" fingers="200311" />
-</ChordRow>
-
-<More title="Why bother?">
-
-When a tune climbs past the first few frets, find a [triad](/skills/triads-up-the-neck) with that note on top and add its root in the bass.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Arrange a tune of your own">
-
-*Scarborough Fair*, *Greensleeves*, or any tune you can sing.
-
-1. Find a key that puts it on the top three strings.
-2. Tune alone, then bass, then middle.
-3. If it's in 4/4, let your Travis thumb keep the bass going.
-4. Play it to someone. Don't tell them what it is.
 
 </Exercise>
 
 <Done>
 
-- Play "Fill the long notes" at 100%, with the tune clearly on top
-- Say why the arrangement is in C, and how each bar got its chord
-- Play both phrases of *Amazing Grace*, the second in your own arrangement
+- Play "Add the bass" at 100%, with the tune louder than the bass
+- Play "Fill the long notes" at 80%, sunny ending and all
+- Change three things about it
 - Arrange another tune with bass, middle and melody
 - Have someone name the tune without you singing it
 

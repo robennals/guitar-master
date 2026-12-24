@@ -1,20 +1,35 @@
 ---
 id: minor-pentatonic-box-1
 title: "Minor pentatonic: the first box"
-level: 4
 area: lead
 summary: "The five-note scale behind most rock and blues solos."
 requires: ["notes-on-low-strings", "alternate-picking", "open-chord-am", "strumming-quarter-notes", "one-finger-per-fret"]
+tunes: ["Another One Bites the Dust (the bass line)", "Summertime (the first line)"]
 outline: false
 videos:
   - { title: "JustinGuitar — Minor Pentatonic Scale (BC-176)", url: "https://www.youtube.com/watch?v=G-X1RemAzks" }
 ---
 
+<Exercise title="Another One Bites the Dust">
+
+Queen's bass line, with your index finger at fret 5. It's three notes on two strings. Leave the silence in.
+
+<TabPlayer title="Another One Bites the Dust, the bass line" hand="fret 5" speed={60} loop tex="\tempo 110 .
+5.6.4 5.6.4 5.6.4 r.4 | 5.6.8 5.6.8 5.6.4 8.6.8 5.6.8 5.5.4 |" />
+
+<More title="What we changed">
+
+We've moved it up from E to A and evened out the rhythm. The tune is the same.
+
+</More>
+
+</Exercise>
+
 <Explain title="Five notes that work">
 
-**Pentatonic** means five notes. A minor pentatonic is **A C D E G**, the sound of most rock and blues solos.
+Those three notes belong to a set of five: **A C D E G**, the **minor pentatonic** scale. Rock and blues live on it.
 
-This shape is **box 1**. Every string has two notes: fret 5, and fret 7 or 8. The orange dots are A, the **root**: the note that feels like home.
+This shape is **box 1**. The orange dots are A, the [root](/skills/why-major-and-minor-sound-different): the note that feels like home.
 
 <Fretboard scale="A minor pentatonic" from={5} to={8} labels="names" />
 
@@ -22,10 +37,10 @@ This shape is **box 1**. Every string has two notes: fret 5, and fret 7 or 8. Th
 
 <Exercise title="Up and down the box">
 
-One finger per fret, with your index at 5. Your hand never moves. Alternate-pick every note, even when you change string.
+Every string has two notes: fret 5, then 7 or 8. Your hand never moves. Once you know the way, the tunes are easy to find.
 
-<TabPlayer title="A minor pentatonic box 1, up and down" speed={60} loop tex="\tempo 80 .
-5.6.8{txt 'Index at fret 5, one finger per fret'} 8.6.8 5.5.8 7.5.8 5.4.8 7.4.8 5.3.8 7.3.8 |
+<TabPlayer title="A minor pentatonic, box 1" hand="fret 5" speed={60} loop tex="\tempo 80 .
+5.6.8 8.6.8 5.5.8 7.5.8 5.4.8 7.4.8 5.3.8 7.3.8 |
 5.2.8 8.2.8 5.1.8 8.1.8 5.1.8 8.2.8 5.2.8 7.3.8 |
 5.3.8 7.4.8 5.4.8 7.5.8 5.5.8 8.6.8 5.6.4 |" />
 
@@ -35,82 +50,27 @@ Say the frets out loud: "five eight, five seven, five seven…" Only the middle 
 
 </More>
 
-<More title="If notes blur together">
+</Exercise>
 
-Stop pressing the old note as you pick the new one, but leave the finger touching the string.
+<Exercise title="Summertime">
+
+George Gershwin's first line fits inside the box. Let the long notes hang in the air.
+
+<TabPlayer title="Summertime, the first line" hand="fret 5" speed={70} loop tex="\tempo 80 .
+r.2 r.4 5.2.8 5.3.8 | 5.2.1 |
+r.4 7.3.8 5.3.8 7.3.8 5.2.8 5.3.4 | 7.4.2 7.5.2 |" />
+
+<More title="What we changed">
+
+We evened out the rhythm. Singers stretch it however they like, and so can you.
 
 </More>
 
 </Exercise>
 
-<Explain title="Notes by number">
-
-Musicians also name each note by how far it is above the root. The root is **1**. A **b** means "flat" (♭), so **b3** is the "flat third". That's the note that makes the scale minor.
-
-These numbers stay the same in every key.
-
-<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />
-
-</Explain>
-
-<Exercise title="Find the roots">
-
-Play the three A's up and back, and say "root" on each. These are the notes your solos will come home to.
-
-<TabPlayer title="The three roots in box 1" speed={70} loop tex="\tempo 70 .
-5.6.4 7.4.4 5.1.2 |
-5.1.4 7.4.4 5.6.2 |" />
-
-</Exercise>
-
-<Exercise title="Groups of three, going up">
-
-Play notes 1-2-3 of the box, then 2-3-4, then 3-4-5, and on up. The groups start in a different part of the beat each time.
-
-<TabPlayer title="Box 1 in groups of three, ascending" speed={50} loop tex="\tempo 80 .
-5.6.8 8.6.8 5.5.8 8.6.8 5.5.8 7.5.8 5.5.8 7.5.8 |
-5.4.8 7.5.8 5.4.8 7.4.8 5.4.8 7.4.8 5.3.8 7.4.8 |
-5.3.8 7.3.8 5.3.8 7.3.8 5.2.8 7.3.8 5.2.8 8.2.8 |
-5.2.8 8.2.8 5.1.8 8.2.8 5.1.8 8.1.8 5.1.4 |" />
-
-</Exercise>
-
-<Exercise title="Groups of four, coming down">
-
-From the top, play four notes down, then start again one note lower. Every group starts on a beat.
-
-<TabPlayer title="Box 1 in groups of four, descending" speed={50} loop tex="\tempo 80 .
-8.1.8 5.1.8 8.2.8 5.2.8 5.1.8 8.2.8 5.2.8 7.3.8 |
-8.2.8 5.2.8 7.3.8 5.3.8 5.2.8 7.3.8 5.3.8 7.4.8 |
-7.3.8 5.3.8 7.4.8 5.4.8 5.3.8 7.4.8 5.4.8 7.5.8 |
-7.4.8 5.4.8 7.5.8 5.5.8 8.6.8 5.6.8 r.4 |" />
-
-</Exercise>
-
-<Exercise title="Skip a note">
-
-Play notes 1 and 3 of the box, then 2 and 4, then 3 and 5. When both are at the same fret, roll your fingertip across.
-
-<TabPlayer title="Box 1, skipping a note each time" speed={50} loop tex="\tempo 80 .
-5.6.8 5.5.8 8.6.8 7.5.8 5.5.8 5.4.8 7.5.8 7.4.8 |
-5.4.8 5.3.8 7.4.8 7.3.8 5.3.8 5.2.8 7.3.8 8.2.8 |
-5.2.8 5.1.8 8.2.8 8.1.8 5.1.2 |" />
-
-</Exercise>
-
-<Exercise title="A first lick">
-
-A **lick** is a short phrase for a solo. This one falls to the root. Then make it yours: keep bar 1 and change the rhythm of bar 2.
-
-<TabPlayer title="Descending lick to the root" speed={60} loop tex="\tempo 80 .
-5.1.8 8.2.8 5.2.8 7.3.8 5.3.8 7.4.8 7.4.4 |
-5.4.8 7.5.8 5.5.8 8.6.8 5.6.2 |" />
-
-</Exercise>
-
 <Explain title="Move the box, change the key">
 
-A song's **key** is named after its home note. Put your index on that root on the [low E string](/skills/notes-on-low-strings), play the same shape, and you're in that key.
+Slide the whole box along, and every tune in it comes too. Your index finger on the thickest string is the root, and names the key.
 
 | Key | Index at fret |
 |---|---|
@@ -118,23 +78,39 @@ A song's **key** is named after its home note. Put your index on that root on th
 | A minor | 5 |
 | C minor | 8 |
 | D minor | 10 |
-| E minor | 12, or use open strings |
+| E minor | 12 |
 
 </Explain>
 
-<Exercise title="One lick, two keys">
+<Exercise title="The same riff in its own key">
 
-Play the lick in A minor, then in D minor. Use the long last note to move your hand.
+A minor first. Then move to fret 12, for the record's key. Nothing changes but the place.
 
-<TabPlayer title="The lick in A minor, then D minor" speed={50} loop tex="\tempo 80 .
-5.1.8{txt 'Index at fret 5'} 8.2.8 5.2.8 7.3.8 5.3.8 7.4.8 7.4.4 |
-5.4.8 7.5.8 5.5.8 8.6.8 5.6.2 |
-10.1.8{txt 'Shift: index to fret 10'} 13.2.8 10.2.8 12.3.8 10.3.8 12.4.8 12.4.4 |
-10.4.8 12.5.8 10.5.8 13.6.8 10.6.2 |" />
+<TabPlayer title="Another One Bites the Dust, in A and E" hand="frets 5, 12" speed={60} loop tex="\tempo 110 .
+5.6.4 5.6.4 5.6.4 r.4 | 5.6.8 5.6.8 5.6.4 8.6.8 5.6.8 5.5.4 | r.1{txt 'Move to 12'} |
+12.6.4 12.6.4 12.6.4 r.4 | 12.6.8 12.6.8 12.6.4 15.6.8 12.6.8 12.5.4 | r.1{txt 'Back to 5'} |" />
 
-<More title="Two more to try">
+</Exercise>
 
-Start at fret 3 for G minor, and at fret 8 for C minor.
+<Explain title="Notes by number">
+
+Players also call each note by its distance above the root, which is **1**. The **b3**, say "flat third", is the one that makes it sound minor.
+
+The numbers stay the same in every key.
+
+<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />
+
+</Explain>
+
+<Exercise title="Make a lick">
+
+A **lick** is a short phrase for a solo. Pick any three dots next to each other, find an order you like, and finish on a root.
+
+<Fretboard scale="A minor pentatonic" from={5} to={8} labels="names" />
+
+<More title="If you want a start">
+
+Try string 3 at fret 7, then fret 5, then string 4 at fret 7. That's D, C, A, and it always sounds finished.
 
 </More>
 
@@ -142,10 +118,10 @@ Start at fret 3 for G minor, and at fret 8 for C minor.
 
 <Done>
 
-- Play "Up and down the box" from memory at 100%, alternate-picked all the way
-- Play the groups of three, the groups of four and "Skip a note" at 100%
-- Point to all three roots without thinking
-- Start the box in G, A, C, D or E minor within five seconds
-- Play "One lick, two keys" at 100% without a gap at the shift
+- Play the box up and down from memory
+- Play "Summertime" at 100%
+- Point to all three roots
+- Play "The same riff in its own key" without getting lost
+- Make up a lick that ends on A
 
 </Done>

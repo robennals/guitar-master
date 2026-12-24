@@ -1,18 +1,16 @@
 ---
 id: ear-finding-root-notes
 title: "Finding the root notes by ear"
-level: 4
 area: ear
 summary: "Hear the bass movement and find each chord's root on the low strings."
 requires: ["ear-i-iv-v", "notes-on-low-strings"]
+tunes: ["Mystery songs (finding out which is the lesson)"]
 outline: false
 ---
 
 <Explain title="Half of every chord name">
 
-Naming I, IV and V by feel works until a song uses some other chord. Then you need to find the actual note.
-
-The bass usually plays the chord's **root**, the note it's named after. Find that on your low strings, decide major or minor, and you have the chord.
+The bass usually plays the chord's **root**, the note it's named after. Find that on your low strings, hear whether the chord is bright or dark, and you have its name.
 
 | Bass note | Colour | Chord |
 |---|---|---|
@@ -22,38 +20,23 @@ The bass usually plays the chord's **root**, the note it's named after. Find tha
 
 </Explain>
 
-<Exercise title="Match a note you hum">
+<Exercise title="Mystery bass line">
 
-Do this with the low E string.
+A song you've played, in a new key, with only its bass. Hum each note, then find it on string 6 or 5. Which song is it?
 
-1. Hum any low, comfortable note and hold it.
-2. Pick the string and slide up until the guitar matches you.
-3. Say the name of the note you landed on.
+<TabPlayer title="Mystery bass line" listenOnly tex="\tempo 100 .
+5.6.4 5.6.4 5.6.4 5.6.4 | 5.6.4 5.6.4 5.6.4 5.6.4 | 2.6.4 2.6.4 2.6.4 2.6.4 | 2.6.4 2.6.4 2.6.4 2.6.4 |
+5.5.4 5.5.4 5.5.4 5.5.4 | 7.5.4 7.5.4 7.5.4 7.5.4 | 5.6.4 5.6.4 5.6.4 5.6.4 | 5.6.1 |" />
 
-<More title="Is it a match?">
+<More title="Start here">
 
-When two notes are nearly the same you hear a wobble. When they match, the wobble stops and they blend into one.
-
-</More>
-
-<More title="An octave out?">
-
-That's fine. A note has the same name in every octave, and the name is what you're after.
+The first note is string 6, fret 5: A. It's home.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Find four bass notes">
-
-Press play and shut your eyes. Hum each note, then find it on the low E or A string. Write down the four names.
-
-<TabPlayer title="Mystery bass line" listenOnly tex="\tempo 80 .
-5.6.2 5.6.2 | 5.5.2 5.5.2 | 7.5.2 7.5.2 | 5.6.1 |" />
 
 <More title="Check your answer">
 
-A, D, E, A. In the key of A, those are the roots of I, IV, V and I.
+A, F♯, D, E, A. It's "Stand By Me", in the key of A.
 
 </More>
 
@@ -61,11 +44,11 @@ A, D, E, A. In the key of A, those are the roots of I, IV, V and I.
 
 <Explain title="The root map">
 
-Once you know where home is, the likely roots sit in fixed places around it. With home on the low E string:
+The likely roots sit in fixed places around home. With home on string 6:
 
-- **IV:** A string, same fret
-- **V:** A string, two frets higher
-- **vi:** low E string, three frets lower
+- **IV:** string 5, same fret
+- **V:** string 5, two frets higher
+- **vi:** string 6, three frets lower
 
 It works in every key. This is G.
 
@@ -73,19 +56,19 @@ It works in every key. This is G.
 
 </Explain>
 
-<Exercise title="Play the root map">
+<Exercise title="Stand By Me, from the map">
 
-I, IV, V and vi in G, then the same map moved up to A. Name each note as you play it.
+The same song's roots in G: I, vi, IV, V. Then move your hand up two frets and you're in A again.
 
-<TabPlayer title="Root map in G, then in A" speed={70} loop tex="\tempo 80 .
-3.6.2{txt 'G: I'} 3.6.2 | 3.5.2{txt 'IV'} 3.5.2 | 5.5.2{txt 'V'} 5.5.2 | 0.6.2{txt 'vi'} 0.6.2 |
-5.6.2{txt 'A: I'} 5.6.2 | 5.5.2{txt 'IV'} 5.5.2 | 7.5.2{txt 'V'} 7.5.2 | 2.6.2{txt 'vi'} 2.6.2 |" />
+<TabPlayer title="Stand By Me, the roots in G and A" hand="any" speed={70} loop tex="\tempo 100 .
+3.6.2{txt 'G: I'} 3.6.2 | 0.6.2{txt 'vi'} 0.6.2 | 3.5.2{txt 'IV'} 5.5.2{txt 'V'} | 3.6.1{txt 'I'} |
+5.6.2{txt 'A: I'} 5.6.2 | 2.6.2{txt 'vi'} 2.6.2 | 5.5.2{txt 'IV'} 7.5.2{txt 'V'} | 5.6.1{txt 'I'} |" />
 
 </Exercise>
 
 <Exercise title="IV, V or vi?">
 
-You'll hear I, then one of these. Use both clues: how far the bass moved, and the colour. Only vi is minor.
+You'll hear I, then one of these. Use both clues: how far the bass moved, and the colour. Only vi is dark.
 
 <EarQuiz kind="chord-change" options={["IV", "V", "vi"]} rounds={10} scoreKey="ear:roots-iv-v-vi" />
 
@@ -97,30 +80,16 @@ The quiz may play a root an octave higher than your map does. In particular, its
 
 </Exercise>
 
-<Explain title="Home on the A string">
+<Exercise title="Mystery song 1">
 
-If home is on the A string, the map turns over:
+Full chords now. Find each root on your low strings, then decide: bright or dark? There are four, and one is dark.
 
-- **V:** low E string, same fret
-- **IV:** low E string, two frets lower
-- **vi:** A string, three frets lower
-
-This is C, with home at fret 3.
-
-<Fretboard notes="5:3,6:3,6:1,5:0" from={0} to={5} labels="names" />
-
-</Explain>
-
-<Exercise title="Four full chords">
-
-Home is the first chord. Hum the bass, find each root, and decide major or minor. Write down the chord names.
-
-<TabPlayer title="Mystery chords 1" listenOnly tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
+<TabPlayer title="Mystery song 1" listenOnly tex="\tempo 72 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 <More title="Check your answer">
 
-C, Am, C, G. In the key of C, that's I, vi, I, V.
+C, G, Am, F, then C, G, F, C: the verse of "Let It Be".
 
 </More>
 
@@ -132,31 +101,16 @@ Turn it up, or use headphones or earbuds. Small speakers hide low notes.
 
 </Exercise>
 
-<Exercise title="Not starting at home">
+<Exercise title="Mystery song 2">
 
-Find the four chords again. This time the first one isn't home. Which one is?
+The same four chords in a different order, starting on the dark one. A whole new song.
 
-<TabPlayer title="Mystery chords 2" listenOnly tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |" />
-
-<More title="Check your answer">
-
-Em, C, G, D. Home is G, the third chord, so that's vi, IV, I, V.
-
-</More>
-
-</Exercise>
-
-<Exercise title="One off the map">
-
-Home is the first chord again. One of these roots isn't on your map, so you'll have to hunt for it. Name the chords, then give their Roman numerals.
-
-<TabPlayer title="Mystery chords 3" listenOnly tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |" />
+<TabPlayer title="Mystery song 2" listenOnly tex="\tempo 110 .
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 <More title="Check your answer">
 
-D, G, Em, A. In the key of D, that's I, IV, ii, V. The ii is the one that's off the map.
+Am, F, C, G: "Save Tonight", by Eagle-Eye Cherry.
 
 </More>
 
@@ -164,15 +118,16 @@ D, G, Em, A. In the key of D, that's I, IV, ii, V. The ii is the one that's off 
 
 <Exercise title="Roots from a record">
 
-Choose a song where a bass guitar plays long, simple notes.
+Choose one with a clear bass.
 
-1. Hum the note the song wants to end on. Find it: that's home.
-2. Loop one section and find the bass note under each chord.
-3. Say major or minor for each, then check a chord sheet.
+1. Hum the note the song wants to end on, and find it. That's home.
+2. Find the bass note under each chord.
+3. Say bright or dark for each.
+4. Strum along. Did you get it?
 
 <More title="If a root sounds wrong">
 
-The bass sometimes walks between roots, or plays another note of the chord. Use the note it lands on at the start of the bar, and try a chord on it.
+The bass sometimes walks between roots. Use the note it lands on at the start of the bar, and try a chord on it.
 
 </More>
 
@@ -180,9 +135,9 @@ The bass sometimes walks between roots, or plays another note of the chord. Use 
 
 <Done>
 
-- Play the root map in G and in A without looking it up
+- Find the mystery bass line and name the song
 - Score 9 out of 10 on "IV, V or vi?"
-- Name every chord in the three mystery progressions before you look
-- Find every root in one section of a real song
+- Name every chord in both mystery songs before you look
+- Strum along with a record, using chords you found yourself
 
 </Done>

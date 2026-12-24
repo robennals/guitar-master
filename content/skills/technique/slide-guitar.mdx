@@ -1,191 +1,123 @@
 ---
 id: slide-guitar
 title: "Slide guitar"
-level: 7
 area: technique
-summary: "Bottleneck slide in standard and open tunings, for blues and rock."
-requires: ["vibrato", "open-d-tuning", "slides"]
+summary: "Glide a glass or metal tube along the strings, for singing tunes and dirty blues."
+requires: ["vibrato", "open-d-tuning", "slides", "twelve-bar-blues", "muting-unused-strings", "three-beats-in-a-bar"]
+tunes: ["Silent Night", "Dust My Broom (the opening lick)"]
 outline: false
 ---
 
-<Explain title="Get a slide">
-
-A **slide**, or **bottleneck**, is a smooth tube worn on one finger. You glide it along the strings instead of pressing them down.
-
-If it clanks on the frets however lightly you play, thicker strings or a higher setup will help.
-
-| Choose | What to look for |
-|---|---|
-| Material | Glass is warm, metal is brighter |
-| Size | Snug, and long enough to cover six strings |
-| Finger | Ring for control, or little to leave three free |
-
-</Explain>
-
 <Explain title="Touch, don't press">
 
-Rest the slide on the string so it just touches. The string must never reach the frets.
+A **slide** is a smooth tube you wear on your ring or little finger. Rest it on the string so it only just touches, and never pushes down to the frets.
 
-Hold it **directly over the metal fret**, not behind it as your finger would be. That's where the note is in tune. Behind it, the note is flat.
+Hold it **directly over the metal fret**, not behind it. That's where the note is in tune.
 
-Keep the slide parallel to the frets, so every string it touches is in tune.
+| Slide | Sounds |
+|---|---|
+| Glass | warm |
+| Metal | brighter |
 
 </Explain>
 
 <Exercise title="Match the open string">
 
-Play an open string, then the same note with the slide, at the same pitch or an octave up. Move the slide until the two agree.
+Tune to open D. Pluck an open string, then find the same note with the slide, there or an octave up. Move until the two agree.
 
-<TabPlayer title="Standard tuning: slide notes against open strings" speed={100} loop tex="\tempo 60 .
-0.1.2 12.1.2 |
-0.1.2 5.2.2 |
-0.3.2 12.3.2 |
-0.2.2 12.2.2 |" />
+<TabPlayer title="Open D (D A D F# A D): slide against open strings" hand="slide" speed={100} loop tex="\tempo 60 \tuning (D4 A3 F#3 D3 A2 D2) .
+0.1.2 12.1.2 | 0.2.2 12.2.2 | 0.1.2 5.2.2 | 0.2.2 3.3.2 |" />
 
 <More title="If it clanks or buzzes">
 
-You're pushing the string down onto the frets. Lighten up until the slide only just touches.
+You're pushing the string onto the frets. Lighten up. If it still clanks, thicker strings or a higher setup will help.
 
 </More>
 
-<More title="If it's flat">
+<More title="If you hear a ghost note">
 
-Look at the metal fret, not the space behind it. The middle of the slide belongs right above it.
+The string is ringing behind the slide too. Lay your spare fingers lightly across the strings there.
+
+</More>
+
+<More title="If other strings ring">
+
+Drop the pick. Pluck with your thumb and fingers, and rest the ones you aren't using on the strings.
 
 </More>
 
 </Exercise>
 
-<Explain title="Both hands keep it quiet">
+<Exercise title="Silent Night">
 
-**Behind the slide:** lay your spare fingers lightly on the strings, on the side nearer the nut. Otherwise that part of the string rings too, like a ghost.
+One string, and the slide sings it. Glide from note to note, and don't stop until you're right over the fret.
 
-**Picking hand:** the slide touches every string, so mute the ones you don't want. Many players drop the pick, pluck with thumb and fingers, and rest the others on the strings.
-
-</Explain>
-
-<Explain title="Shake along the string">
-
-Slide vibrato goes **along** the string, not across it. Rock the slide a few millimetres either side of the fret, evenly, from your wrist and forearm.
-
-Keep it centred on the fret or the note sounds out of tune. Land first, then shake. Most long slide notes get some.
-
-</Explain>
-
-<Exercise title="Glide between targets">
-
-Glide 5 to 7, then 7 to 9. Swoop into 12 from below, then glide 9 down to 7. Land in tune before the vibrato starts.
-
-<TabPlayer title="Standard tuning: gliding between targets" speed={60} loop tex="\tempo 70 .
-5.3{sl}.4 7.3{v}.4 7.3{sl}.4 9.3{v}.4 |
-12.3{sib v}.2 9.3{sl}.4 7.3{v}.4 |" />
+<TabPlayer title="Open D (D A D F# A D): Silent Night" hand="slide" speed={60} loop tex="\tempo 80 \ts 3 4 \tuning (D4 A3 F#3 D3 A2 D2) .
+7.1{sl}.4{d} 9.1{sl}.8 7.1.4 | 4.1.2{d} | 7.1{sl}.4{d} 9.1{sl}.8 7.1.4 | 4.1.2{d} |
+14.1.2 14.1{sl}.4 | 11.1.2{d} | 12.1.2 12.1{sl}.4 | 7.1.2{d} |" />
 
 <More title="It won't sound like the player">
 
-The app glides from fret to fret and can't copy glass or metal on a string. Use it for the notes and rhythm, and recordings for the sound.
+The app can't copy glass on a string. Use it for the notes, and your ears for the sound.
 
 </More>
 
 </Exercise>
 
-<Exercise title="A slide lick in A minor">
+<Explain title="Shake along the string">
 
-A minor pentatonic notes, mostly around fret 5. Swoop into the first note and the last.
+Slide vibrato goes **along** the string. Land first, then rock the slide a few millimetres either side of the fret.
 
-<TabPlayer title="Standard tuning: A minor lick" speed={60} loop tex="\tempo 80 .
-7.3{sib}.4 5.2.8 8.2.8 5.1{v}.2 |
-8.1{sl}.8 10.1.8 8.1.8 5.1.8 7.4{sib v}.2 |" />
+Keep the fret in the middle, or it sounds out of tune. Try it on these long notes from "Silent Night".
 
-<More title="What about chords?">
-
-In standard tuning, a straight slide makes a major chord only on the D, G and B strings. That's why slide players like open tunings.
-
-</More>
-
-</Exercise>
-
-<Explain title="Open G: a chord at every fret">
-
-Tune to [open G](/skills/open-g-tuning): D G D G B D. The open strings are a G chord, so a straight slide makes a major chord at any fret.
-
-These three are all you need for a blues in G.
-
-| Fret | Chord |
-|---|---|
-| Open or 12 | G |
-| 5 | C |
-| 7 | D |
+<Fretboard notes="1:4,1:7,1:11" from={3} to={12} labels="none" />
 
 </Explain>
 
-<Exercise title="Open G chords">
+<Exercise title="Dust My Broom">
 
-Swoop into fret 12, then 5, then 7, on the top three strings. Pluck the open A string (now G) with your thumb under the first.
+Robert Johnson's lick, made famous on slide by Elmore James. Swoop up to fret 12, then hammer out triplets on the two thinnest strings.
 
-<TabPlayer title="Open G (D G D G B D): G, C, D on the top three strings" speed={70} loop tex="\tempo 70 \tuning (D4 B3 G3 D3 G2 D2) .
-(0.5 12.3{sib} 12.2{sib} 12.1{sib}).2{ch 'G'} (12.3{v} 12.2{v} 12.1{v}).2 |
-(5.3{sib} 5.2{sib} 5.1{sib}).2{ch 'C'} (5.3{v} 5.2{v} 5.1{v}).2 |
-(7.3{sib} 7.2{sib} 7.1{sib}).2{ch 'D'} (7.3{v} 7.2{v} 7.1{v}).2 |
-(0.5 0.4 0.3 0.2 0.1).1{bd ch 'G'} |" />
+<TabPlayer title="Open D (D A D F# A D): Dust My Broom, the lick" hand="slide" speed={50} loop tex="\tempo 100 \tuning (D4 A3 F#3 D3 A2 D2) .
+:8{tu 3} (12.2{sib} 12.1{sib}) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) (12.2 12.1) |
+:8{tu 3} 12.1 10.1 12.2 10.2 12.2 10.2 :4 12.3{v} 0.6 |" />
 
-<More title="If a chord sounds sour">
+<More title="What we changed">
 
-The slide is at an angle. Check it's parallel to the frets when it arrives, not just when it leaves.
+Bar 1 is the famous part. The answer in bar 2 is ours: every player has their own.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Lick, then chord">
+<Exercise title="A blues with no fingers">
 
-One string at a time in bar 1, then slide the whole chord from 11 to 12. Only the strings you pick should sound.
+Slide into each chord, keeping the tube level with the frets: 12 is D, 5 is G, 7 is A. Your thumb adds the low string.
 
-<TabPlayer title="Open G (D G D G B D): single notes into a chord" speed={60} loop tex="\tempo 70 \tuning (D4 B3 G3 D3 G2 D2) .
-12.1{sib}.4 15.1{sl}.8 12.1.8 12.2{v}.2 |
-(11.3{sl} 11.2{sl} 11.1{sl}).4 (12.3{v} 12.2{v} 12.1{v}).2{ch 'G'} r.4 |" />
-
-</Exercise>
-
-<Explain title="Open D: the blue notes">
-
-Tune to [open D](/skills/open-d-tuning): D A D F♯ A D. The chords sit at the same frets: 12 is D, 5 is G, 7 is A.
-
-On the first string, two "blue" notes sit either side of the root.
-
-| Fret, 1st string | Note |
-|---|---|
-| 10 | C, the flat seventh |
-| 12 | D, the root |
-| 15 | F, the flat third |
-
-</Explain>
-
-<Exercise title="A lick around fret 12">
-
-Slide down to the root from the flat third in bar 1, and up to it from the flat seventh in bar 2. Finish on the chord.
-
-<TabPlayer title="Open D (D A D F# A D): lick around fret 12" speed={60} loop tex="\tempo 70 \tuning (D4 A3 F#3 D3 A2 D2) .
-12.1{sib}.4 12.2.8 12.1.8 15.1{sl}.8 12.1.8 12.2{v}.4 |
-10.1{sl}.8 12.1.8 10.2.8 12.2.8 (12.3{v} 12.2{v} 12.1{v}).2{ch 'D'} |" />
+<TabPlayer title="Open D (D A D F# A D): twelve-bar slide blues" hand="slide" speed={60} loop tex="\tempo 100 \tuning (D4 A3 F#3 D3 A2 D2) .
+0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 | 0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 | 0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 | 0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 |
+r.4 (5.3{sib} 5.2{sib} 5.1{sib}).4{ch 'G'} (5.3{v} 5.2{v} 5.1{v}).2 | r.4 (5.3{sib} 5.2{sib} 5.1{sib}).4{ch 'G'} (5.3{v} 5.2{v} 5.1{v}).2 | 0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 | 0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 |
+0.5.4{ch 'A'} (7.3{sib} 7.2{sib} 7.1{sib}).4 (7.3{v} 7.2{v} 7.1{v}).2 | r.4 (5.3{sib} 5.2{sib} 5.1{sib}).4{ch 'G'} (5.3{v} 5.2{v} 5.1{v}).2 | 0.6.4{ch 'D'} (12.3{sib} 12.2{sib} 12.1{sib}).4 (12.3{v} 12.2{v} 12.1{v}).2 | 0.5.4{ch 'A'} (7.3{sib} 7.2{sib} 7.1{sib}).4 (7.3{v} 7.2{v} 7.1{v}).2 |" />
 
 </Exercise>
 
-<Exercise title="Bass notes and sliding chords">
+<Exercise title="Moan around fret 12">
 
-Lift the slide off to pluck the open low string twice. Then slide a chord up two frets.
+Thump the open 6th string with your thumb, and answer it on the 1st string.
 
-<TabPlayer title="Open D (D A D F# A D): bass notes and sliding chords" speed={60} loop tex="\tempo 70 \tuning (D4 A3 F#3 D3 A2 D2) .
-0.6.8{ch 'D'} 0.6.8 (3.3{sl} 3.2{sl} 3.1{sl}).4{ch 'F'} (5.3{v} 5.2{v} 5.1{v}).2{ch 'G'} |
-0.6.8{ch 'D'} 0.6.8 (10.3{sl} 10.2{sl} 10.1{sl}).4{ch 'C'} (12.3{v} 12.2{v} 12.1{v}).2{ch 'D'} |" />
+1. Fret 12 is home. Slide up to it from 10.
+2. Go past it to 15, and moan back down.
+3. Try frets 10 and 12 on string 2.
+4. Whenever you're lost, play the triplets.
 
 </Exercise>
 
 <Done>
 
-- Match all four open strings in "Match the open string"
-- Play "A slide lick in A minor" at 100%, in tune, with no clanks or stray strings
-- Play "Open G chords" at 100%, with every chord in tune
-- Play "Bass notes and sliding chords" at 100%, lifting the slide cleanly each time
-- Make up a lick around fret 12 from the root, flat third and flat seventh
+- Match every pair in "Match the open string"
+- Play "Silent Night" at 100%, in tune, with no clanks
+- Play "Dust My Broom" at 80%
+- Get round "A blues with no fingers" with every chord in tune
+- Make up an answer to your own low string
 
 </Done>

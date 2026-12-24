@@ -1,32 +1,45 @@
 ---
 id: power-chords
 title: "Power chords"
-level: 3
 area: chords
-summary: "Two-note rock chords, all one shape that slides anywhere."
-requires: ["notes-on-low-strings", "rock-rhythm-riff", "reading-a-chord-sheet"]
+summary: "One small shape that slides anywhere, and rock music falls out."
+requires: ["notes-on-low-strings", "rock-rhythm-riff", "reading-a-chord-sheet", "shifting", "why-major-and-minor-sound-different"]
+tunes: ["You Really Got Me (the riff)", "Blitzkrieg Bop (the verse)"]
 newChords: ["355xxx/134000", "x355xx/013400", "022xxx/012000", "x022xx/001200"]
 outline: false
 videos:
   - { title: "JustinGuitar — Your Ultimate Power Chords Guide for Beginners", url: "https://www.youtube.com/watch?v=ZBYoI7e3v5Y" }
 ---
 
-<Exercise title="A two-string chord at fret 3">
+<Exercise title="Two strings at fret 3">
 
-Index on fret 3 of the low E string, ring finger on fret 5 of the A string. Strum just those two.
+Index finger on fret 3 of the low E string, ring finger on fret 5 of the A string. Strum just those two, hard.
 
-<TabPlayer title="G5 on two strings" speed={60} loop tex="\tempo 80 .
-(3.6 5.5).4{bd ch 'G5'} (3.6 5.5).4{bd} (3.6 5.5).4{bd} (3.6 5.5).4{bd} |" />
+<TabPlayer title="G5 on two strings" hand="shape" speed={70} loop tex="\tempo 100 .
+(3.6 5.5).4{bd ch 'G5'} (3.6 5.5).4{bd} (3.6 5.5).4{bd} r.4 |" />
+
+</Exercise>
+
+<Exercise title="You Really Got Me">
+
+The Kinks built a whole song on that shape. Keep it, and slide it between frets 3 and 1.
+
+<TabPlayer title="You Really Got Me, the riff" hand="shape" speed={45} loop tex="\tempo 138 .
+(3.6 5.5).8{bd ch 'G5'} (3.6 5.5).8{bd} (1.6 3.5).8{bd ch 'F5'} (3.6 5.5).8{bd ch 'G5'} r.4 r.8 (1.6 3.5).8{bd ch 'F5'} |" />
+
+<More title="If the slide is late">
+
+Loosen your grip, but don't leave the strings. Move from your elbow, and press again when you arrive.
+
+</More>
 
 </Exercise>
 
 <Explain title="Neither happy nor sad">
 
-That's a **power chord**. It has only two notes: the **root**, which names it, and the note **seven frets higher**.
+That's a **power chord**: the **root**, which names it, and the note **seven frets higher**. G and D make **G5**, because D is the fifth letter counting from G.
 
-Here they're G and D. D is the fifth letter counting from G, so the chord is called **G5**.
-
-The note that would make it major or minor is missing, so it can stand in for either.
+Nothing in it says major or minor, so it fits either.
 
 <Fretboard notes="6:3,5:5" from={0} to={6} labels="names" />
 
@@ -34,9 +47,9 @@ The note that would make it major or minor is missing, so it can stand in for ei
 
 <Exercise title="Add your little finger">
 
-It plays G again, higher up, for a fuller sound. The chart's **3fr** means its top row is fret 3, not fret 1. Strum the three thickest strings.
+It plays G again, higher up, for a bigger sound. The **3fr** beside the chart means its top row is fret 3.
 
-<CleanStrums name="G5" frets="355xxx" fingers="134000" count={10} />
+<CleanStrums name="G5" frets="355xxx" fingers="134000" count={8} />
 
 <More title="If three fingers is a lot">
 
@@ -46,115 +59,88 @@ Leave your little finger off. Two notes are a complete power chord.
 
 <More title="Another way to finger it">
 
-Many players lay the ring finger flat across both higher notes and don't use the little finger. Pick whichever is easier.
+Many players lay the ring finger flat across both higher notes. Pick whichever is easier.
 
 </More>
 
 <More title="If thin strings ring too">
 
-Let the underside of your index rest lightly on them. There's [a whole lesson](/skills/muting-unused-strings) on this for later.
+Let the underside of your index finger rest lightly on them. There's [a whole lesson](/skills/muting-unused-strings) on this later.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Slide the whole shape">
-
-Loosen your grip, move from your elbow, and press again when you arrive. The gaps between your fingers never change.
-
-<ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-
-<TabPlayer title="G5, A5, C5, A5 on the low E string" speed={60} loop tex="\tempo 80 .
-(3.6 5.5 5.4).4{bd txt 'Index at fret 3' ch 'G5'} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} |
-(5.6 7.5 7.4).4{bd txt 'Index at fret 5' ch 'A5'} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} |
-(8.6 10.5 10.4).4{bd txt 'Index at fret 8' ch 'C5'} (8.6 10.5 10.4).4{bd} (8.6 10.5 10.4).4{bd} (8.6 10.5 10.4).4{bd} |
-(5.6 7.5 7.4).4{bd txt 'Index at fret 5' ch 'A5'} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} |" />
 
 </Exercise>
 
 <Exercise title="Cross to the A string">
 
-The same shape works one string over, with its root on the A string. G5 to C5 crosses without sliding. Then slide up two frets for D5.
+The same shape, one string over. A5 to D5 crosses at fret 5, and E5 is two frets up.
 
 <ChordRow>
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
+  <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
+  <ChordDiagram name="D5" frets="x577xx" fingers="013400" />
+  <ChordDiagram name="E5" frets="x799xx" fingers="013400" />
 </ChordRow>
 
-<TabPlayer title="G5, C5, D5, C5" speed={60} loop tex="\tempo 80 .
-(3.6 5.5 5.4).4{bd ch 'G5'} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} |
-(3.5 5.4 5.3).4{bd ch 'C5'} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} |
-(5.5 7.4 7.3).4{bd ch 'D5'} (5.5 7.4 7.3).4{bd} (5.5 7.4 7.3).4{bd} (5.5 7.4 7.3).4{bd} |
-(3.5 5.4 5.3).4{bd ch 'C5'} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} |" />
+<TabPlayer title="A5, D5, E5" hand="shape" speed={60} loop tex="\tempo 100 .
+(5.6 7.5 7.4).4{bd ch 'A5'} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} |
+(5.5 7.4 7.3).4{bd ch 'D5'} (5.5 7.4 7.3).4{bd} (7.5 9.4 9.3).4{bd ch 'E5'} (7.5 9.4 9.3).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Name it, find it">
+<Exercise title="Blitzkrieg Bop">
 
-Your index finger's note names the chord. Say each of these, then play it within five seconds.
+The Ramones: the same three chords, all downstrokes, and no mercy.
 
-1. A5
-2. F♯5
-3. D5
-4. B♭5
+<ChordRow>
+  <ChordDiagram name="A5" frets="577xxx" fingers="134000" />
+  <ChordDiagram name="D5" frets="x577xx" fingers="013400" />
+  <ChordDiagram name="E5" frets="x799xx" fingers="013400" />
+</ChordRow>
 
-<More title="Check yours">
+<TabPlayer title="Blitzkrieg Bop, the verse chords" hand="shape" speed={40} loop tex="\tempo 176 .
+(5.6 7.5 7.4).8{bd ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
+(5.5 7.4 7.3).8{bd ch 'D5'} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (7.5 9.4 9.3).8{bd ch 'E5'} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} (7.5 9.4 9.3).8{bd} |" />
 
-**A5:** low E string, fret 5. **F♯5:** low E string, fret 2. **D5:** A string, fret 5. **B♭5:** A string, fret 1, or low E string, fret 6.
+<More title="If your arm burns">
+
+Make the strums smaller, from the wrist. You only have three strings to cross.
 
 </More>
 
 </Exercise>
 
-<Exercise title="With an open root">
+<Exercise title="Two that need no slide">
 
-E5 and A5 can use an open string as the root. Then you only press two strings, at fret 2.
+E5 and A5 can use an open string at the bottom. They are the biggest of all, so give them a slow stomp.
 
 <ChordRow>
   <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
   <ChordDiagram name="A5" frets="x022xx" fingers="001200" />
-</ChordRow>
-
-<TabPlayer title="E5 and A5 with open strings" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4).4{bd ch 'E5'} (0.6 2.5 2.4).4{bd} (0.6 2.5 2.4).4{bd} (0.6 2.5 2.4).4{bd} |
-(0.5 2.4 2.3).4{bd ch 'A5'} (0.5 2.4 2.3).4{bd} (0.5 2.4 2.3).4{bd} (0.5 2.4 2.3).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Put it together">
-
-Eight downstrokes a bar. E5 has its open root, and the others are the shape that slides. Keep it going for two minutes.
-
-<ChordRow>
-  <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
   <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
 </ChordRow>
 
-<TabPlayer title="E5, G5, A5, C5" speed={50} loop tex="\tempo 100 .
-(0.6 2.5 2.4).8{bd ch 'E5'} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} |
-(3.6 5.5 5.4).8{bd ch 'G5'} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |
-(5.6 7.5 7.4).8{bd ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
-(3.5 5.4 5.3).8{bd ch 'C5'} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |" />
+<TabPlayer title="E5, G5, A5 stomp" hand="shape" speed={60} loop tex="\tempo 90 .
+(0.6 2.5 2.4).4{bd ch 'E5'} (0.6 2.5 2.4).4{bd} (0.6 2.5 2.4).4{bd} r.4 |
+(3.6 5.5 5.4).4{bd ch 'G5'} (3.6 5.5 5.4).4{bd} (0.5 2.4 2.3).4{bd ch 'A5'} r.4 |" />
 
 </Exercise>
 
-<Exercise title="Turn a song into rock">
+<Exercise title="Write a punk song">
 
-Take a chord sheet you can already play, and swap every chord for a power chord.
+One shape, any fret, any order. Three chords is plenty.
 
-1. Ignore "m" and "7": Am and A7 both become A5.
-2. Find each root on the low E or A string.
-3. Choose the ones closest together.
-4. Play them in downstrokes.
+1. Pick three frets on the low E or A string. Try 3, 5 and 8.
+2. Play eight fast downstrokes on each.
+3. Find an order you like, and go round four times.
+4. Name your chords: the fret under your index finger says it.
 
 </Exercise>
 
 <Done>
 
-- Find any power chord within five seconds
-- Play "Slide the whole shape" and "Cross to the A string" at 100%
-- Keep "Put it together" going for two minutes at 100%
-- Play one song you know in power chords
+- Play "You Really Got Me" at 70%
+- Play "Blitzkrieg Bop" at 70% without your arm seizing up
+- Name the chord under your hand anywhere on the two thickest strings
+- Play your own three chords four times round
 
 </Done>

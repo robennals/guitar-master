@@ -1,125 +1,127 @@
 ---
 id: alternating-bass
 title: "Two bass notes per chord"
-level: 2
 area: technique
-summary: "Pick one low string on beat 1 and a different one on beat 3, with a strum after each."
-requires: ["bass-note-then-strum", "open-chord-g", "open-chord-c", "open-chord-d"]
+summary: "Two low strings take turns under your strum, and you've got Johnny Cash's train."
+requires: ["bass-note-then-strum", "open-chord-g", "open-chord-c", "open-chord-d", "strumming-fewer-strings", "riffs-that-add-a-finger"]
+tunes: ["Ring of Fire (the chorus)", "Will the Circle Be Unbroken"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="Two low strings of Em">
+<Exercise title="The train starts">
 
-Pick the low E on beat 1 and the A string on beat 3. Strum the thinner strings in between.
+Two low strings take turns, with a strum after each. That's the sound of Johnny Cash's band.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<ChordDiagram name="G" frets="320003" fingers="320004" />
 
-<TabPlayer title="Em, two bass notes" speed={60} loop tex="\tempo 70 .
-0.6.4{txt 'Hold' ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} 2.5.4 (2.4 0.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="G, two bass notes" hand="chord" speed={50} loop tex="\tempo 150 .
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |" />
+
+<More title="If you hit the wrong string">
+
+Look at the string you're about to pick, not at your fretting hand. After a few rounds your hand knows the way.
+
+</More>
 
 </Exercise>
 
 <Explain title="Low, strum, low, strum">
 
-The first bass note is the chord's **root**, the note it's named after. The second is another note of the same chord, on a string nearby.
+Beat 1 gets the note the chord is named after. Beat 3 gets another low note from the same chord.
 
-Swapping between the two makes the bass sound as if it's walking along. You'll hear it all over country and folk.
+Swapping them makes the bass walk, as if a second player had joined in.
 
 | Chord | Beat 1 | Beat 3 |
 |---|---|---|
-| Em | Low E | A |
-| G | Low E | D |
-| A | A | Low E |
-| D | D | A |
+| **G** | string 6 | string 4 |
+| **D** | string 4 | string 5 |
+| **C** | string 5 | string 4 |
+| **Em** | string 6 | string 5 |
 
 </Explain>
 
-<Exercise title="G jumps a string">
+<Exercise title="Ring of Fire">
 
-The second bass note is the open D string, so the pick jumps over the A string.
-
-<ChordDiagram name="G" frets="320003" fingers="320004" />
-
-<TabPlayer title="G, two bass notes" speed={60} loop tex="\tempo 70 .
-3.6.4{txt 'Hold' ch 'G'} (0.4 0.3 0.2 3.1).4{bd} 0.4.4 (0.4 0.3 0.2 3.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="A string you usually skip">
-
-On D, the second bass note is the open A string. You normally leave it out, but it belongs to the chord.
-
-<ChordDiagram name="D" frets="xx0232" fingers="000132" />
-
-<TabPlayer title="D, two bass notes" speed={60} loop tex="\tempo 70 .
-0.4.4{txt 'Hold' ch 'D'} (2.3 3.2 2.1).4{bd} 0.5.4 (2.3 3.2 2.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="D and A">
-
-A works the same way: its second bass note is the open low E. Each chord gets two bars.
+Cash's chorus: D, C, G, G. On D, the second bass note is a string you usually skip. Here it fits.
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Two bass notes on D and A" speed={50} loop tex="\tempo 80 .
-0.4.4{txt 'Hold' ch 'D'} (2.3 3.2 2.1).4{bd} 0.5.4 (2.3 3.2 2.1).4{bd} |
+<TabPlayer title="Ring of Fire, the chorus chords" hand="chord" speed={40} loop tex="\tempo 190 .
 0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} 0.5.4 (2.3 3.2 2.1).4{bd} |
-0.5.4{txt 'Hold' ch 'A'} (2.4 2.3 2.2 0.1).4{bd} 0.6.4 (2.4 2.3 2.2 0.1).4{bd} |
-0.5.4{ch 'A'} (2.4 2.3 2.2 0.1).4{bd} 0.6.4 (2.4 2.3 2.2 0.1).4{bd} |" />
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 2.4.4 (0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |" />
+
+<More title="What we changed">
+
+The record changes chord at uneven moments to follow the words. These are its chords, in order, with a bar each.
+
+</More>
 
 </Exercise>
 
-<Exercise title="On C, a finger moves">
+<Exercise title="C goes deeper">
 
-Hold C and pick its bass note. Then move only your ring finger across to the low E string, at the same fret, and pick that.
+Hold C. For beat 3, move only your ring finger across to string 6, same fret. Move it back during the strum.
 
 <ChordDiagram name="C" frets="x32010" fingers="032010" />
 
-<TabPlayer title="C, ring finger moving across" speed={50} loop tex="\tempo 70 .
-3.5.2{txt 'Hold' ch 'C'} 3.6.2{txt 'Ring to low E'} |" />
+<TabPlayer title="C, ring finger moving across" hand="chord" speed={45} loop tex="\tempo 150 .
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.6.4{txt 'Ring to string 6'} (0.3 1.2 0.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.6.4{txt 'Ring to string 6'} (0.3 1.2 0.1).4{bd} |" />
+
+<More title="Why bother?">
+
+It drops down instead of up, so the bass has that country thump. Both ways are right.
+
+</More>
 
 </Exercise>
 
-<Exercise title="C with strums in between">
+<Exercise title="Will the Circle Be Unbroken">
 
-Move your ring finger while the strum rings. The strum leaves out the A string, so nobody hears the finger go.
-
-<ChordDiagram name="C" frets="x32010" fingers="032010" />
-
-<TabPlayer title="C, two bass notes" speed={50} loop tex="\tempo 70 .
-3.5.4{txt 'Hold' ch 'C'} (2.4 0.3 1.2 0.1).4{bd} 3.6.4{txt 'Ring to low E'} (2.4 0.3 1.2 0.1).4{bd txt 'Ring back'} |" />
-
-</Exercise>
-
-<Exercise title="Round four chords">
-
-C's second bass note is also G's first, so leave your ring finger there for the change. Keep it going for two minutes.
+An old gospel song that every country band knows. Eight bars, then round again.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Two bass notes on G, D, Em, C" speed={50} loop tex="\tempo 80 .
-3.6.4{txt 'Hold' ch 'G'} (0.4 0.3 0.2 3.1).4{bd} 0.4.4 (0.4 0.3 0.2 3.1).4{bd} |
-0.4.4{txt 'Hold' ch 'D'} (2.3 3.2 2.1).4{bd} 0.5.4 (2.3 3.2 2.1).4{bd} |
-0.6.4{txt 'Hold' ch 'Em'} (2.4 0.3 0.2 0.1).4{bd} 2.5.4 (2.4 0.3 0.2 0.1).4{bd} |
-3.5.4{txt 'Hold' ch 'C'} (2.4 0.3 1.2 0.1).4{bd} 3.6.4{txt 'Ring to low E'} (2.4 0.3 1.2 0.1).4{bd} |" />
+<TabPlayer title="Will the Circle Be Unbroken" hand="chord" speed={45} loop tex="\tempo 170 .
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} 3.6.4 (0.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} 0.5.4 (2.3 3.2 2.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} 0.4.4 (0.3 0.2 3.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Drive your own train">
+
+Pick any of G, C, D and Em, two bars each, and keep the bass swinging.
+
+1. Start slowly, like a train leaving a station.
+2. Get a little faster each time round.
+3. Find an order you like, and hum something lonesome over it.
+4. Slow down, and stop on G.
 
 </Exercise>
 
 <Done>
 
-- Say which two strings you pick for G, D, A and Em
-- Play "D and A" at 100%, hitting the right string on every beat 3
-- Play "C with strums in between" at 100% with only your ring finger moving
-- Keep "Round four chords" going for two minutes at 100%
+- Say which two strings you pick for G, C, D and Em
+- Play "Ring of Fire" at 80%
+- Play "Will the Circle Be Unbroken" at 80%, with the deep C
+- Keep your own train going for a minute
 
 </Done>

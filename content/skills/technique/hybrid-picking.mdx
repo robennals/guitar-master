@@ -1,47 +1,26 @@
 ---
 id: hybrid-picking
 title: "Hybrid picking"
-level: 7
 area: technique
-summary: "Pick and fingers together, for bass notes under a tune, double stops and wide string skips."
-requires: ["travis-picking", "alternate-picking", "double-stops", "palm-muting"]
+summary: "Pick and fingers together, for country tunes with their own bass line."
+requires: ["travis-picking", "alternate-picking", "double-stops", "palm-muting", "shifting"]
+tunes: ["Oh! Susanna"]
 outline: false
 ---
 
 <Explain title="A pick and two spare fingers">
 
-Hold the pick as usual. In **hybrid picking**, your middle and ring fingers pluck the thinner strings at the same time.
+Hold the pick as usual. In **hybrid picking**, your middle and ring fingers pluck the thinner strings while the pick plays the thick ones.
 
-You keep the pick's attack, but can play strings that are far apart without moving your arm. The tab doesn't show which is which, so each exercise will say.
+You get a pick's snap, and can play strings that are far apart at the same moment.
 
 | Plays with | Strings |
 |---|---|
 | Pick | Thicker ones, like your thumb |
-| Middle (m) | A thinner one |
-| Ring (a) | The next one after that |
+| Middle finger | A thinner one |
+| Ring finger | The next one after that |
 
 </Explain>
-
-<Exercise title="Pick, m, a, m">
-
-Pick the bass notes on beats 1 and 3. Your middle finger takes the B string, and your ring finger the high E.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="Pick, m, a, m on G and C" speed={60} loop tex="\tempo 80 .
-:8 3.6{lr}.8{ch 'G'} 0.2{lr} 3.1{lr} 0.2{lr} 0.4{lr} 0.2{lr} 3.1{lr} 0.2{lr} |
-3.5{lr}.8{ch 'C'} 1.2{lr} 0.1{lr} 1.2{lr} 2.4{lr} 1.2{lr} 0.1{lr} 1.2{lr} |" />
-
-<More title="If the fingers are weak">
-
-Curl them in towards your palm from the knuckle, and keep your hand still. They catch up with practice.
-
-</More>
-
-</Exercise>
 
 <Exercise title="Travis pick with a pick">
 
@@ -52,9 +31,9 @@ The pick does your thumb's job, with a downstroke on every beat. Middle and ring
   <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Alternating bass with the pick: C and G" speed={60} loop tex="\tempo 80 .
-:8 3.5{lr}.8{txt 'Hold' ch 'C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
-3.6{lr}.8{txt 'Hold' ch 'G'} 0.2{lr} 0.4{lr} 3.1{lr} 3.6{lr} 0.2{lr} 0.4{lr} 3.1{lr} |" />
+<TabPlayer title="Alternating bass with the pick: C and G" hand="chord" speed={60} loop tex="\tempo 100 .
+:8 3.5{lr}.8{ch 'C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
+3.6{lr}.8{ch 'G'} 0.2{lr} 0.4{lr} 3.1{lr} 3.6{lr} 0.2{lr} 0.4{lr} 3.1{lr} |" />
 
 <More title="If the beat wobbles">
 
@@ -64,19 +43,17 @@ The pick is waiting for the fingers. Play the picked notes alone, then fit the f
 
 </Exercise>
 
-<Exercise title="Sixths in one pinch">
+<Exercise title="Oh! Susanna">
 
-Pinch: pick the G string and pluck the high E with your middle finger. You should hear one sound, with a silent B string.
+Pick the bass on beats 1 and 3, and pluck the tune with your middle finger. Where they meet, pinch.
 
-<TabPlayer title="Sixths on the G and high E strings" speed={60} loop tex="\tempo 80 .
-(4.3 3.1).8 (5.3 5.1).8 (7.3 7.1).4 (5.3 5.1).8 (4.3 3.1).8 (4.3 3.1).4 |
-(7.3 7.1).8 (9.3 8.1).8 (9.3 8.1).4 (7.3 7.1).8 (5.3 5.1).8 (5.3 5.1).4 |
-(9.3 8.1).8 (11.3 10.1).8 (11.3 10.1).4 (9.3 8.1).8 (7.3 7.1).8 (5.3 5.1).4 |
-(3.3{sl} 2.1{sl}).8 (4.3 3.1).8 r.4 r.2 |" />
+<TabPlayer title="Oh! Susanna, with its own bass" hand="fret 2" speed={50} loop tex="\tempo 130 . \ac 0.3.8 2.3.8 |
+(3.6 0.2).4 3.2.4 (0.4 3.2).4{d} 0.1.8 | (3.6 3.2).4 0.2.4 (0.4 0.3).4{d} 2.3.8 |
+(3.6 0.2).4 0.2.4 (0.4 2.3).4 0.3.4 | (0.4 2.3).2{d} |" />
 
-<More title="The last bar">
+<More title="Which finger where?">
 
-Start a fret low, on frets 3 and 2, and slide both fingers up one fret into G.
+Middle finger on the low G, ring finger on the D at string 2, index on the A at string 3. Each one stays near its own string.
 
 </More>
 
@@ -86,25 +63,33 @@ Start a fret low, on frets 3 and 2, and slide both fingers up one fret into G.
 
 Pick the palm-muted notes on the D string. Pluck the G string with your middle finger and the B string with your ring finger. In bar 2 they pluck together.
 
-<TabPlayer title="Country lick in A" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="Country lick in A" hand="fret 5" speed={60} loop tex="\tempo 100 .
 :8 7.4{pm} 6.3 7.4{pm} 6.3 5.4{pm} 6.3 7.4{pm} 5.2 |
 (6.3 5.2).4 (6.3 5.2).8 r.8 7.4.4 r.4 |" />
 
 </Exercise>
 
-<Exercise title="Jump a string">
+<Exercise title="Pairs in one pinch">
 
-These are octaves: each pair is the same note, low then high. Pick the D string and pluck the B with your middle finger. Let your fretting index touch the G string to silence it.
+Pick the G string and pluck the high E with your middle finger. You should hear one sound, with a silent B string between.
 
-<TabPlayer title="Broken octaves on the D and B strings" speed={60} loop tex="\tempo 80 .
-:8 7.4 10.2 5.4 8.2 7.4 10.2 9.4 12.2 |
-10.4 13.2 9.4 12.2 (7.4 10.2).2 |" />
+<TabPlayer title="Sweet pairs on the G and high E strings" hand="shape" speed={60} loop tex="\tempo 80 .
+(4.3 3.1).8 (5.3 5.1).8 (7.3 7.1).4 (5.3 5.1).8 (4.3 3.1).8 (4.3 3.1).4 |
+(7.3 7.1).8 (9.3 8.1).8 (9.3 8.1).4 (7.3 7.1).8 (5.3 5.1).8 (5.3 5.1).4 |
+(9.3 8.1).8 (11.3 10.1).8 (11.3 10.1).4 (9.3 8.1).8 (7.3 7.1).8 (5.3 5.1).4 |
+(3.3{sl} 2.1{sl}).8 (4.3 3.1).8 r.4 r.2 |" />
+
+<More title="Where the shape comes from">
+
+All of it is the G major scale, played two notes at a time. The two frets are either level or one apart, so your hand hardly changes.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Grab, then fill">
+<Exercise title="Grab, then answer">
 
-Grab each chord with the pick and both fingers. Answer on beat 3 with sixths stepping down towards the next chord. Keep going for two minutes.
+Grab each chord with pick and fingers, then answer with pairs walking down to the next one.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
@@ -113,21 +98,31 @@ Grab each chord with the pick and both fingers. Answer on beat 3 with sixths ste
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="Grab and fill: Am, G, F, E" speed={60} loop tex="\tempo 80 .
-(0.5 1.2 0.1).2{txt 'Grab' ch 'Am'} (7.3 7.1).8{txt 'Sixths'} (5.3 5.1).8 (5.3 5.1).4 |
-(3.6 0.2 3.1).2{txt 'Grab' ch 'G'} (5.3 5.1).8{txt 'Sixths'} (4.3 3.1).8 (4.3 3.1).4 |
-(3.4 1.2 1.1).2{txt 'Grab' ch 'F'} (4.3 3.1).8{txt 'Sixths'} (2.3 1.1).8 (2.3 1.1).4 |
-(0.6 0.2 0.1).2{txt 'Grab' ch 'E'} (2.3 1.1).8{txt 'Sixths'} (1.3 0.1).8 (1.3 0.1).4 |" />
+<TabPlayer title="Grab and answer: Am, G, F, E" hand="chord" speed={60} loop tex="\tempo 80 .
+(0.5 1.2 0.1).2{txt 'Grab' ch 'Am'} (7.3 7.1).8{txt 'Answer'} (5.3 5.1).8 (5.3 5.1).4 |
+(3.6 0.2 3.1).2{txt 'Grab' ch 'G'} (5.3 5.1).8{txt 'Answer'} (4.3 3.1).8 (4.3 3.1).4 |
+(3.4 1.2 1.1).2{txt 'Grab' ch 'F'} (4.3 3.1).8{txt 'Answer'} (2.3 1.1).8 (2.3 1.1).4 |
+(0.6 0.2 0.1).2{txt 'Grab' ch 'E'} (2.3 1.1).8{txt 'Answer'} (1.3 0.1).8 (1.3 0.1).4 |" />
+
+</Exercise>
+
+<Exercise title="Answer it your way">
+
+Keep the four chords coming round, a grab on every beat 1. The rest of each bar is yours.
+
+1. Slide a pair into place from a fret below.
+2. Play the two notes one after the other instead of together.
+3. Swap a pair for some of the country lick.
+4. Leave one bar with nothing but the grab.
 
 </Exercise>
 
 <Done>
 
 - Play "Travis pick with a pick" at 100% with the pick on every beat
-- Hear each pinch in "Sixths in one pinch" as one sound
-- Play "A country lick" at 100%, with the plucked notes ringing over the muted ones
-- Play "Jump a string" at 100% with a silent G string
-- Keep "Grab, then fill" going for two minutes at 100%
-- Improvise over a slow A chord with only sixths, picked and plucked together
+- Play "Oh! Susanna" at 80%, with the tune louder than the bass
+- Play "A country lick" at 100%, plucked notes ringing over muted ones
+- Hear each pair in "Pairs in one pinch" as one sound
+- Keep your own answers going for two minutes
 
 </Done>

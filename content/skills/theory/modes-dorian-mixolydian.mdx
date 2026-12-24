@@ -1,84 +1,70 @@
 ---
 id: modes-dorian-mixolydian
 title: "The Mixolydian mode"
-level: 6
 area: theory
 summary: "A relaxed, bluesy kind of major: the major scale with its 7th lowered a fret. Then telling it from Dorian."
 requires: ["dorian-mode", "open-seventh-chords", "more-borrowed-chords"]
+tunes: ["Old Joe Clark", "Hey Jude (the ending, to solo over)"]
 outline: false
 ---
 
-<Exercise title="One riff, two homes">
+<Exercise title="Old Joe Clark">
 
-The same seven notes, four times. Halfway through, only the open string underneath changes. Let it ring.
+A fiddle tune from the mountains of America. It's in A major, except for one stubborn note that won't behave.
 
-<TabPlayer title="Same riff over A, then over D" speed={60} loop tex="\tempo 90 .
-0.5{lr}.8{txt 'A underneath'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
-0.5{lr}.8 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
-0.4{lr}.8{txt 'D underneath'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
-0.4{lr}.8 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |" />
+<TabPlayer title="Old Joe Clark" hand="fret 5" speed={50} loop tex="\tempo 160 .
+5.2.4 7.2.4 8.2.4 7.2.4 | 5.2.4 7.3.4 6.3.2 | 5.2.4 7.2.4 8.2.4 7.2.4 | 5.2.2 5.2.2 |
+5.2.4 7.2.4 8.2.4 7.2.4 | 5.2.4 7.3.4 6.3.2 | 7.4.4 6.3.4 4.3.4 5.4.4 | 7.4.2 7.4.2 |" />
 
-<More title="What to listen for">
+<More title="How fast?">
 
-Over A it's Dorian: minor, but with a lift. Over D it's major, but a bit rough. The riff didn't change. Home did.
+Fiddlers fly through it. It's just as good as a stroll.
 
 </More>
 
 </Exercise>
 
-<Explain title="The same notes, home on D">
-
-Those are G major's notes. With A as home, that's A Dorian. With D as home, it's **D Mixolydian**.
-
-It's the mode you get from a major scale's **5th** note.
-
-| Home | Notes | Mode |
-|---|---|---|
-| **G** | G A B C D E F♯ | G major |
-| **A** | A B C D E F♯ G | A Dorian |
-| **D** | D E F♯ G A B C | D Mixolydian |
-
-</Explain>
-
 <Explain title="Major with a flat 7th">
 
-Now build one on A. A major has G♯. **A Mixolydian** has **G**, one fret lower. Nothing pulls up into home, so it sounds relaxed and bluesy.
+The stubborn note is **G**. A major has G♯, which pulls up to home. **A Mixolydian** has plain G, so nothing pulls, and it sounds relaxed and a bit rough.
 
-It's A Dorian with every C raised a fret to **C♯**. It holds all four notes of A7, so it suits dominant 7 chords.
+It fits dominant 7 chords perfectly.
 
 <Fretboard scale="A mixolydian" from={4} to={8} labels="intervals" />
 
 </Explain>
 
-<Exercise title="A Mixolydian, up and down">
+<Exercise title="Polish it, then put it back">
 
-Find the two C♯s: index on the A string, fret 4, and ring finger on the G string, fret 6.
+The first line with G♯, neat and tidy. Then with G. Which one sounds like it lives on a mountain?
 
-<TabPlayer title="A Mixolydian, 5th position" speed={60} loop tex="\tempo 100 . 5.6.8 7.6.8 4.5.8 5.5.8 7.5.8 4.4.8 5.4.8 7.4.8 | 4.3.8 6.3.8 7.3.8 5.2.8 7.2.8 8.2.8 5.1.4 | 5.1.8 8.2.8 7.2.8 5.2.8 7.3.8 6.3.8 4.3.8 7.4.8 | 5.4.8 4.4.8 7.5.8 5.5.8 4.5.8 7.6.8 5.6.4 |" />
-
-</Exercise>
-
-<Exercise title="Sweet, then rough">
-
-Over A, walk down through C♯. Over G, start on G, the flat 7th that gives the mode its edge.
-
-<TabPlayer title="A Mixolydian lick over A and G" speed={70} loop tex="\tempo 90 . 5.2.8{ch 'A'} 7.3.8 6.3.8 4.3.8 7.4.2 | 8.2.8{ch 'G'} 7.2.8 5.2.8 7.3.8 4.3.4 5.4.4 |" />
+<TabPlayer title="Old Joe Clark with G sharp, then G" hand="fret 5" speed={50} loop tex="\tempo 160 .
+5.2.4 7.2.4 9.2.4{txt 'G sharp'} 7.2.4 | 5.2.4 7.3.4 6.3.2 |
+5.2.4 7.2.4 8.2.4{txt 'G'} 7.2.4 | 5.2.4 7.3.4 6.3.2 |" />
 
 </Exercise>
 
-<Exercise title="Your turn over A and G">
+<Exercise title="One riff, two homes">
 
-Improvise in A Mixolydian. Aim for C♯ when A is playing, and G or B when G is.
+The riff never changes. Halfway through, the open string under it does. Hear minor turn into major.
 
-<TabPlayer title="Backing: A – G" backing speed={90} loop tex="\tempo 90 . (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |" />
+<TabPlayer title="The same riff over A, then over D" hand="fret 5" speed={60} loop tex="\tempo 90 .
+0.5{lr}.8{txt 'A underneath'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
+0.5{lr}.8 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
+0.4{lr}.8{txt 'D underneath'} 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |
+0.4{lr}.8 5.2.8 7.2.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 |" />
+
+<More title="What happened">
+
+They're the notes of G major. With A as home, that's A Dorian. With D as home, it's D Mixolydian, the mode on a major scale's 5th note.
+
+</More>
 
 </Exercise>
 
 <Explain title="Which mode is this song in?">
 
-Find home: usually the first chord, or the one the loop keeps coming back to. Then look for the giveaway chord.
-
-Lean on the mode's special note when that chord arrives.
+Find home, usually the first chord. Then look for the giveaway.
 
 | Home | Giveaway | Mode | Special note |
 |---|---|---|---|
@@ -87,9 +73,9 @@ Lean on the mode's special note when that chord arrives.
 
 </Explain>
 
-<Exercise title="Name it, then solo over it">
+<Exercise title="Name it">
 
-Strum each pair. Name its mode, and find its special note on the neck.
+Strum each pair, starting from home. Dorian or Mixolydian?
 
 1. Em – A
 2. D – C
@@ -98,16 +84,25 @@ Strum each pair. Name its mode, and find its special note on the neck.
 
 <More title="Check">
 
-1. E Dorian, C♯.
-2. D Mixolydian, C.
-3. D Dorian, B.
-4. E Mixolydian, D.
+E Dorian, D Mixolydian, D Dorian, E Mixolydian.
 
 </More>
 
-<More title="Then solo">
+</Exercise>
 
-Record one pair on your phone, or ask a friend to strum. Slide the shape so the home note on its low E string is the one you need.
+<Exercise title="Solo over the Hey Jude ending">
+
+You know this loop: I, ♭VII, IV, I. Play in A Mixolydian. Aim for C♯ over A, and G when G arrives.
+
+<TabPlayer title="Backing: A, G, D, A" backing speed={90} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).4{bu} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).4{bu} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |" />
+
+<More title="Need a start?">
+
+Play the first four notes of "Old Joe Clark", then turn them into something else.
 
 </More>
 
@@ -115,10 +110,9 @@ Record one pair on your phone, or ask a friend to strum. Slide the shape so the 
 
 <Done>
 
-- Hear the riff change colour in "One riff, two homes"
+- Play "Old Joe Clark" at 80%
 - Say which one note makes Mixolydian different from the major scale
-- Play "A Mixolydian, up and down" at 100% from memory
-- Improvise for two minutes over A and G, landing on the special note
 - Name a mode from two chords
+- Solo for two minutes over A, G, D, A, landing on the special note
 
 </Done>

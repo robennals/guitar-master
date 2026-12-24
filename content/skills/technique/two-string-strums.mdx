@@ -1,22 +1,28 @@
 ---
 id: two-string-strums
 title: "Strumming just two strings"
-level: 2
 area: technique
 summary: "Make a strum so small that it catches only two strings."
 requires: ["strumming-fewer-strings", "open-chord-a", "open-chord-e", "stopping-the-strings"]
+tunes: ["Gloria (the riff)"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="One string, then two">
+<Exercise title="Two strings, not six">
 
-Hold E. Pick the thickest string alone, then push through it and the next one together.
+Hold E, but strum only the two thickest strings. It should sound deep and tight.
 
 <ChordDiagram name="E" frets="022100" fingers="023100" />
 
-<TabPlayer title="E: one string, then two" speed={60} loop tex="\tempo 70 .
-0.6.4{ch 'E'} (0.6 2.5).4{bd} 0.6.4 (0.6 2.5).4{bd} |" />
+<TabPlayer title="E, two strings only" speed={60} loop tex="\tempo 90 .
+(0.6 2.5).4{bd ch 'E'} (0.6 2.5).4{bd} (0.6 2.5).4{bd} (0.6 2.5).4{bd} |" />
+
+<More title="If you hit more strings">
+
+Rest the pick on string 6 before each strum. Start from there and make the movement shorter.
+
+</More>
 
 </Exercise>
 
@@ -24,86 +30,74 @@ Hold E. Pick the thickest string alone, then push through it and the next one to
 
 A two-string strum is closer to picking than to strumming. Use the same small wrist movement as a single note, but go through **two** strings.
 
-Let the pick stop just short of the third. If it catches that string now and then, it still fits, because you're holding the whole chord.
+You only need the notes you strum. So on E, one finger is enough: string 5, fret 2.
 
-| | Moves from | How far |
-|---|---|---|
-| Full strum | Forearm and wrist | Across every string |
-| Two strings | Wrist only | Through two strings |
+<Fretboard notes="6:0,5:2" from={0} to={4} labels="names" />
 
 </Explain>
 
-<Exercise title="Four small strums on E">
+<Exercise title="One finger, three chords">
 
-Only the two thickest strings, on every beat. It should sound deep and tight.
+Your index finger stays at fret 2 and only changes string. Each strum starts on the thicker string beside it, which is open.
 
-<ChordDiagram name="E" frets="022100" fingers="023100" />
+<TabPlayer title="E, D and A with one finger" hand="shape" speed={60} loop tex="\tempo 100 .
+(0.6 2.5).4{bd ch 'E'} (0.6 2.5).4{bd} (0.6 2.5).4{bd} r.4{txt 'Stop, and move'} |
+(0.4 2.3).4{bd ch 'D'} (0.4 2.3).4{bd} (0.4 2.3).4{bd} r.4{txt 'Stop, and move'} |
+(0.5 2.4).4{bd ch 'A'} (0.5 2.4).4{bd} (0.5 2.4).4{bd} r.4{txt 'Stop, and move'} |" />
 
-<TabPlayer title="E, two strings only" speed={60} loop tex="\tempo 70 .
-(0.6 2.5).4{bd ch 'E'} (0.6 2.5).4{bd} (0.6 2.5).4{bd} (0.6 2.5).4{bd} |" />
+<More title="Which strings?">
 
-<More title="If you hit more strings">
-
-Rest the pick on the low E before each strum. Start from there and make the movement shorter.
+E is strings 6 and 5. D is strings 4 and 3. A is strings 5 and 4.
 
 </More>
 
 </Exercise>
 
-<Exercise title="The same on A">
+<Exercise title="Gloria">
 
-Start on the A string this time, and leave the low E quiet.
+A whole garage-rock song in one bar: two beats of E, one of D, one of A. Round and round, and louder each time.
 
-<ChordDiagram name="A" frets="x02220" fingers="001230" />
+<TabPlayer title="Gloria, two strings at a time" hand="shape" speed={45} loop tex="\tempo 120 .
+(0.6 2.5).4{bd ch 'E'} (0.6 2.5).4{bd} (0.4 2.3).4{bd ch 'D'} (0.5 2.4).4{bd ch 'A'} |" />
 
-<TabPlayer title="A, two strings only" speed={60} loop tex="\tempo 70 .
-(0.5 2.4).4{bd ch 'A'} (0.5 2.4).4{bd} (0.5 2.4).4{bd} (0.5 2.4).4{bd} |" />
+<More title="What we changed">
 
-</Exercise>
+Van Morrison's band, Them, play bigger chords with a busier strum. The three chords go round the same way.
 
-<Exercise title="Small strum, big strum">
-
-Hold A throughout. Two strums on two strings, then two across the whole chord.
-
-<ChordDiagram name="A" frets="x02220" fingers="001230" />
-
-<TabPlayer title="A: two strings, then all five" speed={50} loop tex="\tempo 70 .
-(0.5 2.4).4{bd ch 'A'} (0.5 2.4).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="One finger is enough">
-
-You only need the notes you strum. Use just your index finger, on fret 2 of the D string, then of the A string. Move in the gap.
-
-<TabPlayer title="Two strings, one finger: A then E" speed={50} loop tex="\tempo 80 .
-(0.5 2.4).4{bd ch 'A'} (0.5 2.4).4{bd} (0.5 2.4).4{bd} r.4{txt 'Stop, and move'} |
-(0.6 2.5).4{bd ch 'E'} (0.6 2.5).4{bd} (0.6 2.5).4{bd} r.4{txt 'Stop, and move'} |" />
+</More>
 
 </Exercise>
 
 <Exercise title="Low and tight, then wide open">
 
-Two bars of each chord: small strums first, then full ones. Hold the whole chord, and keep going for two minutes.
+Now hold all of A. Two bars of small strums, then two that hit everything.
 
-<ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-</ChordRow>
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
 
-<TabPlayer title="A and E, two strings then all" speed={50} loop tex="\tempo 80 .
+<TabPlayer title="A, two strings, then all five" speed={50} loop tex="\tempo 130 .
 (0.5 2.4).4{bd ch 'A'} (0.5 2.4).4{bd} (0.5 2.4).4{bd} (0.5 2.4).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Move to E'} |
-(0.6 2.5).4{bd ch 'E'} (0.6 2.5).4{bd} (0.6 2.5).4{bd} (0.6 2.5).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4{txt 'Move to A'} |" />
+(0.5 2.4).4{bd ch 'A'} (0.5 2.4).4{bd} (0.5 2.4).4{bd} (0.5 2.4).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop'} |" />
+
+</Exercise>
+
+<Exercise title="The one-finger band">
+
+E, D and A at fret 2, in any order, for as long as you like. It's very hard to make this sound bad.
+
+1. Try two strums each: A, D, E, D.
+2. Try four on E, then a quick D and A.
+3. Add a stop, and come back in hard.
+4. Finish with one huge strum of a whole E.
 
 </Exercise>
 
 <Done>
 
 - Strum two strings of E ten times without catching the third
-- Play "The same on A" at 100% with the low E silent
-- Play "One finger is enough" at 100% with no late strums
-- Keep "Low and tight, then wide open" going for two minutes at 100%
+- Play "Gloria" at 100%
+- Play "Low and tight, then wide open" at 100%
+- Make up a riff with one finger and three chords
 
 </Done>

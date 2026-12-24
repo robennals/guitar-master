@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: riff-single-notes
     title: "The fuzz riff, one note at a time"
-    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats", "reading-tabs-online"]
+    requires: ["reading-tab", "picking-single-strings", "reading-tabs-online", "one-finger-per-fret", "higher-positions", "long-and-short-notes", "strumming-eighth-notes"]
     tabs:
       - { label: "Ultimate Guitar — the riff as plain notes on the A string, with the chords (version 2, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-tabs-159056" }
   - id: riff-with-slides
     title: "The riff with its slides, as recorded"
-    requires: ["reading-tab", "picking-single-strings", "counting-beats", "slides", "reading-tabs-online"]
+    requires: ["reading-tab", "picking-single-strings", "slides", "reading-tabs-online", "higher-positions", "long-and-short-notes", "strumming-eighth-notes"]
     tabs:
       - { label: "Ultimate Guitar — full transcription of every guitar part, riff with slides and exact rhythm (version 4, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-tabs-1713896" }
       - { label: "Ultimate Guitar — transcription with the riff's slides and rhythm written out (version 3, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-tabs-530379" }
@@ -40,11 +40,13 @@ in rock. Keith Richards played it through a fuzz pedal, a box that makes the
 guitar sound thick, buzzing and a little like a brass section. He has said he
 meant it as a guide for horns that were never added.
 
-The riff is the perfect first riff to learn. It uses **three notes, all on
+The riff is a perfect early riff to learn. It uses **three notes, all on
 one string, all in one small spot on the neck**. If you can
 [read tab](/skills/reading-tab), [pick a single string](/skills/picking-single-strings),
-[fret a clean note](/skills/fretting-a-clean-note) and
-[count the beat](/skills/counting-beats), you can play it today.
+use [one finger per fret](/skills/one-finger-per-fret)
+[away from fret 1](/skills/higher-positions) and count the
+["and" between the beats](/skills/strumming-eighth-notes), you can play it
+today.
 
 This page has three ways in, easiest first:
 
@@ -56,7 +58,7 @@ This page has three ways in, easiest first:
 
 ## Key and progression
 
-- **Key:** E. Standard tuning, no capo.
+- **Key:** E. Standard tuning, no [capo](/skills/capo-basics).
 - **Tempo:** about 136 beats per minute, four beats to the bar. Measurements
   range from 132 to 137.
 - **The riff:** the notes **B, C♯ and D**, on the A string at frets 2, 4
@@ -64,6 +66,9 @@ This page has three ways in, easiest first:
 
 The song alternates between two sections, built from four chords. Chord
 sheets write them like this:
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Section | Chords | Roman numerals |
 |---|---|---|
@@ -81,7 +86,7 @@ intro, under the verses and between sections.
   D hangs in the air. Then the riff walks back down, D to C♯ to B, and starts
   again. Up and back to where you started: it loops for ever without ever
   sounding finished.
-- **The D is the rebel.** In the key of E major, the seventh note should be
+- **The D is the rebel.** [In the key](/skills/what-a-key-is) of E major, the seventh note should be
   D♯. This riff uses plain **D** instead. That one lowered note is what gives
   rock and blues their tough, unsettled sound, and it's also why the D chord
   turns up in the song even though it isn't one of E major's usual chords.
@@ -110,7 +115,7 @@ in tab). Put your hand so that:
 - your **little finger** frets **fret 5** (D).
 
 That's one finger per fret, so your hand never has to move. Press just
-behind each fret wire, as in [fretting a clean note](/skills/fretting-a-clean-note).
+behind each fret wire, as you did for [your first chord](/skills/open-chord-em).
 
 <Fretboard notes="5:2,5:4,5:5" from={0} to={6} labels="names" />
 
@@ -119,6 +124,7 @@ for a clean, ringing sound with no buzz.
 
 <TabPlayer
   title="Warm-up: B, C♯ and D on the A string"
+  hand="fret 2"
   speed={60}
   loop
   tex="\tempo 136 . 2.5.4 2.5.4 2.5.4 2.5.4 | 4.5.4 4.5.4 4.5.4 4.5.4 | 5.5.4 5.5.4 5.5.4 5.5.4 | 4.5.4 4.5.4 2.5.4 2.5.4 |"
@@ -127,7 +133,7 @@ for a clean, ringing sound with no buzz.
 ### 2. Learn the rhythm
 
 Count "1 & 2 & 3 & 4 &" out loud. The **numbers** are the beats; the **&**s
-sit halfway between them, as in [counting the beat](/skills/counting-beats).
+sit halfway between them, as in [strumming down and up](/skills/strumming-eighth-notes).
 
 - **Bar 1:** B on **1**. B again on **2**, held until the "&" of 3. Then a
   quick B, C♯, D on **"& 4 &"**.
@@ -144,6 +150,7 @@ at 50% and only speed up when it feels easy.
 
 <TabPlayer
   title="The riff, every note picked (our simplified version)"
+  hand="fret 2"
   speed={50}
   loop
   tex="\tempo 136 . 2.5.4 2.5.4{d} 2.5.8 4.5.8 5.5.8 | -.5.4{d} 5.5.8 5.5.8 4.5.8 4.5.8 2.5.8 |"
@@ -191,6 +198,7 @@ without a slide line leading into it. Start at 50%.
 
 <TabPlayer
   title="The riff with its slides (our simplified version)"
+  hand="fret 2"
   speed={50}
   loop
   tex="\tempo 136 . 2.5.4 2.5.4{d} 2.5.8 4.5.8 5.5.8 | -.5.4{d} 5.5.8 5.5{sl}.8 4.5.8 4.5{sl}.8 2.5.8 |"
@@ -269,7 +277,7 @@ A for **B7**, then lands on E and A again before the riff comes back.
 
 ## Improvise over it
 
-The song sits on E, A and D, and the notes of **E minor pentatonic** (E G A
+The song sits on E, A and D, and the notes of **E minor [pentatonic](/skills/minor-pentatonic-box-1)** (E G A
 B D) fit over all of it with a bluesy edge, because they include the same D
 the riff uses. In [your first improvisation](/skills/first-improvisation)
 you learn to make short phrases from a handful of notes. Try it here with
@@ -311,7 +319,7 @@ Then repeat your riff over and over, under the whole song. The Stones did.
   as ours does. Simpler tabs write the riff as evenly spaced notes and leave
   the rhythm to your ear. Copy the record.
 - **Slides or picks.** The two full transcriptions slide from D to C♯ and
-  from C♯ to B. One popular tab writes those as pull-offs instead, and the
+  from C♯ to B. One popular tab writes those as [pull-offs](/skills/hammer-ons-and-pull-offs) instead, and the
   simple tabs pick every note. On a fuzzy guitar they sound much the same.
 - **Where the riff sits.** Almost every tab plays it on the A string at frets
   2, 4 and 5. One tab doubles it an octave higher on the G string (frets 4,

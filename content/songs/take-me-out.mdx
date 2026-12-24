@@ -20,7 +20,7 @@ arrangements:
       - { label: "Ultimate Guitar — Official tab, every part as recorded (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/franz-ferdinand/take-me-out-official-1911499" }
   - id: second-guitar
     title: "The second guitar's answering line"
-    requires: ["hammer-ons-and-pull-offs", "alternate-picking", "muting-unused-strings"]
+    requires: ["hammer-ons-and-pull-offs", "alternate-picking", "muting-unused-strings", "sixteenth-note-picking"]
     tabs:
       - { label: "Ultimate Guitar — tab of every guitar part; learn Guitar 2 in [SECTION 4], [SECTION 6] and [SECTION 8] (version 8, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/franz-ferdinand/take-me-out-tabs-1455055" }
 depths:
@@ -59,7 +59,7 @@ in the middle of a song, without falling apart.
 
 ## Key and progression
 
-- **Key:** E minor. Standard tuning, no capo.
+- **Key:** E minor. Standard tuning, no [capo](/skills/capo-basics).
 - **Tempo:** two speeds. The opening runs at about **140** beats per minute;
   the slow part sits at about **105**.
 - **The fast opening.** The guitars play two-note shapes on the A and D
@@ -77,6 +77,9 @@ in the middle of a song, without falling apart.
   moves down to **C** and a bar on **D**, over and over. Some chord sheets
   write this four-bar loop as Em – Em – Am – Bm instead (see the warning at
   the end). A middle section moves through **Am – C – D**.
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Section | Tempo | What the guitar plays |
 |---|---|---|
@@ -129,6 +132,7 @@ to full speed. Pick only the A and D strings.
 
 <TabPlayer
   title="The fast opening's shapes (our simplified version)"
+  hand="shape"
   speed={60}
   loop
   tex="\tempo 140 .
@@ -169,6 +173,7 @@ each chord, eight on each E5. Start at 60%.
 
 <TabPlayer
   title="The build (our simplified version)"
+  hand="shape"
   speed={60}
   loop
   tex="\tempo 140 .
@@ -200,6 +205,7 @@ to 105. Don't rush the last bars: the slow tempo should feel like a relief.
 
 <TabPlayer
   title="The tempo drop: 140 down to 105 (our own exercise)"
+  hand="shape"
   tex="\tempo 140 .
 (7.5 9.3).8{txt 'E octave, D string muted' ch 'Em'} (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 |
 \tempo 128 (7.5 9.3).8{ch 'Em'} (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 (7.5 9.3).8 |
@@ -226,6 +232,7 @@ so the strings go dead.
 
 <TabPlayer
   title="Choppy E minor (our simplified version)"
+  hand="shape"
   speed={70}
   loop
   tex="\tempo 105 . (7.5{pm} 9.3{pm}).4{ch 'Em'} (7.5{pm} 9.3{pm}).4 (7.5{pm} 9.3{pm}).4 (x.5 x.3).8 (x.5 x.3).8 | (7.5{pm} 9.3{pm}).4{ch 'Em'} (7.5{pm} 9.3{pm}).4 (7.5{pm} 9.3{pm}).8 (x.5 x.3).8 r.4 |"
@@ -247,6 +254,7 @@ alternate down and up strokes. Start at 60% and work up to full speed.
 
 <TabPlayer
   title="The main riff (our simplified version)"
+  hand="frets 7, 5"
   speed={60}
   loop
   tex="\tempo 105 .
@@ -271,6 +279,7 @@ fretting finger sounds the second.
 
 <TabPlayer
   title="The D bar and the run back to E (our own drill)"
+  hand="fret 7"
   speed={60}
   loop
   tex="\tempo 105 . 7.3.8{txt 'Index at fret 7' ch 'D'} 7.3.8 7.3.8 7.3.8 9.4{h}.16 7.4.16 10.5.8 10.5.16 7.5.16 r.8 |"
@@ -289,7 +298,7 @@ While one guitar plays the riff, the other answers it with a higher line
 that crosses three strings: a note on the **B string at fret 8**, then the
 **G string at fret 9**, a **pull-off from 9 to 7**, a dip to the **D string
 at fret 9**, and back up. All of those notes (G, E, D, B) belong to the E
-minor pentatonic scale, so it fits the riff perfectly.
+minor [pentatonic](/skills/minor-pentatonic-box-1) scale, so it fits the riff perfectly.
 
 **Play our simplified version of the line.** Keep your index at fret 7 and
 ring finger at fret 9; your middle finger takes the B string at fret 8.
@@ -297,6 +306,7 @@ Start at 60%.
 
 <TabPlayer
   title="The answering line (our simplified version)"
+  hand="fret 7"
   speed={60}
   loop
   tex="\tempo 105 . 8.2.8{txt 'Index at fret 7' ch 'Em'} 9.3.8 9.3{h}.16 7.3.16 9.4.8 7.3.8 9.3.8 9.3.4 |"
@@ -319,6 +329,7 @@ Here is **our own drill** for that hand position.
 
 <TabPlayer
   title="Hammer-ons at the 12th fret (our own drill)"
+  hand="fret 9"
   speed={60}
   loop
   tex="\tempo 105 . 9.3{h}.8{txt 'Index at fret 9'} 12.3.8 12.2.4 9.3{h}.8 12.3.8 12.2.8 9.3.8 |"
