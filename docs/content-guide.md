@@ -49,6 +49,8 @@ before.** Technique is how they get there, never the point.
   "This is a fun exercise!"
 - **`tunes`** in the frontmatter lists the one to three tunes people will play, and
   shows on the lesson's row as "You'll play: …".
+- **Spread the songs around.** A tune can be in three lessons at most, which a test
+  checks. Lots of songs share the same chords, so choose one we haven't used.
 
 ## One skill per lesson
 

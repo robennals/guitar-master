@@ -21,3 +21,10 @@ test('every linked tab comes after the lessons that teach how to read it', () =>
   );
   expect(missing).toEqual([]);
 });
+
+test('no tune is played in more than three lessons', () => {
+  const lessons = new Map<string, string[]>();
+  for (const skill of loadContent().skills.values())
+    for (const tune of new Set(skill.tunes.map((t) => t.replace(/ \(.*/, '')))) lessons.set(tune, [...(lessons.get(tune) ?? []), skill.id]);
+  expect([...lessons].filter(([, ids]) => ids.length > 3)).toEqual([]);
+});
