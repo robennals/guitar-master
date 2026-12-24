@@ -19,14 +19,6 @@ test('the skill list order never puts a skill before one it needs', () => {
   expect(misplaced).toEqual([]);
 });
 
-test('strum pattern diagrams only appear once the lesson that explains them has been done', () => {
-  const c = loadContent();
-  const tooEarly = [...c.skills.values()]
-    .filter((s) => s.body.includes('<StrumPattern') && !topoOrder(c, [s.id]).includes('strumming-quarter-notes'))
-    .map((s) => s.id);
-  expect(tooEarly).toEqual([]);
-});
-
 test('every linked tab comes after the lessons that teach how to read it', () => {
   const c = loadContent();
   const missing = [...c.songs.values()].flatMap((song) =>

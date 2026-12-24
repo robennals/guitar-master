@@ -1,0 +1,117 @@
+---
+id: stopping-the-strings
+title: "Stopping the strings"
+level: 2
+area: rhythm
+summary: "Cut a chord short with the side of your picking hand, so the silence is in time too."
+requires: ["strumming-quarter-notes", "open-chord-a", "long-and-short-notes"]
+newChords: []
+outline: false
+---
+
+<Exercise title="Strum, then stop">
+
+Let the chord ring for two beats. On beat 3, lay the side of your picking hand across all the strings and leave it there.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="Em: two beats of sound, two of silence" speed={60} loop tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} r.2{txt 'Stop'} |" />
+
+<More title="Which part of the hand?">
+
+The fleshy edge below your little finger, the part that would touch a table if you were writing.
+
+</More>
+
+<More title="If you hear a thump">
+
+You're hitting the strings. Lay your hand down gently, as if closing a book.
+
+</More>
+
+</Exercise>
+
+<Explain title="Silence is part of the rhythm">
+
+A chord goes on ringing until something stops it. So a gap in the music is something you **play**: your hand comes down on a beat, just as a strum does.
+
+Keep holding the chord with your other hand. Then it's ready for the next strum.
+
+<Beats label="Strum on 1, stop on 3" pattern="2 r2" />
+
+</Explain>
+
+<Exercise title="On, off, on, off">
+
+Now each chord lasts one beat. Strum on 1 and 3, stop on 2 and 4.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="Em, stopped every other beat" speed={50} loop tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} r.4 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 |" />
+
+</Exercise>
+
+<Exercise title="Stop on beat 4">
+
+Three strums, then silence. Lift your hand off again in time for beat 1.
+
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
+
+<TabPlayer title="A with a stop on beat 4" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop'} |" />
+
+</Exercise>
+
+<Exercise title="Strum, strum, stop, strum">
+
+The stop comes in the middle, so you have one beat to get your hand down and back up.
+
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
+
+<TabPlayer title="A with a stop on beat 3" speed={50} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop'} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Change in the silence">
+
+Stop on beat 4 and change chord while your picking hand keeps the strings quiet.
+
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="A and E, changing in the gap" speed={50} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop, and move'} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4{txt 'Stop, and move'} |" />
+
+</Exercise>
+
+<Exercise title="Stops that sound like rock">
+
+Two stops in each chord: one in the middle, then one to change in. Keep it going for two minutes.
+
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="A and E with stops" speed={50} loop tex="\tempo 90 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Move to E'} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4{txt 'Move to A'} |" />
+
+</Exercise>
+
+<Done>
+
+- Stop Em on the beat with no thump and no string still ringing
+- Play "On, off, on, off" at 100% with sound and silence the same length
+- Play "Change in the silence" at 100% with the next chord on beat 1
+- Keep "Stops that sound like rock" going for two minutes at 100%
+
+</Done>

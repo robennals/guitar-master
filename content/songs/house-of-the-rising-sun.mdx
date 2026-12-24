@@ -9,13 +9,13 @@ outline: false
 arrangements:
   - id: strummed
     title: "Strummed in 6/8 with open chords and the easy F"
-    requires: ["open-chord-am", "open-chord-c", "open-chord-d", "open-chord-e", "easy-f-chord", "strumming-eighth-notes", "reading-a-chord-sheet"]
+    requires: ["open-chord-am", "open-chord-c", "open-chord-d", "open-chord-e", "easy-f-chord", "strumming-eighth-notes", "reading-a-chord-sheet", "six-eight-time"]
     tabs:
       - { label: "Ultimate Guitar — chords Am, C, D, F, E for the whole song, with organ notes (most popular version, rated 4.8; its F box shows a full barre, but the easy F on this page works everywhere)", url: "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-18688" }
       - { label: "Ultimate Guitar — chords Am, C, D, F, E, with each section's chords (version 3, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-chords-763620" }
   - id: picked
     title: "Hilton Valentine's picked part"
-    requires: ["arpeggio-picking", "open-chord-am", "open-chord-d", "open-chord-e", "easy-f-chord", "arpeggios-through-changes"]
+    requires: ["arpeggio-picking", "open-chord-am", "open-chord-d", "open-chord-e", "easy-f-chord", "arpeggios-through-changes", "six-eight-time", "sixteenth-note-picking", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of the picked intro, with the quick note pair, open D and the four-string F (intro version 2, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-tabs-45131" }
       - { label: "Ultimate Guitar — the whole song as picked chords, same shapes (tab version 2, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/the-animals/house-of-the-rising-sun-tabs-598611" }
@@ -114,8 +114,7 @@ bar two big swings, each split into three. Picking six even notes per bar
 turns that into a constant rolling motion, like a slow wave. When you play
 it, feel the two big beats, not the six small ones. Counting all six out
 loud is how you learn it; feeling two is how it grooves. (The
-[swing, shuffle and 3/4 lesson](/skills/swing-and-shuffle) has more on
-three-based rhythms, if you want to go further.)
+[6/8 lesson](/skills/six-eight-time) teaches the count.)
 
 ## Playing it: strummed in 6/8
 
@@ -142,7 +141,7 @@ Start with just two down-strums per bar, on the big beats 1 and 4. Count
   title="Two strums per bar: Am, C, D, F"
   speed={60}
   loop
-  tex="\tempo 117 \ts 6 8 . (0.5 2.4 2.3 1.2 0.1).4{d bd} (0.5 2.4 2.3 1.2 0.1).4{d bd} | (3.5 2.4 0.3 1.2 0.1).4{d bd} (3.5 2.4 0.3 1.2 0.1).4{d bd} | (0.4 2.3 3.2 2.1).4{d bd} (0.4 2.3 3.2 2.1).4{d bd} | (3.4 2.3 1.2 1.1).4{d bd} (3.4 2.3 1.2 1.1).4{d bd} |"
+  tex="\tempo 117 \ts 6 8 . (0.5 2.4 2.3 1.2 0.1).4{d bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{d bd} | (3.5 2.4 0.3 1.2 0.1).4{d bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{d bd} | (0.4 2.3 3.2 2.1).4{d bd ch 'D'} (0.4 2.3 3.2 2.1).4{d bd} | (3.4 2.3 1.2 1.1).4{d bd ch 'F'} (3.4 2.3 1.2 1.1).4{d bd} |"
 />
 
 ### 2. The full 6/8 strum
@@ -159,7 +158,7 @@ and the up-strums are light, catching only the top strings.
   title="Down, down, up in 6/8: Am to E"
   speed={50}
   loop
-  tex="\tempo 117 \ts 6 8 . (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} | (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} |"
+  tex="\tempo 117 \ts 6 8 . (0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} | (0.6 2.5 2.4 1.3 0.2 0.1).8{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} |"
 />
 
 ### 3. The chord changes
@@ -205,7 +204,7 @@ listen for every note still ringing when the next one starts.
   title="The picked pattern: Am, C, D, F (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 117 \ts 6 8 . :8 0.5{lr}.8{txt 'Hold Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 3.5{lr}.8{txt 'Hold C'} 2.4{lr} 0.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 0.4{lr}.8{txt 'Hold D'} 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 2.3{lr} | 3.4{lr}.8{txt 'Hold easy F'} 2.3{lr} 1.2{lr} 1.1{lr} 1.2{lr} 2.3{lr} |"
+  tex="\tempo 117 \ts 6 8 . :8 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 3.5{lr}.8{txt 'Hold' ch 'C'} 2.4{lr} 0.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 2.3{lr} | 3.4{lr}.8{txt 'Hold easy F' ch 'F'} 2.3{lr} 1.2{lr} 1.1{lr} 1.2{lr} 2.3{lr} |"
 />
 
 **Now the second half: Am, E, Am, E.** This is where E's G♯ (the G string at
@@ -215,7 +214,7 @@ fret 1) pulls back to the A minor chord.
   title="The picked pattern: Am, E, Am, E (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 117 \ts 6 8 . :8 0.5{lr}.8{txt 'Hold Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 0.6{lr}.8{txt 'Hold E'} 2.5{lr} 2.4{lr} 1.3{lr} 0.2{lr} 1.3{lr} | 0.5{lr}.8{txt 'Hold Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 0.6{lr}.8{txt 'Hold E'} 2.5{lr} 2.4{lr} 1.3{lr} 0.2{lr} 1.3{lr} |"
+  tex="\tempo 117 \ts 6 8 . :8 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 0.6{lr}.8{txt 'Hold' ch 'E'} 2.5{lr} 2.4{lr} 1.3{lr} 0.2{lr} 1.3{lr} | 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} | 0.6{lr}.8{txt 'Hold' ch 'E'} 2.5{lr} 2.4{lr} 1.3{lr} 0.2{lr} 1.3{lr} |"
 />
 
 ### Closer to the record: the quick pair
@@ -232,7 +231,7 @@ Learn the even version first; add the quick pair when that's smooth.
   title="Am with the quick pair (closer to the record)"
   speed={50}
   loop
-  tex="\tempo 117 \ts 6 8 . 0.5{lr}.8{txt 'Hold Am'} 2.4{lr}.16 2.3{lr}.16 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |"
+  tex="\tempo 117 \ts 6 8 . 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr}.16 2.3{lr}.16 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |"
 />
 
 ### Common problems

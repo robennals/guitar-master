@@ -3,12 +3,26 @@ id: playing-with-a-metronome
 title: "Playing with a metronome"
 level: 1
 area: rhythm
-summary: "Lock in with a click, and use it to speed up without getting sloppy."
+summary: "Lock in with a click, and use it to build up speed."
 requires: ["strumming-quarter-notes"]
 outline: false
 videos:
   - { title: "JustinGuitar — How and Why to Use a Metronome", url: "https://www.youtube.com/watch?v=sNa44EmrsDc" }
 ---
+
+<Explain title="How fast?">
+
+**Tempo** is how fast the beats go, in **beats per minute**, or **BPM**. A **metronome** clicks at whatever tempo you choose. There's one in every player here, under Options.
+
+The player's speed is a percentage. If an exercise is 80 BPM, 100% is 80 and 75% is 60.
+
+| Tempo | Feels like |
+|---|---|
+| 60 BPM | a clock ticking |
+| 90 BPM | an easy walk |
+| 120 BPM | a brisk walk |
+
+</Explain>
 
 <Exercise title="Hide the click">
 
@@ -17,8 +31,8 @@ Turn on the player's metronome and listen for four clicks. Then strum on every c
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Em with the click" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
 
 <More title="If you can't hear the click">
 
@@ -54,7 +68,7 @@ Strum on 1 and 3 only. With more empty space, it's easier to drift.
 
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="Strum on 1 and 3" speed={75} loop tex="\tempo 80 . (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |" />
+<TabPlayer title="Strum on 1 and 3" speed={75} loop tex="\tempo 80 . (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |" />
 
 </Exercise>
 
@@ -65,8 +79,8 @@ One strum a bar. Can you still make the click on beat 1 disappear?
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="One strum a bar" speed={75} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
 
 </Exercise>
 
@@ -99,10 +113,10 @@ On this player, 60% speed is 60 BPM. Add 5% after every four perfect rounds, and
 </ChordRow>
 
 <TabPlayer title="Speed ladder: Em and Am" speed={60} loop tex="\tempo 100 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
 
 <More title="How fast is fast?">
 
@@ -112,7 +126,7 @@ Slow ballads sit around 60 to 80 BPM. Most pop and rock is between 90 and 130.
 
 <More title="If you're late on the change">
 
-Lift off for the last strum before it, as in [your first chord](/skills/open-chord-em), so your fingers get a beat to move.
+Keep strumming, and let the chord catch up. The click is what counts here.
 
 </More>
 
@@ -128,10 +142,10 @@ Four strums on Em, two on Am, four on Em, then one held Am. If you slip, keep go
 </ChordRow>
 
 <TabPlayer title="Changing chords and note lengths" speed={75} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'Am, let it ring'} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
 
 </Exercise>
 

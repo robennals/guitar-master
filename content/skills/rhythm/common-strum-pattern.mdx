@@ -4,7 +4,7 @@ title: "The strum pattern that fits everything"
 level: 2
 area: rhythm
 summary: "D-DU-UDU: the pattern behind countless pop and rock songs."
-requires: ["strumming-eighth-notes", "open-chord-g", "open-chord-c", "open-chord-d"]
+requires: ["missing-strums", "open-chord-g", "open-chord-c", "open-chord-d"]
 outline: false
 videos:
   - { title: "JustinGuitar — The most common strumming pattern of all time", url: "https://www.youtube.com/watch?v=6LmQCdt_ZhQ" }
@@ -14,7 +14,7 @@ videos:
 
 This one pattern fits a huge number of pop, rock and folk songs. It's down-up strumming with two misses: the "and" after 1, and **beat 3**.
 
-Missing a downstroke is new. It puts two upstrokes in a row and gives the pattern its skip.
+Missing beat 3 puts two upstrokes in a row, and that gives the pattern its skip.
 
 <StrumPattern pattern="D-DU-UDU" frets="022000" tempo={70} />
 
@@ -35,8 +35,8 @@ Now miss the "and" after 1 too. Say "one, two-and, and-four-and".
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="The whole pattern on Em" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
 
 <More title="If the second half comes early">
 
@@ -59,12 +59,35 @@ Bar 1 is only the downstrokes, on 1, 2 and 4: the pattern's **skeleton**. In bar
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 <TabPlayer title="Skeleton bar, full bar" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Skeleton'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Full pattern'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Skeleton' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Full pattern' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
 
 <More title="When to use the skeleton">
 
 It's a pattern in its own right. Use it when a song is too fast for the full one, or when a verse wants to be calmer.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Two bars, then change">
+
+Two bars give you time to settle into the pattern before each change.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="The pattern on Em and C, two bars each" speed={60} loop tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+
+<More title="If the change breaks the pattern">
+
+Play only the skeleton in the bar after the change. Bring the upstrokes back in the bar after that.
 
 </More>
 
@@ -75,17 +98,17 @@ It's a pattern in its own right. Use it when a song is too fast for the full one
 Change on beat 1 every time, keeping the skip in the middle of each bar.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="The pattern through G, D, Em, C" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
@@ -94,60 +117,34 @@ Change on beat 1 every time, keeping the skip in the middle of each bar.
 Two calm bars, then two full ones. The beat stays put when the upstrokes come in.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="Skeleton verse, full-pattern chorus" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Verse: G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Chorus: G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Stop, then come back in">
-
-The fourth bar is one strum of A, left to ring. Count through it and start again exactly on beat 1.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-</ChordRow>
-
-<TabPlayer title="Pattern, then a held chord" speed={60} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).1{bd txt 'Let it ring'} |" />
-
-</Exercise>
-
-<Exercise title="One-minute changes: G and C">
-
-You're about to need this change at 90 beats a minute. Aim for 40.
-
-<ChangeTimer from="G" to="C" scoreKey="changes:g-c-strum" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Verse: G' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Chorus: G' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 </Exercise>
 
 <Exercise title="A song-length loop">
 
-Only the last upstroke of the D bar is open strings. Keep going for two minutes, and let a bad change go by without stopping.
+The same pattern at the speed of a real song. Keep going for two minutes, and let a bad change go by without stopping.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="G, C, G, D with the pattern" speed={60} loop tex="\tempo 90 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 0.3 0.2 0.1).8{bu txt 'Open'} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 </Exercise>
 
@@ -156,7 +153,6 @@ Only the last upstroke of the D bar is open strings. Keep going for two minutes,
 - Say the pattern while you play it: "one, two-and, and-four-and"
 - Play "The whole pattern" at 100% for a minute with your hand never stopping
 - Play "Four chords, a bar each" at 100%, four times round
-- Play "Stop, then come back in" at 100% and land on beat 1
 - Keep "A song-length loop" going for two minutes at 80% or faster
 
 </Done>

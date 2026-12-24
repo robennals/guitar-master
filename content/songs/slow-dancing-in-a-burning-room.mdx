@@ -9,18 +9,18 @@ outline: false
 arrangements:
   - id: capo-chords
     title: "Open chords with a capo on fret 4"
-    requires: ["open-chord-am", "open-chord-c", "open-chord-g", "easy-f-chord", "open-chord-dm", "capo-basics", "common-strum-pattern", "reading-a-chord-sheet", "strumming-through-changes"]
+    requires: ["open-chord-am", "open-chord-c", "open-chord-g", "easy-f-chord", "open-chord-dm", "capo-basics", "common-strum-pattern", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords as Am, F, C and G with a capo on fret 4; it leaves out the bridge, which is Dm in these shapes (chords version 4, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/john-mayer/slow-dancing-in-a-burning-room-chords-1400244" }
   - id: thumb-over
     title: "Thumb-over chords with double-stop fills"
-    requires: ["hendrix-style-chords", "double-stops", "slides", "barre-e-shape"]
+    requires: ["hendrix-style-chords", "double-stops-in-thirds", "slides", "barre-e-shape"]
     tabs:
       - { label: "Ultimate Guitar — short tab of the intro, verse, chorus and bridge grips with their fills; the clearest place to start (intro version 1, rated 4.4)", url: "https://tabs.ultimate-guitar.com/tab/john-mayer/slow-dancing-in-a-burning-room-tabs-361111" }
       - { label: "Ultimate Guitar — fuller rhythm-part tab with ghost bass notes in brackets; stop before its [Solo/Interlude] section, which needs bends (tab version 1, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/john-mayer/slow-dancing-in-a-burning-room-tabs-449994" }
   - id: solo
     title: "The album solo"
-    requires: ["pentatonic-across-the-neck", "string-bending", "vibrato", "slides", "phrasing", "mixing-major-and-minor-pentatonic", "combining-lead-techniques"]
+    requires: ["pentatonic-across-the-neck", "string-bending", "vibrato", "slides", "phrasing", "mixing-major-and-minor-pentatonic", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the album solo with bends, releases, slides and vibrato (solo version 4, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/john-mayer/slow-dancing-in-a-burning-room-tabs-2569428" }
       - { label: "Ultimate Guitar — the album solo, another transcription; its string names are printed upside down (the top line is the thin high e) and ^ means bend (solo version 1, rated 4.4)", url: "https://tabs.ultimate-guitar.com/tab/john-mayer/slow-dancing-in-a-burning-room-tabs-413658" }
@@ -48,7 +48,7 @@ The song teaches you three things, one per arrangement:
   already know.
 - **Rhythm guitar that sings.** On the record Mayer grips each chord with
   his thumb over the neck, as in [Little Wing](/songs/little-wing), and
-  fills the gaps with [double stops](/skills/double-stops) walking down
+  fills the gaps with [double stops](/skills/double-stops-in-thirds) walking down
   the scale. This is the [thumb-over style](/skills/hendrix-style-chords)
   in a modern song.
 - **A solo built from a few notes played beautifully.** The solo is almost
@@ -111,7 +111,7 @@ four frets, so these open shapes sound in the record's key:
 </ChordRow>
 
 <ChordRow>
-  <ChordDiagram name="G shape (B)" frets="320003" fingers="210003" />
+  <ChordDiagram name="G shape (B)" frets="320003" fingers="320004" />
   <ChordDiagram name="Dm shape (F♯m)" frets="xx0231" fingers="000231" />
 </ChordRow>
 
@@ -176,7 +176,7 @@ The fills come from three moves:
 - **Double stops walking down in thirds.** Between C♯m and A, Mayer plays
   pairs of notes on the D and G strings, stepping down the scale: C♯ + E,
   then B + D♯, then A + C♯, then G♯ + B. Each pair is two notes a third
-  apart, as in [double stops](/skills/double-stops), and each pair belongs
+  apart, as in [double stops](/skills/double-stops-in-thirds), and each pair belongs
   to the key.
 - **Hammering into the 3rd.** On A, hammer the G string from fret 4 to
   fret 6: B up to C♯, the chord's 3rd. On B, the same move at frets 8 to
@@ -194,8 +194,8 @@ with a hammer into each chord's 3rd. Start at 50% and keep it soft.
   speed={50}
   loop
   tex="\tempo 67 .
-(9.6 11.4 9.3 9.2).4{txt 'Hold C#m, thumb over'} 9.5{sl}.8 11.5.8 (11.4 9.3).8{txt 'Thirds, walking down'} (9.4 8.3).8 (7.4 6.3).8 (6.4 4.3).8 |
-(5.6 7.4 6.3 5.2).4{txt 'Hold A, thumb over'} 4.3{h}.8 6.3.8 (0.6 6.4 4.3 5.2).4{txt 'Hold E'} 4.4{h}.8 6.4.8 |"
+(9.6 11.4 9.3 9.2).4{txt 'Hold C#m, thumb over' ch 'C#m'} 9.5{sl}.8 11.5.8 (11.4 9.3).8{txt 'Thirds, walking down'} (9.4 8.3).8 (7.4 6.3).8 (6.4 4.3).8 |
+(5.6 7.4 6.3 5.2).4{txt 'Hold A, thumb over' ch 'A'} 4.3{h}.8 6.3.8 (0.6 6.4 4.3 5.2).4{txt 'Hold' ch 'E'} 4.4{h}.8 6.4.8 |"
 />
 
 **2. The chorus move.** Hold the B grip and hammer the G string from fret
@@ -207,8 +207,8 @@ fret 9 to fret 10. Start at 50%.
   speed={50}
   loop
   tex="\tempo 67 .
-(7.6 9.4 8.3 7.2).4{txt 'Hold B, thumb over'} 8.3{h}.8 9.3.8 8.3{h}.8 9.3.8 7.2.4 |
-(9.6 11.4 9.3 9.2).4{txt 'Hold C#m'} 9.2{h}.8 10.2.8 9.2{h}.8 10.2.8 9.2.4 |"
+(7.6 9.4 8.3 7.2).4{txt 'Hold B, thumb over' ch 'B'} 8.3{h}.8 9.3.8 8.3{h}.8 9.3.8 7.2.4 |
+(9.6 11.4 9.3 9.2).4{txt 'Hold' ch 'C#m'} 9.2{h}.8 10.2.8 9.2{h}.8 10.2.8 9.2.4 |"
 />
 
 - **Let the grip ring under the fills.** Lift only the finger the fill

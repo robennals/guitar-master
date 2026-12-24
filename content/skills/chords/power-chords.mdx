@@ -1,38 +1,40 @@
 ---
 id: power-chords
 title: "Power chords"
-level: 2
+level: 3
 area: chords
-summary: "Two- and three-note rock chords you can slide anywhere."
-requires: ["notes-on-low-strings", "fretting-a-clean-note", "strumming-eighth-notes", "reading-a-chord-sheet"]
+summary: "Two-note rock chords, all one shape that slides anywhere."
+requires: ["notes-on-low-strings", "rock-rhythm-riff", "reading-a-chord-sheet"]
+newChords: ["355xxx/134000", "x355xx/013400", "022xxx/012000", "x022xx/001200"]
 outline: false
 videos:
   - { title: "JustinGuitar — Your Ultimate Power Chords Guide for Beginners", url: "https://www.youtube.com/watch?v=ZBYoI7e3v5Y" }
 ---
 
+<Exercise title="A two-string chord at fret 3">
+
+Index on fret 3 of the low E string, ring finger on fret 5 of the A string. Strum just those two.
+
+<TabPlayer title="G5 on two strings" speed={60} loop tex="\tempo 80 .
+(3.6 5.5).4{bd ch 'G5'} (3.6 5.5).4{bd} (3.6 5.5).4{bd} (3.6 5.5).4{bd} |" />
+
+</Exercise>
+
 <Explain title="Neither happy nor sad">
 
-A **power chord** has only two different notes: the **root**, which names it, and the **fifth**, five letter names up. **G5** is G and D, with a second G on top.
+That's a **power chord**. It has only two notes: the **root**, which names it, and the note **seven frets higher**.
 
-The note that makes a chord major or minor is missing, so a power chord can stand in for either.
+Here they're G and D. D is the fifth letter counting from G, so the chord is called **G5**.
 
-<Fretboard notes="6:3,5:5,4:5" from={0} to={6} labels="names" />
+The note that would make it major or minor is missing, so it can stand in for either.
 
-</Explain>
-
-<Explain title="A chart from further up the neck">
-
-This chart has no thick line at the top, because it doesn't start at the nut. The **3fr** beside it means its top row is **fret 3**.
-
-So your index goes on fret 3, and your ring and little fingers on fret 5.
-
-<ChordDiagram name="G5" frets="355xxx" fingers="134000" />
+<Fretboard notes="6:3,5:5" from={0} to={6} labels="names" />
 
 </Explain>
 
-<Exercise title="Ten clean strums of G5">
+<Exercise title="Add your little finger">
 
-Strum only the three thickest strings.
+It plays G again, higher up, for a fuller sound. The chart's **3fr** means its top row is fret 3, not fret 1. Strum the three thickest strings.
 
 <CleanStrums name="G5" frets="355xxx" fingers="134000" count={10} />
 
@@ -44,7 +46,13 @@ Leave your little finger off. Two notes are a complete power chord.
 
 <More title="Another way to finger it">
 
-Many players lay the ring finger flat across both higher notes and don't use the little finger. Both ways are common. Pick the easier one.
+Many players lay the ring finger flat across both higher notes and don't use the little finger. Pick whichever is easier.
+
+</More>
+
+<More title="If thin strings ring too">
+
+Let the underside of your index rest lightly on them. There's [a whole lesson](/skills/muting-unused-strings) on this for later.
 
 </More>
 
@@ -52,13 +60,15 @@ Many players lay the ring finger flat across both higher notes and don't use the
 
 <Exercise title="Slide the whole shape">
 
-G5, then up to B♭5 and C5. Loosen your grip, move from your elbow, and press again when you arrive. The gaps between your fingers never change.
+Loosen your grip, move from your elbow, and press again when you arrive. The gaps between your fingers never change.
 
 <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
 
-<TabPlayer title="Power chords on the low E string" speed={60} loop tex="\tempo 100 .
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (6.6 8.5 8.4).8{bd} (6.6 8.5 8.4).8{bd} (8.6 10.5 10.4).8{bd} (8.6 10.5 10.4).8{bd} |
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (6.6 8.5 8.4).8{bd} (6.6 8.5 8.4).8{bd} (3.6 5.5 5.4).4{bd} |" />
+<TabPlayer title="G5, A5, C5, A5 on the low E string" speed={60} loop tex="\tempo 80 .
+(3.6 5.5 5.4).4{bd txt 'Index at fret 3' ch 'G5'} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} |
+(5.6 7.5 7.4).4{bd txt 'Index at fret 5' ch 'A5'} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} |
+(8.6 10.5 10.4).4{bd txt 'Index at fret 8' ch 'C5'} (8.6 10.5 10.4).4{bd} (8.6 10.5 10.4).4{bd} (8.6 10.5 10.4).4{bd} |
+(5.6 7.5 7.4).4{bd txt 'Index at fret 5' ch 'A5'} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} (5.6 7.5 7.4).4{bd} |" />
 
 </Exercise>
 
@@ -71,9 +81,11 @@ The same shape works one string over, with its root on the A string. G5 to C5 cr
   <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
 </ChordRow>
 
-<TabPlayer title="G5, C5 and D5" speed={60} loop tex="\tempo 100 .
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
-(5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).4{bd} |" />
+<TabPlayer title="G5, C5, D5, C5" speed={60} loop tex="\tempo 80 .
+(3.6 5.5 5.4).4{bd ch 'G5'} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} (3.6 5.5 5.4).4{bd} |
+(3.5 5.4 5.3).4{bd ch 'C5'} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} |
+(5.5 7.4 7.3).4{bd ch 'D5'} (5.5 7.4 7.3).4{bd} (5.5 7.4 7.3).4{bd} (5.5 7.4 7.3).4{bd} |
+(3.5 5.4 5.3).4{bd ch 'C5'} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} (3.5 5.4 5.3).4{bd} |" />
 
 </Exercise>
 
@@ -94,96 +106,24 @@ Your index finger's note names the chord. Say each of these, then play it within
 
 </Exercise>
 
-<Explain title="Quiet the other strings">
+<Exercise title="With an open root">
 
-Rock strumming is too wild to aim at three strings, so stop the others from ringing.
-
-Let the underside of your index lie **lightly** across the thinner strings, touching but not pressing. When the root is on the A string, let your index fingertip also touch the low E.
-
-<ChordRow>
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
-</ChordRow>
-
-</Explain>
-
-<Exercise title="Hit all six, hear three">
-
-Strum right across every string. An × in the tab is a string you hit but keep silent.
-
-<ChordRow>
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
-</ChordRow>
-
-<TabPlayer title="G5 and C5, strumming all six strings" speed={50} loop tex="\tempo 80 .
-(3.6 5.5 5.4 x.3 x.2 x.1).4{bd txt 'G5'} (3.6 5.5 5.4 x.3 x.2 x.1).4{bd} (3.6 5.5 5.4 x.3 x.2 x.1).4{bd} (3.6 5.5 5.4 x.3 x.2 x.1).4{bd} |
-(x.6 3.5 5.4 5.3 x.2 x.1).4{bd txt 'C5'} (x.6 3.5 5.4 5.3 x.2 x.1).4{bd} (x.6 3.5 5.4 5.3 x.2 x.1).4{bd} (x.6 3.5 5.4 5.3 x.2 x.1).4{bd} |" />
-
-<More title="If a note sneaks through">
-
-Hold the chord and pick the silent strings one at a time to find it. Then flatten your index a little more over that string.
-
-</More>
-
-</Exercise>
-
-<Exercise title="A new chord every beat">
-
-E5, G5, A5, G5, then E5, G5, B♭5, A5. E5's root is the open low E, so you only press fret 2.
+E5 and A5 can use an open string as the root. Then you only press two strings, at fret 2.
 
 <ChordRow>
   <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
+  <ChordDiagram name="A5" frets="x022xx" fingers="001200" />
 </ChordRow>
 
-<TabPlayer title="Changing on every beat" speed={60} loop tex="\tempo 100 .
-(0.6 2.5 2.4).4{bd} (3.6 5.5 5.4).4{bd} (5.6 7.5 7.4).4{bd} (3.6 5.5 5.4).4{bd} |
-(0.6 2.5 2.4).4{bd} (3.6 5.5 5.4).4{bd} (6.6 8.5 8.4).4{bd} (5.6 7.5 7.4).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Move during the dead strums">
-
-Loosen your grip but keep touching the strings, and a strum turns into a dry "chk". That's a **dead strum**. Change chord while it covers for you.
-
-<ChordRow>
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
-</ChordRow>
-
-<TabPlayer title="G5, C5, D5, C5 with dead strums" speed={60} loop tex="\tempo 100 .
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bd} |
-(5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bd} |" />
-
-</Exercise>
-
-<Exercise title="Arrive early">
-
-A5, D5, C5, G5, strummed down-up. D5, C5 and G5 each land on the last upstroke of the bar before, then ring over beat 1 while your arm passes by.
-
-<ChordRow>
-  <ChordDiagram name="G5" frets="355xxx" fingers="134000" />
-  <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
-</ChordRow>
-
-<TabPlayer title="Pushed changes with dead strums" speed={50} loop tex="\tempo 100 .
-(5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bu} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bu} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bu} (x.6 x.5 x.4).8{bd} (5.5 7.4 7.3).8{bu} |
-(-.5 -.4 -.3).8 (5.5 7.4 7.3).8{bu} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bu} (5.5 7.4 7.3).8{bd} (x.5 x.4 x.3).8{bu} (x.5 x.4 x.3).8{bd} (3.5 5.4 5.3).8{bu} |
-(-.5 -.4 -.3).8 (3.5 5.4 5.3).8{bu} (x.5 x.4 x.3).8{bd} (x.5 x.4 x.3).8{bu} (3.5 5.4 5.3).8{bd} (x.5 x.4 x.3).8{bu} (x.5 x.4 x.3).8{bd} (3.6 5.5 5.4).8{bu} |
-(-.6 -.5 -.4).8 (3.6 5.5 5.4).8{bu} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bu} (3.6 5.5 5.4).8{bd} (x.6 x.5 x.4).8{bu} (x.6 x.5 x.4).8{bd} (x.6 x.5 x.4).8{bu} |" />
-
-<More title="Why change early?">
-
-It's called a **push**. The chord arrives before the listener expects it, so the music seems to lean forward.
-
-</More>
+<TabPlayer title="E5 and A5 with open strings" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4).4{bd ch 'E5'} (0.6 2.5 2.4).4{bd} (0.6 2.5 2.4).4{bd} (0.6 2.5 2.4).4{bd} |
+(0.5 2.4 2.3).4{bd ch 'A5'} (0.5 2.4 2.3).4{bd} (0.5 2.4 2.3).4{bd} (0.5 2.4 2.3).4{bd} |" />
 
 </Exercise>
 
 <Exercise title="Put it together">
 
-E5 G5, A5 C5, D5 C5, G5 A5, all in eighth-note downstrokes. Keep the other strings quiet for two minutes.
+Eight downstrokes a bar. E5 has its open root, and the others are the shape that slides. Keep it going for two minutes.
 
 <ChordRow>
   <ChordDiagram name="E5" frets="022xxx" fingers="012000" />
@@ -191,11 +131,11 @@ E5 G5, A5 C5, D5 C5, G5 A5, all in eighth-note downstrokes. Keep the other strin
   <ChordDiagram name="C5" frets="x355xx" fingers="013400" />
 </ChordRow>
 
-<TabPlayer title="E5 G5, A5 C5, D5 C5, G5 A5" speed={60} loop tex="\tempo 110 .
-(0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |
-(5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
-(5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
-(3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |" />
+<TabPlayer title="E5, G5, A5, C5" speed={50} loop tex="\tempo 100 .
+(0.6 2.5 2.4).8{bd ch 'E5'} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} |
+(3.6 5.5 5.4).8{bd ch 'G5'} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} (3.6 5.5 5.4).8{bd} |
+(5.6 7.5 7.4).8{bd ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
+(3.5 5.4 5.3).8{bd ch 'C5'} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |" />
 
 </Exercise>
 
@@ -206,16 +146,15 @@ Take a chord sheet you can already play, and swap every chord for a power chord.
 1. Ignore "m" and "7": Am and A7 both become A5.
 2. Find each root on the low E or A string.
 3. Choose the ones closest together.
-4. Play it in eighth-note downstrokes.
+4. Play them in downstrokes.
 
 </Exercise>
 
 <Done>
 
 - Find any power chord within five seconds
-- Hit all six strings and hear only the chord
-- Play "A new chord every beat" at 100%
-- Play "Move during the dead strums" and "Arrive early" at 100%, with every change on time
+- Play "Slide the whole shape" and "Cross to the A string" at 100%
 - Keep "Put it together" going for two minutes at 100%
+- Play one song you know in power chords
 
 </Done>

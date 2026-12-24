@@ -10,16 +10,17 @@ outline: false
 
 <Exercise title="A song in disguise">
 
-A slow waltz. Watch the G string climb and fall: open, fret 1, fret 2, fret 1. It comes from a famous song.
+A bass note, then three strums. Watch the G string climb and fall: open, fret 1, fret 2, fret 1. It comes from a famous song.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Fm" frets="xx3111" fingers="003111" barre={1} />
+  <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C, E, Am, Fm in 3/4" speed={80} loop tex="\tempo 90 \ts 3 4 . 3.5.4 (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} | 0.6.4 (2.4 1.3 0.2 0.1).4{bd} (2.4 1.3 0.2 0.1).4{bd} | 0.5.4 (2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).4{bd} | 3.4.4 (1.3 1.2 1.1).4{bd} (1.3 1.2 1.1).4{bd} |" />
+<TabPlayer title="C, E, Am, Fm" speed={70} loop tex="\tempo 90 .
+3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} | 0.6.4{ch 'E'} (2.4 1.3 0.2 0.1).4{bd} (2.4 1.3 0.2 0.1).4{bd} (2.4 1.3 0.2 0.1).4{bd} | 0.5.4{ch 'Am'} (2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).4{bd} | 1.6.4{ch 'Fm'} (3.4 1.3 1.2 1.1).4{bd} (3.4 1.3 1.2 1.1).4{bd} (3.4 1.3 1.2 1.1).4{bd} |" />
 
 </Exercise>
 
@@ -29,12 +30,12 @@ It's [Creep](/songs/creep), taken apart. We kept its heart, one voice creeping u
 
 That's the method: **list** what a song is made of, **keep** two or three things, **change** the rest.
 
-| | Creep | Our waltz |
+| | Creep | Our version |
 |---|---|---|
 | **Kept** | inner voice, major III, minor iv | the same |
 | **Key** | G | C |
 | **Chords** | I – III – IV – iv | I – III – vi – iv |
-| **Time** | 4/4 | 3/4 |
+| **Rhythm** | picked, then loud strums | bass note, then strums |
 
 </Explain>
 
@@ -75,11 +76,11 @@ If someone could mistake your tune for the original, change it.
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
-<TabPlayer title="Em and A" speed={80} loop tex="\tempo 110 . (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} | (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).4{bu} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |" />
+<TabPlayer title="Em and A" speed={80} loop tex="\tempo 110 . (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} | (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).4{bu} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |" />
 
 <More title="Why hopeful?">
 
-A brings in C♯, a bright note that E minor doesn't have. It's the sound of the [Dorian mode](/skills/modes-dorian-mixolydian).
+A brings in C♯, a bright note that E minor doesn't have. It's the sound of the [Dorian mode](/skills/dorian-mode).
 
 </More>
 
@@ -98,12 +99,12 @@ Then the interest has to come from the tune, the words and how the song builds. 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="A, D, A, E, then F, G, A" speed={80} loop tex="\tempo 100 .
-(0.5 2.4 2.3 2.2 0.1).2{bd} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
-(3.4 2.3 1.2 1.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd} |" />
+(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
+(3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |" />
 
 </Exercise>
 
@@ -128,7 +129,7 @@ Keep everything and you have a copy. Keep one thing and nobody hears the link.
 Build your first section now, guitar in hand.
 
 1. Move it to a new key.
-2. Change one more big thing: the tempo, time signature, strum or chord order.
+2. Change one more big thing: the tempo, strum or chord order.
 3. Loop it for two minutes, and adjust until you like it.
 4. Write the chords in numbers and names.
 

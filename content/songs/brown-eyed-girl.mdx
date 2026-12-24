@@ -14,13 +14,13 @@ arrangements:
       - { label: "Ultimate Guitar — chords, only G, C, D and Em all the way through (version 7, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/van-morrison/brown-eyed-girl-chords-1846041" }
   - id: record-strum
     title: "With D7 and the record's strum pattern"
-    requires: ["open-chord-g", "open-chord-c", "open-chord-d", "open-chord-em", "open-seventh-chords", "common-strum-pattern", "changing-chords", "playing-along-with-songs", "strumming-through-changes"]
+    requires: ["open-chord-g", "open-chord-c", "open-chord-d", "open-chord-em", "first-seventh-chords", "common-strum-pattern", "changing-chords", "playing-along-with-songs", "strumming-through-changes"]
     tabs:
       - { label: "Ultimate Guitar — chords with G, C, D, Em and D7 (most popular version, version 4, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/van-morrison/brown-eyed-girl-chords-819644" }
       - { label: "Ultimate Guitar — chords with G, C, D, Em and D7 (version 3)", url: "https://tabs.ultimate-guitar.com/tab/van-morrison/brown-eyed-girl-chords-134895" }
   - id: intro-riff
     title: "The intro riff in thirds"
-    requires: ["double-stops", "vibrato"]
+    requires: ["double-stops-in-thirds", "vibrato", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of the intro in thirds on the top two strings, two other intro versions, the bass break and the fills in sixths (version 2, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/van-morrison/brown-eyed-girl-tabs-179799" }
       - { label: "Ultimate Guitar — tab of the intro in thirds, with a different ending to each line (version 4)", url: "https://tabs.ultimate-guitar.com/tab/van-morrison/brown-eyed-girl-tabs-848482" }
@@ -45,7 +45,7 @@ through quick chord changes, which is most of what a strummed song needs.
 Second, it has one of the most famous guitar intros in pop: a cheerful line
 played as **two notes at once**, climbing and falling over the chords. That
 intro is a later goal, a perfect introduction to
-[double stops](/skills/double-stops) once you get there.
+[playing thirds](/skills/double-stops-in-thirds) once you get there.
 
 ## Key and progression
 
@@ -85,7 +85,7 @@ as the record fades.
 ## Playing it: four open chords, steady strum
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
@@ -101,12 +101,9 @@ on its own with one-minute changes until it feels automatic.
 
 <ChangeTimer from="G" to="C" scoreKey="changes:g-c" />
 
-If it's still slow, try a different G fingering: **ring finger** on the low
-E, **middle finger** on the A string, **pinky** on the high e. Going to C,
-your ring and middle fingers each move one string thinner, keeping the same
-shape, and your index drops onto the B string.
-
-<ChordDiagram name="G" frets="320003" fingers="320004" />
+Your ring and middle fingers keep the same shape and each move one string
+thinner. Your little finger lifts off, and your index drops onto the B
+string.
 
 ### Strum 1: down on every beat
 
@@ -122,10 +119,10 @@ is the song's real tempo.
   speed={50}
   loop
   tex="\tempo 148 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
 />
 
 ### Strum 2: down-up eighths
@@ -148,13 +145,13 @@ straight to D. Play it on its own until you know where it comes.
   speed={50}
   loop
   tex="\tempo 148 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd} |"
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |"
 />
 
 Then put on the recording and play along. The intro is G – C – G – D twice
@@ -172,7 +169,7 @@ Two upgrades bring you closer to the record.
 
 Most chord sheets use **D7** for the D at the end of each verse and for the
 held chord leading into the chorus. Its extra note (C) makes the pull back
-to G even stronger. See [open seventh chords](/skills/open-seventh-chords).
+to G even stronger. See [your first seventh chords](/skills/first-seventh-chords).
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
@@ -193,10 +190,10 @@ on 3, then up, down, up. Keep your hand moving down and up the whole time.
   speed={60}
   loop
   tex="\tempo 148 .
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} r.8 (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd} r.8 (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} r.8 (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} r.8 (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} r.8 (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |"
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} r.8 (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} r.8 (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} r.8 (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} r.8 (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} r.8 (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |"
 />
 
 At 148 beats per minute this is fast. If it runs away from you when playing
@@ -214,7 +211,7 @@ fit each chord.
 ### The two shapes
 
 The B and high e strings are tuned a fourth apart (one fret less than the
-G and B strings in [double stops](/skills/double-stops)), so on this pair:
+G and B strings in [double stops in thirds](/skills/double-stops-in-thirds)), so on this pair:
 
 - **Major third:** the B-string note is **one fret higher** than the high e
   note. Index finger on the e, middle finger on the B.
@@ -253,7 +250,7 @@ simplified; listen to the record for the exact bounce.
   title="The intro's first two bars (our simplified version)"
   speed={50}
   loop
-  tex="\tempo 148 . (7.1 8.2).4{txt 'Thirds over G, index at fret 7'} (8.1 10.2).4 (10.1 12.2).4 (8.1 10.2).8 (7.1 8.2).8 | (12.1 13.2).4{txt 'Shift: index to fret 12'} (13.1 15.2).4 (15.1 17.2).4 (13.1 15.2).8 (12.1 13.2).8 |"
+  tex="\tempo 148 . (7.1 8.2).4{txt 'Thirds over G, index at fret 7' ch 'G'} (8.1 10.2).4 (10.1 12.2).4 (8.1 10.2).8 (7.1 8.2).8 | (12.1 13.2).4{txt 'Shift: index to fret 12' ch 'C'} (13.1 15.2).4 (15.1 17.2).4 (13.1 15.2).8 (12.1 13.2).8 |"
 />
 
 - **The C bar uses F, not F♯.** Over C, the second pair is D + F, the third

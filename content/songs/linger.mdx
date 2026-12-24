@@ -8,15 +8,15 @@ unlocksAfter: ["zombie"]
 outline: false
 arrangements:
   - id: strum
-    title: "Open and barre chords"
-    requires: ["barre-a-shape", "common-strum-pattern", "open-chord-d", "open-chord-g", "reading-a-chord-sheet", "strumming-through-changes", "changing-to-barre-chords"]
+    title: "Open chords and one small barre"
+    requires: ["barring-basics", "common-strum-pattern", "open-chord-d", "open-chord-a", "open-chord-c", "open-chord-g", "reading-a-chord-sheet", "strumming-through-changes"]
     tabs:
       - { label: "Ultimate Guitar — chords with A6/A and C/Cmaj7, chord shapes listed", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-chords-1811853" }
       - { label: "Ultimate Guitar — chords with A6 and Cadd9 (most popular version)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-chords-612578" }
       - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-official-2466400" }
   - id: picked-intro
     title: "The picked intro"
-    requires: ["open-chord-d", "arpeggio-picking", "arpeggios-through-changes", "picking-and-strumming"]
+    requires: ["open-chord-d", "arpeggio-picking", "arpeggios-through-changes", "riffs-that-lift-a-finger", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of both guitar parts; play the Guitar I picked intro at the top and stop there", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/linger-tabs-16265" }
 depths:
@@ -77,22 +77,20 @@ fuller.
   stays in the G chord. Flickering between A6 and A, or C and Cmaj7, makes
   the strum sparkle without changing the harmony.
 
-## Playing it: open and barre chords
+## Playing it: open chords and one small barre
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="A6" frets="x02222" fingers="001111" barre={2} />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 - **A6 is a one-finger barre.** Lay your index finger flat across the D, G,
-  B and high e strings at fret 2, exactly like the barre in an
-  [A-shape barre chord](/skills/barre-a-shape), and let the A string ring
+  B and high e strings at fret 2, as in
+  [your first barre](/skills/barring-basics), and let the A string ring
   open. Keep the low E silent with the tip of the same finger or simply
   don't strum it.
-- **G:** either open G works. This one (high e at fret 3) puts G on top;
-  320033 is fine too.
 
 **1. The strum.** Use the pattern that fits everything, D – D U – U D U, one
 bar per chord. Keep it light: this is a gentle song.
@@ -107,10 +105,10 @@ beats per minute.
   speed={60}
   loop
   tex="\tempo 95 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
-(0.5 2.4 2.3 2.2 2.1).4{bd} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).4{bu} (2.4 2.3 2.2 2.1).8{bu} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(0.5 2.4 2.3 2.2 2.1).4{bd ch 'A6'} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).4{bu} (2.4 2.3 2.2 2.1).8{bu} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
 />
 
 The trickiest change is from the A6 barre to C. Drill it:
@@ -145,10 +143,10 @@ beat 3 (the second up-strum), so the change happens between strums.
   speed={60}
   loop
   tex="\tempo 95 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
-(0.5 2.4 2.3 2.2 2.1).4{bd} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (3.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
+(0.5 2.4 2.3 2.2 2.1).4{bd ch 'A6'} (0.5 2.4 2.3 2.2 2.1).8{bd} (2.4 2.3 2.2 2.1).4{bu} (2.4 2.3 2.2 0.1).8{bu ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
 />
 
 ## Playing it: the picked intro
@@ -166,7 +164,7 @@ every note ring.
   title="Our intro pattern: D, then D with open G"
   speed={60}
   loop
-  tex="\tempo 95 . :8 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} | 0.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 0.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} |"
+  tex="\tempo 95 . :8 2.3{lr}.8{ch 'D'} 3.2{lr} 2.1{lr} 3.2{lr} 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} | 0.3{lr}.8{ch 'D'} 3.2{lr} 2.1{lr} 3.2{lr} 0.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} |"
 />
 
 **Where this simplifies the record:** the record layers two guitars (an

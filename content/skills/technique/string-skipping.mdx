@@ -77,14 +77,14 @@ Every other note is on the G string, always an upstroke. Hold each chord and let
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="Skip pattern over C, Am, Em, G" speed={50} loop tex="\tempo 90 .
-:8 3.5{lr} 0.3{lr} 0.1{lr} 0.3{lr} 1.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
-0.5{lr} 2.3{lr} 0.1{lr} 2.3{lr} 1.2{lr} 2.3{lr} 0.1{lr} 2.3{lr} |
-2.4{lr} 0.3{lr} 0.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
-3.6{lr} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} |" />
+:8 3.5{lr}.8{ch 'C'} 0.3{lr} 0.1{lr} 0.3{lr} 1.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
+0.5{lr}.8{ch 'Am'} 2.3{lr} 0.1{lr} 2.3{lr} 1.2{lr} 2.3{lr} 0.1{lr} 2.3{lr} |
+2.4{lr}.8{ch 'Em'} 0.3{lr} 0.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
+3.6{lr}.8{ch 'G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} |" />
 
 <More title="Which skip is widest?">
 
@@ -96,42 +96,36 @@ The first one on G. It goes from the low E string to the G string, over two othe
 
 <Exercise title="Skip through barre chords">
 
-Now there are no open strings to help. Use the three-finger A shape: a flat ring finger would silence the high E, and you need it.
+Now there are no open strings to help. The shape changes from Bm to A, then slides down for G and back up for A.
 
 <ChordRow>
-  <ChordDiagram name="D (three fingers)" frets="x57775" fingers="012341" barre={5} />
-  <ChordDiagram name="C (three fingers)" frets="x35553" fingers="012341" barre={3} />
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
+  <ChordDiagram name="A (barre)" frets="577655" fingers="134211" barre={5} />
   <ChordDiagram name="G (barre)" frets="355433" fingers="134211" barre={3} />
 </ChordRow>
 
-<TabPlayer title="Skip pattern on barre chords: D, C, G, D" speed={50} loop tex="\tempo 90 .
-:8 5.5{lr}.8{txt 'Hold D, A-shape barre at fret 5'} 7.3{lr} 5.1{lr} 7.3{lr} 7.2{lr} 7.3{lr} 5.1{lr} 7.3{lr} |
-3.5{lr}.8{txt 'Shift: C, A-shape barre at fret 3'} 5.3{lr} 3.1{lr} 5.3{lr} 5.2{lr} 5.3{lr} 3.1{lr} 5.3{lr} |
-3.6{lr}.8{txt 'G, E-shape barre at fret 3'} 4.3{lr} 3.1{lr} 4.3{lr} 3.2{lr} 4.3{lr} 3.1{lr} 4.3{lr} |
-5.5{lr}.8{txt 'Shift: D, A-shape barre at fret 5'} 7.3{lr} 5.1{lr} 7.3{lr} 7.2{lr} 7.3{lr} 5.1{lr} 7.3{lr} |" />
-
-<More title="If the three fingers won't fit">
-
-Work on D at fret 5 first, where the frets are closer together than they are at fret 3.
-
-</More>
+<TabPlayer title="Skip pattern on barre chords: Bm, A, G, A" speed={50} loop tex="\tempo 90 .
+:8 2.5{lr}.8{txt 'Barre at fret 2' ch 'Bm'} 4.3{lr} 2.1{lr} 4.3{lr} 3.2{lr} 4.3{lr} 2.1{lr} 4.3{lr} |
+5.6{lr}.8{txt 'Shift: barre at fret 5' ch 'A'} 6.3{lr} 5.1{lr} 6.3{lr} 5.2{lr} 6.3{lr} 5.1{lr} 6.3{lr} |
+3.6{lr}.8{txt 'Shift: barre at fret 3' ch 'G'} 4.3{lr} 3.1{lr} 4.3{lr} 3.2{lr} 4.3{lr} 3.1{lr} 4.3{lr} |
+5.6{lr}.8{txt 'Shift: barre at fret 5' ch 'A'} 6.3{lr} 5.1{lr} 6.3{lr} 5.2{lr} 6.3{lr} 5.1{lr} 6.3{lr} |" />
 
 </Exercise>
 
 <Exercise title="A sparkling intro">
 
-The same skips in sixteenth notes, with two beats on each chord. Keep it going for two minutes.
+The same skips, now with only two beats on each chord. Keep it going for two minutes.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Sixteenth-note skips: Em, C, G, D" speed={50} loop tex="\tempo 70 .
-:16 0.6{lr}.16{txt 'Hold Em'} 0.3{lr} 0.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} 3.5{lr}.16{txt 'Hold C'} 0.3{lr} 0.1{lr} 0.3{lr} 1.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
-3.6{lr}.16{txt 'Hold G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} 0.4{lr}.16{txt 'Hold D'} 2.3{lr} 2.1{lr} 2.3{lr} 3.2{lr} 2.3{lr} 2.1{lr} 2.3{lr} |" />
+<TabPlayer title="Skips with two chords a bar: Em, C, G, D" speed={50} loop tex="\tempo 110 .
+:8 0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr} 0.1{lr} 0.3{lr} 3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr} 1.2{lr} 0.3{lr} |
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr} 2.1{lr} 2.3{lr} |" />
 
 </Exercise>
 

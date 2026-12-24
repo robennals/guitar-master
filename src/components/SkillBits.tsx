@@ -61,7 +61,7 @@ export function SkillRow({ skill, state, showArea = false }: { skill: SkillSumma
  * "Mark as done" / "Done ✓ (undo)". Works for guests and signed-in learners.
  * A skill can only be marked done once its prerequisites are; undoing is always allowed.
  */
-export function MarkDoneButton({ skillId }: { skillId: string }) {
+export function MarkDoneButton({ skillId, onDone }: { skillId: string; onDone?: () => void }) {
   const { tree } = useCatalog();
   const { done, apply, mode } = useProgress();
   const isDone = done.has(skillId);
@@ -77,7 +77,10 @@ export function MarkDoneButton({ skillId }: { skillId: string }) {
             ? 'cursor-not-allowed border border-stone-200 bg-stone-100 text-stone-400'
             : 'bg-amber-500 text-stone-950 shadow-sm shadow-amber-500/30 hover:bg-amber-400'
       }`}
-      onClick={() => apply({ kind: 'skill', id: skillId, done: !isDone })}
+      onClick={() => {
+        void apply({ kind: 'skill', id: skillId, done: !isDone });
+        if (!isDone) onDone?.();
+      }}
     >
       {isDone ? 'Done ✓ (undo)' : locked ? 'Locked' : 'Mark as done'}
     </button>

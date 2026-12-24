@@ -146,6 +146,54 @@ html {
       --chord-height: 140px;
       gap: 0.5rem;
     }
+    & > figure {
+      margin-block: 0;
+    }
+    & table {
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+    & :is(th, td) {
+      padding: 0.3em 0.6em;
+    }
+  }
+  .card-visual [data-chord] > svg {
+    height: min(var(--chord-height), 24dvh);
+  }
+  .card-visual > svg {
+    max-height: 32dvh;
+  }
+  /* Three charts or more share a row, or fit on two. */
+  .card-visual > div:has(> :nth-child(3) [data-chord], > [data-chord]:nth-child(3)) {
+    --chord-height: 104px;
+    gap: 0.25rem;
+  }
+}
+/* The smallest iPhones, once Safari's bars are taken off. */
+@media (max-width: 640px) and (max-height: 600px) and (orientation: portrait) {
+  section:has(> .card-visual) .card-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .card-text p + p {
+    margin-top: 0.4em;
+  }
+  .card-visual {
+    gap: 0.5rem;
+    & [data-chord] > svg {
+      height: min(var(--chord-height), 20dvh);
+    }
+    & > svg {
+      max-height: 27dvh;
+    }
+    & table {
+      font-size: 0.82rem;
+    }
+  }
+  .card-stage > :is(ul, ol) {
+    font-size: 1.05rem;
+    line-height: 1.45;
+    padding-block: 0.5rem;
   }
   .card-chords {
     overflow-x: auto;
@@ -155,6 +203,10 @@ html {
   }
 }
 @media (max-height: 500px) {
+  /* The counter needs the height more than a button that plays the chord. */
+  .clean-strums [data-chord] > button {
+    display: none;
+  }
   :is(.card-visual, .card-stage) {
     --chord-height: 34dvh;
     & > div:has([data-chord]) {

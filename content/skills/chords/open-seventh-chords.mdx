@@ -1,106 +1,67 @@
 ---
 id: open-seventh-chords
-title: "Open seventh chords"
+title: "G7 and B7"
 level: 2
 area: chords
-summary: "E7, A7, D7, G7 and B7 — the bluesy, restless chords."
-requires: ["open-chord-e", "open-chord-a", "open-chord-d"]
+summary: "The two open sevenths that take a stretch or all four fingers."
+requires: ["first-seventh-chords", "open-chord-g", "open-chord-c"]
+newChords: ["320001/320001", "x21202/021304"]
 outline: false
-videos:
-  - { title: "JustinGuitar — A7, D7, E7 chords", url: "https://www.youtube.com/watch?v=DtPbCSZgKMM" }
 ---
 
-<Exercise title="Take one finger away">
+<Exercise title="Ten clean strums of G7">
 
-Lift your ring finger off E to get **E7**. Lift the finger on the G string off A to get **A7**. Listen for the open string that appears.
+From G, lift your little finger and put your index on fret 1 of the high E. The other two stay down.
 
-<ChordRow>
-  <ChordDiagram name="E7" frets="020100" fingers="020100" />
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-</ChordRow>
-
-<TabPlayer title="E to E7, A to A7" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd txt 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} |" />
+<CleanStrums name="G7" frets="320001" fingers="320001" count={10} />
 
 </Exercise>
 
-<Explain title="The restless note">
+<Exercise title="G7 to C, with time to move">
 
-A major chord has three different notes. A **seventh chord** adds a fourth: the note **two frets below** the chord's own name.
-
-In E7 it's the open D string: a D, two frets below E. It rubs gently against the E, so the chord sounds bluesy and unfinished.
-
-Its full name is **dominant seventh**.
-
-<Fretboard notes="4:0,4:2" from={0} to={4} labels="names" />
-
-</Explain>
-
-<Exercise title="Settled or restless?">
-
-Each round plays one chord. A major chord sounds finished. A dominant 7 sounds as if it's asking a question.
-
-<EarQuiz kind="chord-quality" options={["major", "dominant 7"]} rounds={10} scoreKey="ear:major-vs-dom7" />
-
-</Exercise>
-
-<Exercise title="D7 and G7">
-
-D7 is the D triangle turned round, so every finger moves. For G7, start from the 3-2-4 G: your little finger lifts and your index lands.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
-  <ChordDiagram name="G (3-2-4)" frets="320003" fingers="320004" />
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
-</ChordRow>
-
-<TabPlayer title="D to D7, G to G7" speed={50} loop tex="\tempo 70 .
-(0.4 2.3 3.2 2.1).4{bd txt 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd txt 'D7'} (0.4 2.3 1.2 2.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G (3-2-4)'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd txt 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} |" />
-
-</Exercise>
-
-<Explain title="Where a seventh wants to go">
-
-The restless note wants to settle. The strongest way is to move to the chord **five letter names down**, counting the one you're on: G, F, E, D, C.
-
-So G7 leans towards C. You'll hear this push in almost every style of music.
-
-| Play | It wants |
-|---|---|
-| E7 | A |
-| A7 | D |
-| D7 | G |
-| G7 | C |
-| B7 | E or Em |
-
-</Explain>
-
-<Exercise title="Lean, then arrive">
-
-Each seventh gets a bar of its own, then the chord it wants. Pause the loop after a seventh and feel how unfinished it sounds.
+G7 leans towards C. Your ring and middle fingers each move over one string, and your index moves the other way.
 
 <ChordRow>
   <ChordDiagram name="G7" frets="320001" fingers="320001" />
-  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="G7 to C, D7 to G, A7 to D" speed={80} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 1.1).2{bd} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).1{bd} |
-(0.4 2.3 1.2 2.1).2{bd} (0.4 2.3 1.2 2.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd} (0.5 2.4 0.3 2.2 0.1).2{bd} |
-(0.4 2.3 3.2 2.1).1{bd} |" />
+<TabPlayer title="G7 and C, two silent beats" speed={60} loop tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 1.1).4{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} r.2 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} r.2 |" />
+
+</Exercise>
+
+<Exercise title="One-minute changes: G7 and C">
+
+Your hand keeps nearly the same shape, so it's quicker than it looks.
+
+<ChangeTimer from="G7" to="C" scoreKey="changes:g7-c" />
+
+</Exercise>
+
+<Exercise title="G, G7, C, D7">
+
+G7 pushes you to C, and D7 pushes you back to G.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+</ChordRow>
+
+<TabPlayer title="G, G7, C, D7" speed={50} loop tex="\tempo 70 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 1.1).4{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 1.2 2.1).4{bd ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} |" />
 
 </Exercise>
 
 <Exercise title="Ten clean strums of B7">
 
-Your first chord with all four fingers. The only open string you strum, B, sits between your ring and little fingers, so keep both steep.
+The open B string sits between your ring and little fingers, so keep both steep. Start each strum on the A string.
 
 <CleanStrums name="B7" frets="x21202" fingers="021304" count={10} />
 
@@ -112,9 +73,19 @@ Build it in order: middle, index, ring, little. Lift off and build it again a fe
 
 </Exercise>
 
+<Explain title="Where B7 goes">
+
+B7 is made of **B, D♯, F♯ and A**. The A is the restless note, two frets below B.
+
+It leans towards **E** or **Em**. Plain B is a harder chord, so guitarists often play B7 instead.
+
+<ChordDiagram name="B7" frets="x21202" fingers="021304" notes />
+
+</Explain>
+
 <Exercise title="One-minute changes: Em and B7">
 
-Your middle finger holds the same note in both chords. Keep it down and arrange the rest around it.
+Your middle finger holds the same note in both chords. Leave it down.
 
 <ChangeTimer from="Em" to="B7" scoreKey="changes:em-b7" />
 
@@ -122,32 +93,15 @@ Your middle finger holds the same note in both chords. Keep it down and arrange 
 
 <Exercise title="One-minute changes: E and B7">
 
-Your middle finger still stays. Now your index and ring fingers swap strings, each keeping its fret.
+Your middle finger still stays. Your index and ring fingers swap strings, each keeping its fret.
 
 <ChangeTimer from="E" to="B7" scoreKey="changes:e-b7" />
 
 </Exercise>
 
-<Exercise title="Every seventh pushes on">
+<Exercise title="Put it together">
 
-G7 pushes to C, and D7 pushes back to G at the start of the loop.
-
-<ChordRow>
-  <ChordDiagram name="G (3-2-4)" frets="320003" fingers="320004" />
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
-</ChordRow>
-
-<TabPlayer title="G, G7, C, D7, every two beats" speed={50} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd txt 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (0.4 2.3 1.2 2.1).4{bd txt 'D7'} (0.4 2.3 1.2 2.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Put it together: a blues ending">
-
-In a blues, even the home chord can be a seventh, so it never quite settles. B7 pulls you back to E7. Keep it going for two minutes.
+A short blues ending: B7 pulls you back to E7. Keep it going for two minutes.
 
 <ChordRow>
   <ChordDiagram name="E7" frets="020100" fingers="020100" />
@@ -155,20 +109,20 @@ In a blues, even the home chord can be a seventh, so it never quite settles. B7 
   <ChordDiagram name="B7" frets="x21202" fingers="021304" />
 </ChordRow>
 
-<TabPlayer title="E7, A7, E7 B7, E7" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 0.3 2.2 0.1).4{bd txt 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd txt 'B7'} (2.5 1.4 2.3 0.2 2.1).4{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="E7, A7, B7, E7" speed={60} loop tex="\tempo 70 .
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 0.3 2.2 0.1).4{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |
+(2.5 1.4 2.3 0.2 2.1).4{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).4{bd} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Play all five sevenths with every string you strum ringing
-- Score at least 8 out of 10 in "Settled or restless?"
-- Say which chord E7, A7, D7, G7 and B7 each want to go to
+- Ring every string you strum of G7 and B7
+- Do 25 clean G7 ↔ C changes in a minute
 - Do 25 clean Em ↔ B7 changes in a minute, and 25 E ↔ B7
+- Play "G, G7, C, D7" at 100%
 - Keep "Put it together" going for two minutes at 100%
 
 </Done>

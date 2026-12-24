@@ -1,10 +1,10 @@
 ---
 id: arpeggio-picking
-title: "Picking chords one note at a time"
-level: 3
+title: "Picking a held chord"
+level: 2
 area: technique
 summary: "Arpeggios: hold a chord and let its notes ring out one by one."
-requires: ["alternate-picking", "open-chord-g", "open-chord-c", "open-chord-d", "open-chord-e"]
+requires: ["bass-note-then-strum", "open-chord-g", "open-chord-c", "open-chord-d", "open-chord-e", "alternate-picking"]
 outline: false
 ---
 
@@ -14,23 +14,59 @@ Picking a chord's notes one after another is called an **arpeggio** (say "ar-PEJ
 
 Hold the **whole chord**, just as if you were going to strum it, and keep every finger down. Each note then rings on into the next. Lift a finger and you cut its note off.
 
-<ChordDiagram name="G" frets="320003" fingers="210003" />
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
 </Explain>
 
-<Exercise title="Up and back on G">
+<Exercise title="Across Em and back">
 
-Thickest string first, then D, G, B and high E, and back. Skip the A string. Keep alternating your pick.
+One note a beat, all downstrokes. Hold Em from start to finish.
 
-<ChordDiagram name="G" frets="320003" fingers="210003" />
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="Up and back on G" speed={50} loop tex="\tempo 80 . :8 3.6{lr}.8{txt 'Hold G'} 0.4{lr} 0.3{lr} 0.2{lr} 3.1{lr} 0.2{lr} 0.3{lr} 0.4{lr} |" />
+<TabPlayer title="Em, picked across and back" speed={60} loop tex="\tempo 70 .
+0.6{lr}.4{sd txt 'Hold' ch 'Em'} 2.5{lr}.4{sd} 2.4{lr}.4{sd} 0.3{lr}.4{sd} |
+0.2{lr}.4{sd} 0.3{lr}.4{sd} 2.4{lr}.4{sd} 2.5{lr}.4{sd} |" />
 
 <More title="If notes cut off">
 
 A finger is lifting, or leaning on the string next to it. Hold the chord and pick slowly until you find the string that stops.
 
 </More>
+
+</Exercise>
+
+<Exercise title="Across Am and back">
+
+The same idea, starting on the A string and reaching the thinnest one.
+
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
+
+<TabPlayer title="Am, picked across and back" speed={60} loop tex="\tempo 70 .
+0.5{lr}.4{sd txt 'Hold' ch 'Am'} 2.4{lr}.4{sd} 2.3{lr}.4{sd} 1.2{lr}.4{sd} |
+0.1{lr}.4{sd} 1.2{lr}.4{sd} 2.3{lr}.4{sd} 2.4{lr}.4{sd} |" />
+
+</Exercise>
+
+<Exercise title="Two notes a beat">
+
+Am again, now down and up. The notes are the same, so only your picking hand has more to do.
+
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
+
+<TabPlayer title="Am, in eighth notes" speed={50} loop tex="\tempo 70 .
+0.5{lr}.8{sd txt 'Hold' ch 'Am'} 2.4{lr}.8{su} 2.3{lr}.8{sd} 1.2{lr}.8{su} 0.1{lr}.8{sd} 1.2{lr}.8{su} 2.3{lr}.8{sd} 2.4{lr}.8{su} |" />
+
+</Exercise>
+
+<Exercise title="Jump over a string on G">
+
+Pick the thickest string, then jump over the A string to the D. Keep every finger down, even the one you don't pick.
+
+<ChordDiagram name="G" frets="320003" fingers="320004" />
+
+<TabPlayer title="Up and back on G" speed={50} loop tex="\tempo 80 .
+3.6{lr}.8{sd txt 'Hold' ch 'G'} 0.4{lr}.8{su} 0.3{lr}.8{sd} 0.2{lr}.8{su} 3.1{lr}.8{sd} 0.2{lr}.8{su} 0.3{lr}.8{sd} 0.4{lr}.8{su} |" />
 
 <More title="If the bass booms">
 
@@ -40,101 +76,37 @@ Pick the thick string a little softer and the thin ones a little harder.
 
 </Exercise>
 
-<Explain title="Start on the root">
-
-A picked pattern usually starts on the chord's **root**, the note it's named after. It's the lowest note of these chords, and it isn't always on the same string.
-
-| Root on | Chords |
-|---|---|
-| Low E string | G, Em, E |
-| A string | C, Am, A |
-| D string | D |
-
-</Explain>
-
-<Exercise title="The root moves">
-
-Say where each root is before you play: A string, low E, A string, D string. D has only four strings to pick, so its pattern turns back sooner.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Up and back on Am, E, A and D" speed={40} loop tex="\tempo 80 .
-:8 0.5{lr}.8{txt 'Hold Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} 2.3{lr} 2.4{lr} |
-0.6{lr}.8{txt 'Hold E'} 2.4{lr} 1.3{lr} 0.2{lr} 0.1{lr} 0.2{lr} 1.3{lr} 2.4{lr} |
-0.5{lr}.8{txt 'Hold A'} 2.4{lr} 2.3{lr} 2.2{lr} 0.1{lr} 2.2{lr} 2.3{lr} 2.4{lr} |
-0.4{lr}.8{txt 'Hold D'} 2.3{lr} 3.2{lr} 2.1{lr} 3.2{lr} 2.3{lr} 3.2{lr} 2.3{lr} |" />
-
-</Exercise>
-
 <Exercise title="Rock in the middle">
 
-Up from the root, then rock between the G and B strings.
+Go up from the bass note, then rock between the G and B strings.
 
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-</ChordRow>
+<ChordDiagram name="C" frets="x32010" fingers="032010" />
 
-<TabPlayer title="Root and rocking: G, C, Em, C" speed={60} loop tex="\tempo 80 .
-:8 3.6{lr}.8{txt 'Hold G'} 0.4{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.4{lr} |
-3.5{lr}.8{txt 'Hold C'} 2.4{lr} 0.3{lr} 1.2{lr} 0.3{lr} 1.2{lr} 0.3{lr} 2.4{lr} |
-0.6{lr}.8{txt 'Hold Em'} 2.4{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.2{lr} 0.3{lr} 2.4{lr} |
-3.5{lr}.8{txt 'Hold C'} 2.4{lr} 0.3{lr} 1.2{lr} 0.3{lr} 1.2{lr} 0.3{lr} 2.4{lr} |" />
-
-<More title="If the change leaves a gap">
-
-Start moving as you pick the bar's last note, and get the finger for the new root down first. [Picking through changes](/skills/arpeggios-through-changes) practises this.
-
-</More>
+<TabPlayer title="Rocking on C" speed={50} loop tex="\tempo 80 .
+3.5{lr}.8{sd txt 'Hold' ch 'C'} 2.4{lr}.8{su} 0.3{lr}.8{sd} 1.2{lr}.8{su} 0.3{lr}.8{sd} 1.2{lr}.8{su} 0.3{lr}.8{sd} 2.4{lr}.8{su} |" />
 
 </Exercise>
 
-<Exercise title="Two bass notes a bar">
+<Exercise title="A riff inside Em">
 
-The root on beat 1, then the D string on beat 3. The G and B strings fill the gaps, so you sound like a bass and a guitar.
+Some notes are longer now, so it sounds like a tune. Your fretting hand still does nothing but hold.
 
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="Two bass notes: G and C" speed={60} loop tex="\tempo 80 .
-:8 3.6{lr}.8{txt 'Hold G'} 0.3{lr} 0.2{lr} 0.3{lr} 0.4{lr} 0.3{lr} 0.2{lr} 0.3{lr} |
-3.5{lr}.8{txt 'Hold C'} 0.3{lr} 1.2{lr} 0.3{lr} 2.4{lr} 0.3{lr} 1.2{lr} 0.3{lr} |" />
-
-</Exercise>
-
-<Exercise title="A waltz in three">
-
-Three beats to a bar, six notes. Count "1 and 2 and 3 and", and lean a little on each 1.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="Waltz pattern over Am and C" speed={60} loop tex="\tempo 90 \ts 3 4 .
-:8 0.5{lr}.8{txt 'Hold Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} |
-0.5{lr} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} |
-3.5{lr}.8{txt 'Hold C'} 2.4{lr} 0.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} |
-3.5{lr} 2.4{lr} 0.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} |" />
+<TabPlayer title="A riff with Em held" speed={60} loop tex="\tempo 80 .
+0.6{lr}.4{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.4 0.2{lr}.4 |
+0.6{lr}.4{ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.3{lr}.4 2.4{lr}.4 |" />
 
 </Exercise>
 
 <Exercise title="Make up your own">
 
-Use any chords you know.
-
-1. Hold a chord and pick its root on beat 1.
-2. Choose any order for the other seven notes.
+1. Hold any chord you know and pick its lowest string on beat 1.
+2. Choose any order for seven more notes.
 3. Repeat it until your hand remembers it.
-4. Play the same pattern on a second chord.
+4. Play the same order on a second chord.
+
+Use only strings that belong to the chord.
 
 <More title="Need a start?">
 
@@ -146,7 +118,7 @@ Go up to the thinnest string, then skip about on the way down. Repeating a strin
 
 <Exercise title="A quiet verse">
 
-Each chord gets two bars, and the second reaches up to the high E. Play softly, as if under a singer, for two minutes.
+Two bars of each chord. The last note rings for two beats, so you have time to change. Play softly, for two minutes.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
@@ -154,18 +126,17 @@ Each chord gets two bars, and the second reaches up to the high E. Play softly, 
 </ChordRow>
 
 <TabPlayer title="A quiet verse in Em and C" speed={60} loop tex="\tempo 72 .
-:8 0.6{lr}.8{txt 'Hold Em'} 2.4{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.2{lr} 0.3{lr} 2.4{lr} |
-0.6{lr} 2.4{lr} 0.3{lr} 0.2{lr} 0.1{lr} 0.2{lr} 0.3{lr} 0.2{lr} |
-3.5{lr}.8{txt 'Hold C'} 2.4{lr} 0.3{lr} 1.2{lr} 0.3{lr} 1.2{lr} 0.3{lr} 2.4{lr} |
-3.5{lr} 2.4{lr} 0.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} 0.3{lr} 0.1{lr} |" />
+0.6{lr}.8{txt 'Hold' ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+0.6{lr}.8{ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.2{txt 'Move to C'} |
+3.5{lr}.8{txt 'Hold' ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+3.5{lr}.8{ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.2{txt 'Move to Em'} |" />
 
 </Exercise>
 
 <Done>
 
-- Say which string the root is on for G, C, Em, E, Am, A and D
-- Play "Rock in the middle" at 100% with every note ringing into the next
-- Play "A waltz in three" at 100%
+- Play "Two notes a beat" at 100% with every note ringing into the next
+- Play "Jump over a string on G" at 100% without hitting the A string
 - Play a picking pattern you made up over two chords
 - Keep "A quiet verse" going for two minutes at 100%
 

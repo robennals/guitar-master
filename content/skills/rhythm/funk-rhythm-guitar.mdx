@@ -3,8 +3,9 @@ id: funk-rhythm-guitar
 title: "Funk rhythm guitar"
 level: 5
 area: rhythm
-summary: "Tight sixteenth-note grooves with small chord shapes and muting."
+summary: "Short stabs of small chords inside a steady sixteenth-note scratch."
 requires: ["percussive-muting", "triads-up-the-neck", "muting-unused-strings", "slides", "minor-pentatonic-box-1"]
+newChords: ["xx6777/001333", "xx5555/001111"]
 outline: false
 ---
 
@@ -29,7 +30,7 @@ Big open chords turn to mud at this speed, and the bass player has the low notes
 
 They have no open strings, so you silence them just by letting go of the pressure.
 
-**E9** is the classic. It's [E7](/skills/open-seventh-chords) with one more note, which makes it brighter.
+**E9** is the classic. It's an E chord with two extra notes, which make it brighter and bluesier.
 
 <ChordDiagram name="E9" frets="xx6777" fingers="001333" />
 
@@ -42,7 +43,7 @@ Press E9 for one stroke and let go at once. It comes on beat 1, then on the "&" 
 <ChordDiagram name="E9" frets="xx6777" fingers="001333" />
 
 <TabPlayer title="E9 scratch and stab" speed={60} loop tex="\tempo 100 .
-(6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
+(6.4 7.3 7.2 7.1).16{bd ch 'E9'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
 
 <More title="If the chords blur together">
 
@@ -64,49 +65,17 @@ Play the scratches light and even, and accent only the chords.
 
 </Exercise>
 
-<Exercise title="Slide into it">
-
-Start one fret lower on beat 1 and slide up into E9 without strumming again. It's one of the best-known sounds in funk.
-
-<ChordDiagram name="E9" frets="xx6777" fingers="001333" />
-
-<TabPlayer title="Slide from D#9 into E9" speed={60} loop tex="\tempo 100 .
-(5.4{sl} 6.3{sl} 6.2{sl} 6.1{sl}).16{bd} (6.4 7.3 7.2 7.1).8 (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (6.4 7.3 7.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
-
-</Exercise>
-
-<Explain title="Find it by its missing note">
-
-The small shape leaves out the root, E. It would be on the A string at fret 7, one fret above your index finger.
-
-So to play any 9 chord, find its root on the A string and build the shape around it.
-
-<ChordRow>
-  <ChordDiagram name="E9 with its root" frets="x76777" fingers="021333" />
-  <ChordDiagram name="E9" frets="xx6777" fingers="001333" />
-</ChordRow>
-
-</Explain>
-
-<Exercise title="Move the shape">
-
-Play each of these as a 9 chord: D9, E9, F♯9, A9. Find the root here, then put your index finger on the D string, one fret lower than the root.
-
-<Fretboard notes="5:5,5:7,5:9,5:12" from={4} to={12} labels="names" />
-
-</Exercise>
-
 <Exercise title="Triad stabs">
 
-Three-note shapes work too. Fret 7 on the G string is in both chords, but the finger on it changes.
+[Triads](/skills/triads-up-the-neck) work too. Fret 7 on the G string is in both chords, but the finger on it changes.
 
 <ChordRow>
-  <ChordDiagram name="D (triad)" frets="xxx775" fingers="000231" />
-  <ChordDiagram name="G (triad)" frets="xxx787" fingers="000132" />
+  <ChordDiagram name="D (triad)" frets="xxx775" fingers="000341" />
+  <ChordDiagram name="G (triad)" frets="xxx787" fingers="000121" />
 </ChordRow>
 
 <TabPlayer title="D and G triad stabs" speed={60} loop tex="\tempo 95 .
-(7.3 7.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.3 x.2 x.1).16{bd} (7.3 7.2 5.1).16{bu} (x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (7.3 8.2 7.1).16{bd} (x.3 x.2 x.1).16{bu} (x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (7.3 8.2 7.1).16{bd} (7.3 8.2 7.1).16{bu} (x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (7.3 7.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
+(7.3 7.2 5.1).16{bd ch 'D'} (x.3 x.2 x.1).16{bu} (x.3 x.2 x.1).16{bd} (7.3 7.2 5.1).16{bu} (x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (7.3 8.2 7.1).16{bd ch 'G'} (x.3 x.2 x.1).16{bu} (x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (7.3 8.2 7.1).16{bd} (7.3 8.2 7.1).16{bu} (x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (7.3 7.2 5.1).16{bd ch 'D'} (x.3 x.2 x.1).16{bu} |" />
 
 </Exercise>
 
@@ -133,8 +102,8 @@ A bar each, with the chords on 1, the "a" of 1, the "&" of 2, the "e" of 3, and 
 </ChordRow>
 
 <TabPlayer title="Am7 to D9 vamp" speed={60} loop tex="\tempo 95 .
-(5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |
-(4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
+(5.4 5.3 5.2 5.1).16{bd ch 'Am7'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |
+(4.4 5.3 5.2 5.1).16{bd ch 'D9'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
 
 <More title="The upstrokes">
 
@@ -154,7 +123,7 @@ Am7 on 1 and the "a" of 1. D9 on 3 and the "a" of 3. Change shape during the scr
 </ChordRow>
 
 <TabPlayer title="Am7 and D9 in one bar" speed={60} loop tex="\tempo 95 .
-(5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
+(5.4 5.3 5.2 5.1).16{bd ch 'Am7'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd ch 'D9'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
 
 </Exercise>
 
@@ -168,33 +137,7 @@ Now D9 arrives early, on the "a" of 2, and hits again on the "&" of 3. Let that 
 </ChordRow>
 
 <TabPlayer title="Am7 to D9, pushed" speed={60} loop tex="\tempo 95 .
-(5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (4.4 5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
-
-</Exercise>
-
-<Exercise title="From a line to a stab">
-
-A short line from the A minor pentatonic box, then flatten your index into Am7 on beat 3. Your picking hand never leaves the sixteenths.
-
-<ChordDiagram name="Am7" frets="xx5555" fingers="001111" />
-
-<TabPlayer title="Pentatonic line into an Am7 stab" speed={50} loop tex="\tempo 90 .
-7.5.16{txt 'A minor pentatonic, index at fret 5'} x.5.16 5.4.16 7.4.16 x.4.16 5.3.16 7.4.16 x.4.16 (5.4 5.3 5.2 5.1).16{bd txt 'Am7, index flat'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
-
-</Exercise>
-
-<Exercise title="A two-bar groove">
-
-The pushed change, then the line and stab. Keep every chord short.
-
-<ChordRow>
-  <ChordDiagram name="Am7" frets="xx5555" fingers="001111" />
-  <ChordDiagram name="D9" frets="xx4555" fingers="001333" />
-</ChordRow>
-
-<TabPlayer title="Two-bar groove: vamp, then line and stab" speed={60} loop tex="\tempo 95 .
-(5.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (4.4 5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |
-7.5.16{txt 'A minor pentatonic'} x.5.16 5.4.16 7.4.16 x.4.16 5.3.16 7.4.16 x.4.16 (5.4 5.3 5.2 5.1).16{bd txt 'Am7'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
+(5.4 5.3 5.2 5.1).16{bd ch 'Am7'} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (5.3 5.2 5.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (4.4 5.3 5.2 5.1).16{bu ch 'D9'} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (4.4 5.3 5.2 5.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} (x.4 x.3 x.2 x.1).16{bd} (x.3 x.2 x.1).16{bu} |" />
 
 </Exercise>
 
@@ -212,10 +155,9 @@ A bar or two is a finished funk part. It just gets repeated.
 <Done>
 
 - Scratch for a minute at 100% with no note ringing
-- Play "Scratch and stab" and "The Am7 to D9 vamp" at 100%, every chord short and on time
-- Find E9, F♯9, A9 and D9 within a few seconds each
+- Play "Scratch and stab" at 100% with every chord short and on time
+- Keep "The Am7 to D9 vamp" going for two minutes at 100%
 - Play "Push the change" at 100%, with D9 on the upstroke
-- Keep "A two-bar groove" going for two minutes at 100%
 - Loop a groove of your own for a minute
 
 </Done>

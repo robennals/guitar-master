@@ -9,13 +9,13 @@ outline: false
 arrangements:
   - id: verse-riff
     title: "The arpeggiated verse riff"
-    requires: ["arpeggio-picking", "easy-f-chord", "open-chord-am", "open-chord-c", "open-chord-g", "open-chord-dm", "hammer-ons-and-pull-offs", "slides", "common-strum-pattern", "arpeggios-through-changes", "picking-and-strumming"]
+    requires: ["arpeggio-picking", "easy-f-chord", "open-chord-am", "open-chord-c", "open-chord-g", "open-chord-dm", "hammer-ons-and-pull-offs", "slides", "common-strum-pattern", "arpeggios-through-changes", "picking-and-strumming", "riffs-that-lift-a-finger", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the main verse riff on its own, in open position (intro tab, version 1)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-2148859" }
       - { label: "Ultimate Guitar — tab of the riff, turnaround and strummed chorus in open position (version 5; its solo section is the next arrangement)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-202786" }
   - id: solo
     title: "The guitar solo"
-    requires: ["minor-pentatonic-box-1", "pentatonic-across-the-neck", "string-bending", "vibrato", "hammer-ons-and-pull-offs", "combining-lead-techniques"]
+    requires: ["minor-pentatonic-box-1", "pentatonic-across-the-neck", "string-bending", "vibrato", "hammer-ons-and-pull-offs", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — solo tab with bend sizes and vibrato marked (solo, version 5)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-1842973" }
       - { label: "Ultimate Guitar — solo tab (solo, version 1, most popular)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-202770" }
@@ -98,7 +98,7 @@ per eighth note. Start at 60% and aim for the record's 96 beats per minute.
   title="Am and F, picked up and back"
   speed={60}
   loop
-  tex="\tempo 96 . :8 0.5{lr}.8{txt 'Hold Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} 2.3{lr} 2.4{lr} | 3.4{lr}.8{txt 'Hold F'} 2.3{lr} 1.2{lr} 1.1{lr} 1.2{lr} 2.3{lr} 3.4{lr} 2.3{lr} |"
+  tex="\tempo 96 . :8 0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr} 2.3{lr} 1.2{lr} 0.1{lr} 1.2{lr} 2.3{lr} 2.4{lr} | 3.4{lr}.8{txt 'Hold' ch 'F'} 2.3{lr} 1.2{lr} 1.1{lr} 1.2{lr} 2.3{lr} 3.4{lr} 2.3{lr} |"
 />
 
 **2. Our verse riff.** Now add the stepping note. In the Am bar, hold Am but
@@ -110,7 +110,7 @@ off** so the G string rings open (G); put it down on beat 3 to play A.
   title="Our simplified Californication verse riff"
   speed={60}
   loop
-  tex="\tempo 96 . 0.5{lr}.8{txt 'Hold Am, index off'} 2.4{lr}.8 2.3{lr}.8 0.2{lr}.8 1.2{lr}.4{txt 'Index on'} 2.3{lr}.8 2.4{lr}.8 | 3.4{lr}.8{txt 'Hold F, middle off'} 1.2{lr}.8 0.3{lr}.8 1.1{lr}.8 2.3{lr}.4{txt 'Middle on'} 1.2{lr}.8 3.4{lr}.8 |"
+  tex="\tempo 96 . 0.5{lr}.8{txt 'Hold Am, index off' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 0.2{lr}.8 1.2{lr}.4{txt 'Index on'} 2.3{lr}.8 2.4{lr}.8 | 3.4{lr}.8{txt 'Hold F, middle off' ch 'F'} 1.2{lr}.8 0.3{lr}.8 1.1{lr}.8 2.3{lr}.4{txt 'Middle on'} 1.2{lr}.8 3.4{lr}.8 |"
 />
 
 - **The finger you add is the one that's normally first down.** For Am,
@@ -140,7 +140,7 @@ the [D minor lesson](/skills/open-chord-dm)):
 <ChordRow>
   <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
 </ChordRow>
 
@@ -155,10 +155,10 @@ the high e.
   speed={60}
   loop
   tex="\tempo 96 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 1.1).4{bd} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).4{bu} (2.3 3.2 1.1).8{bu} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |"
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 1.1).4{bd ch 'Dm'} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).4{bu} (2.3 3.2 1.1).8{bu} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |"
 />
 
 On the record the chorus chords don't all last a full bar; once this loop is

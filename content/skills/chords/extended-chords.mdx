@@ -1,50 +1,60 @@
 ---
 id: extended-chords
-title: "Extended chords: 9ths, 11ths and 13ths"
+title: "11th and 13th chords"
 level: 7
 area: chords
-summary: "The lush chords of soul, funk and jazz: what 9, 11 and 13 mean, and movable shapes for them."
-requires: ["seventh-chords-theory", "caged-system", "changing-to-barre-chords"]
+summary: "Carry on past the 9th: what 11 and 13 chords are, which notes they leave out, and shapes that move."
+requires: ["ninth-chords"]
+newChords: ["x32335/021334", "x33333/023333", "1x123x/102340"]
 outline: false
 ---
 
-<Explain title="Keep stacking">
+<Exercise title="Add your little finger to C9">
 
-You built sevenths by stacking every other note of a scale. Keep going and you reach the **9th**, **11th** and **13th**. They're the 2nd, 4th and 6th, an octave up.
-
-A 9, 11 or 13 chord has the 7th in it too. Without a 7th, it's called an add9.
-
-| 1 | 3 | 5 | 7 | 9 | 11 | 13 |
-|---|---|---|---|---|---|---|
-| C | E | G | B♭ | D | F | A |
-
-</Explain>
-
-<Exercise title="From C to C13">
-
-C7 is the A-shape barre with the G string left to the barre. C9 is a new grip, with your ring finger flat. For C13, add your little finger.
+Hold C9 and stretch your little finger up to fret 5 on the high E string. That's **C13**.
 
 <ChordRow>
-  <ChordDiagram name="C7" frets="x35353" fingers="013141" barre={3} />
   <ChordDiagram name="C9" frets="x32333" fingers="021333" />
   <ChordDiagram name="C13" frets="x32335" fingers="021334" />
 </ChordRow>
 
-<TabPlayer title="C – C7 – C9 – C13" speed={70} loop tex="\tempo 70 .
-(3.5 5.4 5.3 5.2 3.1).2{bd} (3.5 5.4 5.3 5.2 3.1).2{bd} |
-(3.5 5.4 3.3 5.2 3.1).2{bd} (3.5 5.4 3.3 5.2 3.1).2{bd} |
-(3.5 2.4 3.3 3.2 3.1).2{bd} (3.5 2.4 3.3 3.2 3.1).2{bd} |
-(3.5 2.4 3.3 3.2 5.1).2{bd} (3.5 2.4 3.3 3.2 5.1).2{bd} |" />
+<TabPlayer title="C9 – C13" speed={70} loop tex="\tempo 70 .
+(3.5 2.4 3.3 3.2 3.1).2{bd ch 'C9'} (3.5 2.4 3.3 3.2 3.1).2{bd} |
+(3.5 2.4 3.3 3.2 5.1).2{bd ch 'C13'} (3.5 2.4 3.3 3.2 5.1).2{bd} |
+(3.5 2.4 3.3 3.2 3.1).2{bd ch 'C9'} (3.5 2.4 3.3 3.2 3.1).2{bd} |
+(3.5 2.4 3.3 3.2 5.1).2{bd ch 'C13'} (3.5 2.4 3.3 3.2 5.1).2{bd} |" />
 
-<More title="If the high E won't ring">
+</Exercise>
 
-Leave it out of C9. The four lower notes are the whole chord: root, 3rd, 7th and 9th.
+<Explain title="Keep stacking">
 
-</More>
+Sevenths and ninths skip every other note of a scale. Skip twice more and you reach the **11th** and **13th**. They're the 4th and 6th, an octave up.
 
-<More title="C7 or C9?">
+| In C | Root | 3rd | 5th | 7th | 9th | 11th | 13th |
+|---|---|---|---|---|---|---|---|
+| Semitones | 0 | +4 | +7 | +10 | +14 | +17 | +21 |
+| Note | C | E | G | B♭ | D | F | A |
 
-Play one after the other and listen to the top. The 9th is brighter and less bluesy.
+</Explain>
+
+<Exercise title="C11 falls to C9">
+
+Only the D string changes, from fret 3 to fret 2. Keep your middle finger on the root and your ring finger flat.
+
+<ChordRow>
+  <ChordDiagram name="C11" frets="x33333" fingers="023333" />
+  <ChordDiagram name="C9" frets="x32333" fingers="021333" />
+</ChordRow>
+
+<TabPlayer title="C11 – C9" speed={70} loop tex="\tempo 70 .
+(3.5 3.4 3.3 3.2 3.1).2{bd ch 'C11'} (3.5 3.4 3.3 3.2 3.1).2{bd} |
+(3.5 2.4 3.3 3.2 3.1).2{bd ch 'C9'} (3.5 2.4 3.3 3.2 3.1).2{bd} |
+(3.5 3.4 3.3 3.2 3.1).2{bd ch 'C11'} (3.5 2.4 3.3 3.2 3.1).2{bd ch 'C9'} |
+(3.5 2.4 3.3 3.2 3.1).1{bd ch 'C9'} |" />
+
+<More title="Why C11 wants to move">
+
+It has F where C9 has E, its 3rd. That's what a sus4 does too, so you'll also see this chord written C9sus4.
 
 </More>
 
@@ -52,104 +62,36 @@ Play one after the other and listen to the top. The 9th is brighter and less blu
 
 <Explain title="What gets left out">
 
-A full C13 has seven notes, and you have four fingers. Keep the 3rd, the 7th and the note in the name. Drop these first:
+A full C13 has seven notes, and you have four fingers. Keep the 7th and the note in the name, and drop the rest in this order.
 
 | Drop | Because |
 |---|---|
 | The 5th | Most chords have the same one |
 | The root | A bass player often has it |
-| The 11th, if there's a major 3rd | It clashes with the 3rd, a half step below |
-
-So C13 leaves out the 11th, and C11 leaves out the **3rd** instead.
+| The 3rd or the 11th | They clash, so a 13 drops the 11th and an 11 drops the 3rd |
 
 </Explain>
-
-<Exercise title="One note moves">
-
-C11, C9, Cm9, C9. Only the D string changes: fret 3, 2, 1, 2. Keep your middle finger on the root and your ring finger flat throughout.
-
-<ChordRow>
-  <ChordDiagram name="C11" frets="x33333" fingers="023333" />
-  <ChordDiagram name="C9" frets="x32333" fingers="021333" />
-  <ChordDiagram name="Cm9" frets="x31333" fingers="021333" />
-</ChordRow>
-
-<TabPlayer title="C11 – C9 – Cm9 – C9" speed={70} loop tex="\tempo 70 .
-(3.5 3.4 3.3 3.2 3.1).2{bd} (3.5 3.4 3.3 3.2 3.1).2{bd} |
-(3.5 2.4 3.3 3.2 3.1).2{bd} (3.5 2.4 3.3 3.2 3.1).2{bd} |
-(3.5 1.4 3.3 3.2 3.1).2{bd} (3.5 1.4 3.3 3.2 3.1).2{bd} |
-(3.5 2.4 3.3 3.2 3.1).2{bd} (3.5 2.4 3.3 3.2 3.1).2{bd} |" />
-
-<More title="Why C11 wants to move">
-
-It has the 4th where the 3rd would be, like a [sus4](/skills/chord-embellishments), so it wants to fall to C9. This one is often written C9sus4.
-
-</More>
-
-</Exercise>
-
-<Explain title="Which seventh is underneath?">
-
-The name tells you. A plain number means the dominant kind, just as a plain "7" does.
-
-| Name | Built on | Sound |
-|---|---|---|
-| C9, C11, C13 | C7 | funky, restless |
-| Cmaj9 | Cmaj7 | dreamy, soft |
-| Cm9 | Cm7 | smooth, a little sad |
-
-</Explain>
-
-<Exercise title="Three kinds of 9th">
-
-C9, Cmaj9, Cm9, C9. The root and the 9th never change, only the 3rd and the 7th. Name each sound as you play it.
-
-<ChordRow>
-  <ChordDiagram name="C9" frets="x32333" fingers="021333" />
-  <ChordDiagram name="Cmaj9" frets="x3243x" fingers="021430" />
-  <ChordDiagram name="Cm9" frets="x31333" fingers="021333" />
-</ChordRow>
-
-<TabPlayer title="C9 – Cmaj9 – Cm9 – C9" speed={70} loop tex="\tempo 70 .
-(3.5 2.4 3.3 3.2 3.1).2{bd} (3.5 2.4 3.3 3.2 3.1).2{bd} |
-(3.5 2.4 4.3 3.2).2{bd} (3.5 2.4 4.3 3.2).2{bd} |
-(3.5 1.4 3.3 3.2 3.1).2{bd} (3.5 1.4 3.3 3.2 3.1).2{bd} |
-(3.5 2.4 3.3 3.2 3.1).2{bd} (3.5 2.4 3.3 3.2 3.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="Move them">
-
-The root is under your middle finger, on the A string. Slide C9 up to D9 and E9, naming each. Then do the same with Cm9 and Cmaj9.
-
-<ChordDiagram name="C9" frets="x32333" fingers="021333" />
-
-<TabPlayer title="C9 – D9 – E9 – D9" speed={70} loop tex="\tempo 70 .
-(3.5 2.4 3.3 3.2 3.1).2{bd} (3.5 2.4 3.3 3.2 3.1).2{bd} |
-(5.5 4.4 5.3 5.2 5.1).2{bd} (5.5 4.4 5.3 5.2 5.1).2{bd} |
-(7.5 6.4 7.3 7.2 7.1).2{bd} (7.5 6.4 7.3 7.2 7.1).2{bd} |
-(5.5 4.4 5.3 5.2 5.1).2{bd} (5.5 4.4 5.3 5.2 5.1).2{bd} |" />
-
-</Exercise>
 
 <Exercise title="A 13 from the low E string">
 
-F13 is a second 13 shape, named from the low E string. From Cm9, the notes on the D and B strings stay the same, and the G string drops one fret.
+**F13** has its root under your index finger. The same fingertip touches the A string to keep it quiet.
+
+<CleanStrums name="F13" frets="1x123x" fingers="102340" count={10} />
+
+</Exercise>
+
+<Exercise title="Cm9 to F13">
+
+The notes on the D and B strings stay the same, though other fingers play them. Miss beat 2, and catch the "and" after it.
 
 <ChordRow>
   <ChordDiagram name="Cm9" frets="x31333" fingers="021333" />
   <ChordDiagram name="F13" frets="1x123x" fingers="102340" />
 </ChordRow>
 
-<TabPlayer title="Cm9 – F13 vamp" speed={60} loop tex="\tempo 90 .
-(3.5 1.4 3.3 3.2 3.1).4{bd} r.8 (3.5 1.4 3.3 3.2 3.1).8{bu} r.4 (3.5 1.4 3.3 3.2 3.1).4{bd} |
-(1.6 1.4 2.3 3.2).4{bd} r.8 (1.6 1.4 2.3 3.2).8{bu} r.4 (1.6 1.4 2.3 3.2).4{bd} |" />
-
-<More title="If it sounds muddy">
-
-The A string is ringing. Touch it with the tip of your index finger, which is already on the low E.
-
-</More>
+<TabPlayer title="Cm9 – F13" speed={50} loop tex="\tempo 90 .
+(3.5 1.4 3.3 3.2 3.1).4{bd ch 'Cm9'} r.8 (3.5 1.4 3.3 3.2 3.1).8{bu} r.4 (3.5 1.4 3.3 3.2 3.1).4{bd} |
+(1.6 1.4 2.3 3.2).4{bd ch 'F13'} r.8 (1.6 1.4 2.3 3.2).8{bu} r.4 (1.6 1.4 2.3 3.2).4{bd} |" />
 
 </Exercise>
 
@@ -161,9 +103,25 @@ Land all four fingers of F13 together.
 
 </Exercise>
 
-<Exercise title="ii – V – I in C">
+<Exercise title="Name it, play it">
 
-The most common progression in jazz. From Dm9 to G13, the notes on the D and B strings stay the same again.
+Slide the shapes to new roots. C11 and C13 are named from the A string, F13 from the low E.
+
+1. D13 and E11, from the A string.
+2. G13 and A13, from the low E string.
+3. C13 both ways. Which is nearer your hand?
+
+<More title="Check yours">
+
+Root frets: **D13** 5, **E11** 7, **G13** 3, **A13** 5. **C13** is fret 3 on the A string or fret 8 on the low E.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Put a 13 in a progression">
+
+Dm9 to G13 is the Cm9 to F13 change, two frets higher. Then settle on Cmaj9.
 
 <ChordRow>
   <ChordDiagram name="Dm9" frets="x53555" fingers="021333" />
@@ -172,49 +130,14 @@ The most common progression in jazz. From Dm9 to G13, the notes on the D and B s
 </ChordRow>
 
 <TabPlayer title="Dm9 – G13 – Cmaj9" speed={60} loop tex="\tempo 80 .
-(5.5 3.4 5.3 5.2 5.1).2{bd} (5.5 3.4 5.3 5.2 5.1).2{bd} |
-(3.6 3.4 4.3 5.2).2{bd} (3.6 3.4 4.3 5.2).2{bd} |
-(3.5 2.4 4.3 3.2).2{bd} (3.5 2.4 4.3 3.2).2{bd} |
-(3.5 2.4 4.3 3.2).2{bd} (3.5 2.4 4.3 3.2).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="Dm9 to G13, one minute">
-
-It's the Cm9 to F13 change, two frets higher.
-
-<ChangeTimer from="Dm9" to="G13" scoreKey="changes:dm9-g13" />
-
-</Exercise>
-
-<Exercise title="Slip in from a fret away">
-
-On the last "and" of each bar, play the next chord one fret off, then slide into place on beat 1. F13 comes from above, C9 from below.
-
-<ChordRow>
-  <ChordDiagram name="C9" frets="x32333" fingers="021333" />
-  <ChordDiagram name="F13" frets="1x123x" fingers="102340" />
-</ChordRow>
-
-<TabPlayer title="C9 – F13 with approach chords" speed={60} loop tex="\tempo 90 .
-(3.5 2.4 3.3 3.2 3.1).4{bd} r.8 (3.5 2.4 3.3 3.2 3.1).8{bu} r.4 r.8 (2.6 2.4 3.3 4.2).8{bu} |
-(1.6 1.4 2.3 3.2).4{bd} r.8 (1.6 1.4 2.3 3.2).8{bu} r.4 r.8 (2.5 1.4 2.3 2.2 2.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="ii – V – I in D">
-
-Everything moves up two frets: Em9, A13, Dmaj9. Say each name before you land on it.
-
-<TabPlayer title="Em9 – A13 – Dmaj9" speed={100} loop tex="\tempo 80 .
-(7.5 5.4 7.3 7.2 7.1).2{bd} (7.5 5.4 7.3 7.2 7.1).2{bd} |
-(5.6 5.4 6.3 7.2).2{bd} (5.6 5.4 6.3 7.2).2{bd} |
-(5.5 4.4 6.3 5.2).2{bd} (5.5 4.4 6.3 5.2).2{bd} |
-(5.5 4.4 6.3 5.2).2{bd} (5.5 4.4 6.3 5.2).2{bd} |" />
+(5.5 3.4 5.3 5.2 5.1).2{bd ch 'Dm9'} (5.5 3.4 5.3 5.2 5.1).2{bd} |
+(3.6 3.4 4.3 5.2).2{bd ch 'G13'} (3.6 3.4 4.3 5.2).2{bd} |
+(3.5 2.4 4.3 3.2).2{bd ch 'Cmaj9'} (3.5 2.4 4.3 3.2).2{bd} |
+(3.5 2.4 4.3 3.2).2{bd ch 'Cmaj9'} (3.5 2.4 4.3 3.2).2{bd} |" />
 
 <More title="Using them in songs">
 
-A 9th or 13th can clash with a melody note one fret away. They're safest where the singer rests, or where a chord lasts a while.
+An 11th or 13th can clash with a melody note one fret away. They're safest where the singer rests, or where a chord lasts a while.
 
 </More>
 
@@ -222,11 +145,10 @@ A 9th or 13th can clash with a melody note one fret away. They're safest where t
 
 <Done>
 
-- Say which seventh chord is inside C9, Cmaj9 and Cm9
-- Say why C11 has no 3rd
-- Play a 9, maj9, m9, 11 and 13 on any root within five seconds
-- Play "A 13 from the low E string" at 100%
-- Make 30 clean Cm9 ↔ F13 changes and 25 clean Dm9 ↔ G13 changes in a minute
-- Keep "ii – V – I in D" going for two minutes
+- Say which notes 11 and 13 add, and which one each leaves out
+- Play an 11 or a 13 on any root within five seconds
+- Make 30 clean Cm9 ↔ F13 changes in a minute
+- Play "Cm9 to F13" at 100%
+- Keep "Put a 13 in a progression" going for two minutes
 
 </Done>

@@ -5,6 +5,7 @@ level: 7
 area: lead
 summary: "Major, minor, 7 and m7 arpeggios built on CAGED shapes, so solos spell out the changes."
 requires: ["caged-system", "chord-tone-soloing", "seventh-chords-theory"]
+newChords: ["575555/131111", "x57575/013141"]
 outline: false
 ---
 
@@ -25,9 +26,9 @@ This is the E-shape A barre chord at fret 5, plus one extra note: C♯ on the A 
 Up and down each one. Every C♯ drops a fret to C. The one on the A string moves to the low E, fret 8.
 
 <TabPlayer title="A and Am arpeggios (E shape)" speed={60} loop tex="\tempo 100 .
-5.6.8{txt 'A, E shape, index at fret 4'} 4.5.8 7.5.8 7.4.8 6.3.8 5.2.8 5.1.4 |
+5.6.8{ch 'A'} 4.5.8 7.5.8 7.4.8 6.3.8 5.2.8 5.1.4 |
 5.2.8 6.3.8 7.4.8 7.5.8 4.5.8 5.6.8 r.4 |
-5.6.8{txt 'Am, E shape, index at fret 5'} 8.6.8 7.5.8 7.4.8 5.3.8 5.2.8 5.1.8 8.1.8 |
+5.6.8{ch 'Am'} 8.6.8 7.5.8 7.4.8 5.3.8 5.2.8 5.1.8 8.1.8 |
 5.1.8 5.2.8 5.3.8 7.4.8 7.5.8 8.6.8 5.6.4 |" />
 
 <More title="If the notes blur together">
@@ -53,9 +54,9 @@ Add it to A minor and you have the Am7 arpeggio below. Look familiar? It's minor
 The same two arpeggios with the G's added. Say "seven" each time you play one.
 
 <TabPlayer title="A7 and Am7 arpeggios (E shape)" speed={60} loop tex="\tempo 100 .
-5.6.8{txt 'A7, E shape, index at fret 4'} 4.5.8 7.5.8 5.4.8 7.4.8 6.3.8 5.2.8 8.2.8 |
+5.6.8{ch 'A7'} 4.5.8 7.5.8 5.4.8 7.4.8 6.3.8 5.2.8 8.2.8 |
 5.1.4 8.2.8 5.2.8 6.3.8 7.4.8 5.4.8 7.5.8 |
-5.6.8{txt 'Am7, E shape, index at fret 5'} 8.6.8 7.5.8 5.4.8 7.4.8 5.3.8 5.2.8 8.2.8 |
+5.6.8{ch 'Am7'} 8.6.8 7.5.8 5.4.8 7.4.8 5.3.8 5.2.8 8.2.8 |
 5.1.8 8.1.8 5.1.8 8.2.8 5.2.8 5.3.8 7.4.8 5.4.8 |" />
 
 </Exercise>
@@ -75,9 +76,9 @@ This is **D7**. Leave out the C's and it's plain D. Drop each F♯ a fret to F a
 Start from the root on the A string. In Dm7, listen for the F's, one fret lower.
 
 <TabPlayer title="D7 and Dm7 arpeggios (A shape)" speed={60} loop tex="\tempo 100 .
-5.5.8{txt 'D7, A shape, index at fret 4'} 4.4.8 7.4.8 5.3.8 7.3.8 7.2.8 5.1.8 8.1.8 |
+5.5.8{ch 'D7'} 4.4.8 7.4.8 5.3.8 7.3.8 7.2.8 5.1.8 8.1.8 |
 5.1.8 7.2.8 7.3.8 5.3.8 7.4.8 4.4.8 5.5.4 |
-5.5.8{txt 'Dm7, A shape, index at fret 5'} 8.5.8 7.4.8 5.3.8 7.3.8 6.2.8 5.1.8 8.1.8 |
+5.5.8{ch 'Dm7'} 8.5.8 7.4.8 5.3.8 7.3.8 6.2.8 5.1.8 8.1.8 |
 5.1.8 6.2.8 7.3.8 5.3.8 7.4.8 8.5.8 5.5.4 |" />
 
 </Exercise>
@@ -87,9 +88,9 @@ Start from the root on the A string. In Dm7, listen for the F's, one fret lower.
 Move the same two shapes down two frets. The E shape gives you G, and the A shape gives you C.
 
 <TabPlayer title="G (E shape) and C (A shape) arpeggios at fret 3" speed={60} loop tex="\tempo 100 .
-3.6.8{txt 'G, E shape, index at fret 2'} 2.5.8 5.5.8 5.4.8 4.3.8 3.2.8 3.1.4 |
+3.6.8{ch 'G'} 2.5.8 5.5.8 5.4.8 4.3.8 3.2.8 3.1.4 |
 3.2.8 4.3.8 5.4.8 5.5.8 2.5.8 3.6.8 r.4 |
-3.5.8{txt 'C, A shape, index at fret 2'} 2.4.8 5.4.8 5.3.8 5.2.8 3.1.8 5.2.8 5.3.8 |
+3.5.8{ch 'C'} 2.4.8 5.4.8 5.3.8 5.2.8 3.1.8 5.2.8 5.3.8 |
 5.4.8 2.4.8 3.5.8 3.6.8 3.5.2 |" />
 
 </Exercise>
@@ -99,8 +100,8 @@ Move the same two shapes down two frets. The E shape gives you G, and the A shap
 When Am7 turns into D7, don't jump to the root. G falls one fret to F♯, D7's 3rd.
 
 <TabPlayer title="Arpeggio line over Am7 – D7" speed={60} loop tex="\tempo 90 .
-5.6.8{txt 'Am7, E shape'} 8.6.8 7.5.8 5.4.8 5.3.8 5.2.8 5.1.8 8.2.8 |
-7.2.8{txt 'D7, A shape'} 5.1.8 8.1.8 5.1.8 7.2.8 7.3.8 5.3.8 7.4.8 |" />
+5.6.8{ch 'Am7'} 8.6.8 7.5.8 5.4.8 5.3.8 5.2.8 5.1.8 8.2.8 |
+7.2.8{ch 'D7'} 5.1.8 8.1.8 5.1.8 7.2.8 7.3.8 5.3.8 7.4.8 |" />
 
 </Exercise>
 
@@ -114,8 +115,8 @@ A soul groove. Strum the chord on beat 1, then pick notes out of the same shape.
 </ChordRow>
 
 <TabPlayer title="Am7 and D7 stabs with arpeggio fills" speed={60} loop tex="\tempo 90 .
-(5.6 7.5 5.4 5.3 5.2 5.1).4{bd txt 'Am7, E shape'} 5.3.8 5.2.8 8.2.8 5.1.8 8.1.8 5.1.8 |
-(5.5 7.4 5.3 7.2 5.1).4{bd txt 'D7, A shape'} 7.2.8 5.1.8 8.1.8 5.1.8 7.2.8 7.3.8 |" />
+(5.6 7.5 5.4 5.3 5.2 5.1).4{bd ch 'Am7'} 5.3.8 5.2.8 8.2.8 5.1.8 8.1.8 5.1.8 |
+(5.5 7.4 5.3 7.2 5.1).4{bd ch 'D7'} 7.2.8 5.1.8 8.1.8 5.1.8 7.2.8 7.3.8 |" />
 
 <More title="Two chords you nearly know">
 
@@ -149,15 +150,15 @@ Now you can follow a whole blues without moving your hand.
 
 </Explain>
 
-<Exercise title="Guide tones only">
+<Exercise title="Only the 3rds and 7ths">
 
-A chord's 3rd and 7th are its **guide tones**. These few notes are enough to spell out the chords.
+Two notes from each arpeggio are enough to spell out the chords: the 3rd and the 7th.
 
 <TabPlayer title="3rds and 7ths through A7 – D7 – E7 – A7" speed={70} loop tex="\tempo 90 .
-6.3.2{txt 'A7'} 8.2.2 |
-7.2.2{txt 'D7'} 5.3.2 |
-7.3.2{txt 'E7'} 4.1.2 |
-5.1.2{txt 'A7'} 6.3.2 |" />
+6.3.2{ch 'A7'} 8.2.2 |
+7.2.2{ch 'D7'} 5.3.2 |
+7.3.2{ch 'E7'} 4.1.2 |
+5.1.2{ch 'A7'} 6.3.2 |" />
 
 <More title="Listen to the joins">
 
@@ -172,10 +173,10 @@ G falls a fret to F♯. C rises two frets to D. G♯ rises a fret to A, the root
 Three arpeggios, joined by the smallest moves you can make. The last G♯ rises one fret, home to A.
 
 <TabPlayer title="Arpeggios over A7 – D7 – E7 – A7" speed={60} loop tex="\tempo 90 .
-5.6.8{txt 'A7, E shape'} 4.5.8 7.5.8 5.4.8 7.4.8 6.3.8 5.2.8 8.2.8 |
-7.2.8{txt 'D7, A shape'} 7.3.8 5.3.8 7.4.8 4.4.8 5.5.8 r.4 |
-5.5.8{txt 'E7, C shape'} 7.5.8 6.4.8 4.3.8 7.3.8 5.2.8 7.1.8 4.1.8 |
-5.1.2{txt 'A7'} r.2 |" />
+5.6.8{ch 'A7'} 4.5.8 7.5.8 5.4.8 7.4.8 6.3.8 5.2.8 8.2.8 |
+7.2.8{ch 'D7'} 7.3.8 5.3.8 7.4.8 4.4.8 5.5.8 r.4 |
+5.5.8{ch 'E7'} 7.5.8 6.4.8 4.3.8 7.3.8 5.2.8 7.1.8 4.1.8 |
+5.1.2{ch 'A7'} r.2 |" />
 
 </Exercise>
 
@@ -184,10 +185,10 @@ Three arpeggios, joined by the smallest moves you can make. The last G♯ rises 
 A minute with arpeggio notes only. Then add passing notes from A minor pentatonic, keeping chord tones on the beats.
 
 <TabPlayer title="Backing: A7 – D7 – E7 – A7" backing speed={80} loop tex="\tempo 90 .
-(5.6 7.5 5.4 6.3 5.2 5.1).2{bd} (5.6 7.5 5.4 6.3 5.2 5.1).2{bd} |
-(5.5 7.4 5.3 7.2 5.1).2{bd} (5.5 7.4 5.3 7.2 5.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(5.6 7.5 5.4 6.3 5.2 5.1).2{bd} (5.6 7.5 5.4 6.3 5.2 5.1).2{bd} |" />
+(5.6 7.5 5.4 6.3 5.2 5.1).2{bd ch 'A7'} (5.6 7.5 5.4 6.3 5.2 5.1).2{bd} |
+(5.5 7.4 5.3 7.2 5.1).2{bd ch 'D7'} (5.5 7.4 5.3 7.2 5.1).2{bd} |
+(0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
+(5.6 7.5 5.4 6.3 5.2 5.1).2{bd ch 'A7'} (5.6 7.5 5.4 6.3 5.2 5.1).2{bd} |" />
 
 <More title="If it sounds like an exercise">
 
@@ -209,7 +210,7 @@ Strum its chord once, silently pick out the root, and build the arpeggio around 
 - Play D7 and Dm7 at 100%, and turn them into plain D and Dm
 - Move both shapes to another key without tab
 - Play "Chord stab, then arpeggio" at 100% with your hand still
-- Name the guide tone at each change in "A blues in arpeggios"
+- Name the first note of each new chord in "A blues in arpeggios"
 - Solo over the blues, landing on a chord tone at every change
 
 </Done>

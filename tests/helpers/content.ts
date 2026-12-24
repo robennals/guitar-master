@@ -12,7 +12,7 @@ export function makeContent(
   const skillMap = new Map<string, SkillMeta>();
   for (const [id, requires] of Object.entries(skills)) {
     skillMap.set(id, {
-      id, title: id, level: 0, area: 'foundations', summary: id, requires,
+      id, title: id, level: 0, area: 'foundations', summary: id, requires, newChords: [],
       outline: false, videos: [], filePath: `${id}.mdx`, body: LESSON, ...extra[id],
     });
   }

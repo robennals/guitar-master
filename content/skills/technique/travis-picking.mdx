@@ -27,14 +27,14 @@ One note on every beat. Keep going until you can say the chord names out loud as
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="Thumb only: alternating bass" speed={60} loop tex="\tempo 80 .
-3.5.4 2.4.4 3.5.4 2.4.4 |
-0.5.4 2.4.4 0.5.4 2.4.4 |
-0.6.4 2.4.4 0.6.4 2.4.4 |
-3.6.4 0.4.4 3.6.4 0.4.4 |" />
+3.5.4{ch 'C'} 2.4.4 3.5.4 2.4.4 |
+0.5.4{ch 'Am'} 2.4.4 0.5.4 2.4.4 |
+0.6.4{ch 'Em'} 2.4.4 0.6.4 2.4.4 |
+3.6.4{ch 'G'} 0.4.4 3.6.4 0.4.4 |" />
 
 <More title="For a softer thump">
 
@@ -50,7 +50,7 @@ Middle finger after beats 1 and 3, index after 2 and 4. Say it as you play: "1 m
 
 <ChordDiagram name="C" frets="x32010" fingers="032010" />
 
-<TabPlayer title="Basic Travis pattern on C" speed={50} loop tex="\tempo 80 . :8 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} |" />
+<TabPlayer title="Basic Travis pattern on C" speed={50} loop tex="\tempo 80 . :8 3.5{lr}.8{ch 'C'} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} |" />
 
 <More title="If your thumb stops">
 
@@ -74,14 +74,14 @@ Your middle finger joins the thumb on beat 1. That swaps the fingers round: now 
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="Travis pattern with a pinch: C, Am, Em, G" speed={50} loop tex="\tempo 80 .
-:8 (3.5{lr} 1.2{lr}) 0.3{lr} 2.4{lr} 1.2{lr} 3.5{lr} 0.3{lr} 2.4{lr} 1.2{lr} |
-(0.5{lr} 1.2{lr}) 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} |
-(0.6{lr} 0.2{lr}) 0.3{lr} 2.4{lr} 0.2{lr} 0.6{lr} 0.3{lr} 2.4{lr} 0.2{lr} |
-(3.6{lr} 0.2{lr}) 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} |" />
+:8 (3.5{lr} 1.2{lr}).8{ch 'C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.5{lr} 0.3{lr} 2.4{lr} 1.2{lr} |
+(0.5{lr} 1.2{lr}).8{ch 'Am'} 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} |
+(0.6{lr} 0.2{lr}).8{ch 'Em'} 0.3{lr} 2.4{lr} 0.2{lr} 0.6{lr} 0.3{lr} 2.4{lr} 0.2{lr} |
+(3.6{lr} 0.2{lr}).8{ch 'G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} |" />
 
 </Exercise>
 
@@ -95,8 +95,8 @@ Your ring finger plays the high E, in the pinch and just before beat 3. The thum
 </ChordRow>
 
 <TabPlayer title="Ring finger on the high E: C and Am" speed={50} loop tex="\tempo 80 .
-:8 (3.5{lr} 0.1{lr}).8{txt 'Hold C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} |
-(0.5{lr} 0.1{lr}).8{txt 'Hold Am'} 1.2{lr} 2.4{lr} 0.1{lr} 0.5{lr} 1.2{lr} 2.4{lr} 2.3{lr} |" />
+:8 (3.5{lr} 0.1{lr}).8{txt 'Hold' ch 'C'} 1.2{lr} 2.4{lr} 0.1{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.3{lr} |
+(0.5{lr} 0.1{lr}).8{txt 'Hold' ch 'Am'} 1.2{lr} 2.4{lr} 0.1{lr} 0.5{lr} 1.2{lr} 2.4{lr} 2.3{lr} |" />
 
 </Exercise>
 
@@ -106,7 +106,7 @@ On beat 3, hop your ring finger from the A string to the low E, then back for be
 
 <ChordDiagram name="C" frets="x32010" fingers="032010" />
 
-<TabPlayer title="C with a three-string bass" speed={50} loop tex="\tempo 80 . :8 (3.5{lr} 1.2{lr}).8{txt 'Hold C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.6{lr}.8{txt 'Ring finger to low E'} 0.3{lr} 2.4{lr} 1.2{lr} |" />
+<TabPlayer title="C with a three-string bass" speed={50} loop tex="\tempo 80 . :8 (3.5{lr} 1.2{lr}).8{txt 'Hold' ch 'C'} 0.3{lr} 2.4{lr} 1.2{lr} 3.6{lr}.8{txt 'Ring finger to low E'} 0.3{lr} 2.4{lr} 1.2{lr} |" />
 
 </Exercise>
 
@@ -121,10 +121,10 @@ D's root is on a thinner string, so everything moves over by one: thumb on D and
 </ChordRow>
 
 <TabPlayer title="Basic pattern on D, A, E, A" speed={50} loop tex="\tempo 80 .
-:8 0.4{lr}.8{txt 'Hold D'} 2.1{lr} 2.3{lr} 3.2{lr} 0.4{lr} 2.1{lr} 2.3{lr} 3.2{lr} |
-0.5{lr}.8{txt 'Hold A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |
-0.6{lr}.8{txt 'Hold E'} 0.2{lr} 2.4{lr} 1.3{lr} 0.6{lr} 0.2{lr} 2.4{lr} 1.3{lr} |
-0.5{lr}.8{txt 'Hold A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |" />
+:8 0.4{lr}.8{txt 'Hold' ch 'D'} 2.1{lr} 2.3{lr} 3.2{lr} 0.4{lr} 2.1{lr} 2.3{lr} 3.2{lr} |
+0.5{lr}.8{txt 'Hold' ch 'A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |
+0.6{lr}.8{txt 'Hold' ch 'E'} 0.2{lr} 2.4{lr} 1.3{lr} 0.6{lr} 0.2{lr} 2.4{lr} 1.3{lr} |
+0.5{lr}.8{txt 'Hold' ch 'A'} 2.2{lr} 2.4{lr} 2.3{lr} 0.5{lr} 2.2{lr} 2.4{lr} 2.3{lr} |" />
 
 <More title="The other two">
 
@@ -141,12 +141,12 @@ A bar of Am, then F and G for two beats each. The easy F uses the same strings a
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="Am, then F and G in one bar" speed={50} loop tex="\tempo 80 .
-:8 (0.5{lr} 1.2{lr}).8{txt 'Hold Am'} 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} |
-(3.4{lr} 1.1{lr}).8{txt 'Hold F'} 1.2{lr} 2.3{lr} 1.1{lr} 3.6{lr}.8{txt 'Hold G'} 0.2{lr} 0.4{lr} 0.3{lr} |" />
+:8 (0.5{lr} 1.2{lr}).8{txt 'Hold' ch 'Am'} 2.3{lr} 2.4{lr} 1.2{lr} 0.5{lr} 2.3{lr} 2.4{lr} 1.2{lr} |
+(3.4{lr} 1.1{lr}).8{txt 'Hold' ch 'F'} 1.2{lr} 2.3{lr} 1.1{lr} 3.6{lr}.8{txt 'Hold' ch 'G'} 0.2{lr} 0.4{lr} 0.3{lr} |" />
 
 </Exercise>
 
@@ -155,16 +155,16 @@ A bar of Am, then F and G for two beats each. The easy F uses the same strings a
 The pinches and high notes make a small tune over the thumb. Keep it going for two minutes.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="Folk loop: G, C, D, G" speed={50} loop tex="\tempo 80 .
-:8 (3.6{lr} 3.1{lr}).8{txt 'Hold G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} |
-(3.5{lr} 0.1{lr}).8{txt 'Hold C'} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
-(0.4{lr} 2.1{lr}).8{txt 'Hold D'} 3.2{lr} 2.3{lr} 2.1{lr} 0.4{lr} 3.2{lr} 2.3{lr} 3.2{lr} |
-(3.6{lr} 0.2{lr}).8{txt 'Hold G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 3.1{lr} |" />
+:8 (3.6{lr} 3.1{lr}).8{txt 'Hold' ch 'G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 0.2{lr} |
+(3.5{lr} 0.1{lr}).8{txt 'Hold' ch 'C'} 1.2{lr} 2.4{lr} 0.3{lr} 3.5{lr} 1.2{lr} 2.4{lr} 0.1{lr} |
+(0.4{lr} 2.1{lr}).8{txt 'Hold' ch 'D'} 3.2{lr} 2.3{lr} 2.1{lr} 0.4{lr} 3.2{lr} 2.3{lr} 3.2{lr} |
+(3.6{lr} 0.2{lr}).8{txt 'Hold' ch 'G'} 0.3{lr} 0.4{lr} 0.2{lr} 3.6{lr} 0.3{lr} 0.4{lr} 3.1{lr} |" />
 
 <More title="If the tune gets lost">
 

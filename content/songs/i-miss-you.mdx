@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: basic-strum
     title: "Strummed with C, G, Am and the easy F"
-    requires: ["open-chord-c", "open-chord-g", "open-chord-am", "easy-f-chord", "common-strum-pattern", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-c", "open-chord-g", "open-chord-am", "easy-f-chord", "common-strum-pattern", "strumming-through-changes", "reading-a-chord-sheet", "tuning-down-a-half-step"]
     tabs:
       - { label: "Ultimate Guitar — chords in C shapes, tuned down a half step (standard tuning works on your own); play G for C/B and G/B, C for Cadd9 and C/E, and the easy F for Fadd#11 (version 1, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/blink-182/i-miss-you-chords-330690" }
   - id: intro-figure
     title: "The intro's sliding guitar figure, capo 2"
-    requires: ["capo-basics", "slides", "strumming-eighth-notes", "reading-tab"]
+    requires: ["capo-basics", "slides", "strumming-eighth-notes", "reading-tab", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of the sliding intro and verse figure and the chorus shapes, standard tuning with capo 2; frets are counted from the capo, and a (0) means let the open string carry on (version 3, rated 4.5)", url: "https://tabs.ultimate-guitar.com/tab/blink-182/i-miss-you-tabs-648310" }
 depths:
@@ -52,9 +52,8 @@ taste of [slides](/skills/slides) and of using a
   touch higher.
 - **Playing along with the record:** tune every string down a half step (E♭
   A♭ D♭ G♭ B♭ E♭), the way the chord sheet linked above says. The same
-  shapes then sound in B and match the recording. Retune with a clip-on
-  tuner, as in [tuning the guitar](/skills/tuning-the-guitar), but aim each
-  string one note lower.
+  shapes then sound in B and match the recording. See [tuning
+  down a half step](/skills/tuning-down-a-half-step).
 - **One chord per bar** in the verse. In the chorus the bass climbs while
   the guitar holds C.
 
@@ -101,7 +100,7 @@ ring finger on the D string at the 3rd fret. Play only the top four strings.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
@@ -134,18 +133,19 @@ record's speed. The player is in standard tuning.
   speed={70}
   loop
   tex="\tempo 111 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |"
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |"
 />
 
 - **Change on the last up-strum.** Lift your fingers off on the final "and"
   of each bar and let that up-strum hit open strings. That buys you time to
   land the next chord on beat 1.
-- **C to G is the slow change.** Every finger moves: your ring finger goes
-  from the A string (C) to the high e string (G). Practise that change on
-  its own until it's quick.
+- **C to G is the slow change.** Your ring and middle fingers keep the same
+  shape and each move one string thicker. Your index lifts off and your
+  little finger lands on the high e string. Practise that change on its own
+  until it's quick.
 
 ### The chorus
 

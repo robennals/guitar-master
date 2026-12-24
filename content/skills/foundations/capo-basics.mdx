@@ -4,7 +4,7 @@ title: "Using a capo"
 level: 2
 area: foundations
 summary: "Move familiar shapes up the neck to play in other keys."
-requires: ["chords-in-a-key"]
+requires: ["chords-in-a-key", "open-chord-g", "open-chord-em"]
 outline: false
 videos:
   - { title: "JustinGuitar — All about the guitar capo", url: "https://www.youtube.com/watch?v=A4mEBSFn-7w" }
@@ -37,7 +37,7 @@ It's too tight, or it's bending the strings sideways. Loosen it, straighten it a
 
 Your shapes don't change. Count frets from the capo: the first fret above it is now fret 1.
 
-Each fret of capo raises everything a half step. So a chord has two names: the **shape** you make and the chord you **hear**. "Capo 2" sheets name the shapes.
+Each fret of capo raises everything one semitone. So a chord has two names: the **shape** you make and the chord you **hear**. "Capo 2" sheets name the shapes.
 
 | Capo 2: shape | You hear |
 |---|---|
@@ -52,14 +52,16 @@ Each fret of capo raises everything a half step. So a chord has two names: the *
 With the capo at fret 2, play G, C, D, G. Say what you hear: "A, D, E, A."
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
 <TabPlayer title="Capo 2: G C D G shapes (sounds A D E A)" speed={100} loop tex="\tempo 72 \capo 2 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.4 2.3 3.2 2.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 <More title="Playing with other people">
 
@@ -74,8 +76,10 @@ Say both: "G shapes, capo 2, so we're in A." A bass player or pianist needs the 
 Take the capo off and listen. This is C, G, Am, F, and that F is a hard chord. You don't have to play it.
 
 <TabPlayer title="No capo: C G Am F" speed={100} loop tex="\tempo 72 .
-(3.5 2.4 0.3 1.2 0.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd} (3.4 2.3 1.2 1.1).2{bd} |" />
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} |" />
 
 </Exercise>
 
@@ -84,15 +88,17 @@ Take the capo off and listen. This is C, G, Am, F, and that F is a hard chord. Y
 Put the capo at fret 5 and play G, D, Em, C. You'll hear C, G, Am, F, with no F to play.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Capo 5: G D Em C shapes" speed={100} loop tex="\tempo 72 \capo 5 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (0.4 2.3 3.2 2.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |" />
 
 <More title="Why it matches">
 
@@ -110,7 +116,7 @@ The strings are shorter above a capo, and some of the notes are higher than in t
 
 <Explain title="Which fret?">
 
-Count the half steps **up** from the key of your shapes to the key of the song. That's the capo fret.
+Count the semitones **up** from the key of your shapes to the key of the song. That's the capo fret.
 
 G shapes for a song in C: G♯, A, A♯, B, C. Five, so capo 5.
 
@@ -158,7 +164,7 @@ A few tabs give the real fret numbers instead. If a "capo 7" tab has no number b
 
 <Exercise title="Find the key for your voice">
 
-Sing or hum a tune over G, D, Em, C, two beats on each.
+Sing or hum a tune over G, D, Em, C, one bar on each.
 
 1. Try it with no capo. You're in G.
 2. Move to capo 2, then capo 4. Say the key each time.

@@ -3,24 +3,24 @@ id: satisfaction
 title: "(I Can't Get No) Satisfaction"
 artist: "The Rolling Stones"
 key: E major (with a Mixolydian flavour)
-level: 0
+level: 1
 unlocksAfter: ["smoke-on-the-water"]
 outline: false
 arrangements:
   - id: riff-single-notes
     title: "The fuzz riff, one note at a time"
-    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats"]
+    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the riff as plain notes on the A string, with the chords (version 2, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-tabs-159056" }
   - id: riff-with-slides
     title: "The riff with its slides, as recorded"
-    requires: ["reading-tab", "picking-single-strings", "counting-beats", "slides"]
+    requires: ["reading-tab", "picking-single-strings", "counting-beats", "slides", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — full transcription of every guitar part, riff with slides and exact rhythm (version 4, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-tabs-1713896" }
       - { label: "Ultimate Guitar — transcription with the riff's slides and rhythm written out (version 3, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-tabs-530379" }
   - id: rhythm-chords
     title: "The rhythm part: E, A, D and B7"
-    requires: ["open-chord-e", "open-chord-a", "open-chord-d", "open-seventh-chords", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-e", "open-chord-a", "open-chord-d", "open-seventh-chords", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords with E, A, D and B7 (version 2, rated 4.8, the most popular version)", url: "https://tabs.ultimate-guitar.com/tab/the-rolling-stones/i-cant-get-no-satisfaction-chords-1046719" }
 depths:
@@ -86,7 +86,7 @@ intro, under the verses and between sections.
   rock and blues their tough, unsettled sound, and it's also why the D chord
   turns up in the song even though it isn't one of E major's usual chords.
   Musicians call this sound **Mixolydian** (you'll meet it properly in
-  [Dorian and Mixolydian](/skills/modes-dorian-mixolydian)).
+  [Mixolydian](/skills/modes-dorian-mixolydian)).
 - **The rhythm is the hook.** Two slow notes, a quick burst of three, a long
   held note, then a fast tumble back down. Tap it on a table and people will
   still recognise it. The long held D is where the tension builds.
@@ -239,8 +239,8 @@ Start at 60%.
   speed={60}
   loop
   tex="\tempo 136 .
-(0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |"
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.4 2.3 3.2 2.1).8{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |"
 />
 
 ### The chorus
@@ -253,10 +253,10 @@ A for **B7**, then lands on E and A again before the riff comes back.
   speed={60}
   loop
   tex="\tempo 136 .
-(0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
-(2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} |
-(0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |"
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
+(2.5 1.4 2.3 0.2 2.1).8{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (2.5 1.4 2.3 0.2 2.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).8{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |"
 />
 
 <ChangeTimer from="E" to="B7" scoreKey="changes:satisfaction-e-b7" />

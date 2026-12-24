@@ -14,13 +14,13 @@ arrangements:
       - { label: "Ultimate Guitar — chords G, B, C, Cm, with a note that B7 can replace B (play Cm with the no-barre shape on this page)", url: "https://tabs.ultimate-guitar.com/tab/radiohead/creep-chords-1086985" }
   - id: barre-strum
     title: "Strummed with full barre chords"
-    requires: ["barre-a-shape", "muting-unused-strings", "common-strum-pattern", "reading-a-chord-sheet", "changing-to-barre-chords"]
+    requires: ["barre-a-shape", "muting-unused-strings", "common-strum-pattern", "reading-a-chord-sheet", "changing-to-barre-chords", "g-with-four-fingers"]
     tabs:
       - { label: "Ultimate Guitar — chords G, B, C, Cm (most popular version; its chord boxes show E-shape barres higher up, but the A-shape barres on this page are the same chords)", url: "https://tabs.ultimate-guitar.com/tab/radiohead/creep-chords-4169" }
       - { label: "Ultimate Guitar — chords G, B, C, Cm with no chord shapes given, plus capo alternatives", url: "https://tabs.ultimate-guitar.com/tab/radiohead/creep-chords-1086985" }
   - id: picked
     title: "The picked chord part"
-    requires: ["barre-a-shape", "barre-e-shape", "arpeggio-picking", "slides", "changing-to-barre-chords", "arpeggios-through-changes", "picking-and-strumming"]
+    requires: ["barre-a-shape", "barre-e-shape", "arpeggio-picking", "slides", "changing-to-barre-chords", "arpeggios-through-changes", "picking-and-strumming", "g-with-four-fingers", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of the full guitar part, including the picked verses (E-shape positions at frets 3, 7 and 8); learn Guitar 1's intro and verse, as the chorus and outro go further", url: "https://tabs.ultimate-guitar.com/tab/radiohead/creep-tabs-4119" }
       - { label: "Ultimate Guitar — Official tab, including the full picked part (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/radiohead/creep-official-1911339" }
@@ -70,8 +70,8 @@ The song never changes chords between sections. Everything you hear as
 "verse" or "chorus" comes from the band playing quieter or louder: a clean,
 picked guitar in the verses, then a wall of distorted strumming in the
 choruses. Just before the chorus, guitarist Jonny Greenwood hits three loud
-blasts of muted, dead strings ("ka-chunk") — the muting lesson teaches the
-dead-strum technique.
+blasts of muted, dead strings ("ka-chunk"). [Muted
+strums](/skills/percussive-muting) teaches that technique.
 
 ## Why it sounds like this
 
@@ -108,7 +108,7 @@ down — deflated. Hear it on its own, then with the chords:
   title="The same line inside the chords"
   speed={80}
   loop
-  tex="\tempo 93 . (3.6 2.5 0.4 0.3 3.2 3.1).1{bd} | (2.5 4.4 4.3 4.2 2.1).1{bd} | (3.5 5.4 5.3 5.2 3.1).1{bd} | (3.5 5.4 5.3 4.2 3.1).1{bd} |"
+  tex="\tempo 93 . (3.6 2.5 0.4 0.3 3.2 3.1).1{bd ch 'G'} | (2.5 4.4 4.3 4.2 2.1).1{bd ch 'B'} | (3.5 5.4 5.3 5.2 3.1).1{bd ch 'C'} | (3.5 5.4 5.3 4.2 3.1).1{bd ch 'Cm'} |"
 />
 
 The same I–III–IV–iv idea is in the Hollies' *The Air That I Breathe*; its
@@ -121,15 +121,14 @@ Two chords need help: B major and C minor. Here are the easiest substitutes
 that keep the notes that matter (the D# in B, the E♭ in Cm).
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320033" fingers="210034" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="B7" frets="x21202" fingers="021304" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Cm" frets="x31013" fingers="031024" />
 </ChordRow>
 
-- **G** — this version (with the B string at fret 3) is the one the official
-  chord sheet uses; it puts D on top, which starts the hidden line. A normal
-  open G works too.
+- **G** is the ordinary open G. The official chord sheet adds the B string at
+  fret 3; you'll use that version in the next arrangement.
 - **B7 instead of B** — the open B7 has the vital D# (D string, fret 1) and
   needs no barre. The trade-off: it adds an extra note, A, which makes the
   chord sound bluesier and a little more restless than the record's clean,
@@ -152,7 +151,7 @@ open (D), fret 1 (D#), fret 2 (E), fret 1 (E♭), open (D).
 
 Use the pattern that fits everything: **D – D U – U D U**.
 
-<StrumPattern pattern="D-DU-UDU" frets="320033" tempo={70} />
+<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={70} />
 
 Play one bar of the pattern per bar of music, so each chord gets the pattern
 twice. Start at 60–70% speed and work up to the record's 93 beats per minute.
@@ -162,10 +161,10 @@ twice. Start at 60–70% speed and work up to the record's 93 beats per minute.
   speed={65}
   loop
   tex="\tempo 93 .
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} | (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} |
-(2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).4{bu} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} | (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).4{bu} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.5 1.4 0.3 1.2 3.1).4{bd} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).4{bu} (1.4 0.3 1.2 3.1).8{bu} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).8{bu} | (3.5 1.4 0.3 1.2 3.1).4{bd} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).4{bu} (1.4 0.3 1.2 3.1).8{bu} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).8{bu} |"
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(2.5 1.4 2.3 0.2 2.1).4{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).4{bu} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} | (2.5 1.4 2.3 0.2 2.1).4{bd ch 'B7'} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).4{bu} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.5 1.4 0.3 1.2 3.1).4{bd ch 'Cm'} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).4{bu} (1.4 0.3 1.2 3.1).8{bu} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).8{bu} | (3.5 1.4 0.3 1.2 3.1).4{bd ch 'Cm'} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).4{bu} (1.4 0.3 1.2 3.1).8{bu} (3.5 1.4 0.3 1.2 3.1).8{bd} (1.4 0.3 1.2 3.1).8{bu} |"
 />
 
 The hardest change is G to B7. Practise it on its own:
@@ -177,8 +176,10 @@ save the full pattern for the chorus.
 
 ## Playing it: strummed with full barre chords
 
-These are the shapes on the official chord sheet. G can stay open; B, C and
-Cm are A-shape barres sitting at frets 2 and 3, right next to each other.
+These are the shapes on the official chord sheet. G stays open, but it's
+the [four-finger G](/skills/g-with-four-fingers), which puts D on the B string
+and starts the hidden line. B, C and Cm are A-shape barres at frets 2 and 3,
+right next to each other.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320033" fingers="210034" />
@@ -217,10 +218,10 @@ play softly or switch to the picked part below.
   speed={65}
   loop
   tex="\tempo 93 .
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} | (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} |
-(2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).4{bu} (4.4 4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).8{bu} | (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).4{bu} (4.4 4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).8{bu} |
-(3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).4{bu} (5.4 5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).8{bu} | (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).4{bu} (5.4 5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).8{bu} |
-(3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).4{bu} (5.4 5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).8{bu} | (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).4{bu} (5.4 5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).8{bu} |"
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} | (3.6 2.5 0.4 0.3 3.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} |
+(2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).4{bu} (4.4 4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).8{bu} | (2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).4{bu} (4.4 4.3 4.2 2.1).8{bu} (2.5 4.4 4.3 4.2 2.1).8{bd} (4.4 4.3 4.2 2.1).8{bu} |
+(3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).4{bu} (5.4 5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).8{bu} | (3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).4{bu} (5.4 5.3 5.2 3.1).8{bu} (3.5 5.4 5.3 5.2 3.1).8{bd} (5.4 5.3 5.2 3.1).8{bu} |
+(3.5 5.4 5.3 4.2 3.1).4{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).4{bu} (5.4 5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).8{bu} | (3.5 5.4 5.3 4.2 3.1).4{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).4{bu} (5.4 5.3 4.2 3.1).8{bu} (3.5 5.4 5.3 4.2 3.1).8{bd} (5.4 5.3 4.2 3.1).8{bu} |"
 />
 
 <ChangeTimer from="G" to="B (barre)" scoreKey="changes:creep-g-b-barre" />
@@ -251,10 +252,10 @@ The B string carries the hidden line, frets 3, 4, 5, 4: listen for it.
   speed={60}
   loop
   tex="\tempo 93 . :8
-3.6{lr}.8{txt 'Hold G'} 0.4{lr} 0.3{lr} 3.2{lr} 0.3{lr} 3.2{lr} 0.3{lr} 0.4{lr} | 3.6{lr} 0.4{lr} 0.3{lr} 3.2{lr} 0.3{lr} 3.2{lr} 0.3{lr} 0.4{lr} |
-2.5{lr}.8{txt 'Hold B'} 4.4{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.4{lr} | 2.5{lr} 4.4{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.4{lr} |
-3.5{lr}.8{txt 'Hold C'} 5.4{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.4{lr} | 3.5{lr} 5.4{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.4{lr} |
-3.5{lr}.8{txt 'Hold Cm'} 5.4{lr} 5.3{lr} 4.2{lr} 5.3{lr} 4.2{lr} 5.3{lr} 5.4{lr} | 3.5{lr} 5.4{lr} 5.3{lr} 4.2{lr} 5.3{lr} 4.2{lr} 5.3{lr} 5.4{lr} |"
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.4{lr} 0.3{lr} 3.2{lr} 0.3{lr} 3.2{lr} 0.3{lr} 0.4{lr} | 3.6{lr}.8{ch 'G'} 0.4{lr} 0.3{lr} 3.2{lr} 0.3{lr} 3.2{lr} 0.3{lr} 0.4{lr} |
+2.5{lr}.8{txt 'Hold' ch 'B'} 4.4{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.4{lr} | 2.5{lr}.8{ch 'B'} 4.4{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.2{lr} 4.3{lr} 4.4{lr} |
+3.5{lr}.8{txt 'Hold' ch 'C'} 5.4{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.4{lr} | 3.5{lr}.8{ch 'C'} 5.4{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.2{lr} 5.3{lr} 5.4{lr} |
+3.5{lr}.8{txt 'Hold' ch 'Cm'} 5.4{lr} 5.3{lr} 4.2{lr} 5.3{lr} 4.2{lr} 5.3{lr} 5.4{lr} | 3.5{lr}.8{ch 'Cm'} 5.4{lr} 5.3{lr} 4.2{lr} 5.3{lr} 4.2{lr} 5.3{lr} 5.4{lr} |"
 />
 
 - **Hold the whole shape** for each bar so the notes ring into each other.

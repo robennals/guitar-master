@@ -3,8 +3,8 @@ id: strumming-eighth-notes
 title: "Down-up strumming"
 level: 1
 area: rhythm
-summary: "Keep your hand moving down and up in eighth notes, like a pendulum."
-requires: ["strumming-quarter-notes", "changing-chords", "open-chord-g", "open-chord-c", "playing-with-a-metronome"]
+summary: "Catch the strings on the way back up, for two strums in every beat."
+requires: ["reading-strum-arrows", "playing-with-a-metronome"]
 outline: false
 videos:
   - { title: "JustinGuitar — Strumming: All About Up Strums", url: "https://www.youtube.com/watch?v=JrIxNphnhrM" }
@@ -12,7 +12,7 @@ videos:
 
 <Explain title="Half a beat each">
 
-Split a beat in two and you get two **eighth notes**. Count them by adding "and" between the numbers: "1 and 2 and 3 and 4 and".
+Split a beat in two and you get two **eighth notes**. Count them "1 and 2 and 3 and 4 and".
 
 It's written **1 & 2 & 3 & 4 &**.
 
@@ -28,18 +28,30 @@ After each downstroke your hand has to come back up anyway. Now let it catch the
 
 Your hand swings like a pendulum, down on every number and up on every "and".
 
-<StrumPattern pattern="DUDUDUDU" frets="022000" tempo={70} />
+<StrumPattern pattern="DUDUDUDU" frets="022000" tempo={60} />
 
 </Explain>
 
-<Exercise title="Strong downs, light ups">
+<Exercise title="Swing without a sound">
 
-Let each upstroke brush just the thinnest three or four strings. Make it lighter than the downstroke.
+Get the movement first.
+
+1. Hold your strumming hand just above the strings.
+2. Swing it down and up, saying "1 and 2 and 3 and 4 and".
+3. Keep swinging, and move in until the pick brushes the strings on the way down.
+4. Now let it brush them on the way up too.
+
+</Exercise>
+
+<Exercise title="Down, up on Em">
+
+Let each upstroke brush just the thinnest three or four strings. It should sound lighter than the downstroke.
 
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="Strong downs, light ups" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (0.3 0.2 0.1).8{bu dy p} |" />
+<TabPlayer title="Em in eighth notes" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 <More title="If the pick catches">
 
@@ -47,131 +59,77 @@ Show less of the tip, hold it a little looser, and skim the strings instead of d
 
 </More>
 
-<More title="Why lighter?">
+<More title="If it speeds up">
 
-Strong downs and light ups are what make strumming groove. Eight equal strums sound like a machine.
-
-</More>
-
-</Exercise>
-
-<Explain title="Miss on purpose">
-
-You can leave a strum out without stopping your hand. Swing as usual, but pass just above the strings.
-
-Your hand never paused, so the next strum lands in time. Every strum pattern is made this way: the swing stays the same, and you choose which strokes touch.
-
-| Count | 1 | & | 2 | & | 3 | & | 4 | & |
-|---|---|---|---|---|---|---|---|---|
-| Your hand | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ | ↓ | ↑ |
-| Touches? | yes | **miss** | yes | yes | yes | yes | yes | yes |
-
-</Explain>
-
-<Exercise title="Miss one upstroke">
-
-Miss the "and" after 1. Watch your hand: it should still come up.
-
-<StrumPattern pattern="D-DUDUDU" frets="022000" tempo={70} />
-
-</Exercise>
-
-<Exercise title="Miss two">
-
-Now miss the "and" after 3 as well. Say "1, 2 and 3, 4 and" as you play.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="D - D U D - D U on Em" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
-
-<More title="Where are the misses?">
-
-The tab shows a longer note where you miss, because the chord keeps ringing. Your hand still moves through it.
+Turn on the metronome in Options. Every downstroke lands on a click.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Keep swinging through a change">
-
-A bar each. The last upstroke of every bar is open strings, so your fingers can already be moving.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Em and Am in eighths" speed={50} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
-
-</Exercise>
-
-<Exercise title="Change on beat 3">
-
-Now the change comes halfway through the bar, with no open strings to help.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Em to Am halfway through the bar" speed={50} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd txt 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
 <Exercise title="Quarters, then eighths">
 
-Two bars of downstrokes, then two bars of down-up. The beat stays the same when the upstrokes come in.
+A bar of downstrokes, then a bar of down-up. The beat stays the same when the upstrokes come in.
 
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-</ChordRow>
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="Switching from quarters to eighths" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Verse: Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd txt 'Chorus: G'} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd txt 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
-
-<More title="Why switch?">
-
-A plain verse and a busier chorus is one of the simplest ways to make a song grow.
-
-</More>
+<TabPlayer title="Quarters, then eighths on Em" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |" />
 
 </Exercise>
 
-<Exercise title="A four-bar rock loop">
+<Exercise title="Five strings">
 
-"Miss two" through three chords. G lasts two bars, and its very last upstroke is open strings.
+On Am, the downstrokes start from the A string. The upstrokes don't change.
+
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
+
+<TabPlayer title="Am in eighth notes" speed={50} loop tex="\tempo 80 .
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Exercise title="Two bars each">
+
+Now with a change. If your fingers are late, let your arm keep swinging.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="D - D U D - D U through Em, C, G" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 0.1).8{bu txt 'Open'} |" />
+<TabPlayer title="Em and Am in eighths, two bars each" speed={50} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Exercise title="Put it together">
+
+Start plainly, then get busier.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Quarters, then eighths, on two chords" speed={60} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
 <Done>
 
 - Swing evenly, down on every number and up on every "and"
-- Play "Strong downs, light ups" at 100% for a minute
-- Miss a stroke without your hand pausing
+- Play "Down, up on Em" at 100% for a minute
 - Play "Quarters, then eighths" at 100% without speeding up
-- Keep "A four-bar rock loop" going for two minutes at 100%
+- Keep "Put it together" going for two minutes at 100%
 
 </Done>

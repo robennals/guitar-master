@@ -15,7 +15,7 @@ arrangements:
       - { label: "Ultimate Guitar — tab of the riff on the A and B strings, with the solos played as finger slides (version 5)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/scar-tissue-tabs-21952" }
   - id: slide-solos
     title: "The slide solos"
-    requires: ["slides", "string-bending", "combining-lead-techniques"]
+    requires: ["slides", "string-bending", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of all three solos (solo tab, version 1)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/scar-tissue-tabs-25078" }
       - { label: "Ultimate Guitar — Official tab, including the slide solos (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/scar-tissue-official-1931823" }
@@ -71,7 +71,7 @@ you can play with your fingers instead of a bottleneck.
   **tenth**: a third with an extra octave in the middle. Close together, a
   third sounds sweet but small; spread into a tenth it sounds open and airy,
   like a bass player and a singer at once. It's the same idea as the
-  [thirds](/skills/double-stops) you've played, pulled apart.
+  [thirds](/skills/double-stops-in-thirds) you've played, pulled apart.
 - **The slide changes the chord's mood.** C to Dm is the heart of the riff.
   Both notes slide up, but **not by the same distance**: the low note goes up
   two frets (C to D) and the high note only one (E to F). The shape narrows
@@ -111,7 +111,7 @@ notes and nothing else. Start at 60%; aim for 100% (89 beats per minute).
   title="F, C and Dm as tenths"
   speed={60}
   loop
-  tex="\tempo 89 . (8.5 10.2).2 (8.5 10.2).2 | (3.5 5.2).2 (5.5 6.2).2 |"
+  tex="\tempo 89 . (8.5 10.2).2{ch 'F'} (8.5 10.2).2 | (3.5 5.2).2{ch 'C'} (5.5 6.2).2{ch 'Dm'} |"
 />
 
 ### The slide from C to Dm
@@ -130,7 +130,7 @@ first and listen for both notes sounding the whole way.
   title="Sliding C to Dm and back"
   speed={50}
   loop
-  tex="\tempo 89 . (3.5{sl} 5.2{sl}).2 (5.5 6.2).2 | (5.5{sl} 6.2{sl}).2 (3.5 5.2).2 |"
+  tex="\tempo 89 . (3.5{sl} 5.2{sl}).2{ch 'C'} (5.5 6.2).2{ch 'Dm'} | (5.5{sl} 6.2{sl}).2{ch 'Dm'} (3.5 5.2).2{ch 'C'} |"
 />
 
 If the two fingers moving different distances feels impossible at first,
@@ -147,7 +147,7 @@ round again. Start at 50% and build up to 89 beats per minute.
   title="Our simplified Scar Tissue riff"
   speed={50}
   loop
-  tex="\tempo 89 . 8.5.4{txt 'Hold the F shape, notes apart'} 10.2.8 8.5.8 10.2.4 (3.5{sl} 5.2{sl}).4{txt 'C shape, slide to Dm'} | (5.5 6.2).4{txt 'Hold Dm'} 6.2.8 5.5.8 6.2.4 (5.5{sl} 6.2{sl}).8 (3.5 5.2).8 |"
+  tex="\tempo 89 . 8.5.4{txt 'Hold the F shape, notes apart' ch 'F'} 10.2.8 8.5.8 10.2.4 (3.5{sl} 5.2{sl}).4{txt 'C shape, slide to Dm' ch 'C'} | (5.5 6.2).4{txt 'Hold' ch 'Dm'} 6.2.8 5.5.8 6.2.4 (5.5{sl} 6.2{sl}).8 (3.5 5.2).8{ch 'C'} |"
 />
 
 - **The jump from C (fret 3) back to F (fret 8)** is the hardest part. Look

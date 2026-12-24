@@ -1,29 +1,38 @@
 ---
 id: changing-chords
-title: "Changing chords smoothly"
+title: "Changing chords"
 level: 1
 area: technique
-summary: "Anchor fingers, shapes in the air, and one-minute changes."
-requires: ["open-chord-em", "open-chord-am"]
+summary: "Move your fingers together and land the next chord in time."
+requires: ["open-chord-am", "long-and-short-notes"]
 outline: false
 videos:
   - { title: "JustinGuitar — One Minute Changes", url: "https://www.youtube.com/watch?v=qXK_If0QzDM" }
 ---
 
-<Exercise title="Shapes in the air">
+<Explain title="Land together">
 
-Make Em. Lift off, keep the shape in the air, turn it into Am, and land all three fingers together. No strumming.
+Changing chords is one of the hardest things on guitar, and everyone is slow at first.
+
+Don't place your fingers one by one. Make the next shape in the air, and land it all at once. Landing together a bit wrong soon becomes landing right.
+
+E to Am is a kind place to start: the shape is the same.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<More title="Why all together?">
+</Explain>
 
-Placing fingers one by one can never be fast. Landing together a bit wrong, then fixing it, soon becomes landing right.
+<Exercise title="Change without strumming">
 
-</More>
+Only your fretting hand works here.
+
+1. Make E. Press, then lift just clear of the strings.
+2. Keep the shape, move it over one string, and land Am.
+3. Check: did all three fingers land together?
+4. Go back to E the same way. Do it ten times.
 
 <More title="Stay close">
 
@@ -33,85 +42,62 @@ Your fingers only need to clear the strings by a few millimetres.
 
 </Exercise>
 
-<Exercise title="Change in the silence">
+<Exercise title="A whole bar to change">
 
-Two strums, then two silent beats to move and land the next chord.
+One bar of strums, then a silent bar to move. Use all of it.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Em to Am, two silent beats" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.2 |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} r.2 |" />
+<TabPlayer title="E to Am, with a silent bar" speed={80} loop tex="\tempo 70 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+r.1 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+r.1 |" />
 
 </Exercise>
 
-<Exercise title="One silent beat">
+<Exercise title="Two beats to change">
 
-Three strums, and one beat to change. Land on beat 1 every time.
+Two strums, then two silent beats. Be ready for the 1.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Em to Am, one silent beat" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 |" />
+<TabPlayer title="E to Am, two silent beats" speed={60} loop tex="\tempo 70 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.2 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Explain title="Change early">
+<Exercise title="One beat to change">
 
-The last strum before a change can be **open strings**. Lift off, strum, and your fingers are already moving. Nobody notices.
-
-It usually falls on the "and" after beat 4, halfway to the next 1.
-
-<Beats label="Lift off on the last “and”" pattern="1 1 1 0.5 >0.5" />
-
-</Explain>
-
-<Exercise title="Lift on the last strum">
-
-The strum before each change is open strings. Your fingers move while it rings.
+Three strums, and one beat to move. If you're late, slow it down.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Changing early on open strings" speed={50} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd txt 'Lift off'} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd txt 'Lift off'} |" />
+<TabPlayer title="E to Am, one silent beat" speed={50} loop tex="\tempo 70 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 |" />
 
 </Exercise>
 
-<Explain title="Leave a finger down">
-
-When two chords share a finger, don't lift it. It's an **anchor**, and it guides the rest of your hand. From Am to C, only the ring finger moves.
-
-When a finger stays on its string but changes fret, slide it. That's a **guide** finger.
-
-Em and Am have neither, but look for one in every new pair.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-</Explain>
-
-<Exercise title="One-minute changes">
+<Exercise title="One-minute changes: E and Am">
 
 Strum once on each chord, back and forth. Only clean changes count.
 
-<ChangeTimer from="Em" to="Am" scoreKey="changes:em-am" />
+<ChangeTimer from="E" to="Am" scoreKey="changes:e-am" />
 
 <More title="Do it daily">
 
-One minute a day on each pair makes changes fast sooner than anything else. New chord lessons give you new pairs.
+One minute a day on each pair makes changes fast sooner than anything else.
 
 </More>
 
@@ -129,56 +115,44 @@ Shake it out between rounds, and check your thumb isn't squeezing the neck.
 
 </Exercise>
 
-<Exercise title="Every two beats">
+<Exercise title="Now from Em">
 
-Change on beats 1 and 3, lifting early each time.
+Em has two fingers down, not three. Bring your index along in the air, ready for Am.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="Em and Am, every two beats" speed={50} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |" />
+<TabPlayer title="Em to Am, two silent beats" speed={60} loop tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.2 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="Every beat">
+<Exercise title="Three chords, one beat to change">
 
-The hardest version. Only speed up when every chord rings.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Em and Am, every beat" speed={40} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Look away">
-
-Changes come every bar, then every two beats. Look at your hand once, then don't look again.
+Em, Am, E, Am. Look at the next chord's name before you get to it.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="A moody minor loop" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.5 0.4 0.3 0.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bd txt 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.6 0.5 0.4 0.3 0.2 0.1).8{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="Em, Am, E, Am" speed={50} loop tex="\tempo 70 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4 |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} r.4 |" />
 
 </Exercise>
 
 <Done>
 
 - Land all your fingers together, not one by one
-- Do 30 clean Em ↔ Am changes in a minute
-- Play "Every two beats" at 100%, lifting early
-- Keep "Look away" going for two minutes without stopping your arm
+- Do 20 clean E ↔ Am changes in a minute
+- Play "One beat to change" at 100%
+- Get through "Three chords, one beat to change" four times without stopping
 
 </Done>

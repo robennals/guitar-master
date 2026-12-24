@@ -1,86 +1,62 @@
 ---
 id: seventh-chords-theory
-title: "Seventh chords explained"
+title: "Seventh chords in a key"
 level: 5
 area: theory
-summary: "Major 7, minor 7 and dominant 7: what they are and where they go."
-requires: ["chords-in-a-key", "open-seventh-chords", "open-chord-dm"]
+summary: "Which chords of a key take a major 7th, a minor 7th or a dominant 7th."
+requires: ["what-makes-a-chord-minor-7"]
 outline: false
 ---
 
-<Exercise title="One note slides down">
+<Exercise title="Same chords, smoother">
 
-Follow the G string: fret 2, fret 1, open. Then the B string drops a fret for the last chord.
-
-<ChordRow>
-  <ChordDiagram name="Amaj7" frets="x02120" fingers="002130" />
-  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-</ChordRow>
-
-<TabPlayer title="A, Amaj7, A7, Am7" speed={70} loop tex="\tempo 70 .
-(0.5 2.4 2.3 2.2 0.1).2{bd txt 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} | (0.5 2.4 1.3 2.2 0.1).2{bd txt 'Amaj7'} (0.5 2.4 1.3 2.2 0.1).2{bd} | (0.5 2.4 0.3 2.2 0.1).2{bd txt 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd txt 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} |" />
-
-</Exercise>
-
-<Explain title="Three kinds of seventh chord">
-
-You stacked triads by skipping every other note: root, 3rd, 5th. Skip once more and you reach the **7th**.
-
-A **major 7th** is one fret below the octave. A **flat 7th** is two frets below.
-
-A plain "7" always means **dominant**. Major 7 has to be spelled out.
-
-| Chord | Triad | 7th | Notes |
-|---|---|---|---|
-| **Amaj7**, major 7 | major | major | A C♯ E G♯ |
-| **A7**, dominant 7 | major | flat | A C♯ E G |
-| **Am7**, minor 7 | minor | flat | A C E G |
-
-</Explain>
-
-<Exercise title="Dreamy, restless or mellow?">
-
-Major 7 floats. Dominant 7 has a bluesy edge and wants to move. Minor 7 is a softer minor.
-
-<EarQuiz kind="chord-quality" options={["major 7", "dominant 7", "minor 7"]} rounds={10} scoreKey="ear:seventh-types" />
-
-</Exercise>
-
-<Exercise title="Build them on C">
-
-Say the four notes of each chord, then check.
-
-| Chord | Start from | Then add |
-|---|---|---|
-| **Cmaj7** | C major: C E G | the note a fret below C |
-| **C7** | C major: C E G | the note two frets below C |
-| **Cm7** | C minor: C E♭ G | the note two frets below C |
-
-<More title="Check">
-
-Cmaj7 is C E G B. C7 is C E G B♭. Cm7 is C E♭ G B♭.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Plain chord, then its seventh">
-
-One small move turns each chord into its seventh. In the first three you just lift a finger.
+I – vi – ii – V – I in C, first plain, then with sevenths. Listen for how much gentler the second half is.
 
 <ChordRow>
   <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
-  <ChordDiagram name="Em7" frets="020000" fingers="020000" />
-  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" />
+  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
+  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" barre={1} />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="C, Am, Em and Dm, each with its seventh" speed={60} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).2{bd txt 'C'} (3.5 2.4 0.3 0.2 0.1).2{bd txt 'Cmaj7'} | (0.5 2.4 2.3 1.2 0.1).2{bd txt 'Am'} (0.5 2.4 0.3 1.2 0.1).2{bd txt 'Am7'} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'Em'} (0.6 2.5 0.4 0.3 0.2 0.1).2{bd txt 'Em7'} | (0.4 2.3 3.2 1.1).2{bd txt 'Dm'} (0.4 2.3 1.2 1.1).2{bd txt 'Dm7'} |" />
+<TabPlayer title="C, Am, Dm, G, C, then with sevenths" speed={70} loop tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
+(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |
+(0.4 2.3 3.2 1.1).1{bd ch 'Dm'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
+(3.5 2.4 0.3 0.2 0.1).1{bd ch 'Cmaj7'} |
+(0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |
+(0.4 2.3 1.2 1.1).1{bd ch 'Dm7'} |
+(3.6 2.5 0.4 0.3 0.2 1.1).1{bd ch 'G7'} |
+(3.5 2.4 0.3 0.2 0.1).1{bd ch 'Cmaj7'} |" />
 
-<More title="If you see one on a chord sheet">
+</Exercise>
 
-You can nearly always play plain Am for Am7, or C for Cmaj7. It only loses some softness. Don't swap C7 and Cmaj7, though: those are different sounds.
+<Explain title="Take one more note">
+
+You build a key's chords by taking every other note of its scale. Stop after three for a plain chord. Take a fourth and you have a seventh chord.
+
+As before, the scale picks the type for you. Count semitones from the root to see which it is.
+
+| C scale | Notes | Semitones | Type |
+|---|---|---|---|
+| **From C** | C E G B | 0, 4, 7, 11 | Cmaj7 |
+| **From D** | D F A C | 0, 3, 7, 10 | Dm7 |
+
+</Explain>
+
+<Exercise title="Build three more">
+
+Write out the C scale twice in a row: C D E F G A B C D E F G A B.
+
+1. Start on F and take every other note until you have four.
+2. Count the semitones from the root to the 3rd and the 7th. Which type is it?
+3. Do the same from G, then from A.
+
+<More title="Check">
+
+F A C E is 0, 4, 7, 11: Fmaj7. G B D F is 0, 4, 7, 10: G7. A C E G is 0, 3, 7, 10: Am7.
 
 </More>
 
@@ -88,18 +64,18 @@ You can nearly always play plain Am for Am7, or C for Cmaj7. It only loses some 
 
 <Explain title="Which chord gets which?">
 
-Stack four notes on every step of C major, and the key picks the type for you. Every major key gives the same pattern.
+Every major key gives the same pattern.
 
 **I and IV** get major 7ths. **ii, iii and vi** get minor 7ths. Only **V** gets a dominant 7th.
 
-| Number | Chord | Notes |
+| Number | In C | In G |
 |---|---|---|
-| **Imaj7** | Cmaj7 | C E G B |
-| **ii7** | Dm7 | D F A C |
-| **iii7** | Em7 | E G B D |
-| **IVmaj7** | Fmaj7 | F A C E |
-| **V7** | G7 | G B D F |
-| **vi7** | Am7 | A C E G |
+| **Imaj7** | Cmaj7 | Gmaj7 |
+| **ii7** | Dm7 | Am7 |
+| **iii7** | Em7 | Bm7 |
+| **IVmaj7** | Fmaj7 | Cmaj7 |
+| **V7** | G7 | D7 |
+| **vi7** | Am7 | Em7 |
 
 </Explain>
 
@@ -108,75 +84,52 @@ Stack four notes on every step of C major, and the key picks the type for you. E
 Say each number as you strum: one, two, three, four, five, six, five, one.
 
 <ChordRow>
-  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" />
+  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
+  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" barre={1} />
   <ChordDiagram name="Em7" frets="020000" fingers="020000" />
   <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
+  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
 </ChordRow>
 
-<TabPlayer title="The seventh chords of C major" speed={70} loop tex="\tempo 70 .
-(3.5 2.4 0.3 0.2 0.1).1{bd txt 'Imaj7'} | (0.4 2.3 1.2 1.1).1{bd txt 'ii7'} | (0.6 2.5 0.4 0.3 0.2 0.1).1{bd txt 'iii7'} | (3.4 2.3 1.2 0.1).1{bd txt 'IVmaj7'} | (3.6 2.5 0.4 0.3 0.2 1.1).1{bd txt 'V7'} | (0.5 2.4 0.3 1.2 0.1).1{bd txt 'vi7'} | (3.6 2.5 0.4 0.3 0.2 1.1).1{bd txt 'V7'} | (3.5 2.4 0.3 0.2 0.1).1{bd txt 'Imaj7'} |" />
+<TabPlayer title="The seventh chords of C major" speed={60} loop tex="\tempo 70 .
+(3.5 2.4 0.3 0.2 0.1).1{bd txt 'Imaj7' ch 'Cmaj7'} |
+(0.4 2.3 1.2 1.1).1{bd txt 'ii7' ch 'Dm7'} |
+(0.6 2.5 0.4 0.3 0.2 0.1).1{bd txt 'iii7' ch 'Em7'} |
+(3.4 2.3 1.2 0.1).1{bd txt 'IVmaj7' ch 'Fmaj7'} |
+(3.6 2.5 0.4 0.3 0.2 1.1).1{bd txt 'V7' ch 'G7'} |
+(0.5 2.4 0.3 1.2 0.1).1{bd txt 'vi7' ch 'Am7'} |
+(3.6 2.5 0.4 0.3 0.2 1.1).1{bd txt 'V7' ch 'G7'} |
+(3.5 2.4 0.3 0.2 0.1).1{bd txt 'Imaj7' ch 'Cmaj7'} |" />
 
 <More title="What about vii?">
 
-It gets its own type: Bm7♭5, "half-diminished", written viiø7. It's B D F A. It's rare in pop and rock.
+It gets its own type: Bm7♭5, "half-diminished", written viiø7. It's B D F A, and it's rare in pop and rock.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Float between I and IV">
+<Exercise title="Which key is it?">
 
-Neither chord pulls anywhere. Let every strum ring into the next.
+Only V gets a dominant 7th, so one plain 7 can give the key away. Name the major key for each set.
 
-<ChordRow>
-  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-</ChordRow>
+1. Em7, A7, Dmaj7
+2. Am7, D7
+3. Cmaj7, Fmaj7
+4. Bm7, E7
 
-<TabPlayer title="Cmaj7 and Fmaj7" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 0.2 0.1).2{bd} (3.5 2.4 0.3 0.2 0.1).2{bd} | (3.4 2.3 1.2 0.1).2{bd} (3.4 2.3 1.2 0.1).2{bd} |" />
+<More title="Check">
 
-</Exercise>
+D, G, C and A. In the third set, two major 7ths have to be I and IV.
 
-<Exercise title="Two notes slide home">
+</More>
 
-G7, then C, then just the two notes that move: the A string goes up a fret and the high e goes down one.
+<More title="The blues breaks the rule">
 
-<ChordRow>
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
+In a blues, I, IV and V are often all dominant 7ths. No major key does that, and the clash is a big part of the sound.
 
-<TabPlayer title="G7 to C, then the two moving notes" speed={70} loop tex="\tempo 70 . (3.6 2.5 0.4 0.3 0.2 1.1).1{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd} | (2.5 1.1).2 (3.5 0.1).2 |" />
-
-</Exercise>
-
-<Explain title="Why V7 pulls so hard">
-
-**B** wants to rise one fret to C, the home note. **F** wants to fall one fret to E, the 3rd of C. When G7 goes to C, both arrive at once.
-
-Plain G only has the B, so it pulls less.
-
-| In G7 | Moves | In C |
-|---|---|---|
-| B | up 1 fret | C |
-| F | down 1 fret | E |
-
-</Explain>
-
-<Exercise title="Same song, smoother chords">
-
-I – vi – ii – V – I with plain chords, then with the key's sevenths. Listen for how much gentler the second half is.
-
-<ChordRow>
-  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" />
-</ChordRow>
-
-<TabPlayer title="C, Am, Dm, G, C, then with sevenths" speed={70} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).1{bd} | (0.5 2.4 2.3 1.2 0.1).1{bd} | (0.4 2.3 3.2 1.1).1{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd} | (3.5 2.4 0.3 1.2 0.1).1{bd} |
-(3.5 2.4 0.3 0.2 0.1).1{bd} | (0.5 2.4 0.3 1.2 0.1).1{bd} | (0.4 2.3 1.2 1.1).1{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).1{bd} | (3.5 2.4 0.3 0.2 0.1).1{bd} |" />
+</More>
 
 </Exercise>
 
@@ -184,31 +137,27 @@ I – vi – ii – V – I with plain chords, then with the key's sevenths. Lis
 
 Before you press play, name the sevenths for I, vi, ii and V in G. Then check them against the tab.
 
-<ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
+<ChordRow>
+  <ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
+  <ChordDiagram name="Em7" frets="020000" fingers="020000" />
+  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+</ChordRow>
 
 <TabPlayer title="I, vi, ii, V in G, with sevenths" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 2.1).4{bd txt 'I'} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} | (0.6 2.5 0.4 0.3 0.2 0.1).4{bd txt 'vi'} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).4{bd txt 'ii'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.4 2.3 1.2 2.1).4{bd txt 'V'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} |" />
-
-<More title="The answers">
-
-Gmaj7, Em7, Am7, D7. The other two are Bm7 (iii) and Cmaj7 (IV). In D, all six are Dmaj7, Em7, F♯m7, Gmaj7, A7, Bm7.
-
-</More>
-
-<More title="The blues breaks the rule">
-
-A [12-bar blues](/skills/twelve-bar-blues) plays I, IV and V all as dominant 7ths. No major key does that, and the clash is a big part of the sound.
-
-</More>
+(3.6 2.5 0.4 0.3 0.2 2.1).4{bd txt 'I' ch 'Gmaj7'} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} |
+(0.6 2.5 0.4 0.3 0.2 0.1).4{bd txt 'vi' ch 'Em7'} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 0.3 1.2 0.1).4{bd txt 'ii' ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 1.2 2.1).4{bd txt 'V' ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Score 7 out of 10 in "Dreamy, restless or mellow?"
-- Say the notes of Cmaj7, C7 and Cm7
+- Say which numbers get a major 7th, a minor 7th and a dominant 7th
 - Write the seventh chords of C and G from memory
-- Explain in one sentence why V7 pulls to I
+- Name a key from its one dominant 7th
+- Play "Climb the key" at 100%, saying the numbers
 - Play "Work it out in G" at 100% without stopping
 
 </Done>

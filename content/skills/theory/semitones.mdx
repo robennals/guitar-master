@@ -1,0 +1,102 @@
+---
+id: semitones
+title: "Counting in semitones"
+level: 1
+area: theory
+summary: "Measure how far apart two notes are by counting frets from the lower one."
+requires: ["the-musical-alphabet"]
+newChords: []
+outline: false
+---
+
+<Explain title="One fret, one semitone">
+
+The distance from one fret to the next is a **semitone**. It's another name for a half step, and it's the smallest distance on the guitar.
+
+To measure any two notes on a string, count the frets between them. From fret 0 to fret 3 is 3 semitones.
+
+The note you count from is the **root**.
+
+<Fretboard notes="5:0,5:1,5:2,5:3,5:4" from={0} to={4} labels="names" />
+
+</Explain>
+
+<Exercise title="Count up from A">
+
+The open A is your root. Say the distance as you play each note: "zero, one, two, three, four".
+
+<TabPlayer title="From A, up to 4 semitones" speed={60} loop tex="\tempo 70 .
+0.5.4{txt 'Root'} 1.5.4 2.5.4 3.5.4 |
+4.5.4 r.4 0.5.2 |" />
+
+</Exercise>
+
+<Exercise title="Three, four and seven">
+
+Hear each of these against the root. They're the three distances that matter most in chords.
+
+<TabPlayer title="A, then 3, 4 and 7 semitones above it" speed={60} loop tex="\tempo 70 .
+0.5.2{txt 'Root'} 3.5.2{txt '3 semitones'} |
+0.5.2{txt 'Root'} 4.5.2{txt '4 semitones'} |
+0.5.2{txt 'Root'} 7.5.2{txt '7 semitones'} |
+0.5.1 |" />
+
+<More title="How do they sound?">
+
+Three sounds a little sad. Four sounds brighter. Seven sounds strong and plain, neither happy nor sad.
+
+</More>
+
+</Exercise>
+
+<Explain title="Counting across strings">
+
+You don't have to stay on one string. Each open string is **5 semitones** above the one before it, so that's what crossing over adds. The exception is G to B: only **4**.
+
+Try it: 7 semitones above the open A is fret 2 on the D string. That's 5 for crossing, and 2 more for the frets.
+
+<Fretboard notes="5:0,5:7,4:2" from={0} to={7} labels="names" />
+
+</Explain>
+
+<Exercise title="The same note, two places">
+
+Fret 7 on the A string, then fret 2 on the D string. Both are 7 semitones above the open A.
+
+<TabPlayer title="E in two places" speed={60} loop tex="\tempo 70 .
+0.5.2{txt 'Root'} 7.5.2 |
+0.5.2{txt 'Root'} 2.4.2 |" />
+
+<More title="If they don't match">
+
+Check your tuning. These two notes are exactly the same, so they're a good test of it.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Work out the distance">
+
+Count each of these in semitones before you look.
+
+- The open low E string to fret 3 on it
+- The open D string to the open G string
+- The open A string to fret 4 on the D string
+- The open G string to the open B string
+- The open D string to fret 2 on the G string
+
+<More title="Answers">
+
+3. Then 5. Then 9: 5 for crossing, plus 4. Then 4, the exception. Then 7: 5 for crossing, plus 2.
+
+</More>
+
+</Exercise>
+
+<Done>
+
+- Say how many semitones apart two notes on one string are
+- Hear the difference between 3 and 4 semitones above a root
+- Work out a distance across two neighbouring strings
+
+</Done>

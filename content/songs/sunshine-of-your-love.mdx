@@ -3,30 +3,30 @@ id: sunshine-of-your-love
 title: "Sunshine of Your Love"
 artist: "Cream"
 key: D
-level: 0
+level: 1
 unlocksAfter: ["smoke-on-the-water"]
 outline: false
 arrangements:
   - id: riff-one-note
     title: "The riff, one note at a time"
-    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats"]
+    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab whose first section is the riff as single notes on the G and D strings (version 1)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-tabs-15966" }
   - id: riff-with-bend
     title: "The riff as recorded, with its bend"
-    requires: ["low-string-riffs", "string-bending", "playing-with-a-metronome"]
+    requires: ["low-string-riffs", "string-bending", "playing-with-a-metronome", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the riff as single notes on the D, A and low E strings, with the bend, plus the solo (version 2, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-tabs-30878" }
       - { label: "Ultimate Guitar — the single-note riff for the intro, then the verses with the riff's first notes played as small chords (version 8, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-tabs-157772" }
   - id: strummed-chords
     title: "Strummed with open chords"
-    requires: ["open-chord-d", "open-chord-c", "open-chord-g", "open-chord-a", "easy-f-chord", "changing-chords", "strumming-quarter-notes", "reading-a-chord-sheet"]
+    requires: ["open-chord-d", "open-chord-c", "open-chord-g", "open-chord-a", "easy-f-chord", "changing-chords", "strumming-quarter-notes", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords: D, C, G, F and A for the whole song (version 2, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-chords-1053562" }
       - { label: "Ultimate Guitar — chords, with the solo's chord changes written out (version 1, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-chords-64026" }
   - id: solo
     title: "Clapton's solo"
-    requires: ["major-pentatonic", "string-bending", "vibrato", "hammer-ons-and-pull-offs", "slides", "combining-lead-techniques"]
+    requires: ["major-pentatonic", "string-bending", "vibrato", "hammer-ons-and-pull-offs", "slides", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — the solo on its own, with bends, slides and vibrato marked (version 1, rated 4.5)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-tabs-128457" }
       - { label: "Ultimate Guitar — the riff, the chorus and the full solo (version 2, rated 4.6)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-tabs-30878" }
@@ -208,7 +208,7 @@ chords, hit short and hard.
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <ChordRow>
@@ -228,7 +228,7 @@ do the same with **G, F, G**.
   title="Verse: D, C, D (our simplified version)"
   speed={60}
   loop
-  tex="\tempo 116 . (0.4 2.3 3.2 2.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
+  tex="\tempo 116 . (0.4 2.3 3.2 2.1).4{bd ch 'D'} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |"
 />
 
 ### The chorus: A, C, G
@@ -243,7 +243,7 @@ first.
   title="Chorus: A, then C and G (our simplified version)"
   speed={60}
   loop
-  tex="\tempo 116 . (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
+  tex="\tempo 116 . (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |"
 />
 
 ### The whole song

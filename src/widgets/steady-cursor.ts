@@ -58,6 +58,8 @@ export interface CursorPath {
   /** Pixels from the left of the player's element to where the count-in's first beat goes. */
   x0: number;
   pxPerTick: number;
+  /** Where the count-in bar ends and the first bar of the exercise begins. */
+  musicX: number;
   /** The top and height of the staves the cursor crosses. */
   y: number;
   h: number;
@@ -70,7 +72,22 @@ export function cursorPath(api: AlphaTabApi): CursorPath | null {
   const { perTick, afterBarline } = timeSpacing(api.score);
   const pxPerTick = perTick * scale;
   const { x, y, h } = first.visualBounds;
-  return { x0: x + afterBarline * scale - countInTicks(api.score) * pxPerTick, pxPerTick, y, h };
+  return { x0: x + afterBarline * scale - countInTicks(api.score) * pxPerTick, pxPerTick, musicX: x, y, h };
+}
+
+/** How much of the bar before is left in view when showing where the exercise starts. */
+const PREVIEW_MARGIN = 14;
+
+/**
+ * How far to scroll the tab while it waits to be played from `tick`. On a phone
+ * the count-in would fill the screen, so it's skipped until Play is pressed:
+ * what's there to see is the exercise.
+ */
+export function restingScroll(path: CursorPath, tick: number, width: number): number {
+  const cursorX = path.x0 + tick * path.pxPerTick;
+  const barWidth = path.musicX - path.x0;
+  if (cursorX < path.musicX && width < path.musicX + barWidth) return path.musicX - PREVIEW_MARGIN;
+  return cursorX - width * CURSOR_AT;
 }
 
 interface CursorView {
@@ -106,7 +123,8 @@ export function runCursor(api: AlphaTabApi, view: CursorView): RunningCursor {
     const tick = Math.min(clock.now(now), api.score ? endTick(api.score) : Infinity);
     const x = path.x0 + tick * path.pxPerTick;
     view.cursor.style.transform = `translateX(${x}px)`;
-    view.scroller.scrollLeft = x - view.scroller.clientWidth * CURSOR_AT;
+    const { clientWidth } = view.scroller;
+    view.scroller.scrollLeft = api.playerState === 1 ? x - clientWidth * CURSOR_AT : restingScroll(path, tick, clientWidth);
     view.onMove(tick, api.playerState === 1);
   };
   // Uses the frame's own time, so each frame moves the cursor by the time since the last.

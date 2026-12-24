@@ -3,8 +3,8 @@ id: reading-a-chord-sheet
 title: "Reading a chord sheet"
 level: 1
 area: foundations
-summary: "Read the chord sheets on tab sites: chords over lyrics, bar charts, repeats, and chord names you don't know yet."
-requires: ["open-chord-em", "reading-tab", "strumming-quarter-notes", "changing-chords"]
+summary: "Read the chord sheets on tab sites: chords over lyrics, bar charts, and shapes typed as numbers."
+requires: ["reading-tabs-online", "strumming-quarter-notes", "open-chord-c", "open-chord-g"]
 outline: false
 ---
 
@@ -52,7 +52,7 @@ Turn it sideways. When long lines wrap, the chords slide away from their words.
 
 Some sheets write the chords in bars, with bar lines like the ones in tab. This does show how long each chord lasts.
 
-**N.C.** means "no chord". Lay your strumming hand on the strings to silence them, and come back in on the next chord.
+They use the same repeat marks as [typed tab](/skills/reading-tabs-online).
 
 | You see | It means |
 |---|---|
@@ -60,28 +60,30 @@ Some sheets write the chords in bars, with bar lines like the ones in tab. This 
 | `\| Am Em \|` | two beats of each |
 | `\| Am / / / \|` | each `/` is one more beat of Am |
 | `%` | play the last bar again |
-| `N.C.` | silence |
+| `N.C.` | "no chord": don't strum |
 
 </Explain>
 
 <Exercise title="Play the chart">
 
-`| Em | % | Am Em | Am / / / | N.C. | Em |`
+`| Em | % | Am / / / | N.C. | C | G |`
 
 Strum on every beat, reading the chart instead of the tab.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="Em, %, Am Em, Am / / /, N.C., Em" speed={70} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+<TabPlayer title="Em, %, Am / / /, N.C., C, G" speed={70} loop tex="\tempo 80 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
 r.1 |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
@@ -104,12 +106,11 @@ Work these out one string at a time, using any fingers that reach.
 
 1. Make `x02210`. Which chord is it?
 2. Make `022100`. How is it different from Em?
-3. Say how you'd play `xx0232`. Which strings do you leave out?
-4. Write `320003` as a chord chart on paper.
+3. Write `320003` as a chord chart on paper.
 
 <More title="Answers">
 
-1 is Am. 2 is E: it's Em with fret 1 added on the G string. 3 is D: leave out low E and A. 4 is G: low E fret 3, A fret 2, high E fret 3, and the rest open.
+1 is Am. 2 is E: it's Em with fret 1 added on the G string. 3 is G: low E fret 3, A fret 2, high E fret 3, and the rest open.
 
 </More>
 
@@ -130,63 +131,16 @@ E|-x-
 
 </Exercise>
 
-<Explain title="Chord names you don't know">
-
-The capital letter is the note the chord is built on, its **root**. A `#` (sharp) or `b` (flat) is part of that name. What follows is the flavour.
-
-| You see | It means |
-|---|---|
-| `G`, `Gm` | major, minor |
-| `G7`, `Gm7`, `Gmaj7` | a [seventh](/skills/seventh-chords-theory): one note added |
-| `Gsus4`, `Gadd9` | [a note swapped or added](/skills/chord-embellishments) |
-| `G5` | a [power chord](/skills/power-chords) |
-| `G/B` | G, with B as the lowest note |
-
-</Explain>
-
-<Explain title="Play the plain version">
-
-Until you know a chord, keep its letter, and the `m` if it's minor. Drop the rest, and anything after a slash. It'll sound simpler, but it'll fit.
-
-Don't mistake `maj` for minor. And `dim` (`°`) and `aug` (`+`) are different chords, so look those up.
-
-| Sheet says | Play |
-|---|---|
-| `Cadd9` | C |
-| `Em7` | Em |
-| `Cmaj7` | C |
-| `D/F#` | D |
-
-</Explain>
-
-<Exercise title="Which plain chord?">
-
-Say what you'd play for each of these.
-
-1. `Dsus4`
-2. `Am7`
-3. `A7sus4`
-4. `Gmaj7`
-5. `F#m7`
-6. `C/G`
-
-<More title="Answers">
-
-D, Am, A, G, F♯m and C.
-
-</More>
-
-</Exercise>
-
 <Explain title="Around the edges of the page">
 
-Read the top first. Look for a tuning, a capo or a list of shapes.
+Read the top first. It says if you need a different tuning, or a **capo**: a clamp that goes across the strings.
 
 The chord boxes on tab sites show just one way to play each chord, often a hard one. Use the shape you know. The strumming pattern is one person's guess, so trust the record.
 
 | You see | It means |
 |---|---|
-| `Capo 2` | clamp a [capo](/skills/capo-basics) at fret 2, then play the shapes as written |
+| `Capo 2` | put a [capo](/skills/capo-basics) at fret 2 |
+| `Eb`, `1/2 step down` | [tune down](/skills/tuning-down-a-half-step) first |
 | `Standard` | normal tuning |
 | `*` by a chord | there's a note about it at the bottom |
 
@@ -198,7 +152,7 @@ Pick a song you like from [the songs here](/songs) and open one of its chord she
 
 1. Find the tuning, and the capo if there is one.
 2. Find each section's label.
-3. Say the plain version of every chord.
+3. Count how many different chords it uses. How many do you know?
 4. Play the record and point to each chord name as it changes.
 
 <More title="If you get lost">
@@ -220,7 +174,6 @@ Those are riffs or intros. Skip them for now and keep to the chords.
 - Play "Play the chart" at 100%, silent all through the N.C. bar
 - Say what `%`, `/` and `N.C.` mean in a bar chart
 - Make a chord shape from six characters, and write one down from a chart
-- Say the plain version of `Cadd9`, `Dsus4`, `Em7`, `Cmaj7` and `D/F#`
 - Follow a real chord sheet while the record plays
 
 </Done>

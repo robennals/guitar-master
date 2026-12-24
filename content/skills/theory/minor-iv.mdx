@@ -1,0 +1,184 @@
+---
+id: minor-iv
+title: "The minor iv"
+level: 3
+area: theory
+summary: "Turn the IV chord minor on its way home, for a sad, sinking sound."
+requires: ["chords-in-a-key", "easy-f-chord", "two-chords-in-a-bar", "barre-a-minor-shape"]
+newChords: []
+outline: false
+videos:
+  - { title: "David Bennett — Songs that use the Minor 4 chord", url: "https://www.youtube.com/watch?v=tStINGVUbWo" }
+  - { title: "David Bennett — Songs that use Modal Mixture", url: "https://www.youtube.com/watch?v=r0rawEpjAcA" }
+---
+
+<Exercise title="One finger lifts">
+
+Play F, then lift your middle finger for Fm. Where does Fm make you want to go?
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
+</ChordRow>
+
+<TabPlayer title="C, F, Fm, C" speed={60} loop tex="\tempo 70 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |
+(1.6 3.5 3.4 1.3 1.2 1.1).2{bd ch 'Fm'} (1.6 3.5 3.4 1.3 1.2 1.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
+
+<More title="If the barre tires your hand">
+
+Strum only the four thinnest strings of F and Fm. The note that changes is one of them.
+
+</More>
+
+</Exercise>
+
+<Explain title="The minor iv">
+
+In C, the IV chord is F major. You swapped it for F minor, the **minor iv**, by lowering its 3rd: A became A♭.
+
+A♭ isn't in the key of C, so it aches. It wants to sink one more semitone, to the G in the C chord. That sigh is **IV – iv – I**.
+
+| Chord | Notes |
+|---|---|
+| **F** (IV) | F **A** C |
+| **Fm** (iv) | F **A♭** C |
+| **C** (I) | C E **G** |
+
+</Explain>
+
+<Exercise title="Follow the sinking note">
+
+Strum each chord, then pick its G string. That one note steps down until you're home.
+
+<ChordRow>
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="F, Fm, C, and the note that sinks" speed={60} loop tex="\tempo 70 .
+(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} 2.3.2{txt 'A'} |
+(1.6 3.5 3.4 1.3 1.2 1.1).2{bd ch 'Fm'} 1.3.2{txt 'A♭'} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} 0.3.2{txt 'G'} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
+
+</Exercise>
+
+<Explain title="Borrowed from where?">
+
+Fm belongs to C **minor**, the minor key with the same home note. A chord taken from there is called a **borrowed chord**.
+
+You haven't changed key. C is still home. It's like a cloud passing over the sun.
+
+| Key | Its notes |
+|---|---|
+| **C major** | C D **E** F G **A** **B** |
+| **C minor** | C D **E♭** F G **A♭** **B♭** |
+
+</Explain>
+
+<Exercise title="Plain, then borrowed">
+
+Both lines start the same way. The first goes home through G, and the second through Fm.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
+</ChordRow>
+
+<TabPlayer title="C – F – G – C, then C – F – Fm – C" speed={60} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).2{bd txt 'Plain' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
+(3.5 2.4 0.3 1.2 0.1).2{bd txt 'Borrowed' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |
+(1.6 3.5 3.4 1.3 1.2 1.1).2{bd ch 'Fm'} (1.6 3.5 3.4 1.3 1.2 1.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
+
+</Exercise>
+
+<Exercise title="Split the bar">
+
+IV and iv often share a bar, two beats each. It's an easy change: only your middle finger moves.
+
+<ChordRow>
+  <ChordDiagram name="C (I)" frets="x32010" fingers="032010" />
+  <ChordDiagram name="F (IV)" frets="133211" fingers="134211" barre={1} />
+  <ChordDiagram name="Fm (iv)" frets="133111" fingers="134111" barre={1} />
+</ChordRow>
+
+<TabPlayer title="I, then IV and iv in one bar, then I" speed={60} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd txt 'IV' ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd txt 'iv' ch 'Fm'} (1.6 3.5 3.4 1.3 1.2 1.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="The same sound in G">
+
+In G, the IV is C, so the minor iv is Cm. The barre needs a jump up to fret 3, so each chord gets a whole bar.
+
+<ChordRow>
+  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
+  <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Cm (iv)" frets="x35543" fingers="013421" barre={3} />
+</ChordRow>
+
+<TabPlayer title="I – IV – iv – I in G" speed={50} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd txt 'IV' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.5 5.4 5.3 4.2 3.1).2{bd txt 'iv' ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |" />
+
+<More title="Which note sinks?">
+
+C's E drops to E♭ in Cm, then to D in G.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Name the minor iv">
+
+Find the IV in each key, then make it minor.
+
+1. The key of A
+2. The key of D
+3. The key of E
+4. You see C, G, F, Fm on a chord sheet. Is the Fm a mistake?
+
+<More title="Check">
+
+Dm, Gm and Am. The Fm isn't a mistake: it's the minor iv, so don't "correct" it to F.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Write one">
+
+Make a short progression that sighs.
+
+1. Pick a key: C or G.
+2. Write four chords from the key, with IV third and I last.
+3. Make the IV minor, or split its bar: two beats of IV, two of iv.
+4. Play both versions, and keep the one you like.
+
+</Exercise>
+
+<Done>
+
+- Say why Fm aches in the key of C: its A♭ wants to sink to G
+- Name the minor iv in C, G, D and A
+- Play "Split the bar" and "Plain, then borrowed" at 100%
+- Finish a short progression of your own with a minor iv in it
+
+</Done>

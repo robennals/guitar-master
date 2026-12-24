@@ -4,7 +4,7 @@ title: "Making your own arrangement"
 level: 6
 area: creativity
 summary: "Rework a song with your own voicings, rhythm and fills."
-requires: ["chord-embellishments", "transcribing-a-song"]
+requires: ["chord-embellishments", "transcribing-a-song", "riffs-and-chords", "three-beats-in-a-bar"]
 outline: false
 ---
 
@@ -13,17 +13,17 @@ outline: false
 This is your raw material. Everything after this uses the same chords in the same order.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Plain: G and D, Am, G and D, C" speed={100} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
@@ -34,19 +34,19 @@ Your ring finger stays on the B string, fret 3, from G to D. There's a hammer-on
 <ChordRow>
   <ChordDiagram name="G" frets="320033" fingers="210034" />
   <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
 </ChordRow>
 
 <TabPlayer title="Ringing shapes, a hammer-on and a bass walk" speed={60} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} 0.3{h}.8 2.3.8 (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(3.5 2.4 0.3 3.2 3.1).4{bd} (3.5 2.4 0.3 3.2 3.1).4{bd} 3.5.4 2.5.8 0.5.8 |" />
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} 0.3{h}.8 2.3.8 (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 3.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |
+(3.5 2.4 0.3 3.2 3.1).4{bd ch 'Cadd9'} (3.5 2.4 0.3 3.2 3.1).4{bd} 3.5.4 2.5.8 0.5.8 |" />
 
 <More title="The hammer-on">
 
-After two strums of Am7, pick the open G string and hammer your ring finger onto fret 2. Am7 turns into Am.
+After two strums of Am, lift your ring finger, pick the open G string and hammer the finger back onto fret 2.
 
 </More>
 
@@ -66,30 +66,24 @@ Loop the fill alone, then put it back. The beat matters more than the fill.
 
 <Exercise title="The same chords as a waltz">
 
-Three beats a bar: bass, strum, strum. Am and C last two bars each, and their bass note moves in the second.
+Three beats a bar: bass, strum, strum. Am and C last two bars each.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="Waltz: bass and strums" speed={70} loop tex="\tempo 100 \ts 3 4 .
-3.6.4 (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
-0.4.4 (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
-0.5.4 (2.3 1.2 0.1).4{bd} (2.3 1.2 0.1).4{bd} |
-2.4.4 (2.3 1.2 0.1).4{bd} (2.3 1.2 0.1).4{bd} |
-3.6.4 (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
-0.4.4 (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
-3.5.4 (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
-3.6.4 (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |" />
-
-<More title="The moving bass">
-
-Under Am it goes A, then E. Under C it goes C, then G: your ring finger hops across to the low E string, fret 3.
-
-</More>
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
+0.5.4{ch 'Am'} (2.3 1.2 0.1).4{bd} (2.3 1.2 0.1).4{bd} |
+0.5.4{ch 'Am'} (2.3 1.2 0.1).4{bd} (2.3 1.2 0.1).4{bd} |
+3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
+0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |
+3.5.4{ch 'C'} (0.3 1.2 0.1).4{bd} (0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
@@ -100,8 +94,8 @@ The first version chimes and the second sways, but you only changed a couple of 
 | Change | For example |
 |---|---|
 | **Shapes** | sus, add9, 7ths, higher up the neck |
-| **Feel** | tempo, picking, 3/4, [swing](/skills/swing-and-shuffle) |
-| **Fills** | hammer-on, sus flick, bass walk |
+| **Feel** | tempo, picking, 3/4, [swing](/skills/swing) |
+| **Fills** | hammer-on, quick sus4, bass walk |
 | **Loudness** | quiet verse, loud chorus |
 | **Form** | new intro, repeated last line |
 | **Key** | a capo to suit your voice |
@@ -158,7 +152,7 @@ A sus4 fights a tune that's singing the chord's 3rd. Play the plain chord there,
 Fills go in the gaps, never on top of the tune.
 
 1. Find where the singer breathes.
-2. Try a hammer-on there, then a bass walk, then a sus flick.
+2. Try a hammer-on there, then a bass walk, then a quick sus4.
 3. Keep the one that leads best into the next chord.
 
 <More title="If it sounds cluttered">

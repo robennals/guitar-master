@@ -3,53 +3,23 @@ id: barre-a-shape
 title: "A-shape barre chords"
 level: 3
 area: chords
-summary: "The A and A minor shapes with a barre: B, C, Bm, Cm and more."
-requires: ["barre-e-shape", "open-chord-a", "open-chord-am", "open-chord-d"]
+summary: "The open A shape with a barre: B, C, D and more."
+requires: ["barre-a-minor-shape", "open-chord-a", "open-chord-g"]
+newChords: ["x2444x/013330", "x24442/013331", "x24442/012341"]
 outline: false
 videos:
   - { title: "JustinGuitar — A Shape Major Barre Chords", url: "https://www.youtube.com/watch?v=C7k0CWgI-xI" }
-  - { title: "JustinGuitar — A Shape Barre Chords: Minor", url: "https://www.youtube.com/watch?v=noNKHcnSZQg" }
 ---
 
-<Explain title="The root moves to the A string">
+<Explain title="Two ways to hold it">
 
-Open A and Am can move too, with your index as the nut.
+The root is on the A string, as in Bm. For the major shape:
 
-This time the root is on the **A string**: B at fret 2, C at fret 3, D at fret 5, E at fret 7.
-
-The low E string isn't played. Let the tip of your index touch it to keep it quiet.
-
-<Fretboard notes="5:2,5:3,5:5,5:7" from={0} to={8} labels="names" />
-
-</Explain>
-
-<Exercise title="Cm, string by string">
-
-It's open Am, played with your other three fingers. Pick each string, then strum.
-
-<ChordRow>
-  <ChordDiagram name="Am (open)" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Cm" frets="x35543" fingers="013421" barre={3} />
-</ChordRow>
-
-<TabPlayer title="Cm: one string at a time" speed={60} loop tex="\tempo 70 .
-3.5.8 5.4.8 5.3.8 4.2.8 3.1.8 r.8 (3.5 5.4 5.3 4.2 3.1).4{bd} |" />
-
-<More title="If the barre isn't ready">
-
-Press only the A string with your index, and leave out the high E. Those four strings are still a full Cm.
-
-</More>
-
-</Exercise>
-
-<Explain title="Two ways to hold the major">
-
-**Ring finger flat** across the D, G and B strings. It's quick to grab. It usually mutes the high E, and that's fine: this is still a complete B.
+**Ring finger flat** across the D, G and B strings. It usually mutes the high E, and that's still a complete B.
 
 **Three fingers**, one on each string. The high E rings, but it's a squeeze at low frets.
 
-Players use both. Try each, and keep the one that suits your hand.
+Keep the one that suits your hand.
 
 <ChordRow>
   <ChordDiagram name="B (ring flat)" frets="x2444x" fingers="013330" />
@@ -60,17 +30,17 @@ Players use both. Try each, and keep the one that suits your hand.
 
 <Exercise title="Build B in three steps">
 
-Strum two strings, then four, then all five. Strum only the strings shown.
+Strum three strings, then four, then all five. Strum only the strings shown.
 
 <ChordRow>
   <ChordDiagram name="B (ring flat)" frets="x2444x" fingers="013330" />
   <ChordDiagram name="B (three fingers)" frets="x24442" fingers="012341" barre={2} />
 </ChordRow>
 
-<TabPlayer title="B with two strings, four, then five" speed={60} loop tex="\tempo 70 .
-(2.5 4.4).4{bd} (2.5 4.4).4{bd} (2.5 4.4).4{bd} (2.5 4.4).4{bd} |
-(2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} |
-(2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |" />
+<TabPlayer title="B with three strings, four, then five" speed={60} loop tex="\tempo 70 .
+(2.5 4.4 4.3).4{bd ch 'B'} (2.5 4.4 4.3).4{bd} (2.5 4.4 4.3).4{bd} (2.5 4.4 4.3).4{bd} |
+(2.5 4.4 4.3 4.2).4{bd ch 'B'} (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} (2.5 4.4 4.3 4.2).4{bd} |
+(2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |" />
 
 <More title="Ring finger won't bend back?">
 
@@ -86,6 +56,27 @@ Skip the third step's top string. To get it ringing with your ring finger flat, 
 
 </Exercise>
 
+<Exercise title="Ten clean strums of B">
+
+The four-string version, with your ring finger flat. Aim from the A string to the B string.
+
+<CleanStrums name="B" frets="x2444x" fingers="013330" count={10} />
+
+</Exercise>
+
+<Explain title="One note from Bm">
+
+B is made of **B, D♯ and F♯**. Bm has **D** instead of D♯.
+
+That note is on the B string, one fret lower in Bm.
+
+<ChordRow>
+  <ChordDiagram name="B" frets="x2444x" fingers="013330" notes />
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} notes />
+</ChordRow>
+
+</Explain>
+
 <Exercise title="B, C, Cm">
 
 Slide B up a fret for C. Then swap to the minor shape: only the note on the B string changes, down one fret.
@@ -96,9 +87,9 @@ Slide B up a fret for C. Then swap to the minor shape: only the note on the B st
 </ChordRow>
 
 <TabPlayer title="B, C and Cm" speed={60} loop tex="\tempo 70 .
-(2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |
-(3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
-(3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} |" />
+(2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |
+(3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
+(3.5 5.4 5.3 4.2 3.1).4{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} (3.5 5.4 5.3 4.2 3.1).4{bd} |" />
 
 </Exercise>
 
@@ -112,49 +103,24 @@ G and C are both at fret 3. A and D are both at fret 5. The barre stays, and onl
 </ChordRow>
 
 <TabPlayer title="G – C at fret 3, A – D at fret 5" speed={50} loop tex="\tempo 80 .
-(3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
-(3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |
-(5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} |" />
+(3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
+(3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).4{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |
+(5.5 7.4 7.3 7.2 5.1).4{bd ch 'D'} (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} (5.5 7.4 7.3 7.2 5.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="D to Bm, one minute">
+<Exercise title="One-minute changes: G and B">
 
-Open D to the A-minor shape at fret 2. This change turns up in countless songs.
-
-<ChangeTimer from="D" to="Bm" scoreKey="changes:d-bm" />
-
-</Exercise>
-
-<Exercise title="G to B, one minute">
-
-Use either G, open or barre. The B can be the four-string one.
+Start from open G. The four-string B is fine.
 
 <ChangeTimer from="G" to="B (barre)" scoreKey="changes:g-b-barre" />
 
 </Exercise>
 
-<Exercise title="Mix in open chords">
-
-D and A are open. Bm is an A shape at fret 2, and G is an E shape at fret 3.
-
-<ChordRow>
-  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
-  <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
-</ChordRow>
-
-<TabPlayer title="D – Bm – G – A, open and barre" speed={50} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
-(2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).4{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
-
-</Exercise>
-
 <Exercise title="Nothing but barres">
 
-All four shapes in one loop: C and G major, Am and Dm minor. Your index only moves between frets 3 and 5.
+All four barre shapes in one loop: C and G major, Am and Dm minor. Your index only moves between frets 3 and 5.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x35553" fingers="013331" barre={3} />
@@ -163,20 +129,20 @@ All four shapes in one loop: C and G major, Am and Dm minor. Your index only mov
   <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
 </ChordRow>
 
-<TabPlayer title="C – Am – Dm – G, two minutes" speed={100} loop tex="\tempo 80 .
-(3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} |
-(5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} |
-(5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} |" />
+<TabPlayer title="C – Am – Dm – G, two minutes" speed={60} loop tex="\tempo 80 .
+(3.5 5.4 5.3 5.2 3.1).8{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} (3.5 5.4 5.3 5.2 3.1).8{bd} |
+(5.6 7.5 7.4 5.3 5.2 5.1).8{bd ch 'Am'} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} |
+(5.5 7.4 7.3 6.2 5.1).8{bd ch 'Dm'} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} (5.5 7.4 7.3 6.2 5.1).8{bd} |
+(3.6 5.5 5.4 4.3 3.2 3.1).8{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} |" />
 
 </Exercise>
 
 <Done>
 
-- Ring every string of Cm, and at least four strings of B
+- Ring at least four strings of B
 - Play "B, C, Cm" at 100% with no gaps
-- Make 25 clean D ↔ Bm changes and 20 clean G ↔ B changes in a minute
-- Play "Mix in open chords" at 100%, with every change on beat 1
-- Keep "Nothing but barres" going for two minutes
+- Make 20 clean G ↔ B changes in a minute
+- Play "Same fret, other string" at 100%
+- Keep "Nothing but barres" going for two minutes at 100%
 
 </Done>

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { findCycle, learningOrder, missingPrerequisites, nextLessons, pathToTarget, skillStates, songPartProgress, songStates, topoOrder } from '@/tree/state';
+import { findCycle, learningOrder, missingPrerequisites, nextLessons, pathToTarget, skillStates, songPartProgress, songStates, topoOrder, unlockedBy } from '@/tree/state';
 import { makeContent } from '../helpers/content';
 
 const c = makeContent({ a: [], b: ['a'], c: ['b'], d: ['a', 'b'] });
@@ -105,5 +105,19 @@ describe('learningOrder', () => {
       b: { level: 1, area: 'chords' }, a: { level: 1, area: 'foundations' }, z: { level: 0, area: 'theory' },
     });
     expect(learningOrder(c, [...c.skills.values()])).toEqual(['z', 'a', 'b']);
+  });
+});
+
+describe('unlockedBy', () => {
+  const arrangement = (id: string, requires: string[]) => ({ id, title: id, requires, tabs: [] });
+  const withSongs = makeContent({ a: [], b: ['a'], c: ['a', 'b'], d: [] }, [
+    { id: 'new', arrangements: [arrangement('easy', ['a']), arrangement('full', ['c'])] },
+    { id: 'already-playable', arrangements: [arrangement('easy', ['d']), arrangement('full', ['a'])] },
+    { id: 'not-yet', arrangements: [arrangement('easy', ['a', 'b'])] },
+  ]);
+  test('offers the lessons that were waiting for it, and only songs that could not be played before', () => {
+    const { lessons, songIds } = unlockedBy(withSongs, withSongs.skills, new Set(['a', 'd']), 'a');
+    expect(lessons.map((s) => s.id)).toEqual(['b']);
+    expect(songIds).toEqual(['new']);
   });
 });

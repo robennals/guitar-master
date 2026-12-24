@@ -22,7 +22,7 @@ test('full-screen tab grows with the screen, within limits', () => {
 });
 
 test('tab on a lesson card fits the space it has, without getting huge', () => {
-  expect(cardScale(330, 400)).toBe(0.8); // phone, upright: scrolls sideways instead of shrinking further
+  expect(cardScale(330, 400)).toBe(1.25); // phone, upright: scrolls sideways instead of shrinking further
   expect(cardScale(700, 200)).toBeCloseTo(1.03, 1); // phone, sideways
   expect(cardScale(1200, 550)).toBe(1.4); // laptop
 });

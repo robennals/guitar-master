@@ -1,89 +1,20 @@
 ---
 id: chords-in-a-key
-title: "Chords in a key and Roman numerals"
+title: "Roman numerals"
 level: 2
 area: theory
-summary: "The seven chords of a key and how to name them I, ii, iii, IV, V, vi."
-requires: ["what-a-key-is", "open-chord-dm"]
+summary: "Number the chords of a key I, ii, iii, IV, V, vi, so one progression works in every key."
+requires: ["chords-that-belong"]
 outline: false
 videos:
   - { title: "JustinGuitar — Understanding chords in a key", url: "https://www.youtube.com/watch?v=q_0X6b_MFGw" }
 ---
 
-<Exercise title="Four chords that get along">
-
-Strum each chord and let it ring. Which one feels like home?
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="G, Em, Am, D" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'G'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'Em'} |
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'Am'} |
-(0.4 2.3 3.2 2.1).1{bd txt 'D'} |" />
-
-<More title="Check">
-
-G. All four chords are made only from the notes of G major, so they sound like one family.
-
-</More>
-
-</Exercise>
-
-<Explain title="Build a family of chords">
-
-Every key makes its own chords. Start on a note of the scale, then take every other note until you have three.
-
-The scale decides whether each chord comes out major or minor. From C, the third is 4 frets up. From D, it's only 3.
-
-| Scale | C | D | E | F | G | A | B |
-|---|---|---|---|---|---|---|---|
-| **C** | C | | E | | G | | |
-| **Dm** | | D | | F | | A | |
-| **Em** | | | E | | G | | B |
-
-</Explain>
-
-<Exercise title="Climb through C">
-
-Play the chords on C, D, E, G and A, then go home. Say "major" or "minor" as you strum each one.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Climbing the chords of C" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'C'} |
-(0.4 2.3 3.2 1.1).1{bd txt 'Dm'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'Em'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'G'} |
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'Am'} |
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'C'} |" />
-
-<More title="Where's F?">
-
-F is in the family too. It's a harder shape, with [its own lesson](/skills/easy-f-chord).
-
-</More>
-
-</Exercise>
-
 <Explain title="Give each chord a number">
 
-Number the chords by their place in the scale, in **Roman numerals**. Capitals are major, small letters are minor.
+Musicians number a key's chords by their place in the scale, in **Roman numerals**. Capitals are major and small letters are minor. The little ° means diminished.
 
-Every major key has the same pattern of steps, so every major key has this same pattern of chords.
-
-The seventh is **diminished** (°): a minor chord with its fifth one fret low. It's tense, and rare in pop.
+So "**four**" in the key of C is F, and you write it **IV**. "**Six**" is Am, written **vi**.
 
 | I | ii | iii | IV | V | vi | vii° |
 |---|---|---|---|---|---|---|
@@ -91,68 +22,60 @@ The seventh is **diminished** (°): a minor chord with its fifth one fret low. I
 
 </Explain>
 
-<Exercise title="Same numbers, new key">
+<Exercise title="Say the numbers">
 
-Your first four chords were I – vi – ii – V in G. Here they are in C. Say the numbers as you play.
+Climb the key of C again. This time say each chord's number: one, two, three, five, six, one.
 
 <ChordRow>
   <ChordDiagram name="C (I)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Am (vi)" frets="x02210" fingers="002310" />
   <ChordDiagram name="Dm (ii)" frets="xx0231" fingers="000231" />
-  <ChordDiagram name="G (V)" frets="320003" fingers="210003" />
+  <ChordDiagram name="Em (iii)" frets="022000" fingers="023000" />
+  <ChordDiagram name="G (V)" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am (vi)" frets="x02210" fingers="002310" />
 </ChordRow>
 
-<TabPlayer title="I – vi – ii – V in C" speed={70} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'I'} |
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'vi'} |
-(0.4 2.3 3.2 1.1).1{bd txt 'ii'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'V'} |" />
-
-<More title="Why use numbers?">
-
-They say what each chord does, whatever the key. You can move a song to suit your voice, or spot the same progression in two different songs.
-
-</More>
-
-<More title="What about G7?">
-
-A seventh chord keeps its number. In C, G7 is written V7.
-
-</More>
+<TabPlayer title="The chords of C by number" speed={60} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).1{bd txt 'I' ch 'C'} |
+(0.4 2.3 3.2 1.1).1{bd txt 'ii' ch 'Dm'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'iii' ch 'Em'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'V' ch 'G'} |
+(0.5 2.4 2.3 1.2 0.1).1{bd txt 'vi' ch 'Am'} |
+(3.5 2.4 0.3 1.2 0.1).1{bd txt 'I' ch 'C'} |" />
 
 </Exercise>
 
 <Exercise title="Out and back">
 
-Leave home for D, then C, then Em. Which one pulls you back to G the hardest?
+Now G is I. Leave home for V, then IV, then vi. Which one pulls you back the hardest?
 
 <ChordRow>
-  <ChordDiagram name="G (I)" frets="320003" fingers="210003" />
+  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
   <ChordDiagram name="D (V)" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
   <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
 </ChordRow>
 
 <TabPlayer title="From I to V, IV and vi" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I'} (0.4 2.3 3.2 2.1).2{bd txt 'V'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I'} (3.5 2.4 0.3 1.2 0.1).2{bd txt 'IV'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'vi'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I'} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
+(0.4 2.3 3.2 2.1).1{bd txt 'V' ch 'D'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
+(3.5 2.4 0.3 1.2 0.1).1{bd txt 'IV' ch 'C'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'vi' ch 'Em'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |" />
 
 </Exercise>
 
-<Explain title="What each one does">
+<Explain title="What each number does">
 
-These four do most of the work in most songs. Em feels close to G because they share two notes, G and B.
+These four do most of the work in most songs. They do the same job in every key, and that's why the numbers are useful.
 
 | Chord | What it does |
 |---|---|
 | **I** | Home |
 | **V** | Tension. It pulls hard back to I |
 | **IV** | A gentler step away |
-| **vi** | Home's sadder twin |
+| **vi** | Home's sadder twin: it shares two notes with I |
 
 </Explain>
 
@@ -206,13 +129,26 @@ In D: D, G, A, D. In A: A, D, E, A.
 
 <Exercise title="Change key halfway">
 
-I – vi – ii – V in G, then straight into the same thing in C. Say the numbers, not the names.
+I – vi – ii – V in G, then the same numbers in C. Say the numbers, not the names.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
+</ChordRow>
 
 <TabPlayer title="I – vi – ii – V in G, then in C" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'G'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'Em'} |
-(0.5 2.4 2.3 1.2 0.1).2{bd txt 'Am'} (0.4 2.3 3.2 2.1).2{bd txt 'D'} |
-(3.5 2.4 0.3 1.2 0.1).2{bd txt 'C'} (0.5 2.4 2.3 1.2 0.1).2{bd txt 'Am'} |
-(0.4 2.3 3.2 1.1).2{bd txt 'Dm'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'G'} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'vi' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd txt 'ii' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd txt 'V' ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.5 2.4 2.3 1.2 0.1).2{bd txt 'vi' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 1.1).2{bd txt 'ii' ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'V' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 </Exercise>
 

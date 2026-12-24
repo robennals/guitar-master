@@ -14,17 +14,17 @@ arrangements:
       - { label: "Ultimate Guitar — chords with capo 7 and E minor shapes, as Don Felder wrote it; its picking tabs write real fret numbers, so the capo fret shows as 7", url: "https://tabs.ultimate-guitar.com/tab/eagles/hotel-california-chords-1447299" }
   - id: capo-2-strum
     title: "Capo 2: A minor shapes, strummed"
-    requires: ["capo-basics", "open-chord-am", "open-seventh-chords", "open-chord-g", "open-chord-d", "easy-f-chord", "open-chord-c", "open-chord-dm", "common-strum-pattern", "reading-a-chord-sheet", "strumming-through-changes"]
+    requires: ["capo-basics", "open-chord-am", "first-seventh-chords", "open-chord-g", "open-chord-d", "easy-f-chord", "open-chord-c", "open-chord-dm", "common-strum-pattern", "reading-a-chord-sheet", "strumming-through-changes"]
     tabs:
       - { label: "Ultimate Guitar — chords with capo 2 and A minor shapes (most popular version)", url: "https://tabs.ultimate-guitar.com/tab/eagles/hotel-california-chords-46190" }
   - id: outro-arpeggios
     title: "Outro: chord arpeggios through the progression (our exercise)"
-    requires: ["chord-tone-soloing", "alternate-picking", "hammer-ons-and-pull-offs", "slides", "string-bending", "vibrato", "combining-lead-techniques"]
+    requires: ["chord-tone-soloing", "alternate-picking", "hammer-ons-and-pull-offs", "slides", "string-bending", "vibrato", "combining-lead-techniques", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab of the intro (no capo), the outro solo and the closing twin-guitar arpeggios (a few string names are misprinted; count the lines from the bottom)", url: "https://tabs.ultimate-guitar.com/tab/eagles/hotel-california-tabs-14288" }
       - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/eagles/hotel-california-official-1910943" }
 depths:
-  understand: ["secondary-dominants", "modes-dorian-mixolydian"]
+  understand: ["secondary-dominants", "dorian-mode"]
   improvise: ["soloing-over-changes"]
   write: ["writing-a-chord-progression"]
   byEar: ["transcribing-a-solo"]
@@ -85,7 +85,7 @@ easy open shapes; on the record the F♯ chord is mostly a plain major chord.
   its name, **harmonic minor**, and its flamenco flavour.
 - **E: the bright IV from Dorian.** The chord on E would be Em in B minor.
   Here it's E major, which needs **G♯**, the raised 6th. That's exactly the
-  [Dorian](/skills/modes-dorian-mixolydian) bright spot: a minor key with a
+  [Dorian](/skills/dorian-mode) bright spot: a minor key with a
   major IV chord. It lifts the second bar-pair for a moment before G and D
   darken things again.
 - **The chorus leans towards D major.** G – D sounds like IV – I in D major.
@@ -110,7 +110,7 @@ below are the shapes; fret numbers count from the capo.)
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
 </ChordRow>
 
@@ -128,10 +128,10 @@ chord. Start at 60% and work up to the record's 74 beats per minute.
   speed={60}
   loop
   tex="\tempo 74 \capo 7 .
-0.6.8 0.3.8 0.2.8 0.1.8 0.2.8 0.3.8 0.2.8 0.3.8 | 2.5.8 2.3.8 0.2.8 2.1.8 0.2.8 2.3.8 0.2.8 2.3.8 |
-0.4.8 2.3.8 3.2.8 2.1.8 3.2.8 2.3.8 3.2.8 2.3.8 | 0.5.8 2.3.8 2.2.8 0.1.8 2.2.8 2.3.8 2.2.8 2.3.8 |
-3.5.8 0.3.8 1.2.8 0.1.8 1.2.8 0.3.8 1.2.8 0.3.8 | 3.6.8 0.3.8 0.2.8 3.1.8 0.2.8 0.3.8 0.2.8 0.3.8 |
-0.5.8 2.3.8 1.2.8 0.1.8 1.2.8 2.3.8 1.2.8 2.3.8 | 2.5.8 2.3.8 0.2.8 2.1.8 0.2.8 2.3.8 0.2.8 2.3.8 |"
+0.6.8{ch 'Em'} 0.3.8 0.2.8 0.1.8 0.2.8 0.3.8 0.2.8 0.3.8 | 2.5.8{ch 'B7'} 2.3.8 0.2.8 2.1.8 0.2.8 2.3.8 0.2.8 2.3.8 |
+0.4.8{ch 'D'} 2.3.8 3.2.8 2.1.8 3.2.8 2.3.8 3.2.8 2.3.8 | 0.5.8{ch 'A'} 2.3.8 2.2.8 0.1.8 2.2.8 2.3.8 2.2.8 2.3.8 |
+3.5.8{ch 'C'} 0.3.8 1.2.8 0.1.8 1.2.8 0.3.8 1.2.8 0.3.8 | 3.6.8{ch 'G'} 0.3.8 0.2.8 3.1.8 0.2.8 0.3.8 0.2.8 0.3.8 |
+0.5.8{ch 'Am'} 2.3.8 1.2.8 0.1.8 1.2.8 2.3.8 1.2.8 2.3.8 | 2.5.8{ch 'B7'} 2.3.8 0.2.8 2.1.8 0.2.8 2.3.8 0.2.8 2.3.8 |"
 />
 
 **Drill the hardest change:** Am to B7.
@@ -155,7 +155,7 @@ avoids, but the shapes sit lower and the strum sounds fuller.
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="E7" frets="020100" fingers="020100" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="F" frets="xx3211" fingers="003211" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
@@ -175,14 +175,14 @@ down-up pattern.
   speed={60}
   loop
   tex="\tempo 74 \capo 2 .
-(0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).4{bu} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).4{bu} (2.3 1.2 1.1).8{bu} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 1.1).4{bd} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).4{bu} (2.3 3.2 1.1).8{bu} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).8{bu} |
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).4{bu} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |"
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).4{bu} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).4{bu} (2.3 1.2 1.1).8{bu} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(0.4 2.3 3.2 1.1).4{bd ch 'Dm'} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).4{bu} (2.3 3.2 1.1).8{bu} (0.4 2.3 3.2 1.1).8{bd} (2.3 3.2 1.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).4{bu} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |"
 />
 
 - **The chorus:** F – C – E7 – Am – F – C – Dm – E7, same strum, a little
@@ -224,8 +224,8 @@ E bar (D string, fret 6). Start at 50% and aim for 74 beats per minute.
   speed={50}
   loop
   tex="\tempo 74 .
-9.4.4 7.3.4 7.2.4 7.1.4 | 9.5.4 8.4.4 6.3.4 7.2.4 | 7.4.4 6.3.4 5.2.4 5.1.4 | 7.5.4 6.4.4 4.3.4 5.2.4 |
-10.5.4 9.4.4 7.3.4 8.2.4 | 5.5.4 4.4.4 7.4.4 7.3.4 | 7.5.4 5.4.4 4.3.4 5.2.4 | 9.5.4 8.4.4 6.3.4 7.2.4 |"
+9.4.4{ch 'Bm'} 7.3.4 7.2.4 7.1.4 | 9.5.4{ch 'F#'} 8.4.4 6.3.4 7.2.4 | 7.4.4{ch 'A'} 6.3.4 5.2.4 5.1.4 | 7.5.4{ch 'E'} 6.4.4 4.3.4 5.2.4 |
+10.5.4{ch 'G'} 9.4.4 7.3.4 8.2.4 | 5.5.4{ch 'D'} 4.4.4 7.4.4 7.3.4 | 7.5.4{ch 'Em'} 5.4.4 4.3.4 5.2.4 | 9.5.4{ch 'F#'} 8.4.4 6.3.4 7.2.4 |"
 />
 
 - **Then double it:** play each arpeggio up and back down in eighth notes.

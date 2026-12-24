@@ -219,7 +219,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'turnaround', why: 'Swap IV for ii, which shares two notes with it, and it sounds jazzier.' },
       { slug: 'pop-loop', why: 'The same four chords in the order modern pop prefers.' },
     ],
-    lessons: ['ear-common-progressions', 'swing-and-shuffle', 'arpeggio-picking'],
+    lessons: ['ear-common-progressions', 'swing', 'arpeggio-picking'],
   },
   {
     slug: 'turnaround', name: 'The jazz turnaround', chart: 'I vi7 | ii7 V7', mode: 'major', key: 'C', tempo: 120, strum: STEADY_STRUM, swing: true,
@@ -240,7 +240,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'doo-wop', why: 'The plainer version, with IV where this has ii.' },
       { slug: 'ragtime', why: 'The same roots, with every minor chord turned into a 7.' },
     ],
-    lessons: ['ii-v-i-progression', 'seventh-chords-theory', 'writing-a-chord-progression'],
+    lessons: ['major-ii-v-i', 'seventh-chords-theory', 'writing-a-chord-progression'],
   },
   {
     slug: 'three-chord-rock', name: 'Three chords', chart: 'I | IV | V | V', mode: 'major', key: 'A', tempo: 124, strum: POP_STRUM,
@@ -390,7 +390,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'dark-drop', why: 'The same VI to V slide, on its own as a riff.' },
       { slug: 'minor-two-five', why: 'The other way jazz approaches V in a minor key.' },
     ],
-    lessons: ['twelve-bar-blues', 'minor-pentatonic-box-1', 'seventh-chords-theory', 'phrasing'],
+    lessons: ['twelve-bar-blues', 'minor-pentatonic-box-1', 'seventh-chords-theory', 'call-and-response'],
   },
   {
     slug: 'two-five-one', name: 'The ii–V–I', chart: 'ii7 | V7 | Imaj7 | Imaj7', mode: 'major', key: 'C', tempo: 112, strum: STEADY_STRUM, swing: true,
@@ -412,7 +412,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'minor-two-five', why: 'The minor-key version.' },
       { slug: 'circle-of-fifths', why: 'The same falling fifths, carried all the way round the key.' },
     ],
-    lessons: ['ii-v-i-progression', 'soloing-over-changes', 'extended-chords'],
+    lessons: ['major-ii-v-i', 'soloing-over-changes', 'ninth-chords'],
   },
   {
     slug: 'minor-two-five', name: 'The minor ii–V–i', chart: 'iiø7 | V7 | i7 | i7', mode: 'minor', key: 'A', tempo: 104, strum: STEADY_STRUM, swing: true,
@@ -537,7 +537,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'creep-changes', why: 'The same IV – iv, with a startling III before it.' },
       { slug: 'falling-inner-line', why: 'Uses the same kind of half-step slide.' },
     ],
-    lessons: ['borrowed-chords', 'ear-minor-iv', 'writing-a-chord-progression'],
+    lessons: ['minor-iv', 'ear-minor-iv', 'writing-a-chord-progression'],
   },
   {
     slug: 'creep-changes', name: 'The Creep changes', chart: 'I | III | IV | iv', mode: 'major', key: 'G', tempo: 92, strum: POP_STRUM,
@@ -664,7 +664,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'minor-anthem', why: 'The same minor home and major IV in a four-chord loop.' },
       { slug: 'modal-sway', why: 'Another two-chord minor vamp, more mysterious.' },
     ],
-    lessons: ['modes-dorian-mixolydian', 'funk-rhythm-guitar', 'first-improvisation'],
+    lessons: ['dorian-mode', 'funk-rhythm-guitar', 'first-improvisation'],
   },
   {
     slug: 'modal-sway', name: 'The two-chord sway', chart: 'i | VII', mode: 'minor', key: 'E', tempo: 118, strum: POP_STRUM,
@@ -770,7 +770,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'house-climb', why: 'Starts i – III and also borrows the major IV.' },
       { slug: 'minor-pop-loop', why: 'The more common minor loop, with VI where this has IV.' },
     ],
-    lessons: ['modes-dorian-mixolydian', 'chord-embellishments', 'capo-basics'],
+    lessons: ['dorian-mode', 'still-finger-chords', 'capo-basics'],
   },
   {
     slug: 'house-climb', name: 'The folk-ballad climb', chart: 'i | III | IV | VI | i | III | V | V', mode: 'minor', key: 'A', tempo: 100, strum: POP_STRUM,
@@ -790,7 +790,7 @@ export const PROGRESSIONS: Progression[] = [
       { slug: 'minor-anthem', why: 'The same first two chords and the same major IV.' },
       { slug: 'andalusian', why: 'The same key and the same dramatic V.' },
     ],
-    lessons: ['arpeggio-picking', 'arpeggios-through-changes', 'swing-and-shuffle'],
+    lessons: ['arpeggio-picking', 'arpeggios-through-changes', 'six-eight-time'],
   },
 ];
 

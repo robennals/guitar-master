@@ -4,6 +4,7 @@ import { chordNotes, parseChordName, pitchClasses } from '@/chords/theory';
 import { OPEN_STRING_PC } from '@/chords/voicings';
 import { parseChordSpec } from '@/music/chords';
 import { loadContent } from '@/content/load';
+import { stringNotes } from '@/widgets/ChordDiagram';
 
 const entries = [...chordBook().values()];
 
@@ -39,6 +40,12 @@ describe('every voicing', () => {
       });
     }
   }
+
+  test('an open chord links to a lesson that teaches that shape', () => {
+    const { skills } = loadContent();
+    const wrong = entries.flatMap((e) => e.voicings).filter((v) => v.lesson && /^[x\d]*0[x\d]*$/.test(v.frets) && !skills.get(v.lesson)?.newChords.includes(`${v.frets}/${v.fingers}`));
+    expect(wrong.map((v) => `${v.frets}/${v.fingers} in ${v.lesson}`)).toEqual([]);
+  });
 
   test('lessons linked from voicings exist', () => {
     const skills = loadContent().skills;
@@ -125,4 +132,10 @@ describe('capoOptions', () => {
   test('F♯m is Em with a capo on the 2nd fret', () => {
     expect(capoOptions(lookUpChord('F#m')!).map((o) => `${o.capo}:${o.shape.chord.symbol}`)).toContain('2:Em');
   });
+});
+
+test('a chart names the note on each string the way the chord spells it', () => {
+  expect(stringNotes('G (four fingers)', parseChordSpec('320033'))).toEqual(['G', 'B', 'D', 'G', 'D', 'G']);
+  expect(stringNotes('Cm', parseChordSpec('x35543'))).toEqual([null, 'C', 'G', 'C', 'E♭', 'G']);
+  expect(stringNotes('D/F#', parseChordSpec('2x0232'))).toEqual(['F♯', null, 'D', 'A', 'D', 'F♯']);
 });

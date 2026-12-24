@@ -1,0 +1,185 @@
+---
+id: chords-that-belong
+title: "Chords in a key"
+level: 2
+area: theory
+summary: "Build a chord on each note of the major scale and you get the key's family of chords."
+requires: ["the-major-scale", "open-chord-dm"]
+newChords: []
+outline: false
+---
+
+<Exercise title="Four chords that get along">
+
+Strum each chord and let it ring. Which one feels like home?
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="G, Em, Am, D" speed={80} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |
+(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |" />
+
+<More title="Check">
+
+G. All four chords are made only from the notes of the G major scale, so they sound like one family.
+
+</More>
+
+</Exercise>
+
+<Explain title="Take every other note">
+
+A key makes its own chords. Start on any note of its scale, skip one, take one, skip one, take one. Those three notes are a root, 3rd and 5th.
+
+You don't choose major or minor. The scale does: from C the 3rd is 4 semitones up, but from D it's only 3.
+
+| C scale | C | D | E | F | G | A | B |
+|---|---|---|---|---|---|---|---|
+| **C** | C | | E | | G | | |
+| **Dm** | | D | | F | | A | |
+| **Em** | | | E | | G | | B |
+
+</Explain>
+
+<Exercise title="Build three more">
+
+Write out the C scale twice in a row: C D E F G A B C D E F G A B.
+
+1. Start on F and take every other note until you have three.
+2. Count the semitones from the root to the 3rd. 4 is major, 3 is minor. Which chord is it?
+3. Do the same from G, then from A.
+
+<More title="Check">
+
+F A C: 4 semitones, so F major. G B D: 4 semitones, G major. A C E: 3 semitones, A minor.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Climb through C">
+
+Play the chords on C, D, E, G and A, then go home. Say "major" or "minor" as you strum each one.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Climbing the chords of C" speed={70} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
+(0.4 2.3 3.2 1.1).1{bd ch 'Dm'} |
+(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |
+(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
+
+<More title="Where's F?">
+
+F is in the family too. It's a harder shape, with [its own lesson](/skills/easy-f-chord).
+
+</More>
+
+</Exercise>
+
+<Explain title="The same pattern in every key">
+
+Every major scale has the same steps, so every major key has the same pattern of chords.
+
+The seventh one is odd: its 3rd is 3 semitones up, but its 5th is only 6. That's a **diminished** chord. It's tense, and rare in pop.
+
+| Place | C | G |
+|---|---|---|
+| **1st**, major | C | G |
+| **2nd**, minor | Dm | Am |
+| **3rd**, minor | Em | Bm |
+| **4th**, major | F | C |
+| **5th**, major | G | D |
+| **6th**, minor | Am | Em |
+| **7th**, diminished | Bdim | F♯dim |
+
+</Explain>
+
+<Exercise title="Spot the outsider">
+
+These are all chords of G, except one. Listen for the chord that surprises you.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="One chord isn't in the key of G" speed={70} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |" />
+
+<More title="Check">
+
+E major. Its 3rd is G♯, and the G major scale has a plain G. It isn't a wrong chord, but it steps outside the key.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Work out the chords of D">
+
+The scale is D E F♯ G A B C♯.
+
+1. Put the pattern on it: major, minor, minor, major, major, minor, diminished.
+2. Which of those chords can you already play?
+
+<More title="Check">
+
+D, Em, F♯m, G, A, Bm, C♯dim. You can play D, Em, G and A.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Play with the family">
+
+Play the loop. Then swap Am or C for Em and play it again. Anything from the family fits.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+</ChordRow>
+
+<TabPlayer title="G, Am, C, D" speed={60} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Done>
+
+- Build a chord from any note of the C scale by taking every other note
+- Say the pattern: major, minor, minor, major, major, minor, diminished
+- Name the six main chords of C and G
+- Play "Play with the family" at 100%, with a swap of your own
+
+</Done>

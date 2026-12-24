@@ -4,7 +4,7 @@ title: "Legato runs"
 level: 7
 area: technique
 summary: "Fast, flowing lines with one pick stroke per string, using hammer-ons, pull-offs and slides."
-requires: ["hammer-ons-and-pull-offs", "slides", "major-scale-shapes"]
+requires: ["hammer-ons-and-pull-offs", "slides", "major-scale-shapes", "sixteenth-note-picking", "swing"]
 outline: false
 ---
 
@@ -92,12 +92,6 @@ Legato notes like to rush, mostly just before a new string. Say "1-trip-let 2-tr
 
 </More>
 
-<More title="Even fewer picks">
-
-Try a **hammer-on from nowhere**: on the way up, start a new string by hammering its first note with your index instead of picking it.
-
-</More>
-
 </Exercise>
 
 <Exercise title="Box 1 without the pick">
@@ -116,7 +110,7 @@ On each string: pick, hammer on, then slide that same finger up. The slide carri
 
 <TabPlayer title="Pentatonic run with slides" speed={50} loop tex="\tempo 80 .
 :8{tu 3} 5.5{h} 7.5{sl} 10.5 7.4{h} 10.4{sl} 12.4 9.3{h} 12.3{sl} 14.3 13.2{h} 15.2{sl} 17.2 |
-:2 17.1{v} r |" />
+:2 17.1 r |" />
 
 </Exercise>
 
@@ -126,7 +120,7 @@ Pick, pull off to your index, then slide your index down. You finish on the low 
 
 <TabPlayer title="Pentatonic run sliding down" speed={50} loop tex="\tempo 80 .
 :8{tu 3} 17.1{h} 15.1{sl} 12.1 15.2{h} 13.2{sl} 10.2 12.3{h} 9.3{sl} 7.3 10.4{h} 7.4{sl} 5.4 |
-7.5{h} 5.5{sl} 3.5 :4 5.6{v} r r |" />
+7.5{h} 5.5{sl} 3.5 :4 5.6 r r |" />
 
 </Exercise>
 
@@ -136,7 +130,7 @@ Alternate-pick the eighth notes. Then pull off for two beats of sixteenths, pick
 
 <TabPlayer title="Alternate picking with a legato burst" speed={50} loop tex="\tempo 80 .
 :8 5.3 7.3 5.2 8.2 :16 8.1{h} 5.1 8.2{h} 5.2 7.3{h} 5.3 7.4{h} 5.4 |
-:8 5.4 7.4 5.3 7.3 :2 5.2{v} |" />
+:8 5.4 7.4 5.3 7.3 :2 5.2 |" />
 
 </Exercise>
 
@@ -145,10 +139,10 @@ Alternate-pick the eighth notes. Then pull off for two beats of sixteenths, pick
 Improvise with the three-note shape over this C major backing. Mix short legato bursts with picked notes, and end each phrase on a long note.
 
 <TabPlayer title="Backing: C – F – C – G" backing speed={80} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
 
 </Exercise>
 

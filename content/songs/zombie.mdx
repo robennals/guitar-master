@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: basic-strum
     title: "Four open chords, down-up strum"
-    requires: ["open-chord-em", "open-chord-c", "open-chord-g", "open-chord-d", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet"]
+    requires: ["open-chord-em", "open-chord-c", "open-chord-g", "open-chord-d", "strumming-eighth-notes", "changing-chords", "reading-a-chord-sheet", "missing-strums"]
     tabs:
       - { label: "Ultimate Guitar — chords Em, C, G, D/F♯ (most popular version; play D/F♯ as plain D)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-chords-844902" }
   - id: album-sound
@@ -21,7 +21,7 @@ arrangements:
       - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-official-1918857" }
   - id: lead-lines
     title: "The intro lead line and the solo"
-    requires: ["hammer-ons-and-pull-offs", "slides", "double-stops", "picking-single-strings"]
+    requires: ["hammer-ons-and-pull-offs", "slides", "double-stops-in-thirds", "picking-single-strings", "reading-tabs-online"]
     tabs:
       - { label: "Ultimate Guitar — tab with the intro lead line, the solo and the chorus part (most popular tab)", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-tabs-339583" }
       - { label: "Ultimate Guitar — solo tab, played as two-string slides", url: "https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-tabs-2403113" }
@@ -78,7 +78,7 @@ heavy chorus, and the two short lead parts.
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
@@ -93,10 +93,10 @@ verses and dig in harder in the choruses.
   speed={60}
   loop
   tex="\tempo 84 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd} r.8 (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} r.8 (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).8{bd} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |"
+(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} r.8 (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} r.8 (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} r.8 (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).8{bd ch 'G'} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).8{bd ch 'D'} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} r.8 (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |"
 />
 
 The changes to drill:
@@ -120,7 +120,7 @@ open strings ringing:
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
-  <ChordDiagram name="G6" frets="320000" fingers="210000" />
+  <ChordDiagram name="G6" frets="320000" fingers="320000" />
   <ChordDiagram name="D/F#" frets="200232" fingers="100243" />
 </ChordRow>
 
@@ -148,10 +148,10 @@ strings of the D/F♯ shape).
   speed={60}
   loop
   tex="\tempo 84 .
-(0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} |
-(3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} |
-(3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} |
-(2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} |"
+(0.6 2.5 2.4).8{bd ch 'Em'} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} (0.6 2.5 2.4).8{bd} |
+(3.5 2.4 0.3).8{bd ch 'C'} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} (3.5 2.4 0.3).8{bd} |
+(3.6 2.5 0.4).8{bd ch 'G'} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} (3.6 2.5 0.4).8{bd} |
+(2.6 0.5 0.4).8{bd ch 'D/F#'} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} (2.6 0.5 0.4).8{bd} |"
 />
 
 These three-string shapes behave like [power chords](/skills/power-chords):
@@ -177,7 +177,7 @@ bluesy rock lick.
 **The intro lead line.**
 
 - **Hammer-on pairs, walking down.** It's built from one move: pick a note,
-  [hammer on](/skills/hammer-ons-and-pull-offs) to the next note up, then
+  [hammer on](/skills/hammer-ons) to the next note up, then
   shift your hand down the string and do the same again, lower each time.
   It ends with a pull-off and steps across to the B string to land.
 - **Keep one finger per fret.** Each pair sits a fret or two apart, so your
@@ -197,7 +197,7 @@ bluesy rock lick.
   open strings.
 - **One string or two.** Some tabs play the solo on the high e string alone
   with hammer-ons; others play every note as a two-string
-  [double stop](/skills/double-stops) on the B and high e strings at the same
+  [double stop](/skills/double-stops-in-thirds) on the B and high e strings at the same
   fret, which is thicker and closer to the wall of sound on the record.
   Start with one string, then try two.
 

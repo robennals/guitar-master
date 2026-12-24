@@ -8,7 +8,7 @@ import { useCardSlot } from '@/lesson/card-slot';
 import { CardTabControls } from './CardTabControls';
 import { cardScale, changesLoudness, createApi, fullScreenScale, INLINE_SCALE, loadTab, noteBoxes, type AlphaTabApi, type NoteBox } from './alphatab';
 import { countInBeats, countInTicks, endTick, playFrom } from './count-in';
-import { CountInNumbers } from './CountInNumbers';
+import { CountInPanel } from './CountInPanel';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
 import { GuitarSoundSelect } from './GuitarSoundSelect';
 import { useFullScreen } from './full-screen';
@@ -299,7 +299,7 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = 
   );
   const score = api.current?.score;
   const tab = (
-    <div className={`relative ${onCard || fullScreen ? 'my-auto shrink-0' : ''}`}>
+    <div className={`relative isolate ${onCard || fullScreen ? 'my-auto shrink-0' : ''}`}>
       {covered && (
         <div className="absolute inset-0 flex items-center justify-center">
           <button type="button" className="min-h-11 rounded-full bg-white px-5 font-medium text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100" onClick={() => setCovered(false)}>
@@ -311,8 +311,8 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = 
       <div ref={scroller} className={`overflow-x-auto ${covered ? 'invisible' : ''}`}>
         <div className="relative">
           <div ref={host} />
-          {countIn && path && score && <CountInNumbers path={path} beats={countInBeats(score)} current={countInBeat} />}
-          <div ref={cursor} data-cursor aria-hidden className="pointer-events-none absolute left-0 w-[3px] bg-amber-600/85" style={path ? { top: path.y, height: path.h } : undefined} />
+          {path && score && <CountInPanel path={path} beats={countInBeats(score)} current={countInBeat} on={countIn} />}
+          <div ref={cursor} data-cursor aria-hidden className="pointer-events-none absolute left-0 z-20 w-[3px] bg-amber-600/85" style={path ? { top: path.y, height: path.h } : undefined} />
           {results && <GradeMarks boxes={boxes} results={results} />}
         </div>
       </div>

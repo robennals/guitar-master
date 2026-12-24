@@ -1,0 +1,119 @@
+---
+id: six-eight-time
+title: "Six beats in a bar"
+level: 3
+area: rhythm
+summary: "6/8 time: two groups of three quick beats, for songs that sway."
+requires: ["arpeggios-through-changes", "three-beats-in-a-bar"]
+newChords: []
+outline: false
+---
+
+<Explain title="Six in a bar">
+
+In **6/8** time you count six quick beats in each bar. The strong ones are 1 and 4, so it sways: **1** 2 3 **4** 5 6.
+
+Tab writes each quick beat as an eighth note.
+
+<Beats label="One bar of 6/8" pattern=">1 1 1 >1 1 1" beats={6} />
+
+</Explain>
+
+<Exercise title="Strum the strong beats">
+
+Count all six out loud and strum down on 1 and 4 only. Each strum rings for three counts.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="Em, two strums a bar in 6/8" speed={60} loop tex="\tempo 80 \ts 6 8 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{d bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{d bd} |" />
+
+</Exercise>
+
+<Explain title="Not the same as three beats">
+
+A bar of 3/4 can hold six eighth notes too. The difference is where you lean.
+
+Three beats go **1** and **2** and **3** and. Six beats go **1** 2 3 **4** 5 6. Clap both and you'll feel one turn into the other.
+
+<Beats label="Three beats: a lean on every second note" pattern=">1 1 >1 1 >1 1" beats={6} />
+
+<Beats label="Six beats: a lean on every third note" pattern=">1 1 1 >1 1 1" beats={6} />
+
+</Explain>
+
+<Exercise title="Fill in the up strums">
+
+Down on 1 and 4, up on 3 and 6. It should rock like a boat: long, short, long, short.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Em and Am, rocking in 6/8" speed={50} loop tex="\tempo 80 \ts 6 8 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).4{bd} (2.4 2.3 1.2 0.1).8{bu} |" />
+
+</Exercise>
+
+<Exercise title="Pick all six">
+
+One note for each count. The top note comes on 4, so it gets the lean without any extra effort.
+
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
+
+<TabPlayer title="Am, picked in 6/8" speed={60} loop tex="\tempo 80 \ts 6 8 .
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |" />
+
+</Exercise>
+
+<Exercise title="Two chords in six">
+
+A bar of each. Only your ring finger has to move, so keep the other two pressed.
+
+<ChordRow>
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
+
+<TabPlayer title="Am and C, picked in 6/8" speed={50} loop tex="\tempo 80 \ts 6 8 .
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 |" />
+
+</Exercise>
+
+<Exercise title="A slow, swaying verse">
+
+The same six notes over five chords, with two bars of E at the end. Keep it going for two minutes.
+
+<ChordRow>
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="6/8 picking: Am, C, D, F, Am, C, E, E" speed={50} loop tex="\tempo 90 \ts 6 8 .
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 |
+0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
+3.4{lr}.8{txt 'Hold' ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 |
+0.6{lr}.8{txt 'Hold' ch 'E'} 1.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 1.3{lr}.8 |
+0.6{lr}.8{ch 'E'} 1.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 1.3{lr}.8 |" />
+
+</Exercise>
+
+<Done>
+
+- Clap six even notes and lean first in twos, then in threes
+- Play "Fill in the up strums" at 100% without losing the sway
+- Play "Two chords in six" at 100% with C's bass note on 1
+- Keep "A slow, swaying verse" going for two minutes at 100%
+
+</Done>

@@ -1,162 +1,122 @@
 ---
 id: chord-embellishments
-title: "Chord embellishments"
+title: "Decorating chords as you strum"
 level: 5
 area: chords
-summary: "Sus, add9 and hammer-on decorations that make chords sparkle."
-requires: ["hammer-ons-and-pull-offs", "open-chord-d", "open-chord-a", "strumming-through-changes", "what-a-key-is"]
+summary: "Hammer sus and add9 notes on and off between strums, to make a held chord sparkle."
+requires: ["add9-chords", "hammer-ons-and-pull-offs", "strumming-through-changes", "what-a-key-is"]
+newChords: []
 outline: false
 ---
 
-<Explain title="Swap out the 3rd">
-
-The 3rd makes a chord major or minor. In a **sus** chord, a neighbour takes its place.
-
-**Sus4** uses the 4th, one scale note higher. It's tense, and wants to fall back. **Sus2** uses the 2nd, one lower. It's open and airy.
-
-In D, the 3rd is the F♯ on the high E string. That's the only string that changes.
-
-<ChordRow>
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-</ChordRow>
-
-</Explain>
-
 <Exercise title="Just the flick">
 
-Hold D and play only the high E string. Hammer on from open to fret 2, then pull off from fret 3 to 2. Your middle finger stays down while your little finger adds fret 3.
+Hold D and pick only the high E string. Hammer on from the sus2 note, then pull off from the sus4 note. Your middle finger stays down while your little finger adds fret 3.
 
 <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
 <TabPlayer title="The D decorations on their own" speed={50} loop tex="\tempo 70 .
-0.1{h}.8{txt 'Hold D'} 2.1.8 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 3.1{h}.8 2.1.8 |" />
+0.1{h}.8{txt 'Hold' ch 'D'} 2.1.8 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 3.1{h}.8 2.1.8 |" />
+
+</Exercise>
+
+<Exercise title="Strum, then hammer on">
+
+On beats 2 and 4, strum with your middle finger lifted, then hammer it down. One strum gives you two sounds.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
+</ChordRow>
+
+<TabPlayer title="Dsus2 hammered into D" speed={60} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4{lr} 2.3{lr} 3.2{lr} 0.1{h}).8{bd} 2.1.8 (0.4 2.3 3.2 2.1).4{bd} (0.4{lr} 2.3{lr} 3.2{lr} 0.1{h}).8{bd} 2.1.8 |" />
+
+</Exercise>
+
+<Exercise title="Strum, then pull off">
+
+The same from above: strum with your little finger down, then pull it off to land on D.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
+</ChordRow>
+
+<TabPlayer title="Dsus4 pulled off to D" speed={60} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4{lr} 2.3{lr} 3.2{lr} 3.1{h}).8{bd} 2.1.8 (0.4 2.3 3.2 2.1).4{bd} (0.4{lr} 2.3{lr} 3.2{lr} 3.1{h}).8{bd} 2.1.8 |" />
 
 </Exercise>
 
 <Exercise title="Strum and flick D">
 
-Bar 1 has the flicks between strums. Bar 2 strums whole chords: D, Dsus4, D, Dsus2. Keep your picking arm swinging through the flicks.
+Now the flicks go between the strums. Keep your picking arm swinging through them, so the next strum lands on time.
 
-<ChordRow>
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-</ChordRow>
+<ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
-<TabPlayer title="D with sus decorations" speed={60} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd} |" />
+<TabPlayer title="D with flicks on beats 3 and 4" speed={60} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 0.1{h}.8 2.1.8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
 
 </Exercise>
 
 <Exercise title="The same on A">
 
-A's 3rd is on the B string, so that's the one to change. Use the fingering shown: it leaves your little finger free.
+A's 3rd is on the B string, so the flicks move there.
 
-<ChordRow>
-  <ChordDiagram name="Asus2" frets="x02200" fingers="001200" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
-</ChordRow>
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
 
-<TabPlayer title="A with sus decorations" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} 3.2{h}.8 2.2.8 0.2{h}.8 2.2.8 |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 3.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="A with flicks on beats 3 and 4" speed={60} loop tex="\tempo 80 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} 3.2{h}.8 2.2.8 0.2{h}.8 2.2.8 |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Rock between them">
+<Exercise title="Flick a 9th onto C">
 
-Each bar has the sus4 on the "and" of beat 2 and the sus2 on beat 4.
-
-<ChordRow>
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
-</ChordRow>
-
-<TabPlayer title="D – A with sus chords" speed={60} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 3.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 3.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 0.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Explain title="Add9 keeps the 3rd">
-
-An **add9** chord keeps all its notes and adds one more: the 2nd, usually an octave up, where it counts as the 9th.
-
-C is C, E, G. Cadd9 adds a **D**, on the B string. It's rich and ringing, but still clearly major.
+Keep your index finger down on the B string. On beat 3, your little finger plays the 9th above it and pulls off.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
+  <ChordDiagram name="Cadd9" frets="x32030" fingers="032040" />
 </ChordRow>
 
-</Explain>
-
-<Exercise title="Two fingers never move">
-
-Plant your ring and little fingers at fret 3 on the top two strings. Only the fingers below them change.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320033" fingers="210034" />
-  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
-  <ChordDiagram name="Em7" frets="022033" fingers="012034" />
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-</ChordRow>
-
-<TabPlayer title="G – Cadd9 – Em7 – Dsus4" speed={60} loop tex="\tempo 90 .
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} |
-(3.5 2.4 0.3 3.2 3.1).4{bd} (3.5 2.4 0.3 3.2 3.1).4{bd} (3.5 2.4 0.3 3.2 3.1).8{bd} (3.5 2.4 0.3 3.2 3.1).8{bu} (3.5 2.4 0.3 3.2 3.1).4{bd} |
-(0.6 2.5 2.4 0.3 3.2 3.1).4{bd} (0.6 2.5 2.4 0.3 3.2 3.1).4{bd} (0.6 2.5 2.4 0.3 3.2 3.1).8{bd} (0.6 2.5 2.4 0.3 3.2 3.1).8{bu} (0.6 2.5 2.4 0.3 3.2 3.1).4{bd} |
-(0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 3.1).8{bu} (0.4 2.3 3.2 3.1).4{bd} |" />
-
-<More title="Why they blend">
-
-Your two planted fingers keep the notes D and G on top of every chord. That D is also what turns C into Cadd9, and Em into Em7.
-
-</More>
+<TabPlayer title="C with the 9th pulled off" speed={60} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 3.2{h}.8 1.2.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="G to Cadd9, one minute">
+<Exercise title="Hammer with your middle finger">
 
-Your index and middle fingers each move across one string. The other two stay put for the whole minute.
+These decorations are low down. On C, lift your middle finger off the D string and hammer it back. On G, do the same on the A string.
 
-<ChangeTimer from="G" to="Cadd9" scoreKey="changes:g-cadd9" />
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
+
+<TabPlayer title="C and G with a low hammer-on" speed={50} loop tex="\tempo 80 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8 2.4.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Hammer a bass note">
+<Exercise title="One flick in every bar">
 
-Change to Cadd9 on beat 3 with your ring finger still down. On G, lift your index, pick the open A string on beat 3 and hammer back on.
-
-<ChordRow>
-  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
-  <ChordDiagram name="G" frets="320033" fingers="210034" />
-</ChordRow>
-
-<TabPlayer title="D – Cadd9 – G with a bass hammer-on" speed={50} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (3.5 2.4 0.3 3.2 3.1).4{bd} (3.5 2.4 0.3 3.2 3.1).8{bd} (3.5 2.4 0.3 3.2 3.1).8{bu} |
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Sus chords in the pattern">
-
-The common strum pattern, with Dsus4 in bar 1, Asus4 in bar 3 and Dsus2 in bar 4. Each arrives after the missed beat 3 and lasts two strums.
+D, A, C, G, each with a decoration on beat 3. Make it as loud as the strums around it.
 
 <ChordRow>
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-<TabPlayer title="D – G – A – D with sus chords" speed={50} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 3.1).8{bu} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} r.8 (0.5 2.4 2.3 3.2 0.1).8{bu} (0.5 2.4 2.3 3.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 0.1).8{bu} (0.4 2.3 3.2 0.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |" />
+<TabPlayer title="D – A – C – G, decorated" speed={50} loop tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} 3.1{h}.8 2.1.8 (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} 3.2{h}.8 2.2.8 (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8 2.4.8 (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8 2.5.8 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
@@ -164,19 +124,18 @@ The common strum pattern, with Dsus4 in bar 1, Asus4 in bar 3 and Dsus2 in bar 4
 
 Now use them in something you already strum.
 
-1. Pick a song with D or A in it.
+1. Pick a song with D, A, C or G in it.
 2. Find a place where that chord lasts a whole bar.
-3. Add a sus4 near the end of the bar, and land back on the plain chord.
-4. Try sus2 there instead. Keep the one you like.
+3. Swap the strums on beat 3 for a flick.
+4. Leave the next bar plain. A few decorations sound better than one in every bar.
 
 </Exercise>
 
 <Done>
 
-- Say what sus2, sus4 and add9 each change in a chord
+- Play "Strum, then hammer on" and "Strum, then pull off" at 100%, with both sounds clear
 - Play "Strum and flick D" and "The same on A" at 100%, with the flicks as loud as the strums
-- Make 40 clean G ↔ Cadd9 changes in a minute, with two fingers never lifting
-- Play "Hammer a bass note" at 100%, landing Cadd9 exactly on beat 3
-- Keep "Sus chords in the pattern" going for two minutes
+- Keep "One flick in every bar" going for two minutes
+- Play a song you know with two decorations of your own
 
 </Done>

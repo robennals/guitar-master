@@ -9,17 +9,17 @@ outline: false
 arrangements:
   - id: open-chords
     title: "Strummed with open chords"
-    requires: ["open-chord-a", "open-chord-c", "open-chord-d", "open-chord-g", "open-chord-e", "strumming-eighth-notes", "reading-a-chord-sheet"]
+    requires: ["open-chord-a", "open-chord-c", "open-chord-d", "open-chord-g", "open-chord-e", "strumming-eighth-notes", "reading-a-chord-sheet", "two-chords-in-a-bar", "stopping-the-strings"]
     tabs:
       - { label: "Ultimate Guitar — chord sheet with A, C, D, G and E, bar charts and N.C. marks (version 1, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/jet/are-you-gonna-be-my-girl-chords-1058317" }
   - id: riff
     title: "The A5 riff and power-chord rhythm"
-    requires: ["power-chords", "muting-unused-strings", "reading-tab"]
+    requires: ["power-chords", "muting-unused-strings", "reading-tab", "percussive-muting"]
     tabs:
       - { label: "Ultimate Guitar — the whole song as power chords with dead strums (x), section by section; its fills bend (b), and its solo is the third arrangement (version 8, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/jet/are-you-gonna-be-my-girl-tabs-202618" }
   - id: fills-and-solo
     title: "The bent fill and the double-stop solo"
-    requires: ["power-chords", "double-stops", "string-bending"]
+    requires: ["power-chords", "double-stops-in-thirds", "string-bending", "percussive-muting"]
     tabs:
       - { label: "Ultimate Guitar — the bent double-stop fill throughout, and the solo from [Solo]: double stops at fret 14, then bends on the B string (version 8, rated 4.8)", url: "https://tabs.ultimate-guitar.com/tab/jet/are-you-gonna-be-my-girl-tabs-202618" }
 depths:
@@ -109,7 +109,7 @@ the song is built to take it.
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
@@ -150,8 +150,8 @@ strings. That keeps them quiet when you strum hard.
 
 The "x" in tabs of this song is a **dead strum**: you strum, but the
 strings make a click instead of a note. Keep your fingers on the strings
-and **release the pressure** without lifting off, exactly as in
-[muting strings you don't play](/skills/muting-unused-strings). Then press
+and **release the pressure** without lifting off, as in
+[muted strums](/skills/percussive-muting). Then press
 again for the next chug. It should feel like a quick squeeze-and-release.
 
 ### 3. The riff
@@ -168,8 +168,8 @@ and build up to full speed.
   speed={60}
   loop
   tex="\tempo 105 .
-(5.6 7.5 7.4).8{bd txt 'Power chord grip, moving'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
-(5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (3.6 5.5 5.4).8{bd} (5.6 7.5 7.4).8{bd} |"
+(5.6 7.5 7.4).8{bd txt 'Power chord grip, moving' ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
+(5.6 7.5 7.4).8{bd ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (3.6 5.5 5.4).8{bd ch 'G5'} (5.6 7.5 7.4).8{bd ch 'A5'} |"
 />
 
 - **Keep your strumming hand moving.** Even on the dead strum, the hand
@@ -201,7 +201,7 @@ C5 and G5. Start at 50%.
   speed={50}
   loop
   tex="\tempo 105 .
-(10.6 12.5 12.4).8{bd txt 'Index at fret 10'} (10.6 12.5 12.4).8{bd} (10.6 12.5 12.4).8{bd} (x.6 x.5 x.4).8{bd} (8.6 10.5 10.4).4{bd txt 'Shift: index to fret 8'} (10.5 12.4 12.3).4{bd txt 'Over one string, index at fret 10'} |"
+(10.6 12.5 12.4).8{bd txt 'Index at fret 10' ch 'D5'} (10.6 12.5 12.4).8{bd} (10.6 12.5 12.4).8{bd} (x.6 x.5 x.4).8{bd} (8.6 10.5 10.4).4{bd txt 'Shift: index to fret 8' ch 'C5'} (10.5 12.4 12.3).4{bd txt 'Over one string, index at fret 10' ch 'G5'} |"
 />
 
 ### 5. The chorus: A5, C5, D5, A5
@@ -222,10 +222,10 @@ and D5 (fret 5), and back.
   speed={60}
   loop
   tex="\tempo 105 .
-(5.6 7.5 7.4).8{bd txt 'Hold A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
-(3.5 5.4 5.3).8{bd txt 'Power chord grip, moving'} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
-(5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} |
-(5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |"
+(5.6 7.5 7.4).8{bd txt 'Hold' ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |
+(3.5 5.4 5.3).8{bd txt 'Power chord grip, moving' ch 'C5'} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} (3.5 5.4 5.3).8{bd} |
+(5.5 7.4 7.3).8{bd ch 'D5'} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} (5.5 7.4 7.3).8{bd} |
+(5.6 7.5 7.4).8{bd ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |"
 />
 
 - **Mute the low E.** On C5 and D5 the low E string must stay silent. Let
@@ -246,7 +246,7 @@ know when the chorus jumps in.
 ### The fill
 
 Between the chugs, the guitars play a short fill on the **G and B strings
-together** (a [double stop](/skills/double-stops)): fret 5, then fret 7
+together** (a [double stop](/skills/double-stops-in-thirds)): fret 5, then fret 7
 bent, then back to 5, finished with a few notes on the D string. The bend
 pushes both strings up at once.
 
@@ -260,7 +260,7 @@ and B strings at fret 5, ring finger flat across them at fret 7. This is
   loop
   tex="\tempo 105 .
 7.4.8{txt 'Index at fret 5'} (5.3 5.2).8 (7.3 7.2).8 (7.3 7.2).8 (5.3 5.2).8 7.4.8 7.4.8 5.4.8 |
-(5.6 7.5 7.4).8{bd txt 'Power chord grip'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |"
+(5.6 7.5 7.4).8{bd txt 'Power chord grip' ch 'A5'} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (x.6 x.5 x.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} (5.6 7.5 7.4).8{bd} |"
 />
 
 **Then add the bend.** Push the two strings at fret 7 upward together,

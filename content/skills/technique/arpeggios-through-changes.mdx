@@ -1,12 +1,37 @@
 ---
 id: arpeggios-through-changes
-title: "Picking patterns through chord changes"
+title: "Keeping a picked pattern through changes"
 level: 3
 area: technique
-summary: "Keep a picked pattern flowing while the chords change, in 4/4 and in 6/8."
-requires: ["arpeggio-picking", "changing-chords", "open-chord-d", "open-chord-e", "easy-f-chord"]
+summary: "Keep a picked pattern flowing while the chords change."
+requires: ["arpeggio-picking", "lifting-off-early", "easy-f-chord", "two-chords-in-a-bar"]
 outline: false
 ---
+
+<Exercise title="One beat to move">
+
+Every bar ends on the open high E, and it rings for a whole beat. Change chord while it does.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<TabPlayer title="Em and Am, with a long last note" speed={50} loop tex="\tempo 80 .
+0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.1{lr}.4{txt 'Move'} |
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 0.1{lr}.4{txt 'Move'} |" />
+
+</Exercise>
+
+<Explain title="Move on the last note">
+
+Picking hides nothing. If you wait for beat 1 to move, everyone hears the gap.
+
+With no long note at the end, move on the bar's **last note**. If it's an open string, it rings while your fingers travel. If it isn't, you can pick an open string there instead.
+
+<Beats label="Lift as you pick the last note" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 >0.5" />
+
+</Explain>
 
 <Exercise title="Find the root">
 
@@ -14,16 +39,16 @@ Only the first string of each bar changes: A, low E, D, low E. The rest is the s
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
 </ChordRow>
 
 <TabPlayer title="C, G, D, Em: same pattern, new root" speed={50} loop tex="\tempo 80 .
-3.5{lr}.8{txt 'Hold C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 |
-3.6{lr}.8{txt 'Hold G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
-0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 3.2{lr}.8 2.3{lr}.8 |
-0.6{lr}.8{txt 'Hold Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |" />
+3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 |
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 3.2{lr}.8 2.3{lr}.8 |
+0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |" />
 
 <More title="If you hit the wrong string">
 
@@ -33,16 +58,6 @@ Say the root's string out loud just before each bar.
 
 </Exercise>
 
-<Explain title="Move on the last note">
-
-Picking hides nothing. If you wait for beat 1 to move, everyone hears the gap.
-
-So move on the bar's **last note**. If it's an open string, it rings while your fingers travel. If it isn't, you can pick an open string there instead.
-
-<Beats label="Lift as you pick the last note" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 >0.5" />
-
-</Explain>
-
 <Exercise title="Lift on the last note">
 
 Every bar ends on the open high E. On F and G you have to lift a finger to play it. That's your signal to go.
@@ -51,14 +66,14 @@ Every bar ends on the open high E. On F and G you have to lift a finger to play 
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
 <TabPlayer title="C, easy F, Am, G: open last note" speed={50} loop tex="\tempo 80 .
-3.5{lr}.8{txt 'Hold C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
-3.4{lr}.8{txt 'Hold easy F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
-0.5{lr}.8{txt 'Hold Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
-3.6{lr}.8{txt 'Hold G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 |" />
+3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
+3.4{lr}.8{txt 'Hold' ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 |" />
 
 </Exercise>
 
@@ -80,15 +95,15 @@ For both C and the easy F, it's your ring finger. D, A, Am, E and Em have an ope
 Each chord gets four notes, so a new root comes on beat 3 as well. D is easy, because its root is an open string. For C, get your ring finger down first.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
 <TabPlayer title="G D | Em C, changing mid-bar" speed={50} loop tex="\tempo 80 .
-3.6{lr}.8{txt 'Hold G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
-0.6{lr}.8{txt 'Hold Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 3.5{lr}.8{txt 'Hold C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |" />
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
+0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |" />
 
 <More title="If the middle rushes">
 
@@ -114,80 +129,22 @@ The whole shape moves over by one string. Keep it together as it goes.
 
 </Exercise>
 
-<Explain title="Six in a bar">
-
-In **6/8** time you count six quick beats in each bar. The strong ones are 1 and 4, so it sways: **1** 2 3 **4** 5 6.
-
-A picked pattern fits perfectly, with one note for each count. The tab draws them as eighth notes.
-
-<Beats label="One bar of 6/8" pattern=">1 1 1 >1 1 1" beats={6} />
-
-</Explain>
-
-<Exercise title="Picking in 6/8">
-
-Up to the high E and back, six notes a bar. The two changes you just timed are both in here.
-
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-</ChordRow>
-
-<TabPlayer title="6/8 picking: Am, C, D, F, Am, C, E, E" speed={60} loop tex="\tempo 90 \ts 6 8 .
-0.5{lr}.8{txt 'Hold Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-3.5{lr}.8{txt 'Hold C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 |
-0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 |
-3.4{lr}.8{txt 'Hold easy F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-0.5{lr}.8{txt 'Hold Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-3.5{lr}.8{txt 'Hold C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 |
-0.6{lr}.8{txt 'Hold E'} 1.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 1.3{lr}.8 |
-0.6{lr}.8{txt 'Hold E'} 1.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 1.3{lr}.8 |" />
-
-</Exercise>
-
-<Exercise title="A moving finger">
-
-In bar 2, keep D down while your little finger adds a note and leaves. Then lift your middle finger for the open E.
-
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
-</ChordRow>
-
-<TabPlayer title="D with a moving finger, then A and G" speed={50} loop tex="\tempo 80 .
-0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
-0.4{lr}.8{txt 'Hold D'} 2.3{lr}.8 3.2{lr}.8 3.1{lr}.8{txt 'Little finger on'} 3.2{lr}.8 2.1{lr}.8{txt 'Little finger off'} 3.2{lr}.8 0.1{lr}.8{txt 'Middle finger off'} |
-0.5{lr}.8{txt 'Hold A'} 2.4{lr}.8 2.3{lr}.8 2.2{lr}.8 0.1{lr}.8 2.2{lr}.8 2.3{lr}.8 0.1{lr}.8 |
-3.6{lr}.8{txt 'Hold G'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |" />
-
-<More title="Why it works">
-
-The chord keeps ringing underneath while the moving finger plays a little tune on top. Many picked intros are made this way.
-
-</More>
-
-</Exercise>
-
 <Exercise title="A walk down">
 
 Am, G, F, E. Only G ends on an open string, so the rest depend on your fingers being quick. Keep going for two minutes.
 
 <ChordRow>
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="210003" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
 <TabPlayer title="Am, G, F, E, picked" speed={60} loop tex="\tempo 90 .
-0.5{lr}.8{txt 'Hold Am'} 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 0.1{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-3.6{lr}.8{txt 'Hold G'} 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 3.1{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
-3.4{lr}.8{txt 'Hold easy F'} 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 1.1{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-0.6{lr}.8{txt 'Hold E'} 1.3{lr}.8 0.2{lr}.8 1.3{lr}.8 0.1{lr}.8 1.3{lr}.8 0.2{lr}.8 1.3{lr}.8 |" />
+0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 0.1{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 3.1{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+3.4{lr}.8{txt 'Hold' ch 'F'} 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 1.1{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+0.6{lr}.8{txt 'Hold' ch 'E'} 1.3{lr}.8 0.2{lr}.8 1.3{lr}.8 0.1{lr}.8 1.3{lr}.8 0.2{lr}.8 1.3{lr}.8 |" />
 
 </Exercise>
 
@@ -196,7 +153,6 @@ Am, G, F, E. Only G ends on an open string, so the rest depend on your fingers b
 - Play "Find the root" at 100% without looking at your picking hand
 - Play "Two chords a bar" at 100% with each new root exactly on beat 3
 - Do 25 D ↔ F and 30 Am ↔ E changes in a minute
-- Play "Picking in 6/8" at 100%, leaning on 1 and 4
 - Keep "A walk down" going for two minutes at 100%
 
 </Done>

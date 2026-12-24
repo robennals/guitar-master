@@ -89,6 +89,26 @@ export function nextLessons<S extends { id: string; level: number; area: Area; o
     .filter((s) => states.get(s.id) === 'available' && !s.outline);
 }
 
+/** What marking a skill done has just opened up. */
+export interface Unlocked<S> {
+  /** The lessons that were waiting for it, and nothing else. */
+  lessons: S[];
+  /** Songs with an arrangement that can be played now, and none that could be before. */
+  songIds: string[];
+}
+
+export function unlockedBy<S extends { id: string; level: number; area: Area; outline: boolean; requires: string[] }>(c: TreeContent, skills: Map<string, S>, done: Set<string>, skillId: string): Unlocked<S> {
+  const before = new Set(done);
+  before.delete(skillId);
+  const canPlay = (a: Arrangement, known: Set<string>) => a.requires.every((r) => known.has(r));
+  return {
+    lessons: nextLessons(c, skills, done).filter((s) => s.requires.includes(skillId)),
+    songIds: [...c.songs.values()]
+      .filter((song) => song.arrangements.some((a) => canPlay(a, done)) && !song.arrangements.some((a) => canPlay(a, before)))
+      .map((song) => song.id),
+  };
+}
+
 export function requiredForPart(c: TreeContent, songId: string, part: SongPart): string[] {
   const song = c.songs.get(songId);
   if (!song) return [];

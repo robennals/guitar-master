@@ -9,12 +9,12 @@ outline: false
 arrangements:
   - id: strum
     title: "Strummed D, C and G"
-    requires: ["open-chord-d", "open-chord-c", "open-chord-g", "easy-f-chord", "common-strum-pattern", "reading-a-chord-sheet", "strumming-through-changes"]
+    requires: ["open-chord-d", "open-chord-c", "open-chord-g", "easy-f-chord", "common-strum-pattern", "reading-a-chord-sheet", "two-chords-in-a-bar"]
     tabs:
       - { label: "Ultimate Guitar — chords for the whole song: D, C, G and a quick F (most popular chord sheet)", url: "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-chords-1053582" }
   - id: picked-riff
     title: "The picked chord riff with fills (simplified)"
-    requires: ["arpeggio-picking", "hammer-ons-and-pull-offs", "chord-embellishments", "slides", "arpeggios-through-changes", "riffs-and-chords"]
+    requires: ["arpeggio-picking", "hammer-ons-and-pull-offs", "still-finger-chords", "slides", "arpeggios-through-changes", "riffs-and-chords"]
     tabs:
       - { label: "Ultimate Guitar — tab of the intro riff and verse, both guitars; start with Guitar 1", url: "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-tabs-9375" }
       - { label: "Ultimate Guitar — Official tab (needs UG Pro)", url: "https://tabs.ultimate-guitar.com/tab/lynyrd-skynyrd/sweet-home-alabama-official-1916259" }
@@ -56,9 +56,9 @@ with bluesy ones over the same loop. Two ways in:
 | Intro, verse, chorus, solos | D (2 beats) – C (2 beats) – G (4 beats), round and round | I – ♭VII – IV |
 | End of each chorus | a quick F – C on the way back to D | ♭III – ♭VII – I |
 
-- **The C is usually Cadd9** (x32033): a C chord with your ring and little
-  fingers on fret 3 of the B and high e strings, so the top two notes stay
-  the same as G's. Plain C works too.
+- **The C is often Cadd9** (x32033): a C chord with your ring and little
+  fingers on fret 3 of the B and high e strings. The picked riff below uses
+  it. Plain C works for strumming.
 - **Song form:** a count-in, then the intro riff – verse – riff – verse –
   chorus – riff – a guitar solo – verses and choruses – a long outro solo,
   all on the same loop.
@@ -89,32 +89,30 @@ with bluesy ones over the same loop. Two ways in:
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
-  <ChordDiagram name="G" frets="320033" fingers="210034" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
 </ChordRow>
 
-- **The ringing top.** Cadd9 and this G both have your ring and little
-  fingers on fret 3 of the B and high e strings. Keep those two fingers
-  planted from C to G and only move the others. D has the B string at
-  fret 3 too.
-- **D to Cadd9** is the quick change: two beats each. Practise it until you
-  can make it without stopping the strum.
+- **D to C** is the quick change: two beats each. Practise it until you can
+  make it without stopping the strum.
+- **C to G** is easier: your ring and middle fingers keep their shape and
+  each move one string thicker.
 
 **The strum:** D for two beats and C for two beats, then a whole bar of G
 with a down-up pattern. Start at 60% and build up to 98 beats per minute.
 
-<StrumPattern pattern="D-DU-UDU" frets="320033" tempo={98} />
+<StrumPattern pattern="D-DU-UDU" frets="320003" tempo={98} />
 
 <TabPlayer
-  title="D – Cadd9 – G, strummed"
+  title="D – C – G, strummed"
   speed={60}
   loop
   tex="\tempo 98 .
-(0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (3.5 2.4 0.3 3.2 3.1).4{bd} (3.5 2.4 0.3 3.2 3.1).8{bd} (0.3 3.2 3.1).8{bu} |
-(3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).4{bu} (0.4 0.3 3.2 3.1).8{bu} (3.6 2.5 0.4 0.3 3.2 3.1).8{bd} (0.4 0.3 3.2 3.1).8{bu} |"
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |"
 />
 
-<ChangeTimer from="D" to="Cadd9" scoreKey="changes:d-cadd9" />
+<ChangeTimer from="D" to="C" scoreKey="changes:d-c" />
 
 - **The end of the chorus:** add a quick F (use the [easy F](/skills/easy-f-chord))
   and C before going back to D. Listen to the record for where they fall.
@@ -128,11 +126,21 @@ Our simplified version, two bars long: the D and Cadd9 shapes picked in the
 same pattern (bass note, then B string, then G string), then a G bar with a
 fill that walks up through the notes of G major pentatonic.
 
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
+  <ChordDiagram name="G" frets="320033" fingers="210034" />
+</ChordRow>
+
+Cadd9 and this G are [chords around two still
+fingers](/skills/still-finger-chords): your ring and little fingers stay on
+fret 3 of the B and high e strings, and only the others move.
+
 <TabPlayer
   title="The riff, simplified (our version)"
   speed={50}
   loop
-  tex="\tempo 98 . 0.4.4 3.2.8 2.3.8 3.5.4 3.2.8 0.3.8 | 3.6.4 0.5{h}.8 2.5.8 0.4.8 2.4.8 0.3.4 |"
+  tex="\tempo 98 . 0.4.4{ch 'D'} 3.2.8 2.3.8 3.5.4{ch 'Cadd9'} 3.2.8 0.3.8 | 3.6.4{ch 'G'} 0.5{h}.8 2.5.8 0.4.8 2.4.8 0.3.4 |"
 />
 
 - **Bar 1:** D shape: pluck the open D string, then B string fret 3, then
@@ -177,7 +185,7 @@ strummed backing. Start at 50%.
   title="Mixed-pentatonic lick over D – C – G (our own)"
   speed={50}
   loop
-  tex="\tempo 98 . 10.3{h}.8 11.3.8 12.4.4 13.2.8 10.2.8 12.3.4 | 10.1.8 13.2.8 10.2.8 12.3.8 12.2{v}.2 |"
+  tex="\tempo 98 . 10.3{h}.8{ch 'D'} 11.3.8 12.4.4 13.2.8{ch 'C'} 10.2.8 12.3.4 | 10.1.8{ch 'G'} 13.2.8 10.2.8 12.3.8 12.2{v}.2 |"
 />
 
 ## Write like it

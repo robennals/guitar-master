@@ -11,6 +11,7 @@ export const skillFrontmatter = z.object({
   area: z.enum(AREAS),
   summary: z.string().min(1),
   requires: ids,
+  newChords: z.array(z.string().regex(/^[\dx-]+(\/[\dx-]+)?$/)).default([]),
   outline: z.boolean().default(false),
   videos: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
 });
