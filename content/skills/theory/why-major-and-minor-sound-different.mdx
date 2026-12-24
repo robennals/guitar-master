@@ -1,33 +1,70 @@
 ---
 id: why-major-and-minor-sound-different
-title: "What makes a chord minor"
-level: 2
+title: "What makes a chord major or minor"
+level: 1
 area: theory
-summary: "Lower a major chord's 3rd by one semitone and it turns minor."
-requires: ["what-makes-a-chord-major", "ear-major-vs-minor"]
+summary: "Every major or minor chord is three notes, a set number of semitones apart."
+requires: ["semitones", "open-chord-am"]
+newChords: []
 outline: false
 videos:
   - { title: "JustinGuitar — What are Minor Chords on Guitar?", url: "https://www.youtube.com/watch?v=pbIqk8tTdbw" }
 ---
 
-<Exercise title="Lower the middle note">
+<Explain title="Six strings, three notes">
 
-Bar 1 is E major's root, 3rd and 5th. In bar 2, only the 3rd moves, down one fret. What happens to the mood?
+Read the letters under Em: E, B, E, G, B, E. That's only three different notes, **E**, **G** and **B**. The rest are repeats, higher or lower.
 
-<TabPlayer title="Major, then minor, on one string" speed={70} loop tex="\tempo 80 .
-0.6.4 4.6.4 7.6.4 r.4 |
-0.6.4 3.6.4 7.6.4 r.4 |" />
+The note a chord is named after is its **root**. Here it's E.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+</Explain>
+
+<Exercise title="Three notes, then E">
+
+Climb the low E string: the root, then 4 semitones above it, then 7. You get a silent bar to put E on. Can you hear those notes in the chord?
+
+<ChordDiagram name="E" frets="022100" fingers="023100" />
+
+<TabPlayer title="Three notes, then E" speed={70} loop tex="\tempo 80 .
+0.6.4{txt 'Root'} 4.6.4{txt '4 semitones'} 7.6.4{txt '7 semitones'} r.4 |
+r.1 |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} |" />
+
+</Exercise>
+
+<Explain title="The major recipe">
+
+Every **major** chord is those same three distances:
+
+- the **root**
+- the **3rd**, 4 semitones above the root
+- the **5th**, 7 semitones above the root
+
+The names come from counting letters: **E**, F, **G**, A, **B** is one, two, three, four, five.
+
+<Fretboard notes="6:0,6:4,6:7" from={0} to={7} labels="names" />
+
+</Explain>
+
+<Exercise title="Find all three in E">
+
+Hold E. Pick its root, 5th and 3rd, then strum. Check each one against the letters on the chart.
+
+<ChordDiagram name="E" frets="022100" fingers="023100" />
+
+<TabPlayer title="Root, 5th, 3rd, then the chord" speed={60} loop tex="\tempo 80 .
+0.6.4{txt 'Root' ch 'E'} 2.5.4{txt '5th'} 1.3.4{txt '3rd'} r.4 |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} |" />
 
 </Exercise>
 
 <Explain title="The minor recipe">
 
-The root and 5th stay the same. Only the 3rd changes:
+A **minor** chord has the same root and 5th. Only the 3rd is different: 3 semitones above the root instead of 4.
 
-- A **major 3rd** is 4 semitones above the root. It sounds bright.
-- A **minor 3rd** is 3 semitones above the root. It sounds dark.
-
-One semitone is the whole difference.
+That one semitone is what turns a bright chord dark.
 
 | Chord | Root | 3rd | 5th |
 |---|---|---|---|
@@ -38,23 +75,11 @@ One semitone is the whole difference.
 
 </Explain>
 
-<Exercise title="Find all three in Em">
-
-Hold Em. Pick its root, 5th and 3rd, then strum. The 3rd is an open string this time.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" notes />
-
-<TabPlayer title="Root, 5th, minor 3rd, then the chord" speed={60} loop tex="\tempo 80 .
-0.6.4{txt 'Root' ch 'Em'} 2.5.4{txt '5th'} 0.3.4{txt 'Minor 3rd'} r.4 |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
-
-</Exercise>
-
 <Exercise title="Check every string of Am">
 
 Count up from A: 3 semitones is C, and 7 is E. Hold the chord and say "root", "3rd" or "5th" as you pick each string.
 
-<ChordDiagram name="Am" frets="x02210" fingers="002310" notes />
+<ChordDiagram name="Am" frets="x02210" fingers="002310" />
 
 <TabPlayer title="Am, one string at a time" speed={50} loop tex="\tempo 80 .
 0.5.4{ch 'Am'} 2.4.4 2.3.4 1.2.4 |
@@ -63,34 +88,15 @@ Count up from A: 3 semitones is C, and 7 is E. Hold the chord and say "root", "3
 
 <More title="Check">
 
-Root, 5th, root, 3rd, 5th. It's the same order as A, with C where A has C♯.
+Root, 5th, root, 3rd, 5th. The strings are in a different order from the recipe, and some notes repeat, but nothing else is let in.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Hear the 3rd move">
-
-Hold each chord. Pick its root, then its 3rd, then strum. The 3rd is the only note that changes in each pair.
-
-<ChordRow>
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Root, 3rd, strum" speed={50} loop tex="\tempo 80 .
-0.6.4{ch 'E'} 1.3.4{txt '3rd'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |
-0.6.4{ch 'Em'} 0.3.4{txt '3rd'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-0.5.4{ch 'A'} 2.2.4{txt '3rd'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-0.5.4{ch 'Am'} 1.2.4{txt '3rd'} (0.5 2.4 2.3 1.2 0.1).2{bd} |" />
-
-</Exercise>
-
 <Exercise title="Which 3rd is it?">
 
-You'll hear two notes. Are they a major 3rd apart (4 semitones), or a minor 3rd (3 semitones)?
+You'll hear two notes. Are they 4 semitones apart, a **major 3rd**, or 3 semitones, a **minor 3rd**?
 
 <EarQuiz kind="interval" options={["minor 3rd", "major 3rd"]} rounds={10} scoreKey="ear:thirds" />
 
@@ -102,57 +108,33 @@ Play frets 0 and 4 on your low E string, then 0 and 3. Do that a few times and c
 
 </Exercise>
 
-<Exercise title="Build two from scratch">
+<Exercise title="Build a chord from scratch">
 
-Play each chord's three notes one at a time, on one string, and name them.
+You don't need a shape for this. Play three notes one at a time, on the A string, and name them.
 
-1. **D minor:** the root is fret 5 on the A string. Count up 3, then 7.
-2. **B minor:** the root is fret 2 on the A string.
-3. Raise each 3rd by one fret. Which chords have you made?
+1. **D major:** the root is at fret 5. Count up 4, then 7.
+2. **D minor:** the same root. Count up 3, then 7.
+3. **C major:** the root is at fret 3.
 
-<More title="Check D minor">
+<More title="Check D major and D minor">
 
-Frets 5, 8 and 12: D, F and A. With the 3rd at fret 9 it's D major.
-
-</More>
-
-<More title="Check B minor">
-
-Frets 2, 5 and 9: B, D and F♯. With the 3rd at fret 6 it's B major: B, D♯, F♯.
+Major is frets 5, 9 and 12: D, F♯ and A. Minor is frets 5, 8 and 12: D, F and A.
 
 </More>
 
-</Exercise>
+<More title="Check C major">
 
-<Exercise title="Same roots, two moods">
+Frets 3, 7 and 10: C, E and G.
 
-The first four bars are major. The next four have the same roots with every 3rd lowered.
-
-<ChordRow>
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="E and A, then Em and Am" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd txt 'Major' ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Minor' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+</More>
 
 </Exercise>
 
 <Done>
 
-- Say the minor recipe: root, 3 semitones up, 7 semitones up
-- Point to the 3rd in E, Em, A and Am
+- Say both recipes: root, 4 and 7 semitones for major, and root, 3 and 7 for minor
+- Point to the root, 3rd and 5th on the charts for E, Em and Am
 - Score 8 out of 10 on "Which 3rd is it?"
-- Work out the three notes of any minor chord by counting frets
-- Play "Hear the 3rd move" at 100%
+- Work out the three notes of a major or minor chord by counting frets
 
 </Done>

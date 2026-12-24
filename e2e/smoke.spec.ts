@@ -658,3 +658,20 @@ test('the top bar fits at every width, collapsing to a menu', async ({ page }) =
   await expect(page).toHaveURL(/\/songs$/);
   await expect(menu).toBeHidden();
 });
+
+test('a chord shows its notes on its charts and on the neck, which links to every note', async ({ page }) => {
+  await page.goto('/chords/e-flat-major');
+  // With a capo the shape is D, but the notes are spelled as E♭'s.
+  await expect(page.locator('[data-chord]').filter({ hasText: 'D shape' }).first()).toContainText('B♭');
+  const neck = page.getByRole('table', { name: 'The notes of E♭ on the neck' });
+  await expect(neck).toBeVisible();
+  await page.getByRole('link', { name: 'every note on the neck' }).click();
+  await expect(page.getByRole('heading', { name: 'Every note on the neck' })).toBeVisible();
+
+  // It fits a phone held upright without scrolling sideways.
+  await page.setViewportSize({ width: 375, height: 660 });
+  const map = page.getByRole('table', { name: 'Every note on the neck' });
+  await expect(map).toHaveCount(1);
+  await expect(map.getByText('F♯/G♭')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});

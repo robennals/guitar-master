@@ -18,13 +18,15 @@ interface Props {
    * finger on the strings the capo holds down.
    */
   capo?: number;
-  /** Write the note each string plays under it. */
-  notes?: boolean;
+  /** The chord it sounds as, when `name` is only a shape ("G shape" with a capo), so its notes are spelled right. */
+  soundsAs?: string;
 }
 
 /** The note each string plays, spelled the way the chord's name calls for (Cm has E♭, not D♯). Null for strings left out. */
 export function stringNotes(name: string, spec: ChordSpec): (string | null)[] {
-  const parsed = parseChordName(name.replace(/\s*\(.*$/, '').replace(/\/.*$/, ''));
+  const plain = name.replace(/\s*[(,/].*$/, '');
+  // 9ths, 11ths and 13ths that aren't in the chord book are spelled like the 7th chord they're built on.
+  const parsed = parseChordName(plain) ?? parseChordName(plain.replace(/(9|11|13)$/, '7'));
   const spelled = new Map(parsed ? chordNotes(namedChord(parsed.root, parsed.quality)).map((n) => [n.pc, n.name]) : []);
   return spec.strings.map((fret, i) => {
     if (fret === 'x') return null;
@@ -39,29 +41,29 @@ const TOP = 46;
 const STRING_GAP = 20;
 const FRET_GAP = 26;
 const FRETS_SHOWN = 4;
-// Tall enough for the grid plus a little room; anything more is blank space.
-const H = TOP + FRETS_SHOWN * FRET_GAP + 8;
-const NOTES_HEIGHT = 16;
+// Tall enough for the grid and the notes under it; anything more is blank space.
+const GRID_BOTTOM = TOP + FRETS_SHOWN * FRET_GAP;
+const H = GRID_BOTTOM + 24;
 
 /**
  * A chord box: strings run top to bottom, low E on the left, like most chord charts.
+ * Under each string is the note it plays.
  * "Hear it" strums the chord; clicking a string plays just that string.
  * Strings light up while they sound.
  */
-export function ChordDiagram({ name, frets, fingers, barre, capo, notes = false }: Props) {
+export function ChordDiagram({ name, frets, fingers, barre, capo, soundsAs = name }: Props) {
   const spec = parseChordSpec(frets, fingers);
   const x = (i: number) => LEFT + i * STRING_GAP;
   const y = (fret: number) => TOP + (fret - spec.baseFret + 0.5) * FRET_GAP;
   const barreStrings = barre
     ? spec.strings.map((f, i) => (f === barre ? i : -1)).filter((i) => i >= 0)
     : [];
-  const height = notes ? H + NOTES_HEIGHT : H;
   const player = useSharedPlayer();
   const play = (tex: string) => void playTex(tex, { owner: player.owner });
 
   return (
     <figure data-chord className="inline-flex flex-col items-center gap-1 align-top">
-      <svg width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={`${name} chord diagram`}>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name} chord diagram`}>
         <text x={LEFT + 2.5 * STRING_GAP} y={14} textAnchor="middle" className="fill-stone-900 text-sm font-semibold">
           {name}
         </text>
@@ -105,10 +107,9 @@ export function ChordDiagram({ name, frets, fingers, barre, capo, notes = false 
             </g>
           );
         })}
-        {notes &&
-          stringNotes(name, spec).map((note, i) => (
-            <text key={`n${i}`} x={x(i)} y={H + 8} textAnchor="middle" className="fill-amber-800 text-[13px] font-semibold">{note}</text>
-          ))}
+        {stringNotes(soundsAs, spec).map((note, i) => (
+          <text key={`n${i}`} x={x(i)} y={GRID_BOTTOM + 18} textAnchor="middle" className="fill-amber-800 text-[13px] font-semibold">{note}</text>
+        ))}
         {/* The nut, frets and markers sit on top of the string hit areas but let clicks through to them. */}
         <g className="pointer-events-none">
           {spec.baseFret === 1 ? (

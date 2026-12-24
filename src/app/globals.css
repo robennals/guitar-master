@@ -127,7 +127,7 @@ html {
 /* …and small where they're only a reminder beside the tab. */
 .card-chords {
   & [data-chord] > svg {
-    height: 88px;
+    height: 112px;
     width: auto;
   }
   & button {
@@ -198,7 +198,7 @@ html {
   .card-chords {
     overflow-x: auto;
     & [data-chord] > svg {
-      height: 72px;
+      height: 100px;
     }
   }
 }

@@ -11,6 +11,7 @@ export default function ChordsPage() {
         Look up any chord: every way to play it, easiest first, and the chords you can play instead — including
         simpler ones while you&apos;re still learning. To put them together, see
         common <Link href="/progressions" className="font-medium text-amber-700 hover:underline">chord progressions</Link>.
+        To find any note, see <Link href="/fretboard" className="font-medium text-amber-700 hover:underline">every note on the neck</Link>.
       </p>
       <ChordBookView />
     </main>

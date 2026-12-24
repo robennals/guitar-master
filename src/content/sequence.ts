@@ -74,7 +74,6 @@ const TECHNIQUES: { name: string; taughtIn: string[]; inTab?: RegExp; inBody?: R
   { name: 'loudness marks', taughtIn: ['accents'], inTab: /\bdy\b/ },
   { name: 'strum arrows', taughtIn: ['reading-strum-arrows'], inBody: /<StrumPattern\b/ },
   { name: 'one-minute changes', taughtIn: ['changing-chords'], inBody: /<ChangeTimer\b/ },
-  { name: 'note names on a chord chart', taughtIn: ['notes-in-a-chord'], inBody: /<ChordDiagram\b[^>]*\snotes\b/ },
   { name: 'Roman numerals', taughtIn: ['chords-in-a-key'], inBody: /(?<![\w♭/-])(?:♭?(?:III|II|IV|VII|VI)|iii|ii|iv|vi)(?![\w-])/ },
 ];
 

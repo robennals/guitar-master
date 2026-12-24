@@ -4,6 +4,7 @@ import { capoOptions, chordBook, substitutesFor, type SubstituteKind } from '@/c
 import { chordNotes } from '@/chords/theory';
 import { loadContent } from '@/content/load';
 import { ChordDiagram } from '@/widgets/ChordDiagram';
+import { NeckMap } from '@/widgets/NeckMap';
 import { ChordCard, DifficultyBadge } from '../ChordCard';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -69,6 +70,14 @@ export default async function ChordPage({ params }: { params: Promise<{ slug: st
         </ul>
       </section>
 
+      <section className="mb-12">
+        <h2 className="mb-1 font-display text-2xl font-semibold tracking-tight">Its notes on the neck</h2>
+        <p className="mb-4 text-stone-600">
+          Every shape above picks from these. The root is orange. See <Link href="/fretboard" className="font-medium text-amber-700 hover:underline">every note on the neck</Link>.
+        </p>
+        <NeckMap chord={chord.symbol} />
+      </section>
+
       {capos.length > 0 && (
         <section className="mb-12">
           <h2 className="mb-1 font-display text-2xl font-semibold tracking-tight">Easier with a capo</h2>
@@ -79,7 +88,7 @@ export default async function ChordPage({ params }: { params: Promise<{ slug: st
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {capos.map((o) => (
               <li key={o.capo} className="flex flex-col items-center gap-2 rounded-2xl border border-stone-200 bg-white p-3 text-center shadow-sm">
-                <ChordDiagram name={`${o.shape.chord.symbol} shape`} frets={o.frets} fingers={o.voicing.fingers} capo={o.capo} />
+                <ChordDiagram name={`${o.shape.chord.symbol} shape`} frets={o.frets} fingers={o.voicing.fingers} capo={o.capo} soundsAs={chord.symbol} />
                 <p className="text-sm text-stone-600">
                   Capo on fret {o.capo}, play{' '}
                   <Link className="font-medium text-stone-900 hover:underline" href={`/chords/${o.shape.chord.slug}`}>{o.shape.chord.symbol}</Link>
