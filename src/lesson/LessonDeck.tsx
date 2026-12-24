@@ -3,11 +3,13 @@ import { ChevronDown, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useCatalog } from '@/components/CatalogProvider';
-import { SkillLinks } from '@/components/SkillBits';
+import { MarkDoneButton, SkillLinks } from '@/components/SkillBits';
+import type { Video } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import { missingPrerequisites } from '@/tree/state';
 import { CardSlotProvider } from './card-slot';
 import { lastCards } from './last-card';
+import { LessonChecklist, NextUp } from './LessonEnding';
 
 /** A lesson card with its MDX already rendered. */
 export type DeckCard =
@@ -18,8 +20,9 @@ interface Props {
   skillId: string;
   title: string;
   cards: DeckCard[];
-  /** The last card: the checklist, and what comes next. */
-  ending: ReactNode;
+  /** What to be able to do before marking the lesson done. */
+  checklist: ReactNode;
+  videos: Video[];
   /** Shown under the list of cards when the lesson's title is tapped. */
   about: ReactNode;
 }
@@ -32,15 +35,23 @@ function usesArrowKeys(target: EventTarget | null): boolean {
 }
 
 /** A lesson as cards that each fill the screen: exercises, with short explanations between them. */
-export function LessonDeck({ skillId, title, cards, ending, about }: Props) {
+export function LessonDeck({ skillId, title, cards, checklist, videos, about }: Props) {
   const saved = lastCards.use()[skillId] ?? 0;
-  const at = Math.min(saved, cards.length);
+  const done = useProgress().done.has(skillId);
+  // After the exercises comes the checklist and, once the lesson is done, what's next.
+  const checklistAt = cards.length;
+  const lastAt = done ? checklistAt + 1 : checklistAt;
+  const at = Math.min(saved, lastAt);
   const card = cards.at(at);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [listOpen, setListOpen] = useState(false);
 
   function go(to: number) {
-    if (to < 0 || to > cards.length) return;
+    if (to < 0 || to > lastAt) return;
+    openCard(to);
+  }
+
+  function openCard(to: number) {
     lastCards.set({ ...lastCards.get(), [skillId]: to });
     setListOpen(false);
   }
@@ -74,23 +85,31 @@ export function LessonDeck({ skillId, title, cards, ending, about }: Props) {
       {/* Remounted for each card, so leaving one stops whatever it was playing. */}
       <CardSlotProvider value={slot} key={at}>
         {at === 0 && <LockedNote skillId={skillId} />}
-        {!card ? (
-          <section aria-label="End of the lesson" className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-10">{ending}</section>
+        {at > checklistAt ? (
+          <section aria-label="What's next" className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-10">
+            {/* Coming back to a finished lesson starts it from the top. */}
+            <NextUp skillId={skillId} title={title} onLeave={() => openCard(0)} />
+          </section>
+        ) : !card ? (
+          <section aria-label="End of the lesson" className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-10">
+            <LessonChecklist skillId={skillId} checklist={checklist} videos={videos} />
+          </section>
         ) : card.kind === 'explain' ? (
           <Explanation card={card} />
         ) : (
           <Exercise card={card} />
         )}
         <footer className="flex shrink-0 items-center gap-2 px-4 py-3 sm:px-6 max-sm:portrait:flex-wrap short:py-1.5">
-          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 max-sm:portrait:basis-full" />
+          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 empty:max-sm:portrait:hidden max-sm:portrait:basis-full" />
+          {at === checklistAt && <MarkDoneButton skillId={skillId} onDone={() => openCard(checklistAt + 1)} />}
           {at > 0 && (
             <button type="button" className={`${PILL} text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100`} onClick={() => go(at - 1)}>
               Back
             </button>
           )}
-          {card && (
+          {at < lastAt && (
             <button type="button" className={`${PILL} bg-stone-900 text-white hover:bg-stone-700 max-sm:portrait:flex-1`} onClick={() => go(at + 1)}>
-              Next
+              {at === checklistAt ? 'What’s next' : 'Next'}
             </button>
           )}
         </footer>
@@ -157,7 +176,7 @@ function LockedNote({ skillId }: { skillId: string }) {
   const missing = done.has(skillId) ? [] : missingPrerequisites(tree, done, skillId);
   if (!missing.length) return null;
   return (
-    <p className="mx-4 shrink-0 rounded-xl bg-stone-200/60 px-4 py-2 text-sm text-stone-700 sm:mx-6 short:py-1">
+    <p className="mx-4 shrink-0 rounded-xl bg-stone-200/60 px-4 py-2 text-sm text-stone-700 max-sm:py-1 sm:mx-6 short:hidden">
       This lesson uses things taught in: <SkillLinks ids={missing} />
     </p>
   );
@@ -169,11 +188,11 @@ function Explanation({ card }: { card: Extract<DeckCard, { kind: 'explain' }> })
   return (
     <section
       aria-label={card.title}
-      className={`mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-center gap-x-12 gap-y-4 overflow-y-auto px-6 sm:px-10 short:gap-x-8 short:px-6 ${card.visual ? 'landscape:grid-cols-[5fr_6fr] portrait:content-center' : 'max-w-3xl'}`}
+      className={`mx-auto grid min-h-0 w-full max-w-6xl flex-1 items-center-safe gap-x-12 gap-y-4 overflow-y-auto max-sm:portrait:gap-y-3 px-6 sm:px-10 short:gap-x-8 short:px-6 ${card.visual ? 'landscape:grid-cols-[5fr_6fr] portrait:content-center-safe' : 'max-w-3xl'}`}
     >
       <div>
-        <h2 className={`${TITLE} mb-4 text-4xl max-sm:text-3xl short:mb-1 short:text-xl`}>{card.title}</h2>
-        <div className="card-text text-lg leading-relaxed short:text-[0.95rem] short:leading-snug">{card.text}</div>
+        <h2 className={`${TITLE} mb-4 text-4xl max-sm:portrait:mb-2 max-sm:portrait:text-[1.7rem] max-sm:portrait:leading-tight short:mb-1 short:text-xl`}>{card.title}</h2>
+        <div className="card-text text-lg leading-relaxed max-sm:portrait:text-base max-sm:portrait:leading-normal short:text-[0.95rem] short:leading-snug">{card.text}</div>
       </div>
       {card.visual && <div className="card-visual flex min-w-0 flex-col items-center justify-center gap-4">{card.visual}</div>}
     </section>

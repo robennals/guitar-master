@@ -27,6 +27,9 @@ export interface PlayerOptions {
   audioLater?: boolean;
 }
 
+const CHORD_NAME_SIZE = 24;
+const PHONE_SCALE = 1.25;
+
 /** How big tab is drawn inline in a lesson. */
 export const INLINE_SCALE = 0.95;
 
@@ -44,6 +47,8 @@ export function fullScreenScale(screenWidth: number, screenHeight: number): numb
  * length away, but no bigger, so that more of what's coming is in view.
  */
 export function cardScale(width: number, height: number): number {
+  // On a phone held upright, fitting as much in as on a wider screen would make the numbers too small to read.
+  if (width < 500) return PHONE_SCALE;
   return Math.round(Math.min(1.4, Math.max(0.8, Math.min(width / 550, height / 195))) * 100) / 100;
 }
 
@@ -69,12 +74,16 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       padding: playable ? [35, 35] : [10, 4],
       // A note twice as long is drawn twice as wide, to go with `spaceByTime`. Paper keeps alphaTab's tighter default.
       spacingRatio: playable ? 2 : Math.SQRT2,
+      // Room between a big chord name and the strings.
+      effectBandPaddingBottom: 12,
     },
-    // Drop labels a beginner doesn't need: the tuning line on paper, and a loudness mark when everything is equally loud.
+    // Drop labels a beginner doesn't need: the tuning line on paper, a loudness mark when everything is equally loud, and
+    // "LetRing", which lessons say in words.
     notation: {
       elements: new Map([
         [at.NotationElement.GuitarTuning, playable],
         [at.NotationElement.EffectDynamics, opts.loudness ?? false],
+        [at.NotationElement.EffectLetRing, false],
       ]),
     },
     player: {
@@ -93,6 +102,8 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
 export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
   const at = await loadAlphaTab();
   const api = new at.AlphaTabApi(element, playerSettings(at, opts));
+  // Chord names are what most people read first, so they're drawn much bigger than alphaTab's other labels.
+  api.settings.display.resources.elementFonts.set(at.NotationElement.EffectChordNames, new at.model.Font('Inter, Arial, sans-serif', CHORD_NAME_SIZE, at.model.FontStyle.Plain, at.model.FontWeight.Bold));
   return api;
 }
 

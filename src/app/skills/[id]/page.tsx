@@ -4,10 +4,9 @@ import { AREA_LABELS } from '@/content/types';
 import { loadContent } from '@/content/load';
 import { readLesson } from '@/lesson/cards';
 import { LessonDeck, type DeckCard } from '@/lesson/LessonDeck';
-import { LessonEnding, LinkList, VideoList } from '@/lesson/LessonEnding';
+import { LinkList, VideoList } from '@/lesson/LessonEnding';
 import { renderMdx } from '@/lib/mdx';
 import { progressionsForLesson } from '@/progressions/book';
-import { SkillStatus } from './SkillStatus';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const skill = loadContent().skills.get((await params).id);
@@ -42,11 +41,7 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
   );
 
   const skillLink = (s: { id: string; title: string }) => ({ href: `/skills/${s.id}`, label: s.title });
-  const unlocks = [...content.skills.values()].filter((s) => s.requires.includes(id)).map(skillLink);
   const buildsOn = skill.requires.flatMap((r) => content.skills.get(r) ?? []).map(skillLink);
-  const songs = [...content.songs.values()]
-    .filter((song) => song.arrangements.some((a) => a.requires.includes(id)) || Object.values(song.depths).some((d) => d.includes(id)))
-    .map((s) => ({ href: `/songs/${s.id}`, label: `${s.title} — ${s.artist}` }));
   const progressions = progressionsForLesson(id).map((s) => ({ href: `/progressions/${s.slug}`, label: s.name }));
 
   return (
@@ -54,7 +49,8 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
       skillId={id}
       title={skill.title}
       cards={cards}
-      ending={<LessonEnding skillId={id} checklist={await render(lesson.done)} markDone={<SkillStatus skillId={id} />} unlocks={unlocks} songs={songs} videos={skill.videos} />}
+      checklist={await render(lesson.done)}
+      videos={skill.videos}
       about={
         <div className="grid gap-5 text-sm">
           <p className="text-base text-stone-600">

@@ -51,14 +51,14 @@ export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) 
 
   const button = 'min-h-11 rounded-full px-5 py-2 font-semibold transition';
   return (
-    <figure className="clean-strums flex flex-wrap items-center justify-center gap-x-14 gap-y-2 p-4 short:py-1">
+    <figure className="clean-strums flex flex-wrap items-center justify-center gap-x-14 gap-y-2 p-4 max-sm:portrait:flex-nowrap max-sm:portrait:gap-x-4 max-sm:portrait:p-2 short:py-1">
       <ChordDiagram name={name} frets={frets} fingers={fingers} barre={barre} />
-      <div className="w-72 short:w-80">
+      <div className="w-72 max-sm:portrait:min-w-0 max-sm:portrait:flex-1 short:w-96">
         <p aria-live="polite">
           <span className="block text-7xl leading-none font-semibold tabular-nums short:text-5xl">{clean}</span>
           <span className="text-stone-600">of {count} clean strums</span>
         </p>
-        <p aria-live="polite" className="my-3 min-h-10 text-sm short:my-1">
+        <p aria-live="polite" className="my-3 min-h-10 text-sm short:my-0.5 short:min-h-5">
           {mic.error ? (
             <span className="text-red-800">Couldn’t listen: {mic.error}</span>
           ) : finished ? (
