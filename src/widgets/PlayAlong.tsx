@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { parseChordSpec, STRING_NAMES } from '@/music/chords';
 import { parseSteps, stepsToAlphaTex, type Step } from '@/music/play-along';
 import { ChordDiagram } from './ChordDiagram';
+import { useScreenAwake } from './screen-awake';
 import { playTex, stopAll, useSharedPlayer } from './synth';
 
 interface Props {
@@ -27,6 +28,7 @@ const SPEEDS = [60, 80, 100] as const;
  */
 export function PlayAlong({ name, frets, fingers, pattern, tempo = 80, count }: Props) {
   const player = useSharedPlayer();
+  useScreenAwake(player.owns);
   const [speed, setSpeed] = useState<number>(80);
   const steps = parseSteps(pattern);
   const spec = parseChordSpec(frets, fingers);

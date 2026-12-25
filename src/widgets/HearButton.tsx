@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useScreenAwake } from './screen-awake';
 import { playTex, stopAll, useSharedPlayer, type SharedPlayer } from './synth';
 
 const base = 'min-h-11 rounded-full px-4 py-2 text-sm font-medium transition disabled:opacity-50';
@@ -48,6 +49,7 @@ function PlayOnce({ tex, label, player }: { tex: string; label: string; player: 
 
 function LoopToggle({ tex, label, player }: { tex: string; label: string; player: SharedPlayer }) {
   const { owner, owns: pressed } = player;
+  useScreenAwake(pressed);
   const [loading, setLoading] = useState(false);
 
   return (

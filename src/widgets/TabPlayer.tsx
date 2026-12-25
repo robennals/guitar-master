@@ -18,6 +18,7 @@ import { getListenSettings } from './listen-settings';
 import { LoopPanel } from './LoopPanel';
 import { MicSetupPanel } from './MicSetup';
 import { playPause, releaseAudio, type Guitar } from './playback';
+import { useScreenAwake } from './screen-awake';
 import { cursorPath, runCursor, type CursorPath, type RunningCursor } from './steady-cursor';
 import { tabZoom } from './tab-zoom';
 
@@ -95,6 +96,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
   const [results, setResults] = useState<ListenResults | null>(null);
   const [boxes, setBoxes] = useState<NoteBox[]>([]);
   const [micSetup, setMicSetup] = useState(false);
+  useScreenAwake(playing || listening || fullScreen);
   const cardSlot = useCardSlot();
   const onCard = cardSlot !== undefined;
   const cardZoom = tabZoom.use();
