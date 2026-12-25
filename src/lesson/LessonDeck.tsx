@@ -48,7 +48,9 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about, ch
   // After the exercises comes the checklist and, once the lesson is done, what's next.
   const checklistAt = cards.length;
   const lastAt = done ? checklistAt + 1 : checklistAt;
-  const at = Math.min(saved, lastAt);
+  /** The card to keep showing while the page being left for loads. */
+  const [leavingFrom, setLeavingFrom] = useState<number | null>(null);
+  const at = leavingFrom ?? Math.min(saved, lastAt);
   const card = cards.at(at);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [listOpen, setListOpen] = useState(false);
@@ -59,9 +61,20 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about, ch
     openCard(to);
   }
 
-  function openCard(to: number) {
+  function saveCard(to: number) {
     lastCards.set({ ...lastCards.get(), [skillId]: to });
+  }
+
+  function openCard(to: number) {
+    saveCard(to);
+    setLeavingFrom(null);
     setListOpen(false);
+  }
+
+  /** Coming back to a finished lesson starts it from the top. */
+  function leaveFinished() {
+    setLeavingFrom(at);
+    saveCard(0);
   }
 
   useEffect(() => {
@@ -96,8 +109,7 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about, ch
         {at === 0 && <LockedNote skillId={skillId} />}
         {at > checklistAt ? (
           <section aria-label="What's next" className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-10">
-            {/* Coming back to a finished lesson starts it from the top. */}
-            <NextUp skillId={skillId} title={title} onLeave={() => openCard(0)} />
+            <NextUp skillId={skillId} title={title} onLeave={leaveFinished} />
           </section>
         ) : !card ? (
           <section aria-label="End of the lesson" className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-10">

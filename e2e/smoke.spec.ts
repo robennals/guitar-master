@@ -25,7 +25,17 @@ test('finishing a lesson leads to what comes next', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Can you do this?' })).toHaveCount(0);
   await expect(page.getByText('Holding the guitar is done')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Next: Tuning the guitar' })).toBeVisible();
+  // The finished lesson stays as it is while the next one loads, rather than going back to its first card.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/skills\/tuning-the-guitar/, async (route) => {
+    await held;
+    await route.continue();
+  });
   await page.getByRole('link', { name: 'Start the next lesson' }).click();
+  await page.waitForTimeout(300);
+  await expect(page.getByText('Holding the guitar is done')).toBeVisible();
+  release();
   await expect(page).toHaveURL(/\/skills\/tuning-the-guitar$/);
   await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Mark as done' })).toBeEnabled();
