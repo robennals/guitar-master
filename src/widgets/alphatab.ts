@@ -1,6 +1,7 @@
 'use client';
 import type * as AlphaTabModule from '@coderline/alphatab';
 import { addClicks, blankCountInBar, withCountInBar } from './count-in';
+import { markLoopPreview, withLoopPreview } from './loop-preview';
 import { spaceByTime } from './time-spacing';
 
 export type AlphaTab = typeof AlphaTabModule;
@@ -27,7 +28,8 @@ export interface PlayerOptions {
   audioLater?: boolean;
 }
 
-const CHORD_NAME_SIZE = 24;
+/** The same size as the fret numbers. */
+const CHORD_NAME_SIZE = 14;
 const PHONE_SCALE = 1.25;
 
 /** How big tab is drawn inline in a lesson. */
@@ -74,8 +76,8 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       padding: playable ? [35, 35] : [10, 4],
       // A note twice as long is drawn twice as wide, to go with `spaceByTime`. Paper keeps alphaTab's tighter default.
       spacingRatio: playable ? 2 : Math.SQRT2,
-      // Room between a big chord name and the strings.
-      effectBandPaddingBottom: 12,
+      // Room between a chord name and the strings.
+      effectBandPaddingBottom: 8,
     },
     // Drop labels a beginner doesn't need: the tuning line on paper, a loudness mark when everything is equally loud, and
     // "LetRing", which lessons say in words.
@@ -104,22 +106,23 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
 export async function createApi(element: HTMLElement, opts: PlayerOptions): Promise<AlphaTabApi> {
   const at = await loadAlphaTab();
   const api = new at.AlphaTabApi(element, playerSettings(at, opts));
-  // Chord names are what most people read first, so they're drawn much bigger than alphaTab's other labels.
+  // Chord names are what most people read first, so they stand out from alphaTab's other labels.
   api.settings.display.resources.elementFonts.set(at.NotationElement.EffectChordNames, new at.model.Font('Inter, Arial, sans-serif', CHORD_NAME_SIZE, at.model.FontStyle.Plain, at.model.FontWeight.Bold));
   return api;
 }
 
-/** Loads tab into a player that shows it, with an empty bar in front to count in on. */
+/** Loads tab into a player that shows it, with an empty bar in front to count in on, and the first bar again at the end for looping. */
 export async function loadTab(api: AlphaTabApi, tex: string): Promise<void> {
   const at = await loadAlphaTab();
   api.scoreLoaded.on((score) => {
+    markLoopPreview(at, score);
     blankCountInBar(at, score, api.settings);
     spaceByTime(score);
   });
   api.midiLoad.on((midi) => {
     if (api.score) addClicks(at, midi, api.score);
   });
-  api.tex(withCountInBar(tex));
+  api.tex(withCountInBar(withLoopPreview(tex)));
 }
 
 /** Where one note is drawn, in pixels from the top left of the player's element. */

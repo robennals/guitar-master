@@ -1,6 +1,6 @@
 import * as alphaTab from '@coderline/alphatab';
 import { expect, test } from 'vitest';
-import { addClicks, blankCountInBar, countInBeats, countInTicks, endTick, playFrom, withCountInBar } from '@/widgets/count-in';
+import { addClicks, blankCountInBar, countInBeats, countInTicks, playFrom, withCountInBar } from '@/widgets/count-in';
 
 function read(tex: string) {
   const settings = new alphaTab.Settings();
@@ -15,7 +15,6 @@ test('the empty bar comes before the notes, in the same time signature, and is l
   expect(score.masterBars.map((b) => b.barNumberText)).toEqual(['', '1', '2']);
   expect(score.tracks[0].staves[0].bars[0].isEmpty).toBe(true);
   expect(countInTicks(score)).toBe(3 * 960);
-  expect(endTick(score)).toBe(9 * 960);
   expect(countInBeats(score)).toEqual([0, 960, 1920]);
 });
 

@@ -9,7 +9,7 @@ test('the print layout has a version of every widget a lesson can use', () => {
 });
 
 test('interactive-only widgets are replaced on paper', () => {
-  for (const name of ['TabPlayer', 'EarQuiz', 'ChangeTimer', 'CleanStrums', 'YouTube'] as const) {
+  for (const name of ['TabPlayer', 'EarQuiz', 'ChangeTimer', 'CleanStrums', 'YouTube', 'MicSetup'] as const) {
     expect(printComponents[name]).not.toBe(mdxComponents[name]);
   }
 });

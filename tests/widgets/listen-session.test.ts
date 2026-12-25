@@ -35,6 +35,8 @@ function stubBrowser() {
   vi.stubGlobal('AudioContext', StuckAudioContext);
   vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [track] }) } });
   vi.stubGlobal('document', new EventTarget());
+  vi.stubGlobal('window', {});
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
   return track;
 }
 

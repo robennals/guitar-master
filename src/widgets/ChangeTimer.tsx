@@ -5,7 +5,7 @@ import { lookUpChord } from '@/chords/book';
 import { pitchClasses } from '@/chords/theory';
 import { ChangeCounter } from '@/music/chord-changes';
 import { useProgress } from '@/progress/ProgressProvider';
-import { DeadMicrophone } from './SoundCheck';
+import { DeadMicrophone } from './MicSetup';
 import { useHearing } from './use-hearing';
 
 interface Props {

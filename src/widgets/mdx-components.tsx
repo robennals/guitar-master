@@ -4,6 +4,7 @@ import { ChordDiagram, ChordRow } from './ChordDiagram';
 import { CleanStrums } from './CleanStrums';
 import { EarQuiz } from './EarQuiz';
 import { Fretboard } from './Fretboard';
+import { MicSetup } from './MicSetup';
 import { Beats, Picture } from './Pictures';
 import { PlayAlong } from './PlayAlong';
 import { StrumPattern } from './StrumPattern';
@@ -21,6 +22,7 @@ export const mdxComponents = {
   CleanStrums,
   EarQuiz,
   Fretboard,
+  MicSetup,
   Picture,
   PlayAlong,
   StrumPattern,

@@ -4,7 +4,7 @@ import { Mic } from 'lucide-react';
 import { STRING_NAMES, parseChordSpec } from '@/music/chords';
 import { StrumCounter } from '@/music/chord-changes';
 import { ChordDiagram } from './ChordDiagram';
-import { DeadMicrophone } from './SoundCheck';
+import { DeadMicrophone } from './MicSetup';
 import { useHearing } from './use-hearing';
 
 interface Props {
