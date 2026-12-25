@@ -53,11 +53,14 @@ export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) 
     await mic.start();
   }
 
-  const button = 'min-h-11 rounded-full px-5 py-2 font-semibold transition';
+  const button = 'min-h-11 rounded-full px-5 py-2 font-semibold whitespace-nowrap transition max-sm:portrait:px-4 max-sm:portrait:text-sm';
   return (
-    <figure className="clean-strums flex flex-wrap items-center justify-center gap-x-14 gap-y-2 p-4 max-sm:portrait:flex-nowrap max-sm:portrait:gap-x-4 max-sm:portrait:p-2 short:py-1">
-      <ChordDiagram name={name} frets={frets} fingers={fingers} barre={barre} />
-      <div className="w-72 max-sm:portrait:min-w-0 max-sm:portrait:flex-1 short:w-96">
+    <figure className="clean-strums grid grid-cols-[auto_minmax(0,22rem)] items-center justify-center gap-x-14 p-4 max-sm:portrait:gap-x-4 max-sm:portrait:gap-y-3 max-sm:portrait:p-2 short:grid-cols-[auto_minmax(0,24rem)] short:py-1">
+      {/* On a phone held upright the buttons go underneath, where there's width for them. */}
+      <div className="row-span-2 max-sm:portrait:row-span-1">
+        <ChordDiagram name={name} frets={frets} fingers={fingers} barre={barre} />
+      </div>
+      <div className="self-end max-sm:portrait:self-center">
         <p aria-live="polite">
           <span className="block text-7xl leading-none font-semibold tabular-nums short:text-5xl">{clean}</span>
           <span className="text-stone-600">of {count} clean strums</span>
@@ -79,21 +82,21 @@ export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) 
             mic.listening && `Listening. Strum ${name}, then lift off.`
           )}
         </p>
-        <div className="flex flex-wrap gap-2">
-          {finished ? (
-            <button type="button" className={`${button} bg-amber-500 text-stone-950 hover:bg-amber-400`} onClick={startAgain}>Start again</button>
-          ) : mic.listening ? (
-            <button type="button" className={`${button} text-stone-700 ring-1 ring-stone-300`} onClick={mic.stop}>Stop listening</button>
-          ) : (
-            <>
-              <button type="button" className={`${button} flex items-center gap-1.5 bg-amber-500 text-stone-950 hover:bg-amber-400`} onClick={() => void listen()}>
-                <Mic className="size-4" aria-hidden />
-                Listen and count
-              </button>
-              <button type="button" className={`${button} text-stone-700 ring-1 ring-stone-300`} onClick={() => setClean(clean + 1)}>Count one</button>
-            </>
-          )}
-        </div>
+      </div>
+      <div className="flex flex-wrap gap-2 self-start max-sm:portrait:col-span-2 max-sm:portrait:justify-center">
+        {finished ? (
+          <button type="button" className={`${button} bg-amber-500 text-stone-950 hover:bg-amber-400`} onClick={startAgain}>Start again</button>
+        ) : mic.listening ? (
+          <button type="button" className={`${button} text-stone-700 ring-1 ring-stone-300`} onClick={mic.stop}>Stop listening</button>
+        ) : (
+          <>
+            <button type="button" className={`${button} flex items-center gap-1.5 bg-amber-500 text-stone-950 hover:bg-amber-400`} onClick={() => void listen()}>
+              <Mic className="size-4" aria-hidden />
+              Listen and count
+            </button>
+            <button type="button" className={`${button} text-stone-700 ring-1 ring-stone-300`} onClick={() => setClean(clean + 1)}>Count one</button>
+          </>
+        )}
       </div>
     </figure>
   );

@@ -21,8 +21,8 @@ interface Props {
 /** 'waiting': listening for the first chord, which starts the clock, so the learner has both hands free. */
 type Phase = 'idle' | 'waiting' | 'running' | 'done';
 
-const PRIMARY = 'min-h-11 rounded-full bg-amber-500 px-5 py-2 font-semibold text-stone-950 transition hover:bg-amber-400';
-const SECONDARY = 'min-h-11 rounded-full border border-stone-300 px-5 py-2 text-stone-700';
+const PRIMARY = 'min-h-11 rounded-full bg-amber-500 px-5 py-2 font-semibold whitespace-nowrap text-stone-950 transition hover:bg-amber-400';
+const SECONDARY = 'min-h-11 rounded-full border border-stone-300 px-5 py-2 whitespace-nowrap text-stone-700';
 
 /** The two chords' notes, or null if they can't be told apart by ear: a chord the book doesn't have, or two shapes of the same one. */
 function chordsToHear(from: string, to: string): [Set<number>, Set<number>] | null {

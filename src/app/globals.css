@@ -144,6 +144,9 @@ html {
     gap: 0;
     flex-wrap: nowrap;
   }
+  [data-notes] & > div {
+    flex-wrap: wrap;
+  }
 }
 @media (max-width: 640px) and (orientation: portrait) {
   :is(.card-visual, .card-stage) {

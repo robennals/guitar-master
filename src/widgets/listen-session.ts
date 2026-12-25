@@ -170,7 +170,7 @@ export interface ListenResults {
  * A run starts when playback starts from the top, each time a loop goes
  * round, or when the learner goes back to an earlier note. Carrying on after a
  * pause goes back a bar to get ready, but that's the same run. Each run starts
- * with nothing graded.
+ * with nothing graded, from the moment the cursor goes back.
  */
 export class ListenSession {
   private readonly grader: Grader;
@@ -224,7 +224,9 @@ export class ListenSession {
     cancelAnimationFrame(this.rafId);
     // Wait for the first real one before listening.
     this.running = false;
-    if (playing) this.rafId = requestAnimationFrame(this.tick);
+    if (!playing) return;
+    if (this.runOver) this.startRun();
+    this.rafId = requestAnimationFrame(this.tick);
   }
 
   private onPosition(tick: number, isSeek: boolean, tempo: number): void {
@@ -234,9 +236,15 @@ export class ListenSession {
     } else if (this.ticksPerMs === 0) {
       this.ticksPerMs = (tempo * TICKS_PER_QUARTER) / 60000;
     }
-    if (isSeek && tick <= this.musicStart) this.runOver = true;
+    // alphaTab's ticks can be a hair out, from being turned into milliseconds and back.
+    if (isSeek && tick <= this.musicStart + 1) {
+      // A finished run that loops starts again now. Stopping leaves the grades to look at until the next Play;
+      // alphaTab still says it's playing as it goes back to the start to stop.
+      if (this.runOver && this.api.isLooping && this.api.playerState === 1) this.startRun();
+      else this.runOver = true;
+    }
     if (!isSeek && this.api.playerState === 1) {
-      if (this.runOver || tick < this.furthest - this.musicStart - TICKS_PER_QUARTER / 4) this.startRun();
+      if (tick < this.furthest - this.musicStart - TICKS_PER_QUARTER / 4) this.startRun();
       this.running = true;
       this.furthest = Math.max(this.furthest, tick);
     }

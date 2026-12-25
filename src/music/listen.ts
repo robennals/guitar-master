@@ -17,6 +17,8 @@ export interface ExpectedNote {
   endTick: number;
   /** Played together with other notes, so judged from the spectrum rather than a single pitch. */
   inChord: boolean;
+  /** The same note in other octaves, where the chord has it. */
+  octaves: number[];
 }
 
 /** The parts of an alphaTab score needed to list the notes to play. */
@@ -48,6 +50,7 @@ export function expectedNotes(score: ScoreNotes): ExpectedNote[] {
               startTick: beat.absolutePlaybackStart,
               endTick: beat.absolutePlaybackStart + beat.playbackDuration,
               inChord: played.length > 1,
+              octaves: played.map((other) => other.realValue).filter((midi) => midi !== n.realValue && midi % 12 === n.realValue % 12),
             });
           }
         }
@@ -92,12 +95,14 @@ export const STRICTNESS: Record<Strictness, GradingRules> = {
  *
  * Chord notes, and single notes heard over other strings still ringing (so
  * with no one clear pitch), are judged by how strongly the note's pitch
- * shows against the loudest note heard.
+ * shows against the loudest note heard. A chord note doubled in another octave
+ * counts if either is heard: the higher one's overtones are all the lower one's
+ * too, so the lower one can't be told apart from it.
  */
 export function judge(note: ExpectedNote, heard: Hearing, rules: GradingRules = STRICTNESS.normal): Match {
   const clear = heard.pitch && heard.pitch.clarity >= 0.75 ? heard.pitch : null;
   if (note.inChord || !clear) {
-    const strength = heard.strength(note.midi);
+    const strength = Math.max(...[note.midi, ...note.octaves].map((midi) => heard.strength(midi)));
     if (strength >= rules.chordExact) return 'exact';
     if (strength >= rules.chordNear) return 'near';
     return null;

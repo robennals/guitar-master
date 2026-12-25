@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'vitest';
 import * as alphaTab from '@coderline/alphatab';
 import { expectedNotes, Grader, judge, STRICTNESS, type ExpectedNote } from '@/music/listen';
-import type { Hearing } from '@/music/pitch';
+import { OPEN_STRINGS_MIDI, parseChordSpec } from '@/music/chords';
+import { hear, type Hearing } from '@/music/pitch';
+import { RATE, render } from '../helpers/recorded-guitar';
 
 function parse(tex: string) {
   const importer = new alphaTab.importer.AlphaTexImporter();
@@ -27,13 +29,19 @@ describe('expectedNotes', () => {
     ]);
   });
 
+  test('says which notes a chord doubles in another octave', () => {
+    // Open C: C3 E3 G3 C4 E4.
+    const notes = expectedNotes(parse('(3.5 2.4 0.3 1.2 0.1).1 |'));
+    expect(notes.map((n) => [n.midi, n.octaves]).sort()).toEqual([[48, [60]], [52, [64]], [55, []], [60, [48]], [64, [52]]]);
+  });
+
   test('skips rests, dead notes and tied-on notes', () => {
     const notes = expectedNotes(parse('0.5.4 r.4 x.5.4 0.5.4 -.5.4 |'));
     expect(notes.map((n) => n.startTick)).toEqual([0, 2880]);
   });
 });
 
-const note = (midi: number, inChord = false): ExpectedNote => ({ id: 1, midi, startTick: 0, endTick: 960, inChord });
+const note = (midi: number, inChord = false, octaves: number[] = []): ExpectedNote => ({ id: 1, midi, startTick: 0, endTick: 960, inChord, octaves });
 
 describe('judge', () => {
   test('a single note within half a semitone is exact', () => {
@@ -59,6 +67,10 @@ describe('judge', () => {
     expect(judge(note(60, true), chord({ 60: 0.2 }))).toBe('near');
     expect(judge(note(60, true), chord({ 60: 0.05 }))).toBeNull();
   });
+  test('a chord note counts if the same note is heard in another octave of the chord', () => {
+    expect(judge(note(48, true, [60]), chord({ 48: 0.2, 60: 0.6 }))).toBe('exact');
+    expect(judge(note(48, true), chord({ 48: 0.2, 60: 0.6 }))).toBe('near');
+  });
 });
 
 describe('judge at each strictness', () => {
@@ -80,9 +92,9 @@ describe('judge at each strictness', () => {
 
 describe('Grader', () => {
   const notes: ExpectedNote[] = [
-    { id: 1, midi: 45, startTick: 0, endTick: 960, inChord: false },
-    { id: 2, midi: 48, startTick: 960, endTick: 1920, inChord: false },
-    { id: 3, midi: 50, startTick: 1920, endTick: 2880, inChord: false },
+    { id: 1, midi: 45, startTick: 0, endTick: 960, inChord: false, octaves: [] },
+    { id: 2, midi: 48, startTick: 960, endTick: 1920, inChord: false, octaves: [] },
+    { id: 3, midi: 50, startTick: 1920, endTick: 2880, inChord: false, octaves: [] },
   ];
   const slack = 100;
 
@@ -134,5 +146,39 @@ describe('Grader', () => {
     expect(g.grades.get(1)).toBeUndefined();
     g.hear(200, slack, single(45));
     expect(g.grades.get(1)).toBe('hit');
+  });
+});
+
+/** What Listen makes of a strummed chord, from recordings of real guitars: which of `expected`'s notes turn green. */
+function greenNotes(sound: string, played: string, expected: string): number[] {
+  const beat = parseChordSpec(played).strings.flatMap((fret, i) => (fret === 'x' ? [] : [`${fret}.${6 - i}`]));
+  const audio = render(sound, `\\tempo 60 . (${beat.join(' ')}).2 r.2`);
+  const midis = parseChordSpec(expected).strings.flatMap((fret, i) => (fret === 'x' ? [] : [OPEN_STRINGS_MIDI[i] + fret]));
+  const moments = Array.from({ length: 10 }, (_, i) => {
+    const start = Math.floor((0.05 + i * 0.06) * RATE);
+    return hear(audio.subarray(start, start + 8192), RATE);
+  });
+  return midis.filter((midi) => {
+    const note: ExpectedNote = { id: 1, midi, startTick: 0, endTick: 960, inChord: true, octaves: midis.filter((m) => m !== midi && m % 12 === midi % 12) };
+    return moments.filter((heard) => judge(note, heard) === 'exact').length >= 2;
+  });
+}
+
+const CHORDS = { C: 'x32010', G: '320003', D: 'xx0232', Em: '022000', Am: 'x02210', E: '022100', Dm: 'xx0231' };
+
+describe.each(['steel', 'nylon', 'clean'])('chords recorded on a %s guitar', (sound) => {
+  test.each(Object.entries(CHORDS))('every string of %s turns green', (_, frets) => {
+    expect(greenNotes(sound, frets, frets)).toHaveLength(frets.replaceAll('x', '').length);
+  });
+
+  test('a string that didn’t ring, with no other playing its note, does not', () => {
+    // E without its G♯, and C without its G.
+    expect(greenNotes(sound, '022x00', CHORDS.E)).not.toContain(56);
+    expect(greenNotes(sound, 'x32x10', CHORDS.C)).not.toContain(55);
+  });
+
+  test('the wrong chord does not', () => {
+    // Am instead of C: the G isn't there.
+    expect(greenNotes(sound, CHORDS.Am, CHORDS.C)).not.toContain(55);
   });
 });

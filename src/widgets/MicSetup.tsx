@@ -93,7 +93,7 @@ export function MicSetupPanel({ mic, onClose }: Props) {
         const middle = [...kept].sort((a, b) => a - b)[Math.floor(kept.length / 2)];
         setStrings((prev) => (prev.get(open.string) === middle ? prev : new Map(prev).set(open.string, middle)));
       }
-      const note: ExpectedNote = { id: 0, midi: targetRef.current.midi, startTick: 0, endTick: 0, inChord: false };
+      const note: ExpectedNote = { id: 0, midi: targetRef.current.midi, startTick: 0, endTick: 0, inChord: false, octaves: [] };
       const match = judge(note, heard, STRICTNESS[getListenSettings().strictness]);
       const rank = (m: Match) => (m === 'exact' ? 2 : m === 'near' ? 1 : 0);
       const silent = !heard.pitch && heard.strength(note.midi) === 0;

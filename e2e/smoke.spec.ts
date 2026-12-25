@@ -25,7 +25,17 @@ test('finishing a lesson leads to what comes next', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Can you do this?' })).toHaveCount(0);
   await expect(page.getByText('Holding the guitar is done')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Next: Tuning the guitar' })).toBeVisible();
+  // The finished lesson stays as it is while the next one loads, rather than going back to its first card.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route(/\/skills\/tuning-the-guitar/, async (route) => {
+    await held;
+    await route.continue();
+  });
   await page.getByRole('link', { name: 'Start the next lesson' }).click();
+  await page.waitForTimeout(300);
+  await expect(page.getByText('Holding the guitar is done')).toBeVisible();
+  release();
   await expect(page).toHaveURL(/\/skills\/tuning-the-guitar$/);
   await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Mark as done' })).toBeEnabled();
@@ -241,6 +251,28 @@ for (const [held, width, height] of [['upright', 393, 659], ['sideways', 740, 34
     }
   });
 }
+
+test('on a phone, chords and long text make way for the tab, and More shows them', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 548 });
+  await page.goto('/skills/a-that-shares-a-finger');
+  await page.getByRole('button', { name: 'Exercise: Stir It Up' }).click();
+  const chart = page.getByRole('img', { name: 'D chord diagram' });
+  const more = page.getByRole('button', { name: 'More', exact: true });
+  await expect(chart).toBeHidden();
+  // The words above the tab take three lines at most.
+  const lines = await page.locator('.card-text').first().evaluate((el) => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
+  expect(lines).toBeLessThanOrEqual(3.1);
+  const tab = page.locator('.card-stage [data-tab]');
+  await expect(tab.locator('.at-surface svg').first()).toBeAttached({ timeout: 30_000 });
+  expect(await tab.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  await more.click();
+  await expect(chart).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+
+  // With height to spare, they're shown from the start.
+  await page.setViewportSize({ width: 393, height: 800 });
+  await expect(chart).toBeVisible();
+});
 
 test('on a phone, tab shows the start of the exercise until it is played, then counts in', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 659 });
