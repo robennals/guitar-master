@@ -2,7 +2,7 @@
 
 **Summary:** browsers, iPhones above all, sometimes stop a page's audio without
 saying so. The players notice, recover at the next tap on Play, and record an
-`audio_fault` event in our [analytics](https://github.com/robennals/analytics),
+`error` event in our [analytics](https://github.com/robennals/analytics),
 so faults on real devices can be worked out.
 
 ## What the app does about it
@@ -16,37 +16,22 @@ so faults on real devices can be worked out.
   chords and play-alongs, and playing one of those pauses the tab. Widgets stop when they
   leave the page.
 
-## Turning on the event
-
-The analytics collector drops events that aren't declared. Add this to the
-`guitar` site in its `config/analytics.ts`, then run `pnpm run deploy` there:
-
-```ts
-events: {
-  audio_fault: {
-    props: {
-      what: "string", where: "string", context: "string", session: "string", detail: "string",
-      plays: "number", microphones: "number",
-    },
-  },
-},
-```
-
-Until then faults only show in the browser's console, as "Audio fault".
-
 ## What's recorded
+
+`error` is built into the analytics, for errors of any kind from any app. Audio faults
+are the ones with `area` set to `audio`. To record another kind of error, call `trackError`
+in `src/lib/analytics.ts` with a different `area`.
 
 Never error messages or anything typed: short codes only, along with the page, device and browser the analytics adds to every event.
 
-| Prop | Meaning |
+| Prop | Meaning for audio |
 |---|---|
-| `what` | `stalled`, `not-ready`, `refused`, `failed`, `mic-failed`, `mic-silent`, or `recovered` (a tab plays again after a fault). Explained in `src/widgets/audio-faults.ts` |
+| `code` | `stalled`, `not-ready`, `refused`, `failed`, `mic-failed`, `mic-silent`, or `recovered` (a tab plays again after a fault). Explained in `src/widgets/audio-faults.ts` |
 | `where` | `tab`, `snippet` (chords, quizzes, play-alongs) or `microphone` |
-| `context` | What the browser said of the audio: `running`, `suspended`, `interrupted`, `closed` or `none` |
-| `session` | iOS's audio session type, or `none` elsewhere |
-| `detail` | For a stall, `clock-stopped` or `clock-moving`: whether the browser's audio clock had stopped too. Otherwise the kind of error |
-| `plays`, `microphones` | How many times Play was pressed, and the microphone opened, since the page loaded |
+| `detail` | For a stall, `clock-stopped` or `clock-moving`: whether the browser's audio clock had stopped too. Otherwise the kind of error, if known |
+| `state` | Three words: what the browser said of the audio (`running`, `suspended`, `interrupted`, `closed` or `none`), iOS's audio session type (`none` elsewhere), and `mic-used` or `no-mic`, for whether the microphone was opened since the page loaded |
+| `count` | How many times Play was pressed since the page loaded |
 
-**Reading them:** `stalled` with `running` and `clock-stopped` is the browser freezing
-audio it says is fine. Faults only when `microphones` is above 0 point at Listen; faults
-only at high `plays` point at audio not being given back.
+**Reading them:** `stalled` and `clock-stopped`, with a `state` starting `running`, is the
+browser freezing audio it says is fine. Faults only with `mic-used` point at Listen; faults
+only at a high `count` point at audio not being given back.

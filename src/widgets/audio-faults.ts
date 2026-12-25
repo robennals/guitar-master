@@ -1,5 +1,5 @@
 'use client';
-import { track } from '@/lib/analytics';
+import { trackError } from '@/lib/analytics';
 
 /**
  * What went wrong:
@@ -24,30 +24,29 @@ interface FaultDetails {
 }
 
 let plays = 0;
-let microphones = 0;
+let microphoneUsed = false;
 
 /** Counts a press of Play, to see whether faults come after many. */
 export function countPlay(): void {
   plays++;
 }
 
-/** Counts the microphone being opened, to see whether faults follow it. */
-export function countMicrophone(): void {
-  microphones++;
+/** Notes that the microphone has been opened, to see whether faults follow it. */
+export function noteMicrophone(): void {
+  microphoneUsed = true;
 }
 
 /** Records an audio fault in the analytics, so faults on people's own phones can be worked out. See docs/audio-faults.md. */
 export function reportAudioFault(what: AudioFault, where: Source, { context, detail, error }: FaultDetails = {}): void {
   const fault = {
-    what,
+    area: 'audio',
+    code: what,
     where,
-    context: context?.state ?? 'none',
-    session: navigator.audioSession?.type ?? 'none',
     // Only the kind of error: messages can hold anything.
-    detail: detail ?? (error instanceof Error ? error.name : 'none'),
-    plays,
-    microphones,
+    detail: detail ?? (error instanceof Error ? error.name : undefined),
+    state: [context?.state ?? 'none', navigator.audioSession?.type ?? 'none', microphoneUsed ? 'mic-used' : 'no-mic'].join(' '),
+    count: plays,
   };
   if (what !== 'recovered') console.warn('Audio fault', fault, error ?? '');
-  track('audio_fault', fault);
+  trackError(fault);
 }
