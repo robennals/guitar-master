@@ -126,11 +126,16 @@ export function spectrum(samples: Float32Array): Float32Array {
   return mags;
 }
 
+/** Whether a frequency in a spectrum is louder than those just below and above it, so not just the edge of a neighbouring note's. */
+function isPeak(mags: Float32Array, bin: number): boolean {
+  return mags[bin] >= mags[bin - 1] && mags[bin] >= (mags[bin + 1] ?? 0);
+}
+
 /** How much each overtone counts. A guitar's low strings have weak fundamentals, so the next few count nearly as much. */
 const HARMONIC_WEIGHTS = [1, 1, 0.8, 0.6, 0.5, 0.4];
 
 interface Salience {
-  /** The summed energy at a note's pitch and overtones, within a third of a semitone of each. */
+  /** The summed energy of the peaks at a note's pitch and overtones, within a third of a semitone of each. */
   total: number;
   /** The share of that from the 1st, 3rd and 5th: the overtones the same note an octave up doesn't have. */
   oddShare: number;
@@ -145,8 +150,9 @@ function salience(mags: Float32Array, binHz: number, midi: number): Salience {
     const target = f0 * (i + 1);
     const lo = Math.max(1, Math.floor(target / spread / binHz));
     const hi = Math.min(mags.length - 1, Math.ceil((target * spread) / binHz));
-    let peak = 0;
-    for (let bin = lo; bin <= hi; bin++) peak = Math.max(peak, mags[bin]);
+    let loudest = lo;
+    for (let bin = lo; bin <= hi; bin++) if (mags[bin] > mags[loudest]) loudest = bin;
+    const peak = isPeak(mags, loudest) ? mags[loudest] : 0;
     total += weight * peak;
     if (i % 2 === 0) odd += weight * peak;
   });
@@ -201,7 +207,7 @@ export function hear(samples: Float32Array, sampleRate: number, { silence = SILE
       if (strongest === 0) return 0;
       const own = at(midi);
       const relative = own.total / strongest;
-      // A note a semitone away leaks into this one's frequencies, so this note must stand out from its neighbours.
+      // A low note a semitone away is too close to tell apart by its peaks alone, so this note must stand out from its neighbours.
       const standsOut = own.total >= 1.2 * Math.max(at(midi - 1).total, at(midi + 1).total);
       // The note an octave up shares every other overtone, so some energy must be in the ones it lacks.
       const notOctaveUp = own.oddShare >= 0.25;
