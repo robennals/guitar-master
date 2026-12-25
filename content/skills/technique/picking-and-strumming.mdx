@@ -1,56 +1,73 @@
 ---
 id: picking-and-strumming
 title: "Switching between picking and strumming"
-level: 3
 area: technique
-summary: "Go from picked notes to strums and back without losing the beat."
+summary: "A whispered verse, a big chorus, and no gap between them."
 requires: ["arpeggios-through-changes", "strumming-through-changes", "accents-and-dynamics"]
+tunes: ["Shallow (verse and chorus)"]
 outline: false
 ---
 
-<Exercise title="A beat to switch">
+<Exercise title="Shallow, the verse">
 
-Hold Am. Pick for three beats and let the last note ring for one. That's your time to get ready to strum.
+Lady Gaga and Bradley Cooper start in a hush: one guitar, picked. Play it softly.
 
-<ChordDiagram name="Am" frets="x02210" fingers="002310" />
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
 
-<TabPlayer title="Am: picked, a long note, then strummed" speed={60} loop tex="\tempo 80 .
-0.5{lr}.8{txt 'Hold' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.1{lr}.4 |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
+<TabPlayer title="Shallow, the verse, picked" hand="chord" speed={50} loop tex="\tempo 96 .
+0.6{lr}.8{dy p ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |
+3.5{lr}.8{ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |" />
+
+<More title="What we changed">
+
+On the record G comes a beat sooner in the first bar, and the picking is busier. The chords and the hush are what matter.
+
+</More>
 
 </Exercise>
 
-<Explain title="Anchor or float">
+<Exercise title="A beat to switch">
 
-The same arm does two different jobs. Resting your hand tells it where each string is. Floating lets it cross all six.
+Pick for a bar, and let the last note ring for a beat. That is your time to get ready to strum.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="Em, picked, then strummed" hand="chord" speed={70} loop tex="\tempo 96 .
+0.6{lr}.8{ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.1{lr}.4 |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+
+</Exercise>
+
+<Explain title="Two jobs, one arm">
+
+Get ready during the **last picked note**, not after it: your hand leaves the bridge while the note still rings.
 
 | | Picking | Strumming |
 |---|---|---|
 | **Hand** | Rests on the bridge | Floats free |
-| **Pick** | Just the tip | Brushes at a slight angle |
-| **Movement** | Small, from the wrist | Wrist and forearm |
+| **Pick** | Just the tip | Brushes across |
 
 </Explain>
 
-<Explain title="Switch before you switch">
+<Exercise title="In and out">
 
-Change jobs during the **last note** before the switch, not on the first note after it. Lift your hand off the bridge, or put it back, while that note rings.
+A bar picked, a bar strummed, with no long note to help you.
 
-Your hand still goes down on the beat and up on the "and" the whole time. The swing just gets bigger or smaller.
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+</ChordRow>
 
-<Beats label="Lift off on the last picked note" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 >0.5" />
-
-</Explain>
-
-<Exercise title="A bar picked, a bar strummed">
-
-Hold Am throughout. Only your picking hand changes.
-
-<ChordDiagram name="Am" frets="x02210" fingers="002310" />
-
-<TabPlayer title="Am: picked, then strummed" speed={60} loop tex="\tempo 80 .
-0.5{lr}.8{txt 'Hold Am, anchored' ch 'Am'} 2.4{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 2.4{lr}.8 |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Float and strum' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |" />
+<TabPlayer title="Em picked, C strummed" hand="chord" speed={50} loop tex="\tempo 96 .
+0.6{lr}.8{txt 'Pick' ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'Strum'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 <More title="If the first strum is late">
 
@@ -60,68 +77,39 @@ You're stopping to lift your hand. Lift it while the last picked note is still r
 
 <More title="If the first note misses">
 
-Touch the bridge first, then pick.
+Touch the bridge, then pick.
 
 </More>
 
 <More title="If the strums sound thin">
 
-You're still gripping the pick for single notes. Loosen it and let it brush through.
+You're still gripping the pick for single notes. Loosen it, and let it brush through.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Switch on the change">
+<Exercise title="Shallow, verse into chorus">
 
-Now the chord and the job change together: G picked, C strummed, Em picked, D strummed.
+The hush, then the chorus everyone sings in the car. Get much louder, but no faster.
 
 <ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Picked G, strummed C, picked Em, strummed D" speed={50} loop tex="\tempo 80 .
-3.6{lr}.8{txt 'Hold G, picked' ch 'G'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-0.6{lr}.8{txt 'Hold Em, picked' ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Pick your way into the change">
-
-Strum for three beats, then pick two open strings on beat 4 while your fingers move.
-
-<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="Strum, then pick open strings into the change: Am and C" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} 0.3.8{txt 'Pick, and move'} 0.2.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.3.8{txt 'Pick, and move'} 0.2.8 |" />
-
-</Exercise>
-
-<Exercise title="Quiet, then loud">
-
-Pick softly for two bars, then strum hard for two. Make the jump obvious without speeding up.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Quiet picking, loud strumming: Em, C, G, D" speed={60} loop tex="\tempo 80 .
-0.6{lr}.8{dy p txt 'Hold Em, quiet' ch 'Em'} 2.4{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-3.5{lr}.8{txt 'Hold' ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy f ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+<TabPlayer title="Shallow, picked verse, strummed chorus" hand="chord" speed={45} loop tex="\tempo 96 .
+0.6{lr}.8{dy p ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.4{lr}.8 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.4{lr}.8 |
+3.5{lr}.8{ch 'C'} 2.4{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 2.4{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
+(0.5 2.4 2.3 1.2 0.1).4{bd dy f ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
 
 <More title="If the picking vanishes">
 
@@ -131,29 +119,21 @@ After loud strumming, picked notes seem tiny. Pick a little harder than feels na
 
 </Exercise>
 
-<Exercise title="An intro into a verse">
+<Exercise title="Your quiet, your loud">
 
-Two quiet picked bars, then a strummed verse. Two open strums at the end of bar 2 lead you in. Keep it going for two minutes.
+Take four chords you like, and make a song out of nothing but quiet and loud.
 
-<ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="Picked intro into a strummed verse: Am and C" speed={50} loop tex="\tempo 80 .
-0.5{lr}.8{dy p txt 'Hold' ch 'Am'} 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 2.4{lr}.8 2.3{lr}.8 0.1{lr}.8 1.2{lr}.8 |
-3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 (0.5 0.4 0.3 0.2 0.1).8{bd dy mf txt 'Lift off'} (0.4 0.3 0.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd dy f ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+1. Pick them softly, twice round.
+2. Strum them hard, twice round.
+3. Drop back to picking, and end on one slow strum.
+4. Try it the other way: loud verse, quiet chorus.
 
 </Exercise>
 
 <Done>
 
-- Play "A bar picked, a bar strummed" at 100% with no gap at either switch
-- Play "Switch on the change" at 100% with every chord on beat 1
-- Play "Quiet, then loud" so that someone listening hears the jump, but no change of speed
-- Keep "An intro into a verse" going for two minutes at 100%
-- Pick the intro of a song you know, then strum its chorus
+- Play "In and out" at 80% with no gap at either switch
+- Play "Shallow, verse into chorus" at 80%, without speeding up
+- Play four chords of your own, quiet and then loud
 
 </Done>

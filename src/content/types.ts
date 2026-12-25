@@ -36,10 +36,15 @@ export interface Video {
 export interface SkillMeta {
   id: string;
   title: string;
+  /** From content/course.yaml: 0 is where beginners start. */
   level: number;
+  /** Where the lesson comes in the whole course, from 0. */
+  place: number;
   area: Area;
   summary: string;
   requires: string[];
+  /** The real tunes it has the learner play, for the lists of lessons: "Ode to Joy". */
+  tunes: string[];
   /** Chord shapes this lesson teaches, as "frets/fingers": "022000/023000". Lessons after it can use them. */
   newChords: string[];
   /** In the tree, but the lesson isn't written yet. */
@@ -76,6 +81,8 @@ export interface SongMeta {
 }
 
 export interface Content {
+  /** What each level is called, from level 0. */
+  levels: string[];
   skills: Map<string, SkillMeta>;
   songs: Map<string, SongMeta>;
 }

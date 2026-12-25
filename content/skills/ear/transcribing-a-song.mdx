@@ -1,63 +1,44 @@
 ---
 id: transcribing-a-song
 title: "Working out a whole song by ear"
-level: 6
 area: ear
 summary: "Combine your ear skills to play a song without looking up tab."
 requires: ["ear-common-progressions", "ear-finding-root-notes", "ear-melody-by-ear", "ear-strum-patterns", "song-structure", "changing-to-barre-chords"]
+tunes: ["Two songs you know (finding out which is the lesson)"]
 outline: false
 ---
 
 <Explain title="Big picture first">
 
-You have all the skills. What's new is the order: start with the whole song, and leave the details until last.
+You have all the skills. What's new is the order.
 
 | Step | Find |
 |---|---|
-| 1 | the sections, and their bars |
-| 2 | home, which is the key |
-| 3 | each root, and how long it lasts |
-| 4 | major, minor, or something richer |
-| 5 | the numerals: is it a loop you know? |
-| 6 | the strum |
+| 1 | home, which is the key |
+| 2 | each root, and how long it lasts |
+| 3 | major or minor |
+| 4 | the numerals: is it a loop you know? |
+| 5 | the strum |
 
 </Explain>
 
-<Exercise title="Warm up: every chord in the key">
+<Exercise title="Mystery song 1">
 
-You'll hear I, then any of the six main chords. It might be I again.
+Eight bars, three chords, and a tune everyone sings once a year. Find the chords and write them down. Then guess the song.
 
-<EarQuiz kind="chord-change" options={["I", "ii", "iii", "IV", "V", "vi"]} rounds={15} scoreKey="ear:transcribe-all-six" />
-
-</Exercise>
-
-<Explain title="The chart you'll write">
-
-Work with a pencil. Put the key at the top and one line per section. Most songs fit on a few lines.
-
-This one is made up, in the key of G.
-
-| Section | Bars | Chords | Strum |
-|---|---|---|---|
-| Intro | 4 | G, Em, C, D | `D-D-DUDU` |
-| Verse | 8 | G, Em, C, D, twice | `D-D-DUDU` |
-| Chorus | 8 | C, D, G, Em, twice | `D-DU-UDU` |
-
-</Explain>
-
-<Exercise title="Mystery song: the verse">
-
-Press play and shut your eyes. Find the key, the four chords and the strum, one at a time. Play it as often as you need, and start your chart.
-
-<TabPlayer title="Mystery song: verse" listenOnly tex="\tempo 90 .
+<TabPlayer title="Mystery song 1" listenOnly tex="\tempo 90 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
 (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
-(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |" />
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |" />
 
-<More title="Check the key and chords">
+<More title="Check the chords">
 
-D major. The chords are D, A, Bm, G, or I, V, vi, IV: the pop loop.
+A major. A, E, A, D, A, E, then D and E share a bar, then A. In numbers: I, V, I, IV, I, V, IV and V, I.
 
 </More>
 
@@ -67,13 +48,19 @@ D major. The chords are D, A, Bm, G, or I, V, vi, IV: the pop loop.
 
 </More>
 
+<More title="Which song?">
+
+"Auld Lang Syne". Hum it over the chords: the tune starts on E, just before the first bar.
+
+</More>
+
 </Exercise>
 
-<Exercise title="Mystery song: the chorus">
+<Exercise title="Mystery song 2">
 
-Same key, new chords and a new strum. This isn't a loop you've learned, so trust the roots you find.
+A new key and four chords, two of them barre chords. This is the chorus of a very famous song. You'll groan when you find out which.
 
-<TabPlayer title="Mystery song: chorus" listenOnly tex="\tempo 90 .
+<TabPlayer title="Mystery song 2" listenOnly tex="\tempo 112 .
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).4{bu} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).4{bu} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
 (2.6 4.5 4.4 2.3 2.2 2.1).4{bd ch 'F#m'} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).4{bu} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} |
@@ -81,38 +68,34 @@ Same key, new chords and a new strum. This isn't a loop you've learned, so trust
 
 <More title="Check the chords">
 
-G, A, F♯m, Bm, or IV, V, iii, vi. Starting on IV is what gives it a lift after the verse.
+G, A, F♯m, Bm. The key is D, so that's IV, V, iii, vi. Home never comes, which is why it wants to go round for ever.
 
 </More>
 
 <More title="If you heard D, not F♯m">
 
-They share two notes. Compare the bass: F♯ is on the low E string at fret 2. And F♯m is dark.
+They share two notes. Listen to the bass: it's F♯, on the low E string at fret 2.
 
 </More>
 
-<More title="Check the strum">
+<More title="Which song?">
 
-`D-DU-UDU`, with no down on beat 3.
+"Never Gonna Give You Up". You've been rickrolled. The record is in D♭, with keyboards instead of a strum.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Play the mystery song">
+<Exercise title="Play it from your own chart">
 
-Now play it from your own chart. Look at the tab only if you get stuck.
+Play mystery song 2 from what you wrote, humming the tune. Look at the tab only if you get stuck.
 
 <ChordRow>
-  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
   <ChordDiagram name="F#m" frets="244222" fingers="134111" barre={2} />
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
 </ChordRow>
 
-<TabPlayer title="The mystery song: verse and chorus" speed={70} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
-(2.5 4.4 4.3 3.2 2.1).4{bd ch 'Bm'} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} (2.5 4.4 4.3 3.2 2.1).4{bd} (2.5 4.4 4.3 3.2 2.1).8{bd} (4.3 3.2 2.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+<TabPlayer title="Mystery song 2, to play" speed={70} loop tex="\tempo 112 .
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).4{bu} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).4{bu} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
 (2.6 4.5 4.4 2.3 2.2 2.1).4{bd ch 'F#m'} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).4{bu} (2.3 2.2 2.1).8{bu} (2.6 4.5 4.4 2.3 2.2 2.1).8{bd} (2.3 2.2 2.1).8{bu} |
@@ -120,42 +103,38 @@ Now play it from your own chart. Look at the tab only if you get stuck.
 
 </Exercise>
 
-<Explain title="Working from a record">
+<Explain title="Write it on a few lines">
 
-Looping a few bars helps more than anything else. YouTube can slow a video without changing its pitch, and apps such as Transcribe! can loop a section too.
+Real songs are just more of the same. Put the key at the top, and give each section a line. This one's made up, in G.
 
-| Problem | Try |
-|---|---|
-| Every note falls between frets | Tune your guitar to the record |
-| Every chord is an awkward barre | A capo, until the shapes turn easy |
-| The bass is buried | Headphones, and a quiet verse |
+| Section | Bars | Chords |
+|---|---|---|
+| Intro | 4 | G, Em, C, D |
+| Verse | 8 | G, Em, C, D, twice |
+| Chorus | 8 | C, D, G, Em, twice |
 
 </Explain>
 
-<Exercise title="Map a real song">
+<Exercise title="Crack a real one">
 
-Pick one from our song pages that you haven't learned, so you can check your work later.
+Pick a song from our song pages that you haven't learned. Play the record.
 
-1. Listen right through without playing.
-2. Name each section as it starts, and count its bars.
-3. Write a map, like `Intro(4) V(8) C(8) V(8) C(8)`.
+1. Listen right through, and name each section as it starts.
+2. Loop four bars of the chorus and find each root.
+3. Major or minor? Write the numerals.
+4. Work out the strum.
 
-<More title="Why map it first?">
+<More title="If it's hard to hear">
 
-You'll see how little there is to do. A whole song is usually only three or four different sections.
+Slow it down: YouTube can, without changing the pitch. Headphones bring out the bass.
 
 </More>
 
-</Exercise>
+<More title="If every note falls between frets">
 
-<Exercise title="Crack one section">
+The record isn't quite in standard tuning. Tune your guitar to it by ear.
 
-Start with the section that comes round most.
-
-1. Find home on the low E string.
-2. Loop four bars and find each root, and how many beats it lasts.
-3. Decide major or minor, then write the numerals.
-4. Work out the strum.
+</More>
 
 <More title="If one chord won't come">
 
@@ -163,32 +142,19 @@ Write a question mark and move on. The chords around it often make it obvious la
 
 </More>
 
-<More title="If a chord sounds richer">
-
-It may be a [seventh](/skills/ear-seventh-chords). Write the plain major or minor chord with a question mark, and come back to it.
-
-</More>
-
-<More title="If a chord doesn't fit the key">
-
-Trust the root you hear. Songs do borrow chords, and you've probably found the most interesting one.
-
-</More>
-
 </Exercise>
 
-<Exercise title="Finish the song">
+<Exercise title="Join the band">
 
-Use the same steps on the rest of it, then put it all together.
+Do the other sections, then play along with the record from start to finish.
 
-1. Do the other sections. They often reuse the same chords in a new order.
-2. Play your chart along with the record.
-3. Where it sounds wrong, loop that bar. Fix the root first, then major or minor, then the strum.
-4. Now open the song page and compare.
+1. Where it sounds wrong, loop that bar.
+2. Fix the root first, then major or minor, then the strum.
+3. Now open the song page and compare.
 
 <More title="If the page disagrees">
 
-Don't just copy it. Listen again and decide who's right. Tabs online are often wrong or simplified.
+Don't just copy it. Listen again and decide who's right.
 
 </More>
 
@@ -196,9 +162,8 @@ Don't just copy it. Listen again and decide who's right. Tabs online are often w
 
 <Done>
 
-- Score 13 out of 15 on the warm-up
-- Get the mystery song's key, all eight chords and both strums before you look
-- Play "Play the mystery song" at 100% from your own chart
-- Work out two real songs from the recording: sections, key, chords and strum
+- Find the chords of both mystery songs before you look
+- Get through "Play it from your own chart" at 100%
+- Work out a real song from the recording, and play along with it
 
 </Done>

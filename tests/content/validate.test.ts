@@ -8,9 +8,8 @@ describe('validateContent', () => {
     expect(validateContent(makeContent({ a: [], b: ['a'] }))).toEqual([]);
   });
 
-  test('rejects a skill that requires a later-level skill', () => {
-    const c = makeContent({ a: ['b'], b: [] }, [], { a: { level: 0 }, b: { level: 1 } });
-    expect(validateContent(c).join('\n')).toMatch(/later level/);
+  test('rejects a skill that comes before one it requires', () => {
+    expect(validateContent(makeContent({ a: ['b'], b: [] })).join('\n')).toMatch(/"a" comes before "b"/);
   });
 
   test('reports missing prerequisite id', () => {

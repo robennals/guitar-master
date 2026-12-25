@@ -1,29 +1,30 @@
 ---
 id: sixteenth-note-picking
 title: "Four notes to a beat"
-level: 3
 area: technique
-summary: "Pick sixteenth notes: the same down-up movement, twice as fast."
+summary: "Pick sixteenth notes, and set off with the William Tell gallop."
 requires: ["alternate-picking"]
+tunes: ["William Tell Overture (the gallop)", "Flight of the Bumblebee (the opening run)", "Hava Nagila (surf style)"]
 newChords: []
 outline: false
 ---
 
 <Explain title="Split the beat in four">
 
-Cut each eighth note in half and you get **sixteenth notes**, four to a beat. Count them "1 e and a, 2 e and a".
+Cut each eighth note in half and you get **sixteenth notes**, four to a beat. Count "1 e and a, 2 e and a".
 
-Your pick still goes down, up, down, up. Now each beat has two downs: one on the number and one on the "and".
+Your pick still goes down, up, down, up, only faster.
 
 <Beats label="Two beats of eighths, then two of sixteenths" pattern="0.5 0.5 0.5 0.5 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25" />
 
 </Explain>
 
-<Exercise title="One fast beat">
+<Exercise title="A galloping horse">
 
-Four quick notes, then land on a long one. Rest while it rings, and go again.
+One long, two short: dum, da-da, dum, da-da. All on the open A string.
 
-<TabPlayer title="One beat of sixteenths, then rest" speed={60} loop tex="\tempo 60 . 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 0.5.4{sd} 0.5.2{sd} |" />
+<TabPlayer title="The gallop" speed={60} loop tex="\tempo 90 .
+0.5.8{sd} 0.5.16{sd} 0.5.16{su} 0.5.8{sd} 0.5.16{sd} 0.5.16{su} 0.5.8{sd} 0.5.16{sd} 0.5.16{su} 0.5.4{sd} |" />
 
 <More title="If your arm tenses up">
 
@@ -33,67 +34,74 @@ Make the stroke smaller, not harder. The tip of the pick should barely leave the
 
 </Exercise>
 
-<Exercise title="Twice as fast">
+<Exercise title="William Tell">
 
-Two beats of eighths, then two of sixteenths. The beat stays the same; only your hand speeds up.
+Rossini put a tune on that horse. Three notes climb string 4, and off it goes again.
 
-<TabPlayer title="Eighths, then sixteenths" speed={60} loop tex="\tempo 70 . 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} |" />
+<TabPlayer title="William Tell Overture, the gallop" hand="fret 1" speed={40} loop tex="\tempo 120 .
+0.5.8{sd} 0.5.16{sd} 0.5.16{su} 0.5.8{sd} 0.5.16{sd} 0.5.16{su} 0.4.8{sd} 2.4.8{su} 4.4.8{sd} 0.5.16{sd} 0.5.16{su} |" />
 
-</Exercise>
+<More title="Which fingers?">
 
-<Exercise title="A new note on each beat">
+Middle finger for fret 2, little finger for fret 4.
 
-Four strokes on every note. Change fret exactly on the beat.
-
-<TabPlayer title="Four of each note" speed={50} loop tex="\tempo 70 .
-0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 2.5.16{sd} 2.5.16{su} 2.5.16{sd} 2.5.16{su} 3.5.16{sd} 3.5.16{su} 3.5.16{sd} 3.5.16{su} 2.5.16{sd} 2.5.16{su} 2.5.16{sd} 2.5.16{su} |" />
+</More>
 
 </Exercise>
 
-<Exercise title="A new string on each beat">
+<Exercise title="Hava Nagila, surf style">
 
-The same four strokes, but now your picking hand moves too. Every string starts on a downstroke.
+Dick Dale took this old party song to the beach. Pick every string fast and evenly, and let your other hand play the tune.
 
-<TabPlayer title="Four on each string" speed={50} loop tex="\tempo 70 .
-0.6.16{sd} 0.6.16{su} 0.6.16{sd} 0.6.16{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} 0.4.16{sd} 0.4.16{su} 0.4.16{sd} 0.4.16{su} 0.5.16{sd} 0.5.16{su} 0.5.16{sd} 0.5.16{su} |" />
-
-</Exercise>
-
-<Exercise title="A quick lead-in">
-
-Two fast notes, down then up, lead into beat 3. They're the "and a" of beat 2.
-
-<TabPlayer title="Two sixteenths leading into beat 3" speed={60} loop tex="\tempo 80 .
-0.4.4{sd} 0.4.8{sd} 3.5.16{sd} 0.5.16{su} 3.6.4{sd} 0.6.4{sd} |
-0.6.8{sd} 0.6.8{su} 3.6.8{sd} 0.6.8{su} 0.6.2{sd} |" />
+<TabPlayer title="Hava Nagila, surf style" hand="fret 1" speed={50} loop tex="\tempo 70 .
+2.4.16{sd} 2.4.16{su} 2.4.16{sd} 2.4.16{su} 2.4.16{sd} 2.4.16{su} 2.4.16{sd} 2.4.16{su} 1.3.16{sd} 1.3.16{su} 3.4.16{sd} 3.4.16{su} 2.4.16{sd} 2.4.16{su} 2.4.16{sd} 2.4.16{su} |
+1.3.16{sd} 1.3.16{su} 1.3.16{sd} 1.3.16{su} 1.3.16{sd} 1.3.16{su} 1.3.16{sd} 1.3.16{su} 0.2.16{sd} 0.2.16{su} 2.3.16{sd} 2.3.16{su} 1.3.16{sd} 1.3.16{su} 1.3.16{sd} 1.3.16{su} |
+2.3.16{sd} 2.3.16{su} 2.3.16{sd} 2.3.16{su} 2.3.16{sd} 2.3.16{su} 2.3.16{sd} 2.3.16{su} 1.2.16{sd} 1.2.16{su} 0.2.16{sd} 0.2.16{su} 2.3.16{sd} 2.3.16{su} 2.3.16{sd} 2.3.16{su} |
+1.3.16{sd} 1.3.16{su} 1.3.16{sd} 1.3.16{su} 3.4.16{sd} 3.4.16{su} 3.4.16{sd} 3.4.16{su} 2.4.2{sd} |" />
 
 </Exercise>
 
-<Exercise title="Four fingers at full speed">
+<Exercise title="Four fingers, one beat">
 
-Each stroke is a new note: up four frets in one beat, then rest on the last. In bar 2, come back down.
+Now every stroke is a new note: little, ring, middle, index. Land on the open string and breathe.
 
-<TabPlayer title="1-2-3-4 in one beat" speed={40} loop tex="\tempo 70 .
-1.5.16{sd} 2.5.16{su} 3.5.16{sd} 4.5.16{su} 4.5.4{sd} 4.5.2{sd} |
-4.5.16{sd} 3.5.16{su} 2.5.16{sd} 1.5.16{su} 1.5.4{sd} 1.5.2{sd} |" />
+<TabPlayer title="4, 3, 2, 1 in one beat" hand="fret 1" speed={50} loop tex="\tempo 70 .
+4.1.16{sd} 3.1.16{su} 2.1.16{sd} 1.1.16{su} 0.1.4{sd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="Long, short and shorter">
+<Exercise title="Flight of the Bumblebee">
 
-Quarter notes, eighths and sixteenths in one phrase. Keep it going for two minutes without the beat moving.
+That same move, four times, from the 12th fret to the bottom. Your index finger starts each beat at the fret in the tab.
 
-<TabPlayer title="Quarters, eighths and sixteenths" speed={50} loop tex="\tempo 80 .
-0.5.4{sd} 0.5.8{sd} 2.5.8{su} 3.5.16{sd} 3.5.16{su} 3.5.16{sd} 3.5.16{su} 2.5.4{sd} |
-0.4.4{sd} 0.4.8{sd} 3.5.8{su} 2.5.16{sd} 2.5.16{su} 2.5.16{sd} 2.5.16{su} 0.5.4{sd} |" />
+<TabPlayer title="Flight of the Bumblebee, the opening run" hand="frets 9, 7, 5, 1" speed={30} loop tex="\tempo 70 .
+12.1.16{sd txt 'Index at 9'} 11.1.16{su} 10.1.16{sd} 9.1.16{su} 10.1.16{sd txt 'At 7'} 9.1.16{su} 8.1.16{sd} 7.1.16{su} 8.1.16{sd txt 'At 5'} 7.1.16{su} 6.1.16{sd} 5.1.16{su} 4.1.16{sd txt 'At 1'} 3.1.16{su} 2.1.16{sd} 1.1.16{su} |
+0.1.4{sd} r.2 r.4 |" />
+
+<More title="It sounds slow!">
+
+Good. Clean and slow is still a bee, only a sleepy one. Speed it up a little each day.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Make anything gallop">
+
+Take any tune or riff you know and give its long notes the horse, or four fast picks.
+
+1. Start with "Seven Nation Army", or a riff of your own.
+2. Play it plain, once.
+3. Then play each note as dum, da-da.
+4. Then four quick picks on each.
 
 </Exercise>
 
 <Done>
 
-- Move from eighths to sixteenths at 100% in "Twice as fast" without tensing up
-- Play "A new string on each beat" at 100% with every note even
-- Play "A quick lead-in" at 100% without rushing the fast notes
-- Keep "Long, short and shorter" going for two minutes at 100%
+- Play "A galloping horse" at 100%, evenly
+- Play "William Tell" at 60%
+- Play "Hava Nagila, surf style" at 80%
+- Give a tune of your own a gallop
 
 </Done>

@@ -17,6 +17,11 @@ export async function setSkillDone(db: ProgressDb, userId: string, skillId: stri
   else await db.delete(skillProgress).where(and(eq(skillProgress.userId, userId), eq(skillProgress.skillId, skillId)));
 }
 
+async function setSkillsDone(db: ProgressDb, userId: string, skillIds: string[]): Promise<void> {
+  if (!skillIds.length) return;
+  await db.insert(skillProgress).values(skillIds.map((skillId) => ({ userId, skillId }))).onConflictDoNothing();
+}
+
 /** Done song parts as `${songId}:${part}` keys. */
 export async function getSongDone(db: ProgressDb, userId: string): Promise<Set<string>> {
   const rows = await db.select().from(songProgress).where(eq(songProgress.userId, userId));
@@ -87,6 +92,8 @@ export async function applyChangeToDb(db: ProgressDb, userId: string, c: Progres
   switch (c.kind) {
     case 'skill':
       return setSkillDone(db, userId, c.id, c.done);
+    case 'skills':
+      return setSkillsDone(db, userId, c.ids);
     case 'songPart':
       return setSongPartDone(db, userId, c.songId, c.part, c.done);
     case 'target':

@@ -1,123 +1,135 @@
 ---
 id: accents-and-dynamics
 title: "Playing softer and louder"
-level: 2
 area: rhythm
-summary: "Play a whole section quietly or loudly without changing speed."
-requires: ["accents", "common-strum-pattern"]
+summary: "Creep like a troll, then explode: quiet and loud, without changing speed."
+requires: ["accents", "common-strum-pattern", "alternate-picking"]
+tunes: ["In the Hall of the Mountain King", "Zombie (the chords)"]
 outline: false
 videos:
   - { title: "JustinGuitar — Strumming dynamics for beginners", url: "https://www.youtube.com/watch?v=mP4knhljqj0" }
 ---
 
+<Exercise title="On tiptoe">
+
+Grieg wrote this for trolls creeping up in the dark. Play it as quietly as you can, with every note still clear.
+
+<TabPlayer title="In the Hall of the Mountain King" hand="fret 1" speed={50} loop tex="\tempo 100 .
+0.5.8{dy pp txt 'Very soft'} 2.5.8 3.5.8 0.4.8 2.4.8 3.5.8 2.4.4 |
+1.4.8 2.5.8 1.4.4 0.4.8 1.5.8 0.4.4 |
+0.5.8 2.5.8 3.5.8 0.4.8 2.4.8 3.5.8 2.4.8 2.3.8 |
+0.3.8 2.4.8 3.5.8 2.4.8 0.3.2 |" />
+
+<More title="How to pick softly">
+
+Hold the pick loosely and let only its tip touch the string. The notes stay just as steady.
+
+</More>
+
+</Exercise>
+
 <Explain title="Soft and loud">
 
-**Dynamics** means how loud a whole section is. Written music uses letters from Italian for it.
+How loud a whole section is has a name: its **dynamics**. Written music marks it with letters.
 
-To play softly, make the stroke smaller and brush the thinnest three or four strings. To play loudly, make it bigger, through all of them. The speed of the beat never changes.
+To strum softly, brush a few thin strings with a small stroke. For loud, swing bigger, through them all. The beat never changes speed.
 
 | Letters | Meaning |
 |---|---|
-| **pp** | very soft |
 | **p** | soft |
-| **mp** | medium soft |
-| **mf** | medium loud |
+| **mf** | medium |
 | **f** | loud |
-| **ff** | very loud |
+| **pp**, **ff** | very soft, very loud |
 
 </Explain>
 
-<Exercise title="A soft bar, a loud bar">
+<Exercise title="The trolls wake up">
 
-Four soft strums, then four loud ones. Most people slow down when they play softly and speed up when they play loudly. Don't.
+The same tune, louder every bar. Start so softly that you have somewhere to go.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<TabPlayer title="Mountain King, soft to loud" hand="fret 1" speed={50} loop tex="\tempo 100 .
+0.5.8{dy pp txt 'Very soft'} 2.5.8 3.5.8 0.4.8 2.4.8 3.5.8 2.4.4 |
+1.4.8{dy p txt 'Soft'} 2.5.8 1.4.4 0.4.8 1.5.8 0.4.4 |
+0.5.8{dy mf txt 'Medium'} 2.5.8 3.5.8 0.4.8 2.4.8 3.5.8 2.4.8 2.3.8 |
+0.3.8{dy ff txt 'Very loud'} 2.4.8 3.5.8 2.4.8 0.3.2 |" />
 
-<TabPlayer title="Soft, then loud" speed={80} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p txt 'Soft' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f txt 'Loud' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f} |" />
+<More title="In the concert hall">
 
-<More title="If soft sounds timid">
-
-Play smaller, not shyer. A soft strum still lands firmly on the beat.
-
-</More>
-
-<More title="If loud strums rattle">
-
-The pick is digging in too deep. Show less of the tip and move faster instead.
+The orchestra also gets faster and faster. Here, keep the speed the same and let only the volume grow.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Three volumes">
+<Exercise title="Zombie, the quiet part">
 
-The common pattern: a bar soft, a bar medium, a bar loud, a bar medium. Medium is the hard one to find.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Soft, medium, loud, medium" speed={80} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p txt 'Soft' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy p} (2.4 0.3 0.2 0.1).4{bu dy pp} (2.4 0.3 0.2 0.1).8{bu dy pp} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy p} (2.4 0.3 0.2 0.1).8{bu dy pp} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mf txt 'Medium' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy mf} (2.4 0.3 0.2 0.1).4{bu dy mp} (2.4 0.3 0.2 0.1).8{bu dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy mf} (2.4 0.3 0.2 0.1).8{bu dy mp} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy f txt 'Loud' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (2.4 0.3 0.2 0.1).4{bu dy mf} (2.4 0.3 0.2 0.1).8{bu dy mf} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy f} (2.4 0.3 0.2 0.1).8{bu dy mf} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy mf txt 'Medium' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy mf} (2.4 0.3 0.2 0.1).4{bu dy mp} (2.4 0.3 0.2 0.1).8{bu dy mp} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy mf} (2.4 0.3 0.2 0.1).8{bu dy mp} |" />
-
-</Exercise>
-
-<Exercise title="Build up, then let it ring">
-
-Get louder every two beats for three bars. Start almost silent, so you have somewhere to go. Then play one huge strum and let it ring.
-
-<ChordDiagram name="A" frets="x02220" fingers="001230" />
-
-<TabPlayer title="Build-up on A, then a held chord" speed={80} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd dy pp txt 'Hold A, building' ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd dy pp} (0.5 2.4 2.3 2.2 0.1).4{bd dy p} (0.5 2.4 2.3 2.2 0.1).4{bd dy p} |
-(0.5 2.4 2.3 2.2 0.1).4{bd dy mp ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd dy mp} (0.5 2.4 2.3 2.2 0.1).4{bd dy mf} (0.5 2.4 2.3 2.2 0.1).4{bd dy mf} |
-(0.5 2.4 2.3 2.2 0.1).4{bd dy f ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd dy f} (0.5 2.4 2.3 2.2 0.1).4{bd dy ff} (0.5 2.4 2.3 2.2 0.1).4{bd dy ff} |
-(0.5 2.4 2.3 2.2 0.1).1{bd dy fff txt 'Let it ring' ch 'A'} |" />
-
-</Exercise>
-
-<Exercise title="Soft verse, loud chorus">
-
-Two soft bars of just the downstrokes, then two loud bars of the full pattern, with accents on 2 and 4.
+The Cranberries play these four chords all the way through. The verse is hushed: brush only the thin strings.
 
 <ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Soft skeleton verse, loud full chorus" speed={70} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd dy p txt 'Verse, soft: D' ch 'D'} (0.4 2.3 3.2 2.1).2{bd dy p} (0.4 2.3 3.2 2.1).4{bd dy p} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd dy p} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} |
-(0.5 2.4 2.3 2.2 0.1).4{bd dy f txt 'Chorus, loud: A' ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd dy ff} (2.4 2.3 2.2 0.1).4{bu dy mf} (2.4 2.3 2.2 0.1).8{bu dy mf} (0.5 2.4 2.3 2.2 0.1).8{bd dy ff} (2.4 2.3 2.2 0.1).8{bu dy mf} |
-(0.4 2.3 3.2 2.1).4{bd dy f ch 'D'} (0.4 2.3 3.2 2.1).8{bd dy ff} (2.3 3.2 2.1).4{bu dy mf} (2.3 3.2 2.1).8{bu dy mf} (0.4 2.3 3.2 2.1).8{bd dy ff} (2.3 3.2 2.1).8{bu dy mf} |" />
+<TabPlayer title="Zombie, soft" speed={70} loop tex="\tempo 84 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p ch 'Em' txt 'Soft'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} |
+(3.5 2.4 0.3 1.2 0.1).4{bd dy p ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd dy p} (3.5 2.4 0.3 1.2 0.1).4{bd dy p} (3.5 2.4 0.3 1.2 0.1).4{bd dy p} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} |
+(0.4 2.3 3.2 2.1).4{bd dy p ch 'D'} (0.4 2.3 3.2 2.1).4{bd dy p} (0.4 2.3 3.2 2.1).4{bd dy p} (0.4 2.3 3.2 2.1).4{bd dy p} |" />
+
+<More title="What we changed">
+
+The record picks some of this and adds an extra note here and there. The chords are these four.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Shape a whole song">
+<Exercise title="Zombie, when it explodes">
 
-Take a song you can already play, and decide how loud each part should be.
+Four soft bars, then the same chords at full power. Your arm grows. The beat doesn't move.
 
-1. Write **p**, **mf** or **f** beside each section.
-2. Play it that way, and record it.
-3. Listen back. Can you tell where the chorus starts with your eyes closed?
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
 
-<More title="Where to be loud">
+<TabPlayer title="Zombie, soft then loud" speed={60} loop tex="\tempo 84 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p ch 'Em' txt 'Verse, soft'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy p} |
+(3.5 2.4 0.3 1.2 0.1).4{bd dy p ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd dy p} (3.5 2.4 0.3 1.2 0.1).4{bd dy p} (3.5 2.4 0.3 1.2 0.1).4{bd dy p} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy p} |
+(0.4 2.3 3.2 2.1).4{bd dy p ch 'D'} (0.4 2.3 3.2 2.1).4{bd dy p} (0.4 2.3 3.2 2.1).4{bd dy p} (0.4 2.3 3.2 2.1).4{bd dy p} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd dy ff ch 'Em' txt 'Chorus, loud'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy ff} (2.4 0.3 0.2 0.1).4{bu dy ff} (2.4 0.3 0.2 0.1).8{bu dy ff} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd dy ff} (2.4 0.3 0.2 0.1).8{bu dy ff} |
+(3.5 2.4 0.3 1.2 0.1).4{bd dy ff ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd dy ff} (2.4 0.3 1.2 0.1).4{bu dy ff} (2.4 0.3 1.2 0.1).8{bu dy ff} (3.5 2.4 0.3 1.2 0.1).8{bd dy ff} (2.4 0.3 1.2 0.1).8{bu dy ff} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd dy ff ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy ff} (0.4 0.3 0.2 3.1).4{bu dy ff} (0.4 0.3 0.2 3.1).8{bu dy ff} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd dy ff} (0.4 0.3 0.2 3.1).8{bu dy ff} |
+(0.4 2.3 3.2 2.1).4{bd dy ff ch 'D'} (0.4 2.3 3.2 2.1).8{bd dy ff} (2.3 3.2 2.1).4{bu dy ff} (2.3 3.2 2.1).8{bu dy ff} (0.4 2.3 3.2 2.1).8{bd dy ff} (2.3 3.2 2.1).8{bu dy ff} |" />
 
-Verses are usually quieter than choruses. Many songs drop right down just before the last chorus, so that it sounds huge.
+<More title="If the loud part speeds up">
+
+Nearly everyone's does. Tap your foot through the soft bars, and keep the same foot going.
 
 </More>
+
+</Exercise>
+
+<Exercise title="Your own quiet and loud">
+
+Take the Zombie chords, or any loop you like, and make somebody jump.
+
+1. Play it twice so softly that you can hear the room.
+2. Get louder over one bar.
+3. Play it twice as loudly as you dare.
+4. Drop straight back to a whisper.
 
 </Exercise>
 
 <Done>
 
-- Play "Three volumes" at 100% with the beat staying the same
-- Play "Build up, then let it ring" with six clear steps from almost silent to loud
-- Keep "Soft verse, loud chorus" going for two minutes at 100%
-- Play a song with a chorus that's clearly louder than the verse
+- Play "The trolls wake up" with four clear steps from soft to loud
+- Play "Zombie, when it explodes" at 100% with the beat staying put
+- Make up your own quiet and loud version of a loop you know
 
 </Done>

@@ -4,7 +4,7 @@ title: "The Pretender"
 artist: "Foo Fighters"
 key: A minor
 level: 3
-unlocksAfter: ["smells-like-teen-spirit"]
+unlocksAfter: ["you-really-got-me"]
 outline: false
 arrangements:
   - id: power-chord-rhythm
@@ -21,7 +21,7 @@ arrangements:
       - { label: "Ultimate Guitar — whole-song tab with a song map, standard tuning (version 6, rated 4.9): use the [Intro] and the Gtr. 2 part of the [Chorus]; leave the bridge riffs for the next arrangement", url: "https://tabs.ultimate-guitar.com/tab/foo-fighters/the-pretender-tabs-1939635" }
   - id: lead-riffs
     title: "Chris Shiflett's riffs: drone riff, octave climb and bridge"
-    requires: ["double-stops-in-thirds", "power-chords", "muting-unused-strings", "string-bending", "vibrato"]
+    requires: ["double-stops-in-thirds", "power-chords", "muting-unused-strings", "string-bending", "vibrato", "sixteenth-note-picking"]
     tabs:
       - { label: "Ultimate Guitar — lead guitar tab, standard tuning (version 1, rated 4.9): play the Shifflet parts, skip the Grohl chord parts; TP in the bridge means tremolo picking, as fast as you can", url: "https://tabs.ultimate-guitar.com/tab/foo-fighters/the-pretender-tabs-558883" }
       - { label: "Ultimate Guitar — whole-song tab (version 6, rated 4.9): the drone riff is [Intro Part 2]; the bridge riffs are [Bridge Riff] and [Bridge 2]", url: "https://tabs.ultimate-guitar.com/tab/foo-fighters/the-pretender-tabs-1939635" }
@@ -61,7 +61,7 @@ the second guitar.
 
 ## Key and progression
 
-- **Key:** A minor. **Standard tuning, no capo.** Foo Fighters often use
+- **Key:** A minor. **Standard tuning, no [capo](/skills/capo-basics).** Foo Fighters often use
   drop D or other tunings, but not here: every tab we checked gives
   standard tuning, and the open A and open high e strings are part of the
   sound.
@@ -69,6 +69,9 @@ the second guitar.
   fast, so start every exercise at half speed.
 - **Two guitars.** Dave Grohl mostly plays chords; Chris Shiflett plays
   riffs and octave lines over them. Both guitars play the same chord roots.
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Section | Chords | In A minor | What the guitars do |
 |---|---|---|---|
@@ -88,7 +91,7 @@ chords below play just those roots.
   shape keep the open A and open high e strings ringing while the fretted
   notes and the bass move. Those unchanging notes make the chords blur into
   one big shimmering sound.
-- **The bass slides down by half steps.** A to F♯ is a big drop, then F♯ to
+- **The bass slides down by [half steps](/skills/semitones).** A to F♯ is a big drop, then F♯ to
   F is the smallest step there is. The F♯ is a note from outside A natural
   minor (it comes from the D major chord), so the move to F feels like the
   floor dropping away, a little dark and tense, before it goes home to A.
@@ -141,7 +144,7 @@ so stamina matters more than strength.
 
 ### The shapes
 
-All the verse and chorus chords have the root on the low E string: index
+All the verse and chorus chords have the [root](/skills/why-major-and-minor-sound-different) on the low E string: index
 finger on the root, ring and little fingers two frets higher on the A and D
 strings. Let the underside of your index finger rest lightly on the thinner
 strings so they stay silent, as in
@@ -281,6 +284,7 @@ low E string for the bass notes B and C. Let everything ring.
 
 <TabPlayer
   title="The clean intro, bars 1 and 2 (our simplified version)"
+  hand="chord"
   speed={60}
   loop
   tex="\tempo 173 . 0.5{lr}.8{txt 'Hold the shape, index free' ch 'Am'} 10.4{lr}.8 9.3{lr}.8 10.2{lr}.8 7.1{lr}.8 10.2{lr}.8 9.3{lr}.8 10.4{lr}.8 | 7.6{lr}.8{txt 'Index to low E, fret 7' ch 'Am/B'} 10.4{lr}.8 9.3{lr}.8 10.2{lr}.8 8.6{lr}.8{txt 'Index to fret 8' ch 'Am/C'} 10.4{lr}.8 9.3{lr}.8 10.2{lr}.8 |"
@@ -293,6 +297,7 @@ then fret 8 (F), with the same three fingers held.
 
 <TabPlayer
   title="The clean intro: F♯ and F in the bass (our simplified version)"
+  hand="chord"
   speed={60}
   loop
   tex="\tempo 173 . 9.5{lr}.8{txt 'Index to the A string, fret 9' ch 'F♯m7♭5'} 10.4{lr}.8 9.3{lr}.8 10.2{lr}.8 8.5{lr}.8{txt 'Index to fret 8' ch 'Fmaj7'} 10.4{lr}.8 9.3{lr}.8 10.2{lr}.8 |"
@@ -308,6 +313,7 @@ Check the bend against fret 10: they should sound the same.
 
 <TabPlayer
   title="The half-step bend on the A string"
+  hand="fret 7"
   speed={60}
   loop
   tex="\tempo 173 . 9.5{b (0 2)}.4 9.5.8 8.5.8 r.2 |"
@@ -360,6 +366,7 @@ frets 2, 3 and 5 on the high e.
 
 <TabPlayer
   title="The verse drone riff (our simplified version)"
+  hand="fret 2"
   speed={50}
   loop
   tex="\tempo 173 . (0.1 5.2).8{txt 'Ring finger holds B string, fret 5'} (0.1 5.2).8 (2.1 5.2).8 (0.1 5.2).8 (3.1 5.2).8 (0.1 5.2).8 (5.1 5.2).8 (0.1 5.2).8 | r.8 (0.1 5.2).8 (2.1 5.2).8 (0.1 5.2).8 (3.1 5.2).8 (0.1 5.2).8 (5.1 5.2).4 |"
@@ -388,6 +395,7 @@ there.
 
 <TabPlayer
   title="The bridge riff over the open A (our simplified version)"
+  hand="fret 2"
   speed={50}
   loop
   tex="\tempo 173 . (0.5 2.4).8{txt 'Open A rings under the D string'} 0.5.8 (0.5 4.4).8 0.5.8 (0.5 5.4).8 0.5.8 (0.5 4.4).8 (0.5 2.4).8 |"
@@ -401,6 +409,7 @@ with vibrato.
 
 <TabPlayer
   title="Bends and vibrato around fret 7 (our own drill)"
+  hand="frets 5, 7"
   speed={60}
   loop
   tex="\tempo 173 . 7.3{b (0 4)}.2{txt 'Bend with the ring finger'} 8.2{v}.4 10.2{v}.4 |"

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, Mic, Minimize2, RotateCw, SlidersHorizontal } from 'lucide-react';
+import { handText, obviousHand } from '@/music/hand';
 import { checkTex } from '@/music/tex';
 import type { Grade } from '@/music/listen';
 import { useCardSlot } from '@/lesson/card-slot';
@@ -22,6 +23,8 @@ import { tabZoom } from './tab-zoom';
 interface Props {
   tex: string;
   title?: string;
+  /** How the fretting hand plays it, such as "chord" or "fret 5" (see src/music/hand.ts). Not needed for plain strums and open strings. */
+  hand?: string;
   /** Starting speed as a percentage of the written tempo. */
   speed?: number;
   loop?: boolean;
@@ -31,6 +34,8 @@ interface Props {
   backing?: boolean;
   /** Also draw standard notation above the tab, for lessons on reading music. */
   notation?: boolean;
+  /** Called each time the learner plays it right through with Listen on: how the notes went, and the speed as a percentage. */
+  onRun?: (tally: Record<Grade, number>, speed: number) => void;
 }
 
 /**
@@ -49,7 +54,7 @@ interface Props {
  * Elsewhere, full screen fills the screen with big tab, for reading from a phone, tablet
  * or laptop a few feet away while playing.
  */
-export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = false, backing = false, notation = false }: Props) {
+export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenOnly = false, backing = false, notation = false, onRun }: Props) {
   const frame = useRef<HTMLElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const host = useRef<HTMLDivElement>(null);
@@ -168,6 +173,11 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = 
     a.metronomeVolume = metronome ? 1 : 0;
   }, [pct, looping, metronome, ready]);
 
+  const lastRun = results?.lastRun;
+  useEffect(() => {
+    if (lastRun) onRun?.(lastRun, pct);
+  }, [lastRun]);
+
   useEffect(() => {
     latestCountIn.current = countIn;
     runningCursor.current?.redraw();
@@ -229,8 +239,10 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = 
   }
 
   function stopListening() {
-    session.current?.close();
+    const closing = session.current;
+    // Forgotten first: closing the microphone stops the player, which ends up back here.
     session.current = null;
+    closing?.close();
     setListening(false);
     setSoundCheck(false);
     setResults(null);
@@ -298,8 +310,10 @@ export function TabPlayer({ tex, title, speed = 100, loop = false, listenOnly = 
     </>
   );
   const score = api.current?.score;
+  const howToHold = covered ? null : handText(hand ?? obviousHand(tex) ?? '');
   const tab = (
     <div className={`relative isolate ${onCard || fullScreen ? 'my-auto shrink-0' : ''}`}>
+      {howToHold && <p data-hand className="mb-1 text-sm font-medium text-amber-800">{howToHold}</p>}
       {covered && (
         <div className="absolute inset-0 flex items-center justify-center">
           <button type="button" className="min-h-11 rounded-full bg-white px-5 font-medium text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100" onClick={() => setCovered(false)}>

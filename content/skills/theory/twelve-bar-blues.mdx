@@ -1,16 +1,16 @@
 ---
 id: twelve-bar-blues
 title: "The 12-bar blues"
-level: 4
 area: theory
 summary: "The form behind blues and early rock, with seventh chords."
 requires: ["progression-i-iv-v", "open-seventh-chords", "swing-and-shuffle", "bass-walks"]
+tunes: ["Hound Dog (the chords)", "Sweet Home Chicago (the whole form)"]
 outline: false
 ---
 
-<Exercise title="Twelve bars in A">
+<Exercise title="Hound Dog">
 
-Four strums a bar. Say the bar number on each beat 1, up to twelve.
+One verse of "Hound Dog" is twelve bars. Say the bar number on each beat 1, and listen for bar 5.
 
 <ChordRow>
   <ChordDiagram name="A7" frets="x02020" fingers="001030" />
@@ -18,7 +18,7 @@ Four strums a bar. Say the bar number on each beat 1, up to twelve.
   <ChordDiagram name="E7" frets="020100" fingers="020100" />
 </ChordRow>
 
-<TabPlayer title="12-bar blues in A" speed={60} loop tex="\tempo 90 .
+<TabPlayer title="Hound Dog, the chords" speed={55} loop tex="\tempo 170 .
 (0.5 2.4 0.3 2.2 0.1).4{bd txt '1' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |
 (0.5 2.4 0.3 2.2 0.1).4{bd txt '2' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |
 (0.5 2.4 0.3 2.2 0.1).4{bd txt '3' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |
@@ -30,73 +30,52 @@ Four strums a bar. Say the bar number on each beat 1, up to twelve.
 (0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '9' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |
 (0.4 2.3 1.2 2.1).4{bd txt '10' ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} |
 (0.5 2.4 0.3 2.2 0.1).4{bd txt '11' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '12' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |" />
+(0.5 2.4 0.3 2.2 0.1).4{bd txt '12' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).4{bd} |" />
+
+<More title="What we changed">
+
+Elvis sang it in C. In A, all three chords are ones you know.
+
+</More>
 
 </Exercise>
 
 <Explain title="Three lines of four">
 
-That's the **12-bar blues**, and thousands of songs use it. Think of three lines in a poem: say something, say it again over IV, then answer it.
+That's the **12-bar blues**, and thousands of songs use it. Say something, say it again, then answer it.
 
-Two landmarks keep your place: **IV arrives in bar 5**, and **V in bar 9**.
+**IV arrives in bar 5**, and **V in bar 9**. The last bar is often V, to send you round again.
 
 | | | | |
 |---|---|---|---|
 | I | I | I | I |
 | **IV** | IV | I | I |
-| **V** | IV | I | V |
+| **V** | IV | I | I or V |
 
 </Explain>
-
-<Exercise title="One-minute changes: A7 and D7">
-
-This is the change into bar 5.
-
-<ChangeTimer from="A7" to="D7" scoreKey="changes:a7-d7" />
-
-</Exercise>
-
-<Explain title="Every chord is a seventh">
-
-In most songs only V gets a seventh, to pull you home. The blues puts one on **I, IV and V**, so nothing ever quite settles.
-
-In A7 and D7 that extra note isn't even in the key of A. The clash is what makes it sound like the blues.
-
-| Chord | Its seventh | In A major? |
-|---|---|---|
-| **A7** (I) | G | No, G♯ is |
-| **D7** (IV) | C | No, C♯ is |
-| **E7** (V) | D | Yes |
-
-</Explain>
-
-<Exercise title="Shuffle the last line">
-
-Bars 9 to 12 with the shuffle riff. The riff moves to new strings in every bar.
-
-<TabPlayer title="Line 3: V, IV, I, V" speed={60} loop tex="\tempo 90 .
-\tf triplet8th (0.6 2.5).8{ch 'E'} (0.6 2.5).8 (0.6 4.5).8 (0.6 4.5).8 (0.6 2.5).8 (0.6 2.5).8 (0.6 4.5).8 (0.6 4.5).8 |
-(0.4 2.3).8{ch 'D'} (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 (0.4 2.3).8 (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 |
-(0.5 2.4).8{ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.6 2.5).8{ch 'E'} (0.6 2.5).8 (0.6 4.5).8 (0.6 4.5).8 (0.6 2.5).8 (0.6 2.5).8 (0.6 4.5).8 (0.6 4.5).8 |" />
-
-</Exercise>
 
 <Exercise title="Walk into the turnaround">
 
-The last two bars are the **turnaround**: they send you back to the top. Put your index finger on fret 4 for the walk.
+The last two bars are the **turnaround**. Climb string 5, and the next fret up would be E: the chord you land on.
 
 <ChordDiagram name="E7" frets="020100" fingers="020100" />
 
-<TabPlayer title="Walk-up turnaround in A" speed={60} loop tex="\tempo 90 .
-0.5.4{txt 'Walk up' ch 'A'} 4.5.4 5.5.4 6.5.4 |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |" />
+<TabPlayer title="A walk-up in A" hand="fret 4" speed={60} loop tex="\tempo 100 .
+0.5.4{txt 'Walk up' ch 'A'} 4.5.4 5.5.4 6.5.4 | (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |" />
 
-<More title="Why it works">
+</Exercise>
 
-A, C♯, D, D♯. The last three climb a fret at a time, and the next fret up is E, the root of E7.
+<Exercise title="The whole shuffle">
 
-</More>
+All twelve bars, shuffled, with the walk-up in bar 11. Try to go three times round.
+
+<ChordDiagram name="E7" frets="020100" fingers="020100" />
+
+<TabPlayer title="12-bar shuffle in A" hand="frets 2, 4" speed={60} loop tex="\tempo 110 .
+\tf triplet8th (0.5 2.4).8{bd ch 'A'} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} (0.5 2.4).8{bd} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} | (0.5 2.4).8{bd ch 'A'} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} (0.5 2.4).8{bd} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} | (0.5 2.4).8{bd ch 'A'} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} (0.5 2.4).8{bd} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} | (0.5 2.4).8{bd ch 'A'} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} (0.5 2.4).8{bd} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} |
+(0.4 2.3).8{bd ch 'D'} (0.4 2.3).8{bd} (0.4 4.3).8{bd} (0.4 4.3).8{bd} (0.4 2.3).8{bd} (0.4 2.3).8{bd} (0.4 4.3).8{bd} (0.4 4.3).8{bd} | (0.4 2.3).8{bd ch 'D'} (0.4 2.3).8{bd} (0.4 4.3).8{bd} (0.4 4.3).8{bd} (0.4 2.3).8{bd} (0.4 2.3).8{bd} (0.4 4.3).8{bd} (0.4 4.3).8{bd} | (0.5 2.4).8{bd ch 'A'} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} (0.5 2.4).8{bd} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} | (0.5 2.4).8{bd ch 'A'} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} (0.5 2.4).8{bd} (0.5 2.4).8{bd} (0.5 4.4).8{bd} (0.5 4.4).8{bd} |
+(0.6 2.5).8{bd ch 'E'} (0.6 2.5).8{bd} (0.6 4.5).8{bd} (0.6 4.5).8{bd} (0.6 2.5).8{bd} (0.6 2.5).8{bd} (0.6 4.5).8{bd} (0.6 4.5).8{bd} | (0.4 2.3).8{bd ch 'D'} (0.4 2.3).8{bd} (0.4 4.3).8{bd} (0.4 4.3).8{bd} (0.4 2.3).8{bd} (0.4 2.3).8{bd} (0.4 4.3).8{bd} (0.4 4.3).8{bd} |
+0.5.4{txt 'Walk up: index to 4' ch 'A'} 4.5.4 5.5.4 6.5.4 | (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |" />
 
 <More title="How to end the song">
 
@@ -106,78 +85,68 @@ Last time round, play A7 in bar 12 instead of E7. V would leave everyone waiting
 
 </Exercise>
 
-<Exercise title="The whole shuffle">
+<Explain title="Every chord is a seventh">
 
-All twelve bars, with the walk-up in bar 11. Try to go three times round.
+In most songs only V gets a seventh. The blues puts one on **I, IV and V**, so nothing ever quite settles.
 
-<ChordDiagram name="E7" frets="020100" fingers="020100" />
+Two of those notes aren't even in the key. That clash is the blues.
 
-<TabPlayer title="12-bar shuffle in A" speed={60} loop tex="\tempo 90 .
-\tf triplet8th (0.5 2.4).8{txt 'I' ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.5 2.4).8{ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.5 2.4).8{ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.5 2.4).8{ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.4 2.3).8{txt 'IV' ch 'D'} (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 (0.4 2.3).8 (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 |
-(0.4 2.3).8{ch 'D'} (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 (0.4 2.3).8 (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 |
-(0.5 2.4).8{txt 'I' ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.5 2.4).8{ch 'A'} (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 (0.5 2.4).8 (0.5 2.4).8 (0.5 4.4).8 (0.5 4.4).8 |
-(0.6 2.5).8{txt 'V' ch 'E'} (0.6 2.5).8 (0.6 4.5).8 (0.6 4.5).8 (0.6 2.5).8 (0.6 2.5).8 (0.6 4.5).8 (0.6 4.5).8 |
-(0.4 2.3).8{txt 'IV' ch 'D'} (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 (0.4 2.3).8 (0.4 2.3).8 (0.4 4.3).8 (0.4 4.3).8 |
-0.5.4{txt 'Walk up' ch 'A'} 4.5.4 5.5.4 6.5.4 |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd txt 'V' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |" />
+| Chord | Its seventh | In A major? |
+|---|---|---|
+| **A7** (I) | G | No, G♯ is |
+| **D7** (IV) | C | No, C♯ is |
+| **E7** (V) | D | Yes |
+
+</Explain>
+
+<Exercise title="Sweet Home Chicago">
+
+In E, with a **quick change**: IV comes early, in bar 2, then goes straight back.
+
+<ChordRow>
+  <ChordDiagram name="E7" frets="020100" fingers="020100" />
+  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
+  <ChordDiagram name="B7" frets="x21202" fingers="021304" />
+</ChordRow>
+
+<TabPlayer title="Sweet Home Chicago, the whole form" speed={60} loop tex="\tempo 120 .
+\tf triplet8th (0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '1' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(0.5 2.4 0.3 2.2 0.1).4{bd txt '2: quick change' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '3' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '4' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(0.5 2.4 0.3 2.2 0.1).4{bd txt '5' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} |
+(0.5 2.4 0.3 2.2 0.1).4{bd txt '6' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '7' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '8' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(2.5 1.4 2.3 0.2 2.1).4{bd txt '9' ch 'B7'} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} |
+(0.5 2.4 0.3 2.2 0.1).4{bd txt '10' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} (0.5 2.4 0.3 2.2 0.1).4{bd} (0.5 2.4 0.3 2.2 0.1).8{bd} (2.4 0.3 2.2 0.1).8{bu} |
+(0.6 2.5 0.4 1.3 0.2 0.1).4{bd txt '11' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.4 1.3 0.2 0.1).8{bu} |
+(2.5 1.4 2.3 0.2 2.1).4{bd txt '12' ch 'B7'} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} (2.5 1.4 2.3 0.2 2.1).4{bd} (2.5 1.4 2.3 0.2 2.1).8{bd} (1.4 2.3 0.2 2.1).8{bu} |" />
 
 </Exercise>
 
-<Exercise title="The quick change, in E">
+<Exercise title="Write a blues">
 
-A common twist: go to IV in bar 2, then straight back. Everything else stays the same.
+Twelve bars of your own, in A.
 
-<ChordRow>
-  <ChordDiagram name="E7 (I)" frets="020100" fingers="020100" />
-  <ChordDiagram name="A7 (IV)" frets="x02020" fingers="001030" />
-  <ChordDiagram name="B7 (V)" frets="x21202" fingers="021304" />
-</ChordRow>
-
-<TabPlayer title="12-bar blues in E, with a quick change" speed={60} loop tex="\tempo 90 .
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd txt 'I' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd txt 'IV already' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd txt 'I' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd txt 'IV' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd txt 'I' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(2.5 1.4 2.3 0.2 2.1).2{bd txt 'V' ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} |
-(0.5 2.4 0.3 2.2 0.1).2{bd txt 'IV' ch 'A7'} (0.5 2.4 0.3 2.2 0.1).2{bd} |
-(0.6 2.5 0.4 1.3 0.2 0.1).2{bd txt 'I' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} |
-(2.5 1.4 2.3 0.2 2.1).2{bd txt 'V' ch 'B7'} (2.5 1.4 2.3 0.2 2.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="A blues in D, from memory">
-
-No tab this time, just the shapes. Go round twice, saying the bar numbers.
+1. Bars 1 to 4: sing about something that annoyed you today.
+2. Bars 5 to 8: sing it again.
+3. Bars 9 to 12: answer it, with a rhyme.
 
 <ChordRow>
-  <ChordDiagram name="D7 (I)" frets="xx0212" fingers="000213" />
-  <ChordDiagram name="G7 (IV)" frets="320001" fingers="320001" />
-  <ChordDiagram name="A7 (V)" frets="x02020" fingers="001030" />
+  <ChordDiagram name="A7" frets="x02020" fingers="001030" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+  <ChordDiagram name="E7" frets="020100" fingers="020100" />
 </ChordRow>
-
-<More title="Bars 9 to 12">
-
-A7, G7, D7, A7. Bar 10 is the one people forget: it's IV, not I.
-
-</More>
 
 </Exercise>
 
 <Done>
 
-- Write out the twelve bars in Roman numerals from memory
-- Do 30 clean A7 ↔ D7 changes in a minute
-- Play "The whole shuffle" three times round at 100% without stopping
-- Say which bar changes in a quick change
-- Play a blues in D without any tab
+- Play "Hound Dog" without looking at the chord names
+- Say what happens in bars 5 and 9
+- Play "The whole shuffle" three times round without stopping
+- Play "Sweet Home Chicago" at 80%, with the quick change in bar 2
+- Sing or play a blues of your own
 
 </Done>

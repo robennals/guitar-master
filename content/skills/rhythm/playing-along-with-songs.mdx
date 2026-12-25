@@ -1,10 +1,10 @@
 ---
 id: playing-along-with-songs
 title: "Playing along with a recording"
-level: 1
 area: rhythm
-summary: "Keep going when you slip, simplify when it's too fast, and find the beat again."
-requires: ["missing-strums", "reading-a-chord-sheet", "open-chord-g", "open-chord-d", "lifting-off-early"]
+summary: "Play a whole song with the record on, and keep going when you slip."
+requires: ["missing-strums", "reading-a-chord-sheet", "lifting-off-early", "open-chord-a"]
+tunes: ["Chasing Cars (the whole loop)", "Three Little Birds"]
 outline: false
 videos:
   - { title: "JustinGuitar — Beginner play-along: Three Little Birds", url: "https://www.youtube.com/watch?v=1hOYm1iQr3o" }
@@ -12,63 +12,72 @@ videos:
 
 <Explain title="Play less, not slower">
 
-A recording won't wait for you. If you can't keep up, play fewer strums and stay in time.
+A record won't wait for you. If you can't keep up, play fewer strums and stay in time.
 
-Start each new song at level 1 or 2, even if you could do more. Move up a level once you can get through the whole song.
+Start each new song at level 1 or 2, and go up a level once you can get through all of it.
 
 | Level | What you strum |
 |---|---|
 | 1 | once a bar, on beat 1 |
 | 2 | down on every beat |
-| 3 | down-up eighth notes |
+| 3 | down-up all the way |
 | 4 | the song's own pattern |
 
 </Explain>
 
-<Exercise title="Up and down the levels">
+<Exercise title="Chasing Cars">
 
-Level 1, level 2, then level 3, and back to 2. Change level without disturbing the beat.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Levels 1, 2, 3, 2" speed={80} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'Level 1: Em' ch 'Em'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Level 2' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Level 3: Am' ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Level 2' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Keep up with a fast one">
-
-Leave the speed at 100%. The tab shows level 2, but start at level 1: only the first strum of each bar. Move up when that feels easy.
+Snow Patrol's song is one loop from start to finish: A, E, D, A, two bars each. This is level 1.
 
 <ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="A fast play-along: Am, G, C" speed={100} loop tex="\tempo 120 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
+<TabPlayer title="Chasing Cars, level 1" speed={100} loop tex="\tempo 104 .
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} |
+(0.6 2.5 2.4 1.3 0.2 0.1).1{bd ch 'E'} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |" />
 
-<More title="Then try level 3">
+<More title="What we changed">
 
-Once level 2 is steady for a minute, add the upstrokes. If the beat slips, go straight back down.
+The record's D and E have an extra note here and there. These plain chords fit right on top.
 
 </More>
 
 </Exercise>
 
+<Exercise title="Let it grow">
+
+The record starts tiny and ends huge. Do that by changing level, without disturbing the beat.
+
+<ChordRow>
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="Chasing Cars, levels 1, 2 and 3" speed={80} loop tex="\tempo 104 .
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
+(0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |
+(0.5 2.4 2.3 2.2 0.1).8{bd ch 'A'} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.3 2.2 0.1).8{bu} |" />
+
+</Exercise>
+
 <Explain title="When you get lost">
 
-Everyone loses their place. Stop strumming, not the song. Keep counting, and come back in on the next beat 1.
+Everyone loses their place. Stop strumming, but keep counting, and come back in on the next beat 1.
 
 Two sounds help you find it. The snare drum usually hits 2 and 4. The bass usually plays the note the chord is named after on beat 1.
 
@@ -76,74 +85,46 @@ Two sounds help you find it. The snare drum usually hits 2 and 4. The bass usual
 
 </Explain>
 
-<Exercise title="Drop out and rejoin">
+<Exercise title="Fall off, climb back on">
 
-Bar 2 is silent. Count through it, find Am while you wait, and come back in exactly on beat 1.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Drop out for a bar, rejoin on beat 1" speed={80} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-r.1 |
-(0.5 2.4 2.3 1.2 0.1).8{bd txt 'Back in on beat 1' ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).8{bd ch 'Am'} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Know when the change is coming">
-
-Em lasts two bars, C and D one each. Say the bar number on each beat 1: "**1**, 2, 3, 4, **2**, 2, 3, 4…"
+Bars 4 and 5 are silent, as if you'd got lost. Keep counting, get D ready, and jump back in.
 
 <ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Two bars, one bar, one bar" speed={80} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).8{bd ch 'Em'} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).8{bd ch 'D'} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
-
-<More title="In a real song">
-
-Most changes come every one, two or four bars. If you aren't sure, listen for the bass moving to a new note.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Get a song ready">
-
-Choose a slow song with three or four chords you know, and find its chord sheet.
-
-1. Listen once without playing. Tap your foot and count.
-2. Notice how many bars each chord lasts, and write them down: `| Em | Em | Am | Am |`
-3. Practise each change on its own until none of them stop you.
-
-<More title="If it sounds nearly right, but sour">
-
-Your chords are probably fine. Check the top of the sheet. It may ask for a [capo](/skills/capo-basics), or for every string [tuned down a half step](/skills/tuning-down-a-half-step). If it doesn't, check your own tuning.
-
-</More>
+<TabPlayer title="Chasing Cars, with a hole in it" speed={90} loop tex="\tempo 104 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+r.1{txt 'Lost!'} |
+r.1 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Exercise title="Play the whole song">
 
-Put the recording on and don't stop until it does.
+Put on "Chasing Cars" or "Three Little Birds" (A, D and E), with its chord sheet. Don't stop until the record does.
 
-1. Play it through at level 1 or 2.
-2. If you get lost, drop out and rejoin on a beat 1.
-3. If you made it to the end, go up a level.
+1. Listen once and tap your foot. How many bars does each chord last?
+2. Play it through at level 1.
+3. If you get lost, drop out and rejoin on a beat 1.
+4. Made it to the end? Go up a level.
 
 <More title="If it's too fast">
 
-Most video players have a speed setting. Slowing a song to 0.75 keeps its pitch the same. Go back to full speed as soon as you can.
+Most video players have a speed setting. Slowing a song to 0.75 keeps its pitch the same.
+
+</More>
+
+<More title="If it sounds sour">
+
+Check your tuning, then the top of the sheet. The song may need a [capo](/skills/capo-basics), or every string [tuned down](/skills/tuning-down-a-half-step).
 
 </More>
 
@@ -155,11 +136,20 @@ Turn the music down instead of strumming harder. You should be able to hear both
 
 </Exercise>
 
+<Exercise title="Join the band">
+
+Find a song you love with three or four chords you know. For the last chorus, make up your own part.
+
+1. Pick the chords one string at a time instead of strumming.
+2. Or strum only on 2 and 4.
+3. Or invent a strum, and go for it.
+
+</Exercise>
+
 <Done>
 
-- Play "Up and down the levels" at 100% without the beat moving
-- Keep up with "Keep up with a fast one" at level 2 for a minute
-- Play "Drop out and rejoin" at 100% and land on beat 1 every time
-- Play a whole song along with its recording, at any level, without stopping
+- Play "Let it grow" at 100% without the beat moving
+- Play "Fall off, climb back on" and land on beat 1 every time
+- Play a whole song along with its record, at any level, without stopping
 
 </Done>

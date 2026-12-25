@@ -72,6 +72,20 @@ describe('StrumCounter', () => {
     expect(strums('x32010', [[48, 55, 60]])).toEqual([[2, 5]]);
   });
 
+  test('names a string that should have been left out', () => {
+    const D = [50, 57, 62, 66];
+    const counter = () => new StrumCounter(parseChordSpec('xx0232'));
+    const stray = (midis: number[]) => {
+      const [c, audio] = [counter(), guitar(midis)];
+      const heard = hear(audio, RATE);
+      return Array.from({ length: 30 }, () => c.hear(heard, rms(audio))).find((strum) => strum)?.stray;
+    };
+    expect(stray(D)).toEqual([]);
+    expect(stray([40, ...D])).toEqual([0]);
+    // The open A is one of D's own notes, so it does no harm.
+    expect(stray([45, ...D])).toEqual([]);
+  });
+
   test('silence is not a strum', () => {
     expect(strums('022000', [[], EM, [], []])).toEqual([[]]);
   });

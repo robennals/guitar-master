@@ -1,8 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { checkTuning, noiseLevel, openStringNear, SENSITIVITY_RANGE, tunerReading } from '@/music/calibrate';
+import { checkTuning, noiseLevel, openStringNear, SENSITIVITY_RANGE, tunerPitch, tunerReading } from '@/music/calibrate';
 import { judge, STRICTNESS, type ExpectedNote, type Match, type Strictness } from '@/music/listen';
-import { detectPitch, rms, type DetectedPitch } from '@/music/pitch';
+import { rms } from '@/music/pitch';
 import { getListenSettings, silenceLevel, updateListenSettings, useListenSettings } from './listen-settings';
 import { hearNow, newFrame, type Microphone } from './listen-session';
 
@@ -32,7 +32,10 @@ const TRY_NOTES: { label: string; midi: number }[] = [
 /** Live readings, refreshed every UPDATE_MS. */
 interface Live {
   level: number;
-  pitch: DetectedPitch | null;
+  /** What the tuner hears, as a MIDI number. */
+  pitch: number | null;
+  /** The browser says the microphone is on, but nothing is arriving. */
+  dead: boolean;
   tryMatch: Match | 'silent';
 }
 
@@ -53,7 +56,7 @@ interface Props {
  */
 export function SoundCheck({ mic, onClose }: Props) {
   const settings = useListenSettings();
-  const [live, setLive] = useState<Live>({ level: 0, pitch: null, tryMatch: 'silent' });
+  const [live, setLive] = useState<Live>({ level: 0, pitch: null, dead: false, tryMatch: 'silent' });
   const [strings, setStrings] = useState<ReadonlyMap<number, number>>(new Map());
   const [measuringNoise, setMeasuringNoise] = useState(false);
   const [tryIndex, setTryIndex] = useState(0);
@@ -73,9 +76,8 @@ export function SoundCheck({ mic, onClose }: Props) {
       const level = rms(frame);
       noiseReadings.current?.push(level);
       // The tuner shows concert pitch, not pitch relative to the guitar's tuning, so it reads the raw pitch.
-      const raw = detectPitch(frame.subarray(frame.length - 4096), mic.sampleRate, silenceLevel(getListenSettings()));
-      const pitch = raw && raw.clarity >= 0.9 ? raw : null;
-      const open = pitch && openStringNear(pitch.midi);
+      const pitch = tunerPitch(frame, mic.sampleRate, silenceLevel(getListenSettings()));
+      const open = pitch === null ? null : openStringNear(pitch);
       if (open) {
         const kept = [...(readings.get(open.string) ?? []), open.cents].slice(-READINGS_KEPT);
         readings.set(open.string, kept);
@@ -87,7 +89,7 @@ export function SoundCheck({ mic, onClose }: Props) {
       const rank = (m: Match) => (m === 'exact' ? 2 : m === 'near' ? 1 : 0);
       const silent = !heard.pitch && heard.strength(note.midi) === 0;
       if (!silent && (rank(match) >= rank(held.match) || now > held.until)) held = { match, until: now + 600 };
-      setLive({ level, pitch, tryMatch: silent && now > held.until ? 'silent' : held.match });
+      setLive({ level, pitch, dead: mic.dead(), tryMatch: silent && now > held.until ? 'silent' : held.match });
     }, UPDATE_MS);
     return () => clearInterval(timer);
   }, [mic]);
@@ -106,7 +108,7 @@ export function SoundCheck({ mic, onClose }: Props) {
 
   const tuning = checkTuning(strings);
   const silence = silenceLevel(settings);
-  const reading = live.pitch && tunerReading(live.pitch.midi);
+  const reading = live.pitch === null ? null : tunerReading(live.pitch);
   const button = 'rounded-md border border-stone-300 px-3 py-2 text-sm min-h-11 disabled:opacity-50';
 
   return (
@@ -132,6 +134,7 @@ export function SoundCheck({ mic, onClose }: Props) {
           jump past the line and turn green. If it doesn&apos;t, turn up the sensitivity.
         </p>
         <LevelMeter level={live.level} silence={silence} />
+        {live.dead && <DeadMicrophone />}
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <button type="button" className={button} disabled={measuringNoise} onClick={measureNoise}>
             {measuringNoise ? 'Measuring… stay quiet' : 'Measure background noise'}
@@ -225,6 +228,15 @@ export function SoundCheck({ mic, onClose }: Props) {
         <TryResult match={live.tryMatch} />
       </div>
     </section>
+  );
+}
+
+/** Shown when the microphone is on but sends nothing at all. */
+export function DeadMicrophone() {
+  return (
+    <p role="alert" className="mt-2 text-sm text-red-800">
+      The microphone is on, but no sound is reaching this page. Reload the page and try again.
+    </p>
   );
 }
 

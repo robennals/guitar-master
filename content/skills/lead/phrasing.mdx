@@ -1,45 +1,67 @@
 ---
 id: phrasing
 title: "Repeating and varying a phrase"
-level: 6
 area: lead
 summary: "Build a solo from one short idea by repeating it and changing one thing at a time."
 requires: ["call-and-response"]
+tunes: ["Beethoven's Fifth (the opening)"]
 outline: false
 ---
 
-<Exercise title="Same phrase, new last note">
+<Exercise title="Beethoven's Fifth">
 
-Repeating a phrase makes it sound meant. Play it over Am ending on A, then over G with only the last note changed.
+The most famous four notes ever written. Then the same four again, a step lower.
 
-<TabPlayer title="Repeat the phrase, change the ending" speed={70} loop tex="\tempo 80 .
-5.3.8{ch 'Am'} 7.3.8 5.3.8 7.4.8 7.4.2 |
-r.1 |
-5.3.8{ch 'G'} 7.3.8 5.3.8 7.4.8 5.4.2 |
-r.1 |" />
+<TabPlayer title="Beethoven's Fifth, the opening" hand="fret 5" speed={70} loop tex="\tempo 110 .
+r.8 5.2.8 5.2.8 5.2.8 5.3.2 | r.1 | r.8 7.3.8 7.3.8 7.3.8 4.3.2 | r.1 |" />
+
+<More title="What we changed">
+
+He wrote it in C minor. This is in A minor, so it sits under your hand.
+
+</More>
 
 </Exercise>
 
 <Explain title="Say it again, changed">
 
-A short idea that keeps coming back is a **motif**. Listeners love recognising one, and love hearing it change even more.
+A short idea that keeps coming back is a **motif**. Beethoven built a whole symphony on that one.
 
-Play it once. Repeat it. Then change **one** thing, so the idea is still there.
+Repeat your idea so people know it. Then change **one** thing.
 
 | Change | For example |
 |---|---|
-| The ending | Finish on a different note |
-| The rhythm | Hold a note, or shorten one |
-| The start | Come in a beat later |
-| The length | Add a few notes on the end |
+| The notes | Same rhythm, lower |
+| The ending | Stop somewhere new |
+| The start | Come in a beat late |
+| The length | Add a few notes |
 
 </Explain>
 
-<Exercise title="One motif, four ways">
+<Exercise title="How Beethoven builds it">
 
-Bar 2 changes the ending. Bar 3 starts a beat late. Bar 4 runs on, to end on G.
+What comes next is the same rhythm, three times, climbing. He never stops to think of a new idea.
 
-<TabPlayer title="Repeat and vary a motif" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="Beethoven's Fifth, climbing" hand="fret 5" speed={50} loop tex="\tempo 120 .
+r.8 5.2.8 5.2.8 5.2.8 5.3.8 6.2.8 6.2.8 6.2.8 | 5.2.8 8.1.8 8.1.8 8.1.8 5.1.2 |" />
+
+</Exercise>
+
+<Exercise title="Beethoven joins the band">
+
+His rhythm, your box 1. Only the last note of each bar is a surprise.
+
+<TabPlayer title="Four notes over Am and G" hand="fret 5" speed={70} loop tex="\tempo 80 .
+r.8{ch 'Am'} 8.2.8 8.2.8 8.2.8 5.2.2 | r.8{ch 'Am'} 5.2.8 5.2.8 5.2.8 5.3.2 |
+r.8{ch 'G'} 7.3.8 7.3.8 7.3.8 8.2.2 | r.8{ch 'G'} 7.3.8 7.3.8 7.3.8 5.4{v}.2 |" />
+
+</Exercise>
+
+<Exercise title="A blues motif, four ways">
+
+A bend this time. Bar 2 changes the ending, bar 3 comes in late, and bar 4 runs on.
+
+<TabPlayer title="One motif, changed three times" hand="fret 5" speed={60} loop tex="\tempo 80 .
 8.2{b (0 4)}.4{txt 'The motif'} 5.1.8 8.2.8 5.2.2 |
 8.2{b (0 4)}.4{txt 'New ending'} 5.1.8 8.2.8 7.3{v}.2 |
 r.4 8.2{b (0 4)}.4{txt 'New start'} 5.1.8 8.2.8 5.2.4 |
@@ -47,71 +69,25 @@ r.4 8.2{b (0 4)}.4{txt 'New start'} 5.1.8 8.2.8 5.2.4 |
 
 </Exercise>
 
-<Exercise title="Three places to start">
+<Exercise title="A solo from one idea">
 
-The same phrase starts on beat 1, then just before a bar, then on beat 2. Starting before the bar is called a **pickup**.
+Hum something short and find it in box 1. Play it twice, then change one thing. See how long it lasts before you need a new one.
 
-<TabPlayer title="One phrase, three starts" speed={70} loop tex="\tempo 80 .
-5.2.8{txt 'On beat 1'} 8.2.8 5.1.4 7.4{v}.2 |
-r.2 r.4 5.2.8{txt 'Pickup'} 8.2.8 |
-5.1.4 5.4{v}.2 r.4 |
-r.4 5.2.8{txt 'On beat 2'} 8.2.8 5.1.4 5.4{v}.4 |" />
-
-</Exercise>
-
-<Exercise title="Plain, then shaped">
-
-The same notes twice. The second time, a hammer-on, a slide and vibrato give them a voice.
-
-<TabPlayer title="Plain, then shaped" speed={70} loop tex="\tempo 80 .
-5.3.8{txt 'Plain'} 7.3.8 5.2.8 8.2.8 7.3.2 |
-5.3{h}.8{txt 'Shaped'} 7.3.8 5.2{sl}.8 8.2.8 7.3{v}.2 |" />
-
-<More title="Loud and soft count too">
-
-Pick the note you care about most a little harder than the ones around it. It's often the long one at the end.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Sing it, then find it">
-
-Over the band, hum a short phrase and stop. Find it in box 1 and play it back.
-
-<TabPlayer title="Backing: Am – G loop" backing speed={80} loop tex="\tempo 80 .
+<TabPlayer title="Backing: Am and G" backing speed={80} loop tex="\tempo 80 .
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
 
-<More title="Why sing first?">
+<More title="Nothing comes to mind?">
 
-Your voice has to breathe, so sung phrases come with gaps built in. They also move the way a tune does, not the way fingers like to run.
-
-</More>
-
-<More title="If you can't find it">
-
-Hum just three notes. Find the first one, then ask whether each next note goes up or down.
+Start with Beethoven's rhythm on any note you like.
 
 </More>
 
-</Exercise>
+<More title="Why hum first?">
 
-<Exercise title="A solo from a few ideas">
-
-Three minutes. Play each idea at least twice, changing one thing, before you move on. Leave gaps.
-
-<TabPlayer title="Backing: Am – G loop" backing speed={80} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).4{bu} (0.5 2.4 2.3 1.2 0.1).8{bu} (0.5 2.4 2.3 1.2 0.1).8{bd} (0.5 2.4 2.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
-
-<More title="If every phrase is the same length">
-
-Mix them up: a one-beat stab, a one-bar sentence, then a line that lasts two bars.
+Your voice has to breathe, so sung phrases come with gaps built in. They move like a tune, not the way fingers like to run.
 
 </More>
 
@@ -119,10 +95,9 @@ Mix them up: a one-beat stab, a one-bar sentence, then a line that lasts two bar
 
 <Done>
 
-- Play one short idea four ways: new ending, new rhythm, new start, longer
-- Play "One motif, four ways" and "Three places to start" at 100%
+- Play "How Beethoven builds it" at 80%
+- Play "A blues motif, four ways" at 100%
 - Hum a phrase, then find it in box 1
-- Solo for three minutes without leaving an idea after one go
-- Hear ideas coming back when you record yourself
+- Solo for two minutes on one idea, changing one thing at a time
 
 </Done>

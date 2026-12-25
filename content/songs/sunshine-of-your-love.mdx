@@ -9,7 +9,7 @@ outline: false
 arrangements:
   - id: riff-one-note
     title: "The riff, one note at a time"
-    requires: ["reading-tab", "picking-single-strings", "fretting-a-clean-note", "counting-beats", "reading-tabs-online"]
+    requires: ["reading-tab", "picking-single-strings", "reading-tabs-online", "one-finger-per-fret", "higher-positions", "shifting", "strumming-eighth-notes"]
     tabs:
       - { label: "Ultimate Guitar — tab whose first section is the riff as single notes on the G and D strings (version 1)", url: "https://tabs.ultimate-guitar.com/tab/cream/sunshine-of-your-love-tabs-15966" }
   - id: riff-with-bend
@@ -50,18 +50,21 @@ play the same ten notes together. That's why it sounds so heavy.
 The best news for a beginner: the riff is **single notes, one at a time**.
 You don't need any chords to play it. If you can [read tab](/skills/reading-tab),
 [pick one string](/skills/picking-single-strings) and
-[fret a clean note](/skills/fretting-a-clean-note), you can play the riff
+[move your hand along the neck](/skills/shifting), you can play the riff
 at the same pitch as the record, using only two strings near the bottom of
 the neck. Later arrangements move it to where Clapton plays it, add the small
 bend he gives one note, strum the chords, and work towards his solo.
 
 ## Key and progression
 
-- **Key:** D. The riff uses notes from the D blues scale (D, F, G, A♭, A, C),
+- **Key:** D. The riff uses notes from the D blues [scale](/skills/the-major-scale) (D, F, G, A♭, A, C),
   so it sounds bluesy and dark even though the song is in D.
-- **Tuning:** standard (E A D G B E). No capo.
+- **Tuning:** standard (E A D G B E). No [capo](/skills/capo-basics).
 - **Tempo:** about 116 beats per minute, four beats to the bar.
 - **The riff:** two bars, ten notes: **D D C D, A A♭, G, D F D**.
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Section | Chords | In Roman numerals |
 |---|---|---|
@@ -87,7 +90,7 @@ stops and the whole band hits chords together.
   gaps: Ginger Baker hits his toms hard on beats 1 and 3, a tribal pattern
   rather than a normal rock beat.
 - **The chorus breaks the loop.** After the riff has gone round and round,
-  the chorus jumps to A (the V chord), then C and G. C isn't in the key of D.
+  the chorus jumps to A (the V chord), then C and G. C isn't [in the key](/skills/what-a-key-is) of D.
   It's borrowed from D minor, and it gives the chorus a big, open,
   rock-anthem sound.
 
@@ -100,13 +103,15 @@ version, further down, is higher up the neck.
 ### 1. Learn the notes
 
 Put your hand so your **index finger** covers fret 5, your **middle finger**
-fret 6 and your **ring finger** fret 7. Then you never have to move your hand.
+fret 6 and your **ring finger** fret 7. Your hand stays there for
+everything except one low note, the F.
 
 - **D D C D:** G string, fret 7, 7, 5, 7. Ring, ring, index, ring.
 - **A, A♭, G:** D string, fret 7, 6, 5. Ring, middle, index. Each note is one
   fret lower than the last.
-- **D F D:** D string, open (no finger), fret 3, open. Use your index or
-  middle finger for fret 3.
+- **D F D:** D string, open (no finger), fret 3, open. Slide your
+  hand back two frets so your index finger plays fret 3, then move it back to
+  fret 5 while the open string rings.
 
 **Play the ten notes, one per beat.** Count "1, 2, 3, 4" out loud and play one
 note on each count. Start at 60% speed. Don't worry about the record's rhythm
@@ -114,6 +119,7 @@ yet; just get the notes clean.
 
 <TabPlayer
   title="The riff's notes, one per beat (our simplified version)"
+  hand="frets 5, 3"
   speed={60}
   loop
   tex="\tempo 116 . 7.3.4{txt 'Index at fret 5'} 7.3.4 5.3.4 7.3.4 | 7.4.4 6.4.4 5.4.4 0.4.4 | 3.4.4 0.4.4 r.2 |"
@@ -137,6 +143,7 @@ counting out loud and let the silences happen. Tap your foot on the numbers.
 
 <TabPlayer
   title="The riff with its rhythm (our simplified version)"
+  hand="frets 5, 3"
   speed={60}
   loop
   tex="\tempo 116 . 7.3.8{txt 'Index at fret 5'} 7.3.8 5.3.8 7.3.8 7.4.8 r.8 6.4.8 r.8 | r.8 5.4.8 r.8 0.4.8 3.4.4 0.4.4 |"
@@ -174,6 +181,7 @@ metronome.
 
 <TabPlayer
   title="The riff with the bend on F (our simplified version)"
+  hand="frets 10, 8"
   speed={60}
   loop
   tex="\tempo 116 . 12.4.8{txt 'Index at fret 10'} 12.4.8 10.4.8 12.4.8 12.5.8 r.8 11.5.8 r.8 | r.8 10.5.8 r.8 10.6.8 8.5{b (0 1)}.4{txt 'Index back to fret 8'} 10.6.4 |"
@@ -188,6 +196,7 @@ fingers make exactly the same movements.
 
 <TabPlayer
   title="The riff on G (our simplified version)"
+  hand="frets 10, 8"
   speed={60}
   loop
   tex="\tempo 116 . 12.3.8{txt 'Same shape, one string thinner'} 12.3.8 10.3.8 12.3.8 12.4.8 r.8 11.4.8 r.8 | r.8 10.4.8 r.8 10.5.8 8.4{b (0 1)}.4 10.5.4 |"
@@ -202,7 +211,7 @@ fingers make exactly the same movements.
 ## Playing it: strummed with open chords
 
 If you'd rather strum along, every part of the song works with open chords.
-This is a simplification: on the record the chorus chords are barre and power
+This is a simplification: on the record the chorus chords are [barre](/skills/barring-basics) and power
 chords, hit short and hard.
 
 <ChordRow>
@@ -283,6 +292,7 @@ it matches F♯.
 
 <TabPlayer
   title="A bend, a hammer-on and vibrato in D major pentatonic (our own drill)"
+  hand="fret 7"
   speed={60}
   loop
   tex="\tempo 116 . 9.3{b (0 4)}.4{txt 'D major pentatonic, index at fret 7'} 7.3.4 7.4{h}.8 9.4.8 7.3.4 | 7.3{h}.8 9.3.8 10.2.4 7.2.4 7.3{v}.4 |"
@@ -302,7 +312,7 @@ lower, the same box shape with your index at fret 7) and hear how much sweeter i
 
 To [write a riff](/skills/writing-a-riff) in this style:
 
-1. Start on the root, and play it twice.
+1. Start on the [root](/skills/why-major-and-minor-sound-different), and play it twice.
 2. Dip one note below and come back.
 3. **Walk down one fret at a time** through the flattened fifth.
 4. Leave a **gap** in the second bar so notes land between the beats.
@@ -320,7 +330,7 @@ To [write a riff](/skills/writing-a-riff) in this style:
 <Callout kind="warning">
 **Check against the recording.** Where the sources differ:
 
-- **Tuning.** You may hear that the song is tuned down a half step. We found
+- **Tuning.** You may hear that the song is tuned down a [half step](/skills/semitones). We found
   no source for that: every tab we checked gives standard tuning and the key
   of D, and standard tuning matches the record.
 - **Tempo.** One transcription marks it at 114 beats per minute, another at
@@ -333,7 +343,7 @@ To [write a riff](/skills/writing-a-riff) in this style:
 - **Where to play F.** Most tabs play it on the A string at fret 8; some on the
   low E string at fret 13. Same note.
 - **The chorus chords.** Chord sheets agree on A, C and G, but the record
-  plays them as barre and power chords, and sheets differ on exactly how long
+  plays them as barre and [power chords](/skills/power-chords), and sheets differ on exactly how long
   each chord lasts.
 - **The solo.** Tabs agree on the shape (bends on the G string first, then
   higher up the B string) but differ on individual bends and slides.

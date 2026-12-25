@@ -1,22 +1,22 @@
 ---
 id: stopping-the-strings
 title: "Stopping the strings"
-level: 2
 area: rhythm
 summary: "Cut a chord short with the side of your picking hand, so the silence is in time too."
 requires: ["strumming-quarter-notes", "open-chord-a", "long-and-short-notes"]
+tunes: ["Blue Suede Shoes"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="Strum, then stop">
+<Exercise title="Two hits, then nothing">
 
-Let the chord ring for two beats. On beat 3, lay the side of your picking hand across all the strings and leave it there.
+Strum A twice. On beat 3, lay the side of your picking hand across all the strings and leave it there.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<ChordDiagram name="A" frets="x02220" fingers="001230" />
 
-<TabPlayer title="Em: two beats of sound, two of silence" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} r.2{txt 'Stop'} |" />
+<TabPlayer title="A: two hits, then silence" speed={60} loop tex="\tempo 100 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |" />
 
 <More title="Which part of the hand?">
 
@@ -36,82 +36,92 @@ You're hitting the strings. Lay your hand down gently, as if closing a book.
 
 A chord goes on ringing until something stops it. So a gap in the music is something you **play**: your hand comes down on a beat, just as a strum does.
 
-Keep holding the chord with your other hand. Then it's ready for the next strum.
+Keep holding the chord with your other hand, ready for the next strum.
 
-<Beats label="Strum on 1, stop on 3" pattern="2 r2" />
+<Beats label="Hit, hit, stop" pattern="1 1 r2" />
 
 </Explain>
 
-<Exercise title="On, off, on, off">
+<Exercise title="Blue Suede Shoes, the opening">
 
-Now each chord lasts one beat. Strum on 1 and 3, stop on 2 and 4.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Em, stopped every other beat" speed={50} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} r.4 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} r.4 |" />
-
-</Exercise>
-
-<Exercise title="Stop on beat 4">
-
-Three strums, then silence. Lift your hand off again in time for beat 1.
+That's how it starts: two hits, and a hole for the singer to jump into. Then the band crashes in.
 
 <ChordDiagram name="A" frets="x02220" fingers="001230" />
 
-<TabPlayer title="A with a stop on beat 4" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop'} |" />
+<TabPlayer title="Blue Suede Shoes, the opening" speed={50} loop tex="\tempo 170 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
 
-</Exercise>
+<More title="What we changed">
 
-<Exercise title="Strum, strum, stop, strum">
+The hits come at slightly different moments on different records. Carl Perkins wrote it, and Elvis's version came soon after.
 
-The stop comes in the middle, so you have one beat to get your hand down and back up.
-
-<ChordDiagram name="A" frets="x02220" fingers="001230" />
-
-<TabPlayer title="A with a stop on beat 3" speed={50} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop'} (0.5 2.4 2.3 2.2 0.1).4{bd} |" />
+</More>
 
 </Exercise>
 
 <Exercise title="Change in the silence">
 
-Stop on beat 4 and change chord while your picking hand keeps the strings quiet.
+Stop on beat 4, and change chord while your picking hand keeps the strings quiet.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="A and E, changing in the gap" speed={50} loop tex="\tempo 80 .
+<TabPlayer title="A, D, A, E, changing in the gap" speed={50} loop tex="\tempo 120 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop, and move'} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} r.4{txt 'Stop, and move'} |
 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Stop, and move'} |
 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4{txt 'Stop, and move'} |" />
 
 </Exercise>
 
-<Exercise title="Stops that sound like rock">
+<Exercise title="Blue Suede Shoes, the verse">
 
-Two stops in each chord: one in the middle, then one to change in. Keep it going for two minutes.
+The hits, then the whole band. Stop on beat 4 whenever the chord is about to change.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="A and E with stops" speed={50} loop tex="\tempo 90 .
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} |
+<TabPlayer title="Blue Suede Shoes, a whole verse" speed={45} loop tex="\tempo 170 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} r.2{txt 'Stop'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Move to D'} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} r.4{txt 'Move to A'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4{txt 'Move to E'} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4{txt 'Move to A'} |" />
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} r.4{txt 'Move to A'} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} r.4 |" />
+
+</Exercise>
+
+<Exercise title="Put the holes anywhere">
+
+One chord, four beats, and you choose which are silent. A stop where nobody expects it makes people look up.
+
+1. Strum A on 1, 2 and 4, and stop on 3.
+2. Strum on 1 and 4 only.
+3. Find one you like, and keep it going for four bars.
+4. Now change chord in the silence.
 
 </Exercise>
 
 <Done>
 
-- Stop Em on the beat with no thump and no string still ringing
-- Play "On, off, on, off" at 100% with sound and silence the same length
-- Play "Change in the silence" at 100% with the next chord on beat 1
-- Keep "Stops that sound like rock" going for two minutes at 100%
+- Stop a chord on the beat, with no thump and nothing still ringing
+- Play "Change in the silence" at 100%
+- Play "Blue Suede Shoes, the verse" at 70%
+- Make up a rhythm with a hole in it
 
 </Done>

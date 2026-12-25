@@ -1,101 +1,92 @@
 ---
 id: the-major-scale
 title: "The major scale"
-level: 2
 area: theory
-summary: "Seven notes from any starting note, using one pattern of steps: 2-2-1-2-2-2-1."
-requires: ["what-a-key-is", "semitones"]
+summary: "Joy to the World is a major scale, played downwards. One pattern of steps makes them all."
+requires: ["what-a-key-is", "semitones", "shifting", "strumming-eighth-notes"]
+tunes: ["Joy to the World"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="Climb one string">
+<Exercise title="Joy to the World">
 
-Each time you move, say how many semitones you went up: "two" or "one".
+This carol starts with eight notes in a row, straight down from C to C.
 
-<TabPlayer title="From A to the next A" speed={60} loop tex="\tempo 80 .
-0.5.4 2.5.4 4.5.4 5.5.4 |
-7.5.4 9.5.4 11.5.4 12.5.4 |" />
+<TabPlayer title="Joy to the World, the first line" hand="fret 1" speed={60} loop tex="\tempo 130 .
+1.2.2 0.2.4{d} 2.3.8 |
+0.3.2{d} 3.4.4 |
+2.4.2 0.4.2 |
+3.5.1 |" />
+
+<More title="If it sounds like a list">
+
+The rhythm makes it a carol. Hold the first note, then hurry the third one in.
+
+</More>
+
+</Exercise>
+
+<Exercise title="And back up again">
+
+The next line climbs home again. Together they use every note from C to C.
+
+<TabPlayer title="Joy to the World, two lines" hand="fret 1" speed={60} loop tex="\tempo 130 .
+1.2.2 0.2.4{d} 2.3.8 |
+0.3.2{d} 3.4.4 |
+2.4.2 0.4.2 |
+3.5.2{d} 0.3.4 |
+2.3.2{d} 2.3.4 |
+0.2.2{d} 0.2.4 |
+1.2.1 |" />
+
+</Exercise>
+
+<Exercise title="See the gaps">
+
+The same line on one string. Watch your hand: some jumps are two frets, and some are only one.
+
+<TabPlayer title="Joy to the World on string 2" hand="frets 10, 8, 5, 1" speed={45} loop tex="\tempo 130 .
+13.2.2 12.2.4{d} 10.2.8 |
+8.2.2{d} 6.2.4 |
+5.2.2 3.2.2 |
+1.2.1 |" />
 
 </Exercise>
 
 <Explain title="The pattern">
 
-You just played a **major scale**, and you said its pattern:
+Those seven notes, and home again, are a **major scale**. Going up, the steps in semitones are always:
 
 **2, 2, 1, 2, 2, 2, 1**
 
-Start on any note, take those steps, and you get that note's major scale: seven notes, then home again an octave up.
+Start on any note, take those steps, and you have that note's major scale.
 
-You may also see it written **W W H W W W H**, for whole and half steps.
-
-<Fretboard notes="5:0,5:2,5:4,5:5,5:7,5:9,5:11,5:12" from={0} to={12} labels="names" />
+<Fretboard notes="2:1,2:3,2:5,2:6,2:8,2:10,2:12,2:13" from={0} to={13} labels="names" />
 
 </Explain>
 
-<Exercise title="The same steps from C">
+<Exercise title="Joy to the World in G">
 
-Up the B string this time. Say the note names as you climb. Do you need any sharps?
+Start from G and take the same steps. One note has to be sharp now: F♯, under your little finger.
 
-<TabPlayer title="C major on one string" speed={60} loop tex="\tempo 80 .
-1.2.4 3.2.4 5.2.4 6.2.4 |
-8.2.4 10.2.4 12.2.4 13.2.4 |" />
+<TabPlayer title="Joy to the World in G" hand="fret 1" speed={50} loop tex="\tempo 130 .
+0.3.2 4.4.4{d} 2.4.8 |
+0.4.2{d} 3.5.4 |
+2.5.2 0.5.2 |
+3.6.1 |" />
 
-<More title="Check">
+<More title="Why F♯?">
 
-No: C D E F G A B C. The letters with nothing between them, E–F and B–C, land exactly where the pattern has a 1.
-
-</More>
-
-</Exercise>
-
-<Exercise title="C without moving your hand">
-
-The same eight notes, an octave lower and spread across four strings. Now they're all within reach.
-
-<TabPlayer title="C major across the strings" speed={60} loop tex="\tempo 80 .
-3.5.4 0.4.4 2.4.4 3.4.4 |
-0.3.4 2.3.4 0.2.4 1.2.4 |" />
-
-</Exercise>
-
-<Exercise title="From G">
-
-Say the note names as you climb. One of them has to be sharp to keep the pattern.
-
-<TabPlayer title="G major scale" speed={60} loop tex="\tempo 80 .
-3.6.4 0.5.4 2.5.4 3.5.4 |
-0.4.4 2.4.4 4.4.4 0.3.4 |" />
-
-<More title="Check">
-
-G A B C D E F♯ G. The pattern needs 2 semitones after E, and that's F♯. A plain F would be only 1.
+Play the second note at fret 3 and the carol goes wrong. The last step up to home is always 1 semitone, and that's F♯.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Work out D major">
+<Explain title="Every key has its seven">
 
-Name the notes from D using the pattern. Then play the scale and see if you were right.
-
-<TabPlayer title="D major scale" speed={60} loop tex="\tempo 80 .
-0.4.4 2.4.4 4.4.4 0.3.4 |
-2.3.4 4.3.4 2.2.4 3.2.4 |" />
-
-<More title="Check">
-
-D E F♯ G A B C♯ D. It has two sharps, F♯ and C♯.
-
-</More>
-
-</Exercise>
-
-<Explain title="A scale and its key">
-
-A song in the key of G gets most of its notes from the G major scale, with G as home. It may borrow another note for colour, but these seven are its usual set.
-
-Each letter is used once. That's why G has an F♯, not a G♭.
+A song in the key of G gets most of its notes from the G major scale. Each letter comes once. The sharps keep the steps right.
 
 | Key | Its seven notes |
 |---|---|
@@ -106,23 +97,25 @@ Each letter is used once. That's why G has an F♯, not a G♭.
 
 </Explain>
 
-<Exercise title="A tune from the scale">
+<Exercise title="Your own carol">
 
-Every note here is from G major. It climbs through F♯ to G, then walks back down to the low G.
+These are the notes of G major. Start on the open G, wander anywhere among them, and come back.
 
-<TabPlayer title="A tune in G major" speed={60} loop tex="\tempo 80 .
-0.4.4 2.4.4 4.4.4 0.3.4 |
-0.4.2 2.5.2 |
-3.5.4 2.5.4 0.5.4 2.6.4 |
-3.6.1 |" />
+<Fretboard notes="4:0,4:2,4:4,3:0,3:2,2:0,2:1,2:3,1:0,1:2,1:3" from={0} to={4} labels="names" />
+
+<More title="If you're stuck">
+
+Use the rhythm of "Joy to the World" with different notes. Or go down three, up one, down three.
+
+</More>
 
 </Exercise>
 
 <Done>
 
-- Say the major scale pattern: 2, 2, 1, 2, 2, 2, 1
-- Play "C without moving your hand" and "From G" from memory
-- Write out G major and D major from the pattern
-- Play "A tune from the scale" at 100%
+- Say the steps: 2, 2, 1, 2, 2, 2, 1
+- Play "Joy to the World" in C and in G at 100%
+- Say which note is sharp in G major
+- Make up a tune that ends on G
 
 </Done>

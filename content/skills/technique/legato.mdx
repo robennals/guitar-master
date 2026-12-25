@@ -1,19 +1,19 @@
 ---
 id: legato
 title: "Legato runs"
-level: 7
 area: technique
-summary: "Fast, flowing lines with one pick stroke per string, using hammer-ons, pull-offs and slides."
-requires: ["hammer-ons-and-pull-offs", "slides", "major-scale-shapes", "sixteenth-note-picking", "swing"]
+summary: "Let the pick rest: hammer-ons and pull-offs turn a stream of notes into one long breath."
+requires: ["hammer-ons-and-pull-offs", "slides", "major-scale-shapes", "sixteenth-note-picking", "swing", "three-beats-in-a-bar", "muting-unused-strings"]
+tunes: ["Jesu, Joy of Man's Desiring (Bach)"]
 outline: false
 ---
 
 <Exercise title="One pick, a whole bar">
 
-Pick fret 5 once, then hammer and pull for the whole bar. Index on 5, middle on 7, little finger on 9. Make the last note as loud as the first.
+Pick once, then hammer and pull until the bar ends. Index at fret 4, middle at 5, little finger at 7. Make the last note as loud as the first.
 
-<TabPlayer title="One-pick roll on the G string" speed={50} loop tex="\tempo 80 .
-:16 5.3{h} 7.3{h} 9.3{h} 7.3{h} 5.3{h} 7.3{h} 9.3{h} 7.3{h} 5.3{h} 7.3{h} 9.3{h} 7.3{h} 5.3{h} 7.3{h} 9.3{h} 7.3 |" />
+<TabPlayer title="One-pick roll on the G string" hand="fret 4" speed={50} loop tex="\tempo 70 \ts 3 4 .
+:8{tu 3} 4.3{h} 5.3{h} 7.3{h} 5.3{h} 4.3{h} 5.3{h} 7.3{h} 5.3{h} 4.3 |" />
 
 <More title="If it fades out">
 
@@ -23,41 +23,24 @@ Hammer from higher and faster, and flick each pull-off so that it plucks the str
 
 </Exercise>
 
-<Explain title="Three notes on every string">
+<Explain title="Smooth, on purpose">
 
-A legato run is that same idea on every string: pick once, then let your fretting hand play the rest.
+Playing this way is called **legato**, Italian for "tied together". You pick when you reach a new string, and your fretting hand does the rest.
 
-It helps to have three notes on each string. This is the C major scale, laid out that way from the low A.
+This is G major with your index finger at fret 4. The tune on the next card lives here.
 
-<Fretboard notes="6:5,6:7,6:8,5:5,5:7,5:8,4:5,4:7,4:9,3:5,3:7,3:9,2:6,2:8,2:10,1:7,1:8,1:10" from={5} to={10} labels="names" />
-
-</Explain>
-
-<Explain title="Which fingers">
-
-There are only three stretches. Your index always starts and your little finger always ends.
-
-Your hand moves up a fret for the B string, and another for the high E.
-
-| Strings | Frets | Fingers |
-|---|---|---|
-| Low E and A | 5 7 8 | Index, ring, little |
-| D and G | 5 7 9 | Index, middle, little |
-| B | 6 8 10 | Index, middle, little |
-| High E | 7 8 10 | Index, middle, little |
+<Fretboard notes="5:5,4:4,4:5,4:7,3:4,3:5,3:7,2:5,2:7,2:8" from={3} to={9} labels="names" />
 
 </Explain>
 
-<Exercise title="One string at a time">
+<Exercise title="Jesu, Joy of Man's Desiring">
 
-Up and back on each string, picking once a beat. Before you come down, have all three fingers on the string.
+Bach wrote this for an orchestra, all on one breath. Where two notes are joined by a curved line, pick only the first.
 
-<TabPlayer title="Three notes per string, one string at a time" speed={60} loop tex="\tempo 80 .
-:8{tu 3} 5.6{h} 7.6{h} 8.6 8.6{h} 7.6{h} 5.6 5.5{h} 7.5{h} 8.5 8.5{h} 7.5{h} 5.5 |
-5.4{h} 7.4{h} 9.4 9.4{h} 7.4{h} 5.4 5.3{h} 7.3{h} 9.3 9.3{h} 7.3{h} 5.3 |
-6.2{h} 8.2{h} 10.2 10.2{h} 8.2{h} 6.2 7.1{h} 8.1{h} 10.1 10.1{h} 8.1{h} 7.1 |" />
+<TabPlayer title="Jesu, Joy: the opening" hand="fret 4" speed={50} loop tex="\tempo 70 \ts 3 4 .
+:8{tu 3} r 5.4{h} 7.4 4.3 7.3{h} 5.3 5.3 5.2 7.3 | 7.3 8.2{h} 7.2{h} 8.2 7.3{h} 4.3 5.4{h} 7.4 4.3 |" />
 
-<More title="If the picked note sticks out">
+<More title="If the picked notes stick out">
 
 Pick more softly and hammer harder, until you can't hear which note was picked.
 
@@ -65,94 +48,61 @@ Pick more softly and hammer harder, until you can't hear which note was picked.
 
 </Exercise>
 
-<Explain title="Quiet hands">
+<Exercise title="The part that tumbles down">
 
-With so little picking, stray strings stand out. Both hands help [keep them quiet](/skills/muting-unused-strings).
+What comes next climbs to E, then tumbles to the low D and turns for home.
 
-| Strings | What keeps them quiet |
-|---|---|
-| Thicker ones | The side of your picking hand, moving across as you climb |
-| The next thicker one | The tip of your index finger, just touching it |
-| Thinner ones | The underside of your fingers, lying lightly across them |
-
-</Explain>
-
-<Exercise title="The full run">
-
-Up all six strings and back without a break. Pick only six times each way.
-
-<TabPlayer title="Three-notes-per-string run, up and down" speed={60} loop tex="\tempo 80 .
-:8{tu 3} 5.6{h} 7.6{h} 8.6 5.5{h} 7.5{h} 8.5 5.4{h} 7.4{h} 9.4 5.3{h} 7.3{h} 9.3 |
-6.2{h} 8.2{h} 10.2 7.1{h} 8.1{h} 10.1 10.1{h} 8.1{h} 7.1 10.2{h} 8.2{h} 6.2 |
-9.3{h} 7.3{h} 5.3 9.4{h} 7.4{h} 5.4 8.5{h} 7.5{h} 5.5 8.6{h} 7.6{h} 5.6 |" />
+<TabPlayer title="Jesu, Joy: the answer" hand="fret 4" speed={50} loop tex="\tempo 70 \ts 3 4 .
+:8{tu 3} 5.3{h} 7.3 5.2 7.3{h} 5.3{h} 4.3 7.4 4.3 5.4 | 4.4{h} 5.4{h} 7.4 5.5 4.4{h} 7.4 5.3{h} 4.3 7.4 | :4 5.4.2{d} |" />
 
 <More title="If the notes bunch up">
 
-Legato notes like to rush, mostly just before a new string. Say "1-trip-let 2-trip-let" as you play.
+These notes like to rush, mostly just before a new string. Say "1-trip-let 2-trip-let" as you play.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Box 1 without the pick">
+<Exercise title="All in one breath">
 
-Now only two notes on each string, so you change string twice as often. Pull off all the way down, then hammer all the way up.
+Both halves together. Lean very lightly on the first note of each three, and let the others float.
 
-<TabPlayer title="A minor pentatonic, legato down and up" speed={50} loop tex="\tempo 80 .
-:16 8.1{h} 5.1 8.2{h} 5.2 7.3{h} 5.3 7.4{h} 5.4 7.5{h} 5.5 8.6{h}.8 5.6.4 |
-:16 5.6{h} 8.6 5.5{h} 7.5 5.4{h} 7.4 5.3{h} 7.3 5.2{h} 8.2 5.1{h}.8 8.1{h}.8 5.1.8 |" />
+<TabPlayer title="Jesu, Joy: the whole tune" hand="fret 4" speed={50} loop tex="\tempo 70 \ts 3 4 .
+:8{tu 3} r 5.4{h} 7.4 4.3 7.3{h} 5.3 5.3 5.2 7.3 | 7.3 8.2{h} 7.2{h} 8.2 7.3{h} 4.3 5.4{h} 7.4 4.3 |
+5.3{h} 7.3 5.2 7.3{h} 5.3{h} 4.3 7.4 4.3 5.4 | 4.4{h} 5.4{h} 7.4 5.5 4.4{h} 7.4 5.3{h} 4.3 7.4 | :4 5.4.2{d} |" />
 
-</Exercise>
+<More title="If other strings hum along">
 
-<Exercise title="Slide up the neck">
+With so little picking, stray strings stand out. Rest your picking palm on the thicker ones, and let the underside of your index finger lie across the thinner ones.
 
-On each string: pick, hammer on, then slide that same finger up. The slide carries your hand to the next position.
+</More>
 
-<TabPlayer title="Pentatonic run with slides" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 5.5{h} 7.5{sl} 10.5 7.4{h} 10.4{sl} 12.4 9.3{h} 12.3{sl} 14.3 13.2{h} 15.2{sl} 17.2 |
-:2 17.1 r |" />
+<More title="What we changed">
 
-</Exercise>
+The last note is ours, to bring it home. Bach's line keeps running.
 
-<Exercise title="Slide back down">
-
-Pick, pull off to your index, then slide your index down. You finish on the low A in box 1.
-
-<TabPlayer title="Pentatonic run sliding down" speed={50} loop tex="\tempo 80 .
-:8{tu 3} 17.1{h} 15.1{sl} 12.1 15.2{h} 13.2{sl} 10.2 12.3{h} 9.3{sl} 7.3 10.4{h} 7.4{sl} 5.4 |
-7.5{h} 5.5{sl} 3.5 :4 5.6 r r |" />
+</More>
 
 </Exercise>
 
-<Exercise title="A burst in a picked line">
+<Exercise title="Now rock it">
 
-Alternate-pick the eighth notes. Then pull off for two beats of sixteenths, picking once per string. Don't let the burst rush.
+The same notes over G, C and D. Try Bach's bits in any order, pick as little as you can, and end each idea on a long note.
 
-<TabPlayer title="Alternate picking with a legato burst" speed={50} loop tex="\tempo 80 .
-:8 5.3 7.3 5.2 8.2 :16 8.1{h} 5.1 8.2{h} 5.2 7.3{h} 5.3 7.4{h} 5.4 |
-:8 5.4 7.4 5.3 7.3 :2 5.2 |" />
-
-</Exercise>
-
-<Exercise title="Use it in a solo">
-
-Improvise with the three-note shape over this C major backing. Mix short legato bursts with picked notes, and end each phrase on a long note.
-
-<TabPlayer title="Backing: C – F – C – G" backing speed={80} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bu} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |" />
+<TabPlayer title="Backing: G – C – G – D" backing speed={80} loop tex="\tempo 90 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} r.8 (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |" />
 
 </Exercise>
 
 <Done>
 
-- Play "One pick, a whole bar" at 100%, with the last notes as loud as the first
-- Loop "The full run" for two minutes at 100%, picking six times each way
-- Stop suddenly in any run and hear nothing else ringing
-- Play both slide runs at 100%, landing every slide on its fret
-- Play "A burst in a picked line" at 100% without rushing
-- Drop a legato run into a solo and come out of it in time
+- Play "One pick, a whole bar" at 100%, with the last note as loud as the first
+- Play "Jesu, Joy of Man's Desiring" at 100%, with every joined note clear
+- Play "All in one breath" at 80% without rushing
+- Stop suddenly, and hear nothing else ringing
+- Make up a run over the backing with only a few picks
 
 </Done>

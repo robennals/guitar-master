@@ -1,10 +1,10 @@
 ---
 id: easy-f-chord
 title: "The easy F"
-level: 2
 area: chords
 summary: "Press two strings with one finger to play a four-string F."
 requires: ["open-chord-c", "open-chord-d", "open-chord-g", "open-chord-am", "anchor-fingers"]
+tunes: ["Imagine (the verse chords)", "House of the Rising Sun"]
 newChords: ["xx3211/003211"]
 outline: false
 videos:
@@ -13,19 +13,19 @@ videos:
 
 <Explain title="One finger, two strings">
 
-F needs two neighbouring strings at fret 1. Lay your index **flat** across both. One finger pressing several strings is called a **barre** (say "bar").
+F needs two neighbouring strings at fret 1. Lay your index finger **flat** across both.
 
-Bigger barres cover all six strings. This small one is enough to play F in songs now.
+One finger pressing several strings is called a **barre** (say "bar"). Bigger ones come later, in [Barring basics](/skills/barring-basics). This small one is enough to play F in songs now.
 
-<ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+<ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
 
 </Explain>
 
 <Exercise title="Just the flat finger">
 
-Lay your index across the two thinnest strings at fret 1. Nothing else goes down yet. Pick each string.
+Lay your index finger across the two thinnest strings at fret 1. Nothing else goes down yet.
 
-<TabPlayer title="Two strings, one finger" speed={60} loop tex="\tempo 70 .
+<TabPlayer title="Two strings, one finger" hand="chord" speed={60} loop tex="\tempo 70 .
 1.2.4{txt 'Index flat'} 1.1.4 1.2.4 1.1.4 |" />
 
 <More title="Use the side of your finger">
@@ -36,29 +36,17 @@ Roll it slightly towards the headstock. Its harder side presses the strings bett
 
 </Exercise>
 
-<Exercise title="Add the other two">
+<Exercise title="Build the whole shape">
 
-Keep your index flat and build the whole shape. Pick each string, then let the chord ring.
+Keep the index finger flat and add the other two. Start each strum at string 4.
 
-<ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+<CleanStrums name="F" frets="xx3211" fingers="003211" count={8} />
 
-<TabPlayer title="F, one string at a time" speed={60} loop tex="\tempo 70 .
-3.4.4{ch 'F'} 2.3.4 1.2.4 1.1.4 |
-(3.4 2.3 1.2 1.1).1{bd ch 'F'} |" />
+<More title="If string 2 is dead">
 
-<More title="If the B string is dead">
-
-Your middle finger is leaning on it. Arch that finger while your index stays flat.
+Your middle finger is leaning on it. Arch that finger while your index finger stays flat.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Ten clean strums of F">
-
-Start each strum on the D string.
-
-<CleanStrums name="F (easy)" frets="xx3211" fingers="003211" barre={1} count={10} />
 
 <More title="If your hand aches">
 
@@ -68,60 +56,102 @@ That's normal at first, so rest. A few minutes several times a day works better 
 
 </Exercise>
 
-<Exercise title="C to F, with time to move">
+<Exercise title="Imagine">
 
-Your index stays on the B string and flattens. The other two each move over one string. You have two silent beats.
+John Lennon's verse is C, then F, over and over. One strum each, and two silent beats to move.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C and F, two silent beats" speed={60} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} r.2 |
-(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} r.2 |" />
+<TabPlayer title="Imagine, the verse chords" speed={70} loop tex="\tempo 75 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} r.2 |
+(3.4 2.3 1.2 1.1).2{bd ch 'F'} r.2 |" />
+
+<More title="The quick way from C to F">
+
+Your index finger stays on string 2 and flattens. The other two each move over one string.
+
+</More>
+
+<More title="What we changed">
+
+The record is a piano, with more notes in each bar. The chords are the same.
+
+</More>
 
 </Exercise>
 
 <Exercise title="One-minute changes: C and F">
 
-The same move without the silence.
+The same move, as many times as you can.
 
 <ChangeTimer from="C" to="F" scoreKey="changes:c-f" />
 
 </Exercise>
 
-<Exercise title="One-minute changes: Am and F">
+<Exercise title="D to F, with time to move">
 
-Your index stays here too. This time your middle and ring fingers swap strings.
+The hardest moment of the next song. Every finger moves, so use all of the silence.
 
-<ChangeTimer from="Am" to="F (easy)" scoreKey="changes:am-f-easy" />
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
+</ChordRow>
+
+<TabPlayer title="D and F, two silent beats" speed={60} loop tex="\tempo 90 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} r.2 |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} r.2 |" />
 
 </Exercise>
 
-<Exercise title="Put it together">
+<Exercise title="House of the Rising Sun">
 
-A bar each. Hundreds of songs use these four chords. Keep it going for two minutes.
+An old folk song that The Animals made famous. D to F comes once each time round.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="C, G, Am, F" speed={50} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+<TabPlayer title="House of the Rising Sun, the chords" speed={45} loop tex="\tempo 120 .
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |" />
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |" />
+
+<More title="What we changed">
+
+The Animals' version counts in sixes, which has [a lesson of its own](/skills/six-eight-time). Four strums a bar works too, and it's easier to start with.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Where does F go next?">
+
+F can lead almost anywhere. Find out where you like it best.
+
+1. Strum C, F, C, F, a bar each.
+2. Swap one chord for G or Am.
+3. Try F just before the end, then finish on C.
+4. Keep the best one, and play it four times round.
 
 </Exercise>
 
 <Done>
 
 - Ring all four strings of F
-- Do 25 clean C ↔ F changes in a minute, and 25 Am ↔ F
-- Keep "Put it together" going for two minutes at 100%
+- Make 15 clean changes from C to F in a minute
+- Play "House of the Rising Sun" at 80% without stopping
+- Make up a loop with F in it
 
 </Done>

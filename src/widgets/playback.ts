@@ -1,7 +1,7 @@
 'use client';
 import type { AlphaTabApi } from './alphatab';
 import { forgetSound, giveSound, type GuitarSound } from './guitar-sounds';
-import { playInSilentMode } from './phone-audio';
+import { playInSilentMode, whenMicrophoneChanges } from './phone-audio';
 import { nextEvent } from './synth';
 
 /**
@@ -23,6 +23,15 @@ interface LivePlayer {
 }
 
 let live: LivePlayer | null = null;
+
+whenMicrophoneChanges(() => {
+  if (!live) return;
+  const { api, onTaken } = live;
+  // The player being listened along to keeps its place on show, and gets new audio at the next Play.
+  if (api.playerState === 1) api.stop();
+  releaseAudio(api);
+  onTaken();
+});
 
 export interface Guitar {
   sound: GuitarSound;

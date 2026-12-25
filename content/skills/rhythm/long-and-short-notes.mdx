@@ -1,19 +1,39 @@
 ---
 id: long-and-short-notes
 title: "Long and short notes"
-level: 1
 area: rhythm
-summary: "Quarter, half and whole notes: how long a note lasts, and how tab shows it."
-requires: ["first-strum"]
+summary: "How long each note lasts is what turns a row of notes into Jingle Bells."
+requires: ["four-chord-song", "one-finger-per-fret"]
+tunes: ["Jingle Bells", "Old MacDonald Had a Farm"]
 newChords: []
 outline: false
 ---
 
-<Explain title="Space is time">
+<Exercise title="Name this tune">
 
-A strum that lasts one beat is a **quarter note**. Two beats is a **half note**, and four is a **whole note**.
+One chord, no melody. Strum it a few times, and see if you know the song.
 
-In this app's tab, a note that lasts twice as long gets twice the space. You can see a gap coming.
+<ChordDiagram name="C" frets="x32010" fingers="032010" />
+
+<TabPlayer title="A mystery rhythm on C" speed={70} loop tex="\tempo 130 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).2{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |" />
+
+<More title="Answer">
+
+"Jingle Bells". You can recognise it from nothing but how long each strum lasts.
+
+</More>
+
+</Exercise>
+
+<Explain title="Three lengths">
+
+You just played all three. A **quarter note** lasts one beat, a **half note** two, and a **whole note** four: the whole bar.
+
+In this app's tab, a longer note gets more space after it.
 
 <Beats label="Quarter notes" pattern="1 1 1 1" />
 
@@ -23,72 +43,60 @@ In this app's tab, a note that lasts twice as long gets twice the space. You can
 
 </Explain>
 
-<Exercise title="Quarters, then halves">
+<Exercise title="Jingle Bells">
 
-Four strums, then two. Let the half notes ring for their full two beats.
+Now the tune. Let each long note ring for its full length.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Quarter notes, then half notes" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |" />
+<TabPlayer title="Jingle Bells, the chorus" hand="fret 1" speed={60} loop tex="\tempo 130 .
+0.1.4 0.1.4 0.1.2 | 0.1.4 0.1.4 0.1.2 | 0.1.4 3.1.4 1.2.4 3.2.4 | 0.1.1 |" />
 
 </Exercise>
 
-<Exercise title="Long, short, short">
+<Exercise title="All the way">
 
-Strum on 1, 3 and 4. Say the 2 out loud, because that's where it's easy to rush.
+The second line is busier, then ends on two half notes that send you round again.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<TabPlayer title="Jingle Bells, both lines" hand="fret 1" speed={60} loop tex="\tempo 130 .
+0.1.4 0.1.4 0.1.2 | 0.1.4 0.1.4 0.1.2 | 0.1.4 3.1.4 1.2.4 3.2.4 | 0.1.1 |
+1.1.4 1.1.4 1.1.4 1.1.4 | 1.1.4 0.1.4 0.1.4 0.1.4 | 0.1.4 3.2.4 3.2.4 0.1.4 | 3.2.2 3.1.2 |" />
 
-<TabPlayer title="One half note, two quarters" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<More title="What we changed">
 
-</Exercise>
+A few notes are quicker when it's sung. Here they're evened out into quarter notes.
 
-<Exercise title="Short, short, long">
-
-Now the long one comes last. Count through it to the next 1.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Two quarters, one half note" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |" />
+</More>
 
 </Exercise>
 
-<Exercise title="Hold it for four">
+<Exercise title="Old MacDonald">
 
-Count all the way through the whole note, and come back in exactly on 1.
+Read this one before you play. Where's the half note, and where's the whole note?
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Four quarters, then a whole note" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
+<TabPlayer title="Old MacDonald Had a Farm" hand="fret 1" speed={60} loop tex="\tempo 130 .
+0.3.4 0.3.4 0.3.4 0.4.4 | 2.4.4 2.4.4 0.4.2 | 0.2.4 0.2.4 2.3.4 2.3.4 | 0.3.1 |" />
 
 </Exercise>
 
-<Exercise title="Put it together">
+<Exercise title="Stump a friend">
 
-Every length, in four bars. Read it through once before you press Play.
+Play someone the rhythm of a song, on one chord, and see if they can name it.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+1. Hold any chord and strum "Old MacDonald", using only its rhythm.
+2. Sing another song in your head. Which words are long?
+3. Strum that one. No clues!
 
-<TabPlayer title="Quarter, half and whole notes" speed={70} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
+<More title="Songs that work well">
+
+"Twinkle, Twinkle" is six quarter notes and a half note. "We Will Rock You" is two quarter notes and a half note.
+
+</More>
 
 </Exercise>
 
 <Done>
 
 - Say how many beats a quarter, half and whole note last
-- Look at a bar of tab and say which strum lasts longest
-- Play "Put it together" at 100%, holding every long note for its full length
+- Play "Jingle Bells" at 100%, holding every long note
+- Strum a rhythm that someone can name
 
 </Done>

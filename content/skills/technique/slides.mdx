@@ -1,10 +1,10 @@
 ---
 id: slides
 title: "Slides"
-level: 4
 area: technique
 summary: "Glide between notes for a vocal, expressive sound."
 requires: ["low-string-riffs"]
+tunes: ["Seven Nation Army (gliding)", "Swing Low, Sweet Chariot"]
 outline: false
 ---
 
@@ -12,21 +12,18 @@ outline: false
 
 A **slide** glides from one note to another without lifting off.
 
-Pick a note, keep the string pressed to the frets, and move your whole hand along the neck, thumb too. Look at the fret you're going to, not at your finger.
+Pick a note, keep the string pressed down, and move your whole hand along the neck. In this app's tab, it's a slanted line between two notes.
 
-In this app's tab, a slide is a short slanted line between two notes.
-
-<Fretboard notes="3:5,3:7" from={4} to={8} labels="names" />
+<Fretboard notes="5:5,5:7" from={4} to={8} labels="names" />
 
 </Explain>
 
-<Exercise title="One pick, then two">
+<Exercise title="One pick, two notes">
 
-Use your ring finger. In bar 1, pick only the first note of each slide: a **legato slide**. In bar 2, pick both notes: a **shift slide**.
+Pick only the first note of each slide. Use your index finger.
 
-<TabPlayer title="5 to 7 and back on the G string" speed={60} loop tex="\tempo 80 .
-5.3{sl}.4 7.3.4 7.3{sl}.4 5.3.4 |
-5.3{ss}.4 7.3.4 7.3{ss}.4 5.3.4 |" />
+<TabPlayer title="Fret 5 to 7 and back" hand="frets 5, 7" speed={60} loop tex="\tempo 80 .
+5.5{sl}.4 7.5.4 r.2 | 7.5{sl}.4 5.5.4 r.2 |" />
 
 <More title="If the note dies halfway">
 
@@ -34,42 +31,26 @@ You're letting go. Ease off just enough for the finger to glide, but keep the st
 
 </More>
 
-<More title="If you arrive late">
+</Exercise>
 
-A slide takes a moment. Leave slightly before the beat, so that you land on it.
+<Exercise title="Seven Nation Army, gliding">
 
-</More>
+You used to jump down this riff. Now your index finger melts from fret 7 all the way to fret 2, on one pick.
 
-<More title="Which one does a tab want?">
+<TabPlayer title="Seven Nation Army, with slides" hand="frets 7, 5, 3, 2" speed={55} loop tex="\tempo 120 .
+7.5.2 7.5.4 10.5.4 | 7.5{sl}.4 5.5{sl}.4 3.5{sl}.2 | 2.5.1 |" />
 
-A curved line over the slide means don't pick again. Many tabs don't say, so listen to the recording.
+<More title="If you can't hear the last note">
+
+Pick again at fret 3, halfway down. Many players do.
 
 </More>
 
 </Exercise>
 
-<Exercise title="One fret, two frets, four">
+<Explain title="Slides with one end">
 
-One pick per bar has to last for the slide up and the slide back. Each bar goes further.
-
-<TabPlayer title="Slides of one, two and four frets" speed={60} loop tex="\tempo 80 .
-5.4{sl}.4 6.4{sl}.4 5.4.2 |
-5.4{sl}.4 7.4{sl}.4 5.4.2 |
-5.4{sl}.4 9.4{sl}.4 5.4.2 |" />
-
-<More title="Use the dots">
-
-The dots on the neck are landing marks. Frets 5, 7 and 9 all have one.
-
-</More>
-
-</Exercise>
-
-<Explain title="Reading slides in tab">
-
-Some slides have only one end. You slide **into** a note from a fret or two below, or slide **off** it and let it fade.
-
-Some tabs use `/` or `s` in both directions, so trust the fret numbers.
+You can slide **into** a note from a fret or two below, the way a singer scoops up to it. Or slide **off** and let it fade.
 
 | In tab | What you do |
 |---|---|
@@ -80,62 +61,31 @@ Some tabs use `/` or `s` in both directions, so trust the fret numbers.
 
 </Explain>
 
-<Exercise title="Slide into every string">
+<Exercise title="Swing Low, Sweet Chariot">
 
-Start each slide a fret or two below, just before the beat, and land on fret 7.
+Make it sing. Scoop into the marked notes from a fret or two below, just before the beat.
 
-<TabPlayer title="Sliding into fret 7 on each string" speed={60} loop tex="\tempo 80 .
-7.6{sib}.4 7.5{sib}.4 7.4{sib}.4 7.3{sib}.4 |
-7.2{sib}.4 7.1{sib}.4 r.2 |" />
-
-</Exercise>
-
-<Exercise title="Slide in, slide off">
-
-Slide into two of the notes in bar 1. Bar 2 starts with a slide from 7 to 9 and ends by sliding off.
-
-<TabPlayer title="Slide in, slide off" speed={60} loop tex="\tempo 80 .
-7.4{sib}.4 5.4.8 7.4.8 5.3{sib}.4 7.3.4 |
-7.3{sl}.8 9.3.8 7.3.8 5.3.8 7.4{sod}.2 |" />
+<TabPlayer title="Swing Low, Sweet Chariot, the first line" hand="fret 5" speed={60} loop tex="\tempo 80 .
+5.2{sib}.4 5.3.2 5.2{sib}.4 | 5.3.4 5.3.8 7.4.8 5.4.2 |
+5.3.8 5.3.8 5.3.8 5.3.8 5.2.4 5.2.8 8.2.8 | 8.2{sib}.1 |" />
 
 </Exercise>
 
-<Exercise title="A one-string riff">
+<Exercise title="One finger, one string">
 
-Use one finger for every fretted note. Try your index, then your ring finger. Rest your picking hand on the other strings to keep them quiet.
+One finger plays every fretted note. Learn this, then slide wherever you like: on this string, frets 3, 5, 7, 10 and 12 all sound good.
 
-<TabPlayer title="One-string riff with slides" speed={60} loop tex="\tempo 90 .
-:8 0.6 0.6 3.6{sl} 5.6 r 5.6{sl} 3.6 0.6 |
-0.6 0.6 5.6{sl} 7.6 5.6{sl} 3.6 0.6.4 |" />
-
-</Exercise>
-
-<Exercise title="Slide to a new position">
-
-Slide with your ring finger. Each slide carries your whole hand, so the next notes are already under your fingers.
-
-<TabPlayer title="Melody that slides between positions" speed={60} loop tex="\tempo 80 .
-5.2.8{txt 'Index at fret 5'} 8.2.8 5.1.8 8.1{sl}.8 10.1.4{txt 'Shift: index to fret 8'} 8.1.8 10.1.8 |
-10.2.8 8.2.8 10.2{sl}.8 8.2.8{txt 'Shift back: index to fret 5'} 5.2.8 7.3.4 r.8 |" />
-
-</Exercise>
-
-<Exercise title="Swap a jump for a slide">
-
-Use a slide in something you can already play.
-
-1. Choose a riff that moves along one string.
-2. Find a place where your hand jumps between two fretted notes.
-3. Slide between them instead.
-4. Try it as a legato slide and as a shift slide. Which do you prefer?
+<TabPlayer title="A one-string riff" hand="frets 3, 5, 7" speed={60} loop tex="\tempo 90 .
+0.6.8 0.6.8 3.6{sl}.8 5.6.8 r.8 5.6{sl}.8 3.6.8 0.6.8 |
+0.6.8 0.6.8 5.6{sl}.8 7.6.8 5.6{sl}.8 3.6.8 0.6.4 |" />
 
 </Exercise>
 
 <Done>
 
-- Play "One pick, then two" at 100%, and hear the difference between the bars
-- Land one, two and four frets away without looking at your finger
-- Loop "A one-string riff" for two minutes at 100%, with no other strings ringing
-- Play "Slide to a new position" at 100%, with both shifts in time
+- Slide two frets and still hear the second note clearly
+- Play "Seven Nation Army, gliding" at 100%
+- Play "Swing Low, Sweet Chariot" at 100%, with a scoop into the marked notes
+- Make up a riff with one finger on one string
 
 </Done>

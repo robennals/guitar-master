@@ -4,6 +4,7 @@ import { Mic } from 'lucide-react';
 import { STRING_NAMES, parseChordSpec } from '@/music/chords';
 import { StrumCounter } from '@/music/chord-changes';
 import { ChordDiagram } from './ChordDiagram';
+import { DeadMicrophone } from './SoundCheck';
 import { useHearing } from './use-hearing';
 
 interface Props {
@@ -18,7 +19,7 @@ interface Props {
 
 /**
  * "Strum it cleanly ten times": the chord's shape and a count. It can listen,
- * counting the strums where every note rang and naming what it didn't hear, or
+ * counting the strums where every note rang and naming what it didn't hear (or shouldn't have), or
  * the learner taps to count.
  */
 export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) {
@@ -26,13 +27,15 @@ export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) 
   const [clean, setClean] = useState(0);
   /** What the last strum heard was missing; empty if it was clean, null before the first. */
   const [missing, setMissing] = useState<string[] | null>(null);
+  const [stray, setStray] = useState<string[]>([]);
   const finished = clean >= count;
 
   const mic = useHearing((heard, level) => {
     const strum = counter.current?.hear(heard, level);
     if (!strum) return;
     setMissing(strum.missing.map((i) => STRING_NAMES[i]));
-    if (strum.missing.length) return;
+    setStray(strum.stray.map((i) => STRING_NAMES[i]));
+    if (strum.missing.length || strum.stray.length) return;
     const total = clean + 1;
     setClean(total);
     if (total >= count) mic.stop();
@@ -41,6 +44,7 @@ export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) 
   function startAgain() {
     setClean(0);
     setMissing(null);
+    setStray([]);
   }
 
   async function listen() {
@@ -63,6 +67,10 @@ export function CleanStrums({ name, frets, fingers, barre, count = 10 }: Props) 
             <span className="text-red-800">Couldn’t listen: {mic.error}</span>
           ) : finished ? (
             <span className="font-medium text-green-700">That’s {count}.</span>
+          ) : mic.dead ? (
+            <DeadMicrophone />
+          ) : stray.length ? (
+            <span className="text-amber-800">Not counted: the {stray.join(' and ')} string rang too. Start the strum further in.</span>
           ) : missing?.length ? (
             <span className="text-amber-800">Not counted: I didn’t hear the {missing.join(' or ')} string.</span>
           ) : missing ? (

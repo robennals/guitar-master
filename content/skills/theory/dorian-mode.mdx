@@ -1,61 +1,72 @@
 ---
 id: dorian-mode
 title: "The Dorian mode"
-level: 6
 area: theory
 summary: "A brighter kind of minor: the natural minor scale with its 6th raised a fret."
-requires: ["major-scale-shapes", "what-makes-a-chord-minor-7", "common-strum-pattern"]
+requires: ["major-scale-shapes", "what-makes-a-chord-minor-7", "common-strum-pattern", "three-beats-in-a-bar"]
+tunes: ["Scarborough Fair", "Oye Como Va (the chords, to solo over)"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="A brighter kind of minor">
+<Exercise title="Scarborough Fair">
 
-Am – Dm, then Am7 – D. Listen to the top string: F at fret 1 in Dm, F♯ at fret 2 in D.
+Hundreds of years old, and minor without being gloomy. One note does that. See if you can hear it, near the end.
 
-<ChordRow>
-  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
+<TabPlayer title="Scarborough Fair, the first half" hand="fret 5" speed={70} loop tex="\tempo 120 \ts 3 4 .
+7.4.2 7.4.4 | 5.2.4 5.2.4 5.2.4 | 4.3.4{d} 5.3.8 4.3.4 | 7.4.2{d} |
+r.4 5.2.4 8.2.4 | 5.1.2 8.2.4 | 5.2.4 7.2.4 7.3.4 | 5.2.2{d} |" />
 
-<TabPlayer title="Am, Dm, then Am7, D" speed={80} loop tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |" />
+<More title="Know it differently?">
+
+It's a folk song, so singers change the rhythm to fit the words.
+
+</More>
 
 </Exercise>
 
 <Explain title="Minor with a bright 6th">
 
-A natural minor has F. **A Dorian** has **F♯**, one fret higher. That one note takes the gloom out.
+The note is **F♯**, on the B string at fret 7. Plain A minor has F, a fret lower.
 
-It's your minor pentatonic box plus two notes: B, the 2nd, and F♯, the **6th**. Your index reaches back to fret 4 for some of them.
+Raise that one note and you have **A Dorian**. It's your minor pentatonic box plus B and F♯, the **6th**.
 
 <Fretboard scale="A dorian" from={4} to={8} labels="intervals" />
 
 </Explain>
 
-<Exercise title="A Dorian, up and down">
+<Exercise title="Lights off, lights on">
 
-Index on the fret 4 notes, middle on fret 5. Ring and little finger share frets 7 and 8.
+The same line twice. First with F, as plain minor would have it, then with the F♯ that belongs there.
 
-<TabPlayer title="A Dorian, 5th position" speed={60} loop tex="\tempo 100 . 5.6.8 7.6.8 8.6.8 5.5.8 7.5.8 4.4.8 5.4.8 7.4.8 | 4.3.8 5.3.8 7.3.8 5.2.8 7.2.8 8.2.8 5.1.4 | 5.1.8 8.2.8 7.2.8 5.2.8 7.3.8 5.3.8 4.3.8 7.4.8 | 5.4.8 4.4.8 7.5.8 5.5.8 8.6.8 7.6.8 5.6.4 |" />
+<TabPlayer title="Scarborough Fair with F, then F sharp" hand="fret 5" speed={70} loop tex="\tempo 120 \ts 3 4 .
+r.4 5.2.4 8.2.4 | 5.1.2 8.2.4 | 5.2.4 6.2.4{txt 'F: darker'} 7.3.4 | 5.2.2{d} |
+r.4 5.2.4 8.2.4 | 5.1.2 8.2.4 | 5.2.4 7.2.4{txt 'F sharp: brighter'} 7.3.4 | 5.2.2{d} |" />
 
 </Exercise>
 
 <Exercise title="Land on the bright note">
 
-The first bar stays on pentatonic notes. The second starts and ends on F♯, just where D would come in.
+A lick for the next jam. Bar 2 starts on F♯, just as D arrives, because F♯ is D's 3rd.
 
-<TabPlayer title="A Dorian lick over Am7 and D" speed={70} loop tex="\tempo 90 . 5.3.8{ch 'Am7'} 7.3.8 5.2.8 7.3.8 5.2.4 8.2.4 | 7.2.4{ch 'D'} 5.2.8 7.3.8 5.3.8 4.3.8 4.4.4 |" />
+<TabPlayer title="A Dorian lick over Am7 and D" hand="fret 5" speed={70} loop tex="\tempo 90 .
+5.3.8{ch 'Am7'} 7.3.8 5.2.8 7.3.8 5.2.4 8.2.4 | 7.2.4{ch 'D'} 5.2.8 7.3.8 5.3.8 4.3.8 7.4.4 |" />
 
 </Exercise>
 
-<Exercise title="Your turn over Am7 and D">
+<Exercise title="Jam on Oye Como Va">
 
-Make up lines in A Dorian over this. Play mostly pentatonic notes, and save F♯ for the D bars.
+Santana's song is nearly all these two chords. Play mostly box 1, and save F♯ for the D bars.
 
-<TabPlayer title="Backing: Am7 – D" backing speed={90} loop tex="\tempo 90 .
-(0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
+<TabPlayer title="Backing: Am7 and D" backing speed={90} loop tex="\tempo 110 .
+(0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).8{bd} (0.5 2.4 0.3 1.2 0.1).4{bu} (0.5 2.4 0.3 1.2 0.1).8{bu} (0.5 2.4 0.3 1.2 0.1).8{bd} (0.5 2.4 0.3 1.2 0.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).4{bu} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} |" />
+
+<More title="What we changed">
+
+The record plays D9, a richer D. F♯ is in both.
+
+</More>
 
 <More title="If it sounds like a major scale">
 
@@ -63,21 +74,13 @@ You're probably finishing phrases on G. Finish them on A.
 
 </More>
 
-<More title="When Dorian clashes">
-
-If a song in A minor uses an F chord, its F fights with your F♯. Use natural minor or the pentatonic there.
-
-</More>
-
 </Exercise>
 
 <Explain title="What a mode is">
 
-A Dorian has the same seven notes as G major. Only home is different.
+A Dorian has the same seven notes as G major. Only home is different. That's a **mode**: a major scale with another of its notes as home.
 
-A **mode** is just that: a major scale's notes with a different one as home. Start on the major scale's 2nd note and you get Dorian.
-
-Your ear picks home from the chord or bass underneath, so a mode needs a backing to show itself.
+Your ear picks home from the chords underneath.
 
 | Home | Notes | Name |
 |---|---|---|
@@ -88,7 +91,7 @@ Your ear picks home from the chord or bass underneath, so a mode needs a backing
 
 <Exercise title="Dorian or not?">
 
-The giveaway is a **major IV** when home is minor. The first chord is home each time. Strum each pair and say whether it's Dorian.
+Strum each pair, starting from home. If home is minor and IV is **major**, it's Dorian. Solo over your favourite.
 
 1. Am – D
 2. Em – Am
@@ -97,33 +100,23 @@ The giveaway is a **major IV** when home is minor. The first chord is home each 
 
 <More title="Check">
 
-Yes, no, yes, yes. In number 2, the IV is minor, so it's natural minor.
+Yes, no, yes, yes. In number 2 the IV is minor, so it's natural minor.
 
 </More>
 
-<More title="Which note is the bright one?">
+<More title="Soloing in another key">
 
-It's the 3rd of the IV chord: F♯ in A Dorian, C♯ in E Dorian, and B in D Dorian.
+Record the chords on your phone. Then slide the whole shape, so its home note on the low E string is the one you need. For E, that's fret 12.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Take it to another key">
-
-Record Em – A on your phone, two bars each, or ask a friend to strum.
-
-1. Move the whole shape up seven frets, so your home note on the low E string is E, fret 12.
-2. Find C♯, the bright note. On the B string it's at fret 14.
-3. Improvise, and land on it when A arrives.
 
 </Exercise>
 
 <Done>
 
+- Play "Scarborough Fair" at 100%
 - Say which one note makes Dorian different from natural minor
-- Play "A Dorian, up and down" at 100% from memory
-- Improvise for two minutes over Am7 and D, landing on F♯ when D arrives
+- Jam for two minutes over Am7 and D, landing on F♯ when D arrives
 - Spot Dorian from two chords
 
 </Done>

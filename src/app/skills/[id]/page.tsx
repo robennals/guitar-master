@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { AREA_LABELS } from '@/content/types';
 import { loadContent } from '@/content/load';
 import { readLesson } from '@/lesson/cards';
+import { knowsChartNotes } from '@/lesson/chart-notes';
 import { LessonDeck, type DeckCard } from '@/lesson/LessonDeck';
 import { LinkList, VideoList } from '@/lesson/LessonEnding';
 import { renderMdx } from '@/lib/mdx';
@@ -51,6 +52,7 @@ export default async function SkillPage({ params }: { params: Promise<{ id: stri
       cards={cards}
       checklist={await render(lesson.done)}
       videos={skill.videos}
+      chartNotes={knowsChartNotes(content, skill)}
       about={
         <div className="grid gap-5 text-sm">
           <p className="text-base text-stone-600">

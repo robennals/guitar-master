@@ -1,160 +1,124 @@
 ---
 id: chord-names-you-dont-know
 title: "Chord names you don't know"
-level: 2
 area: foundations
-summary: "Turn any chord name you haven't learned into a plain major or minor chord you have."
+summary: "Fast Car starts on a Cmaj7. You can play it today, by ignoring the small print."
 requires: ["reading-a-chord-sheet"]
+tunes: ["Good Riddance (Time of Your Life)", "Fast Car"]
 newChords: []
 outline: false
 ---
 
-<Explain title="What's in a chord's name">
+<Exercise title="Good Riddance">
 
-The capital letter is the note the chord is built on, its **root**. A `#` (sharp) or `b` (flat) right after it is part of that note's name.
+Green Day's sheet looks scary: G5, Cadd9, D5. Here, just read the capital letters, and play.
 
-Everything after that is the flavour: a small `m` for minor, then any extras.
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
 
-| Name | Root | Flavour |
-|---|---|---|
-| `G` | G | major |
-| `Gm` | G | minor |
-| `Em7` | E | minor, plus a 7 |
-| `Bbadd9` | B♭ | major, plus an add9 |
+<TabPlayer title="Good Riddance, played plain" speed={70} loop tex="\tempo 95 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'Sheet: G5'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'Sheet: G5'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'Sheet: Cadd9'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D' txt 'Sheet: D5'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
 
-</Explain>
+<More title="What are you missing?">
 
-<Exercise title="Find the root">
-
-Say the root of each chord, and whether it's major or minor.
-
-1. `Am7`
-2. `Csus2`
-3. `F#m`
-4. `Bb7`
-5. `Ebadd9`
-
-<More title="Answers">
-
-1 is A minor. 2 is C, major. 3 is F♯ minor. 4 is B♭, major. 5 is E♭, major.
+One extra note in the C, and one left out of the G and D. You'll meet them in [add9 chords](/skills/add9-chords) and [power chords](/skills/power-chords).
 
 </More>
 
 </Exercise>
 
-<Explain title="Play the plain version">
+<Explain title="Letter, then m, then extras">
 
-Until you know a chord, keep its root, and the `m` if there is one. Drop the rest. It'll sound simpler, but it'll fit.
+Keep the **letter**, with its `#` or `b`. Keep a small **`m`**, for minor. Drop the rest, and anything after a slash.
 
-After a slash comes a different lowest note. Drop that too.
+It sounds simpler, but it fits.
 
 | Sheet says | Play |
 |---|---|
 | `Cadd9` | C |
-| `G7` | G |
 | `Em7` | Em |
-| `C/G` | C |
+| `Dsus4` | D |
+| `G/B` | G |
+| `F#m7` | F♯m |
 
 </Explain>
 
-<Exercise title="Which plain chord?">
+<Exercise title="Fast Car">
 
-Say what you'd play for each of these.
-
-1. `Gsus4`
-2. `Am7`
-3. `E7sus4`
-4. `G/B`
-5. `Em9`
-6. `Am/G`
-
-<More title="Answers">
-
-G, Am, E, G, Em and Am.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Fancy names, plain chords">
-
-The sheet says Cadd9, G/B, Am7, Em7. You play C, G, Am, Em.
+Tracy Chapman's loop starts on Cmaj7. Careful: **maj** means major, not minor, so play C.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Cadd9, G/B, Am7, Em7, played plain" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'Sheet: Cadd9' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Sheet: G/B' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'Sheet: Am7' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Sheet: Em7' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<TabPlayer title="Fast Car, played plain" speed={60} loop tex="\tempo 104 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'Sheet: Cmaj7'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'Sheet: G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em' txt 'Sheet: Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D' txt 'Sheet: D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
 
-<More title="What are you missing?">
+<More title="What we changed">
 
-Very little: an extra note, or a different lowest one. You'll meet them all later: [sevenths](/skills/first-seventh-chords), [add9 chords](/skills/add9-chords) and [slash chords](/skills/slash-chords).
+The record picks these, two chords to a bar. To play along you'd need a clip called a [capo](/skills/capo-basics) at fret 2.
 
 </More>
 
 </Exercise>
 
-<Explain title="Three names to watch for">
+<Exercise title="Beat the sheet">
 
-`maj` isn't minor. `Cmaj7` is a C **major** chord with an extra note, so play C.
+Someone hands you this: `Am7  C/G  Gsus4  Em9`. Say the plain chords, then strum them, four beats each.
 
-`dim` and `aug` are neither major nor minor, so the plain chord won't fit. Look up their shapes.
+1. Work out all four before you play.
+2. Loop them until they flow.
+3. Now this one: `Cmaj7  Em7  D7sus4  G6`.
+
+<More title="Check">
+
+The first is Am, C, G, Em. The second is C, Em, D, G.
+
+</More>
+
+</Exercise>
+
+<Explain title="Two that won't simplify">
+
+`dim` and `aug` chords are neither major nor minor, so the plain chord will clash. Look those up instead.
 
 | You see | What to do |
 |---|---|
-| `Cmaj7` or `CM7` | play C |
 | `Bdim` or `B°` | look it up |
 | `Eaug` or `E+` | look it up |
+| `Cmaj7` or `CM7` | play C |
+| `Cm7` | play Cm |
 
 </Explain>
 
-<Exercise title="Plain, or look it up?">
+<Exercise title="The song you've been avoiding">
 
-For each one, say the plain chord, or "look it up".
+Find the sheet of a song you gave up on because of its chord names.
 
-1. `Gmaj7`
-2. `Gm7`
-3. `Edim`
-4. `Emaj7`
-5. `C+`
-6. `Cmaj7/G`
-
-<More title="Answers">
-
-1 is G. 2 is Gm. 3: look it up. 4 is E. 5: look it up. 6 is C.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Simplify a real sheet">
-
-Find the chord sheet of a song you've avoided because of its chord names.
-
-1. Write the plain version above every chord you don't know.
-2. Count the chords you still can't play. None? Then you can play the song.
-3. Strum it through, four to a bar.
-
-<More title="If the record sounds richer">
-
-It is. But the song will still be recognisable, and you can swap in the real chords one at a time as you learn them.
-
-</More>
+1. Write the plain chord above each fancy one.
+2. Can you play them all? Then you can play the song.
+3. Strum it through with the record in your head.
+4. If one chord sounds wrong, look up that one only.
 
 </Exercise>
 
 <Done>
 
-- Say the root of any chord name, and whether it's major or minor
-- Get all of "Which plain chord?" and "Plain, or look it up?" right
-- Play "Fancy names, plain chords" at 100%
-- Play a song from its sheet using only plain chords
+- Turn any chord name into the plain chord to play
+- Know that maj isn't minor
+- Play "Fast Car" and "Good Riddance" at 100%
+- Play a song from a sheet you used to avoid
 
 </Done>

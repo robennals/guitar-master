@@ -19,6 +19,12 @@ export function SkillLinks({ ids }: { ids: string[] }) {
   ));
 }
 
+/** The real tunes a lesson has you playing, if any. */
+export function Tunes({ skill, className }: { skill: SkillSummary; className?: string }) {
+  if (!skill.tunes.length) return null;
+  return <span className={className}>You’ll play: {skill.tunes.join(', ')}</span>;
+}
+
 /** A skill as a row in a list: title, summary, state; locked skills also say what to learn first. */
 export function SkillRow({ skill, state, showArea = false }: { skill: SkillSummary; state: SkillState; showArea?: boolean }) {
   const { tree } = useCatalog();
@@ -49,6 +55,7 @@ export function SkillRow({ skill, state, showArea = false }: { skill: SkillSumma
           {skill.outline && <span className="text-xs text-stone-400">(lesson coming soon)</span>}
         </div>
         <span className="mt-0.5 block text-sm text-stone-600">{skill.summary}</span>
+        <Tunes skill={skill} className="mt-0.5 block text-sm font-medium text-stone-700" />
         {missing.length > 0 && (
           <span className="mt-1 block text-sm text-stone-500">First learn: <SkillLinks ids={missing} /></span>
         )}

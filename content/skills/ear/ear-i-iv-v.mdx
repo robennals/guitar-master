@@ -1,16 +1,16 @@
 ---
 id: ear-i-iv-v
 title: "Hearing I, IV and V"
-level: 2
 area: ear
-summary: "Tell which of the three main chords a song has moved to."
-requires: ["ear-hearing-chord-changes", "progression-i-iv-v"]
+summary: "The bride or the star? Two tunes tell you which chord a song just moved to."
+requires: ["ear-hearing-chord-changes", "progression-i-iv-v", "higher-positions"]
+tunes: ["Twinkle, Twinkle, Little Star", "Here Comes the Bride (the first jump)"]
 outline: false
 ---
 
-<Exercise title="Away and home again">
+<Exercise title="Amen, or ta-da?">
 
-Play it and listen for two moves: G to C and home, then G to D and home. Which one pulls you home harder?
+C to G is the "Amen" at the end of a hymn. D to G is a "ta-da!" Which one pulls you home harder?
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
@@ -18,123 +18,113 @@ Play it and listen for two moves: G to C and home, then G to D and home. Which o
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="I to IV, then I to V, in G" speed={80} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I' ch 'G'} (3.5 2.4 0.3 1.2 0.1).2{bd txt 'IV' ch 'C'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I' ch 'G'} (0.4 2.3 3.2 2.1).2{bd txt 'V' ch 'D'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |" />
+<TabPlayer title="Two ways home" speed={80} loop tex="\tempo 80 .
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G' txt 'I'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C' txt 'IV'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G' txt 'Amen'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G' txt 'I'} (0.4 2.3 3.2 2.1).2{bd ch 'D' txt 'V'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G' txt 'Ta-da!'} |" />
 
-<More title="Check your answer">
+<More title="Check">
 
-Most people say D, the V. The IV is happy to wait. The V sounds unfinished until G arrives.
-
-</More>
-
-</Exercise>
-
-<Explain title="Sing the bass jump">
-
-The bass gives you a second clue. Counting the first note as 1, it goes up four notes to reach IV, and five to reach V.
-
-You already know tunes with those jumps in them.
-
-| Move | Bass in G | The jump in a tune |
-|---|---|---|
-| I to IV | G up to C | *Here Comes the Bride*, the first jump |
-| I to V | G up to D | *Twinkle, Twinkle*, first "twinkle" to second |
-
-</Explain>
-
-<Exercise title="Only the bass">
-
-Play these bass notes and sing each jump. It goes to IV and home, then to V and home.
-
-<TabPlayer title="Bass notes: G to C, then G to D" speed={80} loop tex="\tempo 70 .
-3.6.2{txt 'I'} 3.5.2{txt 'IV'} | 3.6.1{txt 'I'} |
-3.6.2{txt 'I'} 5.5.2{txt 'V'} | 3.6.1{txt 'I'} |" />
-
-<More title="When the bass goes down">
-
-A bass player can also reach V by dropping four notes, from G down to D. It's the same D, an octave lower.
+V to I, the "ta-da!" IV is happy to wait outside. V can't.
 
 </More>
 
 </Exercise>
 
-<Exercise title="IV or V?">
+<Exercise title="Two tunes in the bass">
 
-You'll hear I, then IV or V, in a different key each time.
+"Here Comes the Bride" jumps from I to IV. "Twinkle, Twinkle" jumps from I to V. Sing both jumps.
+
+<TabPlayer title="The bride, then the star" hand="frets 3, 5" speed={60} loop tex="\tempo 100 .
+3.6.4{txt 'I to IV'} 3.5.4{d} 3.5.8 3.5.4 |
+r.1 |
+3.6.4{txt 'I to V'} 3.6.4 5.5.4 5.5.4 |
+7.5.4 7.5.4 5.5.2 |" />
+
+<More title="Use them later">
+
+When a chord moves, sing its bass note. Does it sound like the bride or the star? Then it's IV or V.
+
+</More>
+
+</Exercise>
+
+<Exercise title="The bride or the star?">
+
+You'll hear I, then IV or V, in a new key each time.
 
 <EarQuiz kind="chord-change" options={["IV", "V"]} rounds={10} scoreKey="ear:iv-or-v" />
 
 <More title="If they sound the same">
 
-Sing the bass jump. Then ask: does this chord *need* to go home? If so, it's V.
+Ask whether the chord needs to go home. If it does, it's V.
 
 </More>
 
 </Exercise>
 
-<Exercise title="I, IV or V?">
+<Exercise title="Or did it stay put?">
 
-Now the second chord might not move at all, just as in a real song.
+Now it might not move at all, just as in a real song.
 
-<EarQuiz kind="chord-change" options={["I", "IV", "V"]} rounds={15} scoreKey="ear:i-iv-v" />
-
-</Exercise>
-
-<Exercise title="Eight bars in D">
-
-Press play and shut your eyes. The first chord is I and each lasts a bar. Say I, IV or V as each one arrives.
-
-<TabPlayer title="Mystery progression in D" listenOnly tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).1{bd ch 'D'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} |" />
-
-<More title="Check your answer">
-
-I, IV, I, V, IV, I, V, I. In D, that's D, G, D, A, G, D, A, D.
-
-</More>
-
-<More title="If you lose track of home">
-
-Hum the first chord's bass note quietly all the way through. You hear every other chord against that note.
-
-</More>
+<EarQuiz kind="chord-change" options={["I", "IV", "V"]} rounds={12} scoreKey="ear:i-iv-v" />
 
 </Exercise>
 
-<Exercise title="When and where">
+<Exercise title="Which song is it?">
 
-This one starts on I in G, but the chords last different lengths. Write down which chord each bar has.
+Two songs you've played, in D, with a silent bar between them. Say I, IV or V as each chord arrives.
 
-<TabPlayer title="Mystery progression in G" listenOnly tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |" />
+<TabPlayer title="Two mystery songs" speed={100} listenOnly tex="\tempo 120 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |
+r.1 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 2.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |" />
 
-<More title="Check your answer">
+<More title="Check">
 
-I, I, IV, I, V, IV, I, I. In G, that's G for two bars, C, G, D, C, then G for two bars.
+The first is I, IV, I, V: "The Lion Sleeps Tonight". The second is I, IV, V, V: "Twist and Shout".
 
 </More>
 
 </Exercise>
 
-<Exercise title="A three-chord song">
+<Exercise title="Twinkle by ear">
 
-Old rock'n'roll and blues songs are often only I, IV and V.
+Hum "Twinkle, Twinkle" over G, two beats a chord. When G stops fitting, try C, then D.
 
-1. Put one on and hum the note that feels like home.
-2. Each time the chord changes, sing the bass jump from home.
-3. Write I, IV or V for each bar.
-4. Check with a chord sheet.
+1. Find the chords for the first line.
+2. Then the second line. It ends at home.
+3. The middle part goes back and forth between two of them.
+4. Play it right through.
+
+<More title="Check the first two lines">
+
+G, G, C, G. Then C, G, D, G.
+
+</More>
+
+<More title="Check the middle">
+
+G, C, G, D, twice.
+
+</More>
 
 </Exercise>
 
 <Done>
 
-- Score 9 out of 10 on "IV or V?"
-- Score 13 out of 15 on "I, IV or V?"
-- Write out both mystery progressions before you look
-- Name the I, IV and V changes in one verse of a real song
+- Score 8 out of 10 on "The bride or the star?"
+- Score 9 out of 12 on "Or did it stay put?"
+- Name both songs in "Which song is it?"
+- Play "Twinkle, Twinkle" with chords you found yourself
 
 </Done>

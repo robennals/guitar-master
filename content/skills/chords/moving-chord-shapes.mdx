@@ -1,160 +1,131 @@
 ---
 id: moving-chord-shapes
 title: "Moving shapes to any key"
-level: 3
 area: chords
-summary: "Use the root note to play any major or minor chord with a barre shape."
-requires: ["barre-a-shape", "notes-on-low-strings", "chords-in-a-key"]
+summary: "Find any major or minor chord, and play a song in the key that suits you."
+requires: ["barre-a-shape", "notes-on-low-strings", "chords-in-a-key", "shifting"]
+tunes: ["Don't Stop Believin' (the opening chords)", "Auld Lang Syne"]
 outline: false
 ---
 
-<Exercise title="Name every fret">
+<Exercise title="Don't Stop Believin'">
 
-Slide the E shape up one fret at a time and back. Say each name as you strum: F, F♯, G, G♯, A.
+After open E, every chord is a barre between frets 2 and 5. Your hand hardly travels.
 
-<ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
+<ChordRow>
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="B" frets="x24442" fingers="013331" barre={2} />
+  <ChordDiagram name="C#m" frets="x46654" fingers="013421" barre={4} />
+  <ChordDiagram name="A" frets="577655" fingers="134211" barre={5} />
+</ChordRow>
 
-<TabPlayer title="F – F# – G – G# – A and back" speed={60} loop tex="\tempo 70 .
-(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (2.6 4.5 4.4 3.3 2.2 2.1).2{bd ch 'F#'} |
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (4.6 6.5 6.4 5.3 4.2 4.1).2{bd ch 'G#'} |
-(5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} (4.6 6.5 6.4 5.3 4.2 4.1).2{bd ch 'G#'} |
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (2.6 4.5 4.4 3.3 2.2 2.1).2{bd ch 'F#'} |" />
+<TabPlayer title="Don't Stop Believin', the first four chords" speed={50} loop tex="\tempo 119 .
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
+(2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |
+(4.5 6.4 6.3 5.2 4.1).4{bd ch 'C#m'} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).4{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |" />
 
-</Exercise>
+<More title="What we changed">
 
-<Exercise title="Name them from the A string">
+On the record the piano plays it, and some chords arrive a little early.
 
-Now the A-minor shape, so read the names from the A string: Bm, Cm, C♯m, Dm.
-
-<ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
-
-<TabPlayer title="Bm – Cm – C#m – Dm and back" speed={60} loop tex="\tempo 70 .
-(2.5 4.4 4.3 3.2 2.1).2{bd ch 'Bm'} (3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} |
-(4.5 6.4 6.3 5.2 4.1).2{bd ch 'C#m'} (5.5 7.4 7.3 6.2 5.1).2{bd ch 'Dm'} |
-(4.5 6.4 6.3 5.2 4.1).2{bd ch 'C#m'} (3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} |
-(2.5 4.4 4.3 3.2 2.1).1{bd ch 'Bm'} |" />
+</More>
 
 </Exercise>
 
 <Explain title="Every chord has two homes">
 
-Four shapes play every major and minor chord. The root can be on either bass string, so each chord has two places. Find both, and use the one **nearer your hand**.
+The root can be on string 6 or string 5, so each chord has two places. Use the one **nearer your hand**.
 
 | Chord | E shape | A shape |
 |---|---|---|
-| F♯m | **fret 2** | fret 9 |
+| A | **fret 5** | fret 12 |
+| B | fret 7 | **fret 2** |
 | C♯m | fret 9 | **fret 4** |
-| B♭ | fret 6 | **fret 1** |
-| E♭ | fret 11 | **fret 6** |
+| G♯m | **fret 4** | fret 11 |
 
 </Explain>
 
-<Exercise title="Name it, play it">
+<Exercise title="The other half">
 
-Find both homes for each chord, then play the lower one. Aim for five seconds each.
-
-- Bm, F, D, G♯m
-- E♭, Cm, A, F♯
-
-<More title="Sharps and flats">
-
-Find the plain letter first, then step. B♭ is one fret below B. C♯ is one fret above C.
-
-</More>
-
-<More title="If it's the wrong chord">
-
-You may have counted along one string and played the other string's shape. Say "root on E" or "root on A" as you choose.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Pick the closer home">
-
-After open E, your barre stays between frets 4 and 7. C♯m has its root on the A string. A and B have theirs on the low E.
+The second time round, G♯m takes the place of C♯m. Same fret, other shape.
 
 <ChordRow>
-  <ChordDiagram name="C#m" frets="x46654" fingers="013421" barre={4} />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+  <ChordDiagram name="B" frets="x24442" fingers="013331" barre={2} />
+  <ChordDiagram name="G#m" frets="466444" fingers="134111" barre={4} />
   <ChordDiagram name="A" frets="577655" fingers="134211" barre={5} />
 </ChordRow>
 
-<TabPlayer title="E – C#m – A – B, close together" speed={50} loop tex="\tempo 80 .
+<TabPlayer title="Don't Stop Believin', the second four" speed={50} loop tex="\tempo 119 .
 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} |
-(4.5 6.4 6.3 5.2 4.1).4{bd ch 'C#m'} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} (4.5 6.4 6.3 5.2 4.1).4{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).4{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |
-(7.6 9.5 9.4 8.3 7.2 7.1).4{bd ch 'B'} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} |" />
+(2.5 4.4 4.3 4.2 2.1).4{bd ch 'B'} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} (2.5 4.4 4.3 4.2 2.1).4{bd} |
+(4.6 6.5 6.4 4.3 4.2 4.1).4{bd ch 'G#m'} (4.6 6.5 6.4 4.3 4.2 4.1).4{bd} (4.6 6.5 6.4 4.3 4.2 4.1).4{bd} (4.6 6.5 6.4 4.3 4.2 4.1).4{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).4{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |" />
 
 </Exercise>
 
 <Explain title="Move it all, change the key">
 
-Move every chord up by the same number of frets and the progression sounds the same, only higher. You've changed key.
+Move every chord up by the same number of frets and it's the same song, only higher. You've changed key.
 
-That's how you fit a song to your voice. Open chords have to join in too: two frets up, open Em becomes a barre F♯m.
-
-| Key | I | vi | IV | V |
-|---|---|---|---|---|
-| G | G | Em | C | D |
-| A | A | F♯m | D | E |
+| Key | I | V | IV |
+|---|---|---|---|
+| **G** | G | D | C |
+| **A** | A | E | D |
 
 </Explain>
 
-<Exercise title="Change key mid-song">
+<Exercise title="Auld Lang Syne, and up we go">
 
-G, C, D, G, then the same thing two frets higher: A, D, E, A. The jump comes at bar 5.
+Once in G, then everything two frets higher, in A. Sing along and you will feel the lift.
 
 <ChordRow>
   <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
+  <ChordDiagram name="D" frets="x57775" fingers="013331" barre={5} />
   <ChordDiagram name="C" frets="x35553" fingers="013331" barre={3} />
 </ChordRow>
 
-<TabPlayer title="G, C, D, G, then up to A" speed={50} loop tex="\tempo 80 .
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd txt 'Key of G' ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
-(3.5 5.4 5.3 5.2 3.1).2{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).2{bd} |
+<TabPlayer title="Auld Lang Syne, in G and then in A" hand="shape" speed={60} loop tex="\tempo 90 .
+(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
 (5.5 7.4 7.3 7.2 5.1).2{bd ch 'D'} (5.5 7.4 7.3 7.2 5.1).2{bd} |
 (3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).2{bd txt 'Key of A' ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |
-(5.5 7.4 7.3 7.2 5.1).2{bd ch 'D'} (5.5 7.4 7.3 7.2 5.1).2{bd} |
+(3.5 5.4 5.3 5.2 3.1).2{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).2{bd} |
+(5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |
 (7.5 9.4 9.3 9.2 7.1).2{bd ch 'E'} (7.5 9.4 9.3 9.2 7.1).2{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |" />
+(5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |
+(5.5 7.4 7.3 7.2 5.1).2{bd ch 'D'} (5.5 7.4 7.3 7.2 5.1).2{bd} |" />
+
+<More title="Where the lift comes">
+
+At bar 5. Slide up on the last strum of C, and look at fret 5 before you go.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Now you move it">
+<Exercise title="Find your own key">
 
-Play C, G, Am, F as written. Then play it two frets higher without tab: D, A, Bm, G. Which key suits your voice?
+Sing Auld Lang Syne and move the shapes until it sits well in your voice.
 
-<ChordRow>
-  <ChordDiagram name="C" frets="x35553" fingers="013331" barre={3} />
-  <ChordDiagram name="Am" frets="577555" fingers="134111" barre={5} />
-</ChordRow>
+1. Start with the E shape at any fret from 1 to 8. That's your I.
+2. The IV is the A shape at the same fret.
+3. The V is that A shape, two frets up.
+4. Too high to sing? Slide everything down.
 
-<TabPlayer title="C – G – Am – F in barre chords" speed={50} loop tex="\tempo 80 .
-(3.5 5.4 5.3 5.2 3.1).4{bd ch 'C'} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} (3.5 5.4 5.3 5.2 3.1).4{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
-(5.6 7.5 7.4 5.3 5.2 5.1).4{bd ch 'Am'} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |" />
+<More title="Another song">
 
-</Exercise>
+Any song with I, IV and V works the same way.
 
-<Exercise title="Any key, two minutes">
-
-Take the pattern from "Pick the closer home" to new keys, keeping a slow beat going.
-
-1. Ask someone to call out a key, or pick a letter yourself.
-2. Play I, vi, IV, V in it, four strums each.
-3. Use whichever home is closer for each chord.
-4. Take another key without stopping.
+</More>
 
 </Exercise>
 
 <Done>
 
-- Play any major or minor chord as a barre within five seconds of hearing its name
+- Play "Don't Stop Believin'" and "The other half" at 80%
 - Say both places a chord could go
-- Play "Pick the closer home" at 100%
-- Play "Change key mid-song" at 100% with no gap at bar 5
-- Move C, G, Am, F to a new key without tab
+- Play "Auld Lang Syne, and up we go" with no gap at bar 5
+- Play it in the key that suits your voice
 
 </Done>

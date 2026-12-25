@@ -72,3 +72,12 @@ describe('hear: fitting the room and the guitar', () => {
   });
 });
 
+
+describe('through a phone microphone, which barely hears low notes', () => {
+  test.each([40, 41, 43, 45, 50, 55, 59, 64])('MIDI note %i is heard as itself, not the octave above', (midi) => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const found = detectPitch(guitar([midi], { length: 8192, bassCut: 300, volume: 2, noise: 0.001, seed }), RATE);
+      expect(found?.midi).toBeCloseTo(midi, 0);
+    }
+  });
+});

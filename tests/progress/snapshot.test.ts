@@ -15,6 +15,10 @@ describe('applyChange', () => {
     expect(applyChange(s1, { kind: 'skill', id: 'a', done: true }).skills).toEqual(['a']);
     expect(applyChange(s1, { kind: 'skill', id: 'a', done: false }).skills).toEqual([]);
   });
+  test('passing a level test marks its skills done, once each', () => {
+    const s = applyChange({ ...emptySnapshot(), skills: ['a'] }, { kind: 'skills', ids: ['a', 'b'] });
+    expect(s.skills).toEqual(['a', 'b']);
+  });
   test('song parts and targets', () => {
     let s = applyChange(emptySnapshot(), { kind: 'songPart', songId: 'zombie', part: 'basic', done: true });
     s = applyChange(s, { kind: 'target', songId: 'creep', part: 'picked', on: true });

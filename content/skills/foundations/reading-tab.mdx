@@ -1,10 +1,10 @@
 ---
 id: reading-tab
 title: "Reading tab"
-level: 0
 area: foundations
-summary: "Six lines for six strings, and numbers for frets."
-requires: ["one-finger-per-fret"]
+summary: "Six lines and some numbers: now you can read what you've been playing."
+requires: ["bass-note-then-strum"]
+tunes: ["Nothing Else Matters (intro)", "Ghost Riders in the Sky (the gallop)"]
 outline: false
 videos:
   - { title: "JustinGuitar — How to read guitar TAB for beginners", url: "https://www.youtube.com/watch?v=i10y_ZuOfjk" }
@@ -12,72 +12,78 @@ videos:
 
 <Explain title="Six lines, six strings">
 
-**Tab** shows which string to play and where to press it. It's drawn as if you're looking down at the guitar in your lap, so the thickest string is at the bottom.
+**Tab** is how guitarists write music down. Each line is a string, with the thickest at the **bottom**.
 
-The number is the **fret**, never the finger. Read from left to right.
+The number is the **fret** to press, counting from the end of the neck. **0** is an open string. Read left to right. More space after a note means it lasts longer.
 
 <Picture name="tab-lines" />
 
 </Explain>
 
-<Exercise title="Say it before you play it">
+<Exercise title="You know this one">
 
-Before you press Play, point at each number and say its string and fret. Then play it.
+"Nothing Else Matters" again, written as tab. Watch the cursor, and see your fingers' journey on the page.
 
-<TabPlayer title="Open low E, then open A" speed={70} loop tex="\tempo 70 . 0.6.4 0.6.4 0.6.4 0.6.4 | 0.5.4 0.5.4 0.5.4 0.5.4 |" />
+<TabPlayer title="Nothing Else Matters, first bar" speed={70} loop tex="\tempo 140 .
+\ts 6 4 0.6{lr}.4 0.3{lr}.4 0.2{lr}.4 0.1{lr}.4 0.2{lr}.4 0.3{lr}.4 |" />
 
-<More title="What are the upright lines?">
+<More title="What the Play button does">
 
-They're **bar lines**. Each one marks the end of a bar. They help you keep your place, and you don't play anything there.
+You get a count first, in circles. Then the cursor moves at a steady speed, and you play each number as it arrives. Drag the speed down whenever you like.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Higher up the neck">
+<Exercise title="Read a chord's notes">
 
-All on the low E string. Put your index finger at fret 3 and your ring finger at fret 5.
+When a chord's name is above the tab, hold that chord the whole time. The numbers just tell you which string to pick.
 
-<TabPlayer title="Low E string: 0, 3, 5, 3" speed={70} loop tex="\tempo 70 . 0.6.4 3.6.4 5.6.4 3.6.4 | 0.6.4 3.6.4 5.6.2 |" />
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-</Exercise>
-
-<Exercise title="Change line, change string">
-
-Now the numbers move from the A string to the D string. Middle finger for fret 2, ring for fret 3.
-
-<TabPlayer title="Frets on the A and D strings" speed={60} loop tex="\tempo 70 . 0.5.4 2.5.4 3.5.4 0.4.4 | 2.4.4 3.4.4 2.4.2 |" />
+<TabPlayer title="Picking around Em" hand="chord" speed={70} loop tex="\tempo 120 .
+0.6{lr}.4{ch 'Em'} 2.5{lr}.4 2.4{lr}.4 0.3{lr}.4 | 0.2{lr}.4{ch 'Em'} 0.1{lr}.4 0.2{lr}.4 0.3{lr}.4 |" />
 
 </Exercise>
 
-<Exercise title="Stacked numbers">
+<Explain title="A stack is a strum">
 
-Numbers on top of each other are played together. The last note here is the open D and G strings at once.
+Numbers on top of each other are played together. The arrow shows which way to strum.
 
-<TabPlayer title="Two strings at once" speed={70} loop tex="\tempo 70 . 0.4.4 2.4.4 0.3.4 (0.4 0.3).4 |" />
+Tab puts the thin strings at the top, so a strum **down** at the floor is an arrow pointing **up**.
+
+A squiggle or a small black block means silence.
+
+<Picture name="strum-direction" />
+
+</Explain>
+
+<Exercise title="The gallop, written down">
+
+Boom and three chicks. A single number, then three stacks.
+
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
+
+<TabPlayer title="The gallop on Em" hand="chord" speed={60} loop tex="\tempo 200 .
+0.6.4{ch 'Em'} (0.3 0.2 0.1).4{bd} (0.3 0.2 0.1).4{bd} (0.3 0.2 0.1).4{bd} | 2.5.4{ch 'Em'} (0.3 0.2 0.1).4{bd} (0.3 0.2 0.1).4{bd} (0.3 0.2 0.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="Two-digit frets">
+<Exercise title="Let it listen to you">
 
-**12** is the 12th fret, not 1 then 2. Most guitars mark it with two dots. It's the open string's note again, but higher.
+Something new to read. Press **Listen**, then Play: the app goes quiet, hears your guitar and colours each note you get right.
 
-<TabPlayer title="Open strings and the 12th fret" speed={70} loop tex="\tempo 70 . 0.1.4 12.1.4 0.1.4 12.1.4 | 0.6.4 12.6.4 0.6.2 |" />
+<ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-</Exercise>
-
-<Exercise title="A riff to read">
-
-Read the whole riff before you press Play. It has open strings, fretted notes and a stack.
-
-<TabPlayer title="A riff to read" speed={60} loop tex="\tempo 70 . 0.5.4 0.5.4 3.5.4 0.4.4 | 2.4.4 0.4.4 (0.4 0.3).2 |" />
+<TabPlayer title="A tune inside Em" hand="chord" speed={70} loop tex="\tempo 110 .
+0.6{lr}.4{ch 'Em'} 0.3{lr}.4 0.2{lr}.4 2.4{lr}.4 | 2.5{lr}.4{ch 'Em'} 0.1{lr}.4 0.2{lr}.2 |" />
 
 </Exercise>
 
 <Done>
 
-- Point at any line of a tab and name its string
-- Say what `0`, `12`, stacked numbers and a bar line mean
-- Play "A riff to read" at 100% without stopping
+- Point at any number in a tab and say its string and fret
+- Say what 0, a stack of numbers, and a chord name above the tab mean
+- Play "Let it listen to you" at 100%
 
 </Done>

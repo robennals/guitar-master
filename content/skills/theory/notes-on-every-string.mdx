@@ -1,26 +1,28 @@
 ---
 id: notes-on-every-string
 title: "Notes on every string"
-level: 7
 area: theory
-summary: "Name any note anywhere on the neck in a couple of seconds, using landmarks and octave shapes."
-requires: ["notes-on-low-strings", "major-scale-shapes"]
+summary: "Find any note on any string, by taking one famous riff all over the neck."
+requires: ["notes-on-low-strings", "major-scale-shapes", "shifting"]
+tunes: ["Seven Nation Army (on every string)"]
 outline: false
 ---
 
-<Exercise title="One note, three strings">
+<Exercise title="One riff, two places">
 
-Each bar plays one note, then the same note twice more, an octave higher each time. A, A, C, C.
+You know Seven Nation Army from string 5. It starts on E. Find another E, "2 up" on string 3, and the same riff comes out higher.
 
-<TabPlayer title="Octave chains: A, A, C, C" speed={60} loop tex="\tempo 70 . 5.6.4 7.4.4 10.2.2 | 5.6.4 2.3.4 5.1.2 | 3.5.4 5.3.4 8.1.2 | 8.6.4 10.4.4 13.2.2 |" />
+<TabPlayer title="Seven Nation Army, low then high" hand="frets 7, 5, 2, 9, 4" speed={60} loop tex="\tempo 120 .
+7.5.2{txt 'E on string 5'} 7.5.4 10.5.4 | 7.5.4 5.5.4 3.5.2 | 2.5.1 |
+9.3.2{txt 'E on string 3'} 9.3.4 12.3.4 | 9.3.4 7.3.4 5.3.2 | 4.3.1 |" />
 
 </Exercise>
 
 <Explain title="Shapes that carry a note">
 
-You know the "2 up" shapes already. With the rest, you can take any note you can name to every other string.
+You know "2 up" from the two thickest strings. These take a note to every other string.
 
-Crossing from the G string to the B string always costs one extra fret, because B is tuned four frets above G, not five.
+Crossing from G to B costs one extra fret, because those two are tuned closer together.
 
 | From | Skip one string | Skip two strings |
 |---|---|---|
@@ -31,43 +33,31 @@ Crossing from the G string to the B string always costs one extra fret, because 
 
 </Explain>
 
-<Exercise title="Every C, then every G">
+<Exercise title="Follow the E">
 
-Play along once. Then stop the player and find them yourself, saying string and fret first.
+From E on string 5, two down on string 2 is E again. From E on string 3, three up on string 1 is another. Same riff each time.
 
-<TabPlayer title="Every C, then every G" speed={60} loop tex="\tempo 70 . 8.6.4 3.5.4 10.4.4 5.3.4 | 1.2.4 8.1.4 r.2 | 3.6.4 10.5.4 5.4.4 12.3.4 | 8.2.4 3.1.4 r.2 |" />
-
-<More title="G has one more">
-
-The open G string is the same note name as its fret 12.
-
-</More>
+<TabPlayer title="Seven Nation Army on strings 2 and 1" hand="frets 5, 1, 12, 9, 7" speed={60} loop tex="\tempo 120 .
+5.2.2{txt 'E on string 2'} 5.2.4 8.2.4 | 5.2.4 3.2.4 1.2.2 | 0.2.1 |
+12.1.2{txt 'E on string 1'} 12.1.4 15.1.4 | 12.1.4 10.1.4 8.1.2 | 7.1.1 |" />
 
 </Exercise>
 
 <Explain title="Only three new strings">
 
-The **high e string** has the low E's notes at the same frets. **Above fret 12** everything repeats, so subtract 12.
+The **high e string** has the low E's notes. **Above fret 12** everything repeats.
 
-You know E and A already. That leaves D, G and B. Here are the natural notes, with C in orange.
+You know E and A already. That leaves D, G and B. Here are the plain letters, with C in orange.
 
 <Fretboard scale="C major" from={0} to={12} labels="names" />
 
 </Explain>
 
-<Exercise title="Say the names">
-
-Natural notes up the D, G and B strings. Say each name as you play it.
-
-<TabPlayer title="Natural notes on the D, G and B strings" speed={60} loop tex="\tempo 70 . 0.4.4 2.4.4 3.4.4 5.4.4 | 7.4.4 9.4.4 10.4.4 12.4.4 | 0.3.4 2.3.4 4.3.4 5.3.4 | 7.3.4 9.3.4 10.3.4 12.3.4 | 0.2.4 1.2.4 3.2.4 5.2.4 | 6.2.4 8.2.4 10.2.4 12.2.4 |" />
-
-</Exercise>
-
 <Explain title="Jump to a landmark">
 
 Don't count from the nut. Go to the nearest landmark and count a fret or two.
 
-Fret 5 is the next string's open note, except on G, where that's fret 4. Fret 12 is the open note again.
+Fret 12 is always the open note again.
 
 | String | Fret 5 | Fret 7 | C is at |
 |---|---|---|---|
@@ -79,61 +69,35 @@ Fret 5 is the next string's open note, except on G, where that's fret 4. Fret 12
 
 </Explain>
 
-<Exercise title="Four roots, four strings">
+<Exercise title="Start it on a new note">
 
-C, A, F and G on the D string, then G, B and high e. Get to each one before the player does.
+Now move the riff to a different singer. A, then G, then C. Say the first note's name before you play it.
 
-<TabPlayer title="C, A, F, G on four strings" speed={60} loop tex="\tempo 70 . 10.4.4 7.4.4 3.4.4 5.4.4 | 5.3.4 2.3.4 10.3.4 12.3.4 | 1.2.4 10.2.4 6.2.4 8.2.4 | 8.1.4 5.1.4 1.1.4 3.1.4 |" />
+<TabPlayer title="The riff from A, G and C" hand="frets 7, 5, 2, 12, 10, 8, 4, 3" speed={60} loop tex="\tempo 120 .
+7.4.2{txt 'From A on string 4'} 7.4.4 10.4.4 | 7.4.4 5.4.4 3.4.2 | 2.4.1 |
+12.3.2{txt 'From G on string 3'} 12.3.4 15.3.4 | 12.3.4 10.3.4 8.3.2 | 7.3.1 |
+8.6.2{txt 'From C on string 6'} 8.6.4 11.6.4 | 8.6.4 6.6.4 4.6.2 | 3.6.1 |" />
 
-</Exercise>
+<More title="What stays the same">
 
-<Exercise title="Name the scale as you climb">
-
-Position 1 of C major. Every note is a natural, so say the alphabet as you go. Then stop anywhere and name the note.
-
-<TabPlayer title="C major, position 1, one octave up and down" speed={60} loop tex="\tempo 70 . 8.6.4 5.5.4 7.5.4 8.5.4 | 5.4.4 7.4.4 4.3.4 5.3.4 | 4.3.4 7.4.4 5.4.4 8.5.4 | 7.5.4 5.5.4 8.6.2 |" />
-
-<More title="Why this helps">
-
-Any scale shape is a map. Know where its root is, and you can name everything else by stepping along the scale.
+Count from the first note: up 3 frets, back, then down 2, 4 and 5. That works on any string, from any fret with room below it.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Find the root, play the box">
+<Exercise title="Call it, find it">
 
-D, then G, each found on the low E string. Then stop the player and pick roots at random.
+Two minutes a day turns this into something you just know.
 
-<TabPlayer title="D minor pentatonic, then G" speed={60} loop tex="\tempo 90 . 10.6.8{txt 'D minor pentatonic, index at fret 10'} 13.6.8 10.5.8 12.5.8 10.4.8 12.4.8 r.4 | 3.6.8{txt 'G minor pentatonic, index at fret 3'} 6.6.8 3.5.8 5.5.8 3.4.8 5.4.8 r.4 |" />
+1. Name a note, or have a friend call one.
+2. Find it on three different strings.
+3. Play the riff from the last one you find.
+4. Then try it with another riff you know, on a string you've never played it on.
 
-</Exercise>
+<More title="Why it's worth it">
 
-<Exercise title="One tune from two Cs">
-
-*Frère Jacques*, from the A string and then the G string. Then try it with no tab, starting at fret 1 on the B string.
-
-<TabPlayer title="Frère Jacques from two Cs" speed={60} loop tex="\tempo 80 . 3.5.4{txt 'From C on the A string, fret 3'} 5.5.4 2.4.4 3.5.4 | 2.4.4 3.4.4 5.4.2 | 5.3.4{txt 'From C on the G string, fret 5'} 7.3.4 5.2.4 5.3.4 | 5.2.4 6.2.4 8.2.2 |" />
-
-</Exercise>
-
-<Exercise title="The daily drill">
-
-Two minutes a day, away from the player.
-
-1. **One note, all strings.** A new note each day.
-2. **One string, any note.** Have someone call them out.
-3. **Any place.** Put a finger down without looking, then name the note.
-
-<More title="An order that covers all twelve">
-
-C, F, B♭, E♭, A♭, D♭, G♭, B, E, A, D, G.
-
-</More>
-
-<More title="Why both ways round?">
-
-"What's fret 9 on the D string?" and "Where's B on the D string?" are different questions. You need both.
+When someone says "it starts on B♭", or you want to solo higher up, you'll already know where to go.
 
 </More>
 
@@ -141,10 +105,10 @@ C, F, B♭, E♭, A♭, D♭, G♭, B, E, A, D, G.
 
 <Done>
 
+- Play "One riff, two places" at 100%
+- Find E on all six strings in 15 seconds
 - Name the note at any string and fret within three seconds
-- Find any note you're given on any string within three seconds
-- Play every C, or any other note, from fret 0 to 12 in under 15 seconds
-- Play "Four roots, four strings" at 100%
-- Start *Frère Jacques* from any C on the neck
+- Play "Start it on a new note" at 80%, naming each first note
+- Play one riff of your choice on a new string
 
 </Done>

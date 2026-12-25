@@ -1,10 +1,10 @@
 ---
 id: alternate-picking
 title: "Alternate picking"
-level: 2
 area: technique
 summary: "Down-up picking for single notes, the basis of riffs and solos."
-requires: ["picking-single-strings", "long-and-short-notes", "strumming-eighth-notes"]
+requires: ["shifting", "strumming-eighth-notes"]
+tunes: ["In the Hall of the Mountain King"]
 outline: false
 videos:
   - { title: "JustinGuitar — 3 tips to nail alternate picking", url: "https://www.youtube.com/watch?v=q8SHmo1-dac" }
@@ -20,17 +20,13 @@ Going down, up, down, up without a break is **alternate picking**. Tab marks a d
 
 </Explain>
 
-<Exercise title="One open string">
+<Exercise title="Tiptoe in">
 
-Down on each number, up on each "and". Make the ups as loud as the downs.
+Grieg's "In the Hall of the Mountain King", with every note picked twice: down, then up. Make the ups as loud as the downs.
 
-<TabPlayer title="Down and up on the A string" speed={60} loop tex="\tempo 70 . 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} 0.5.8{sd} 0.5.8{su} |" />
-
-<More title="If upstrokes are weaker">
-
-Play only upstrokes for a minute. Then go back to down and up.
-
-</More>
+<TabPlayer title="Mountain King, each note twice" hand="fret 1" speed={60} loop tex="\tempo 80 .
+0.6.8{sd} 0.6.8{su} 2.6.8{sd} 2.6.8{su} 3.6.8{sd} 3.6.8{su} 0.5.8{sd} 0.5.8{su} |
+2.5.8{sd} 2.5.8{su} 3.6.8{sd} 3.6.8{su} 2.5.4{sd} r.4 |" />
 
 <More title="If your forearm burns">
 
@@ -40,19 +36,13 @@ You're going too fast. Slow down until it feels loose, and flick from the wrist.
 
 </Exercise>
 
-<Exercise title="Each note twice">
+<Exercise title="The Mountain King">
 
-Pick every note down, then up. Your fretting hand only moves on the beat.
+Now every stroke is a new note. A long note is a downstroke: your hand swings back up without touching the string.
 
-<TabPlayer title="Each note twice on the A string" speed={60} loop tex="\tempo 70 . 0.5.8{sd} 0.5.8{su} 2.5.8{sd} 2.5.8{su} 3.5.8{sd} 3.5.8{su} 2.5.8{sd} 2.5.8{su} |" />
-
-</Exercise>
-
-<Exercise title="Four fingers, down and up">
-
-Now every stroke is a new note. One finger for each fret, up and back.
-
-<TabPlayer title="1-2-3-4 on the A string" speed={60} loop tex="\tempo 70 . 1.5.8{sd} 2.5.8{su} 3.5.8{sd} 4.5.8{su} 4.5.8{sd} 3.5.8{su} 2.5.8{sd} 1.5.8{su} |" />
+<TabPlayer title="In the Hall of the Mountain King, the start" hand="fret 1" speed={55} loop tex="\tempo 100 .
+0.6.8{sd} 2.6.8{su} 3.6.8{sd} 0.5.8{su} 2.5.8{sd} 3.6.8{su} 2.5.4{sd} |
+1.5.8{sd} 2.6.8{su} 1.5.4{sd} 0.5.8{sd} 1.6.8{su} 0.5.4{sd} |" />
 
 <More title="If your hands don't match">
 
@@ -62,62 +52,60 @@ Slow right down until the finger lands and the pick strikes at the same moment.
 
 </Exercise>
 
-<Exercise title="Two notes per string">
-
-Each new string starts on a downstroke, going up and coming back.
-
-<TabPlayer title="Two notes per string" speed={60} loop tex="\tempo 70 .
-0.6.8{sd} 3.6.8{su} 0.5.8{sd} 2.5.8{su} 0.4.8{sd} 2.4.8{su} 0.3.8{sd} 2.3.8{su} |
-0.3.8{sd} 2.3.8{su} 0.4.8{sd} 2.4.8{su} 0.5.8{sd} 2.5.8{su} 0.6.8{sd} 3.6.8{su} |" />
-
-</Exercise>
-
 <Explain title="A new string changes nothing">
 
 The down and up never break, whatever the notes do. The usual slip is two downstrokes in a row on a new string.
 
-With three notes on a string, the next string starts on an **upstroke**. It feels odd at first. Let the pick follow the count, not the string.
+Let the pick follow the count, not the string. Here are the first seven notes:
 
-| String | A | D |
-|---|---|---|
-| Frets | 0 2 3 | 0 2 3 |
-| Strokes | ⊓ V ⊓ | V ⊓ V |
+| String | 6 | 6 | 6 | 5 | 5 | 6 | 5 |
+|---|---|---|---|---|---|---|---|
+| Fret | 0 | 2 | 3 | 0 | 2 | 3 | 2 |
+| Stroke | ⊓ | V | ⊓ | V | ⊓ | V | ⊓ |
 
 </Explain>
 
-<Exercise title="Three notes per string">
+<Exercise title="The whole tune">
 
-Up and back. Watch for the strings that start on an upstroke.
+Two more bars, and it climbs onto string 4.
 
-<TabPlayer title="Three notes per string" speed={50} loop tex="\tempo 80 .
-0.5.8{sd} 2.5.8{su} 3.5.8{sd} 0.4.8{su} 2.4.8{sd} 3.4.8{su} 0.3.8{sd} 2.3.8{su} |
-2.3.8{sd} 0.3.8{su} 3.4.8{sd} 2.4.8{su} 0.4.8{sd} 3.5.8{su} 2.5.8{sd} 0.5.8{su} |" />
-
-</Exercise>
-
-<Exercise title="A tune with long notes">
-
-Every note on a beat is still a downstroke. While a long note rings, let your hand swing up without touching the string.
-
-<TabPlayer title="A melody in G" speed={60} loop tex="\tempo 90 .
-0.4.8{sd} 2.4.8{su} 4.4.8{sd} 0.3.8{su} 2.3.4{sd} 0.3.8{sd} 4.4.8{su} |
-2.4.8{sd} 0.4.8{su} 2.4.8{sd} 4.4.8{su} 0.3.2{sd} |" />
+<TabPlayer title="In the Hall of the Mountain King" hand="fret 1" speed={55} loop tex="\tempo 100 .
+0.6.8{sd} 2.6.8{su} 3.6.8{sd} 0.5.8{su} 2.5.8{sd} 3.6.8{su} 2.5.4{sd} |
+1.5.8{sd} 2.6.8{su} 1.5.4{sd} 0.5.8{sd} 1.6.8{su} 0.5.4{sd} |
+0.6.8{sd} 2.6.8{su} 3.6.8{sd} 0.5.8{su} 2.5.8{sd} 3.6.8{su} 2.5.8{sd} 2.4.8{su} |
+0.4.8{sd} 2.5.8{su} 3.6.8{sd} 2.5.8{su} 0.4.2{sd} |" />
 
 </Exercise>
 
-<Exercise title="The spider">
+<Exercise title="The same tune, an octave up">
 
-Up four strings and back down. Keep it going for two minutes with every note as loud as the last.
+In the piece, the tune comes back higher and faster. Your little finger has fret 4 now.
 
-<TabPlayer title="Spider: up and back down" speed={60} loop tex="\tempo 80 .
-1.6.8{sd} 2.6.8{su} 3.6.8{sd} 4.6.8{su} 1.5.8{sd} 2.5.8{su} 3.5.8{sd} 4.5.8{su} |
-1.4.8{sd} 2.4.8{su} 3.4.8{sd} 4.4.8{su} 1.3.8{sd} 2.3.8{su} 3.3.8{sd} 4.3.8{su} |
-4.3.8{sd} 3.3.8{su} 2.3.8{sd} 1.3.8{su} 4.4.8{sd} 3.4.8{su} 2.4.8{sd} 1.4.8{su} |
-4.5.8{sd} 3.5.8{su} 2.5.8{sd} 1.5.8{su} 4.6.8{sd} 3.6.8{su} 2.6.8{sd} 1.6.8{su} |" />
+<TabPlayer title="Mountain King, an octave higher" hand="fret 1" speed={50} loop tex="\tempo 110 .
+2.4.8{sd} 4.4.8{su} 0.3.8{sd} 2.3.8{su} 0.2.8{sd} 0.3.8{su} 0.2.4{sd} |
+3.3.8{sd} 4.4.8{su} 3.3.4{sd} 2.3.8{sd} 3.4.8{su} 2.3.4{sd} |
+2.4.8{sd} 4.4.8{su} 0.3.8{sd} 2.3.8{su} 0.2.8{sd} 0.3.8{su} 0.2.8{sd} 0.1.8{su} |
+3.2.8{sd} 0.2.8{su} 0.3.8{sd} 0.2.8{su} 3.2.2{sd} |" />
 
 <More title="How to get faster">
 
-Find the fastest speed where every note is even. Practise a little below it for five minutes a day, and go up only after two clean days.
+Do what the piece does. Start slowly, go up 10% each time round, and stop when it falls apart. Then drop back to the last speed that was clean.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Your own chase scene">
+
+Every other note is the open string, so it always sounds like running. Swap frets 2 and 3 for any others you like.
+
+<TabPlayer title="Running on the low E" hand="fret 1" speed={60} loop tex="\tempo 120 .
+0.6.8{sd} 3.6.8{su} 0.6.8{sd} 2.6.8{su} 0.6.8{sd} 3.6.8{su} 0.6.8{sd} 2.6.8{su} |
+0.6.8{sd} 3.6.8{su} 0.6.8{sd} 2.6.8{su} 0.6.4{sd} 0.6.4{sd} |" />
+
+<More title="Ideas to try">
+
+Go a fret higher each time round. Or play the same thing on string 5.
 
 </More>
 
@@ -125,9 +113,9 @@ Find the fastest speed where every note is even. Practise a little below it for 
 
 <Done>
 
-- Play "One open string" at 100% with the ups as loud as the downs
-- Play "Three notes per string" at 100% without two downstrokes in a row
-- Play "A tune with long notes" at 100% with a downstroke on every beat
-- Keep "The spider" going for two minutes at 100%
+- Play "The Mountain King" with no two downstrokes in a row
+- Play "The whole tune" at 100%
+- Play "The same tune, an octave up" at 80%
+- Make up a chase scene of your own
 
 </Done>

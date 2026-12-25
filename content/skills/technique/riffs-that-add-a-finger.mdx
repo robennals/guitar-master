@@ -1,22 +1,28 @@
 ---
 id: riffs-that-add-a-finger
 title: "Riffs that add a finger"
-level: 2
 area: technique
 summary: "Hold a chord and make a tune by adding a spare finger or moving one."
-requires: ["riffs-that-lift-a-finger"]
+requires: ["riffs-that-lift-a-finger", "arpeggio-picking", "one-finger-per-fret"]
+tunes: ["Crazy Little Thing Called Love (the intro)", "Love Me Tender"]
 newChords: []
 outline: false
 ---
 
-<Exercise title="Add your little finger">
+<Exercise title="One finger, one hit song">
 
-Hold D. On beat 3, your little finger presses fret 3 on the high E. Your middle finger stays down behind it.
+Hold D and strum. On beat 3, your little finger lands on string 1, fret 3. That's how Queen's "Crazy Little Thing Called Love" begins.
 
 <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
-<TabPlayer title="D, little finger on and off" speed={50} loop tex="\tempo 70 .
-0.4{lr}.4{txt 'Hold' ch 'D'} 2.1{lr}.4 3.1{lr}.4{txt 'Add little finger'} 2.1{lr}.4{txt 'Little finger off'} |" />
+<TabPlayer title="Crazy Little Thing Called Love, the intro" speed={50} loop tex="\tempo 150 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd txt 'Add little finger'} (0.4 2.3 3.2 2.1).4{bd txt 'Little finger off'} |" />
+
+<More title="What we changed">
+
+The strum on the record is busier. The finger does the same thing.
+
+</More>
 
 </Exercise>
 
@@ -24,97 +30,80 @@ Hold D. On beat 3, your little finger presses fret 3 on the high E. Your middle 
 
 When a new finger lands at a higher fret on the same string, you hear only the new note. The finger behind it can stay where it is.
 
-So when you take the new one off, the old note is already waiting. Keep the spare finger close to the strings between turns.
+Take the new one off, and the old note is already waiting.
 
 <Fretboard notes="1:2,1:3" from={0} to={4} labels="names" />
 
 </Explain>
 
-<Exercise title="Add it while you strum">
+<Exercise title="Love Me Tender, the first line">
 
-The same finger, now with the whole chord ringing under it.
+Hold C. Your index finger lifts, then your little finger is added, then your middle finger moves to string 3.
 
-<ChordDiagram name="D" frets="xx0232" fingers="000132" />
+<ChordDiagram name="C" frets="x32010" fingers="032010" />
 
-<TabPlayer title="D strummed, little finger on and off" speed={50} loop tex="\tempo 70 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd txt 'Add little finger'} (0.4 2.3 3.2 2.1).4{bd txt 'Little finger off'} |" />
+<TabPlayer title="Love Me Tender, bars 1 and 2" hand="chord" speed={60} loop tex="\tempo 90 .
+0.3.4{ch 'C'} 1.2.4 0.2.4{txt 'Lift index'} 1.2.4{txt 'Index back'} |
+3.2.4{txt 'Add little finger'} 2.3.4{txt 'Middle to string 3'} 3.2.2 |" />
 
-</Exercise>
+<More title="If your middle finger is slow">
 
-<Exercise title="Reach up on Am">
-
-Hold Am. Your little finger reaches fret 3 on the B string, in front of your index finger.
-
-<ChordDiagram name="Am" frets="x02210" fingers="002310" />
-
-<TabPlayer title="Am, little finger on and off" speed={50} loop tex="\tempo 70 .
-0.5{lr}.4{txt 'Hold' ch 'Am'} 1.2{lr}.4 3.2{lr}.4{txt 'Add little finger'} 1.2{lr}.4{txt 'Little finger off'} |" />
-
-<More title="If you can't reach">
-
-Drop your thumb lower on the back of the neck. If the chord comes loose, press it down again before you add the finger.
+It only crosses one string, and stays at fret 2. Leave the ring finger down, so your hand has something to turn on.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Move a finger along its string">
+<Exercise title="Love Me Tender, the whole verse">
 
-Hold A. This time no finger is added: your ring finger moves up one fret, then comes back.
+Two more bars bring it home. While the last note rings, put your middle finger back, then strum the C you're still holding.
 
-<ChordDiagram name="A" frets="x02220" fingers="001230" />
+<ChordDiagram name="C" frets="x32010" fingers="032010" />
 
-<TabPlayer title="A, ring finger up a fret and back" speed={50} loop tex="\tempo 70 .
-0.5{lr}.4{txt 'Hold' ch 'A'} 2.2{lr}.4 3.2{lr}.4{txt 'Ring to fret 3'} 2.2{lr}.4{txt 'Ring back'} |" />
+<TabPlayer title="Love Me Tender" hand="chord" speed={60} loop tex="\tempo 90 .
+0.3.4{ch 'C'} 1.2.4 0.2.4 1.2.4 |
+3.2.4 2.3.4 3.2.2 |
+1.2.4{txt 'Little finger off'} 0.2.4 2.3.4 0.2.4 |
+1.2.2{txt 'Middle back'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} |" />
 
-</Exercise>
+<More title="Where the tune comes from">
 
-<Exercise title="Move a finger to the next string">
+It's older than Elvis. "Aura Lee" was a song from the 1860s, and "Love Me Tender" put new words to it.
 
-Hold G. At the end of bar 1, your middle finger moves from the A string to the D string, at the same fret. In bar 2 it goes back.
-
-<ChordDiagram name="G" frets="320003" fingers="320004" />
-
-<TabPlayer title="A riff inside G" speed={50} loop tex="\tempo 70 .
-3.6{lr}.4{txt 'Hold' ch 'G'} 2.5{lr}.4 0.4{lr}.4 2.4{lr}.4{txt 'Middle to D string'} |
-0.4{lr}.4 2.5{lr}.4{txt 'Middle back'} 3.6{lr}.2 |" />
+</More>
 
 </Exercise>
 
-<Exercise title="Add one, lift one">
+<Exercise title="A jangle on D">
 
-On D, your little finger adds a note in bar 1. In bar 2, your middle finger lifts instead.
+Now both tricks on one chord: add your little finger in bar 1, lift your middle finger in bar 2.
 
 <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 
-<TabPlayer title="D with a tune on the high E" speed={50} loop tex="\tempo 70 .
-0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 2.1{lr}.8 2.3{lr}.8 3.1{lr}.8{txt 'Add little finger'} 2.3{lr}.8 2.1{lr}.8{txt 'Little finger off'} 2.3{lr}.8 |
-0.4{lr}.8{ch 'D'} 2.3{lr}.8 2.1{lr}.8 2.3{lr}.8 0.1{lr}.8{txt 'Lift middle'} 2.3{lr}.8 2.1{lr}.8{txt 'Middle back'} 2.3{lr}.8 |" />
+<TabPlayer title="D with a tune on top" hand="chord" speed={60} loop tex="\tempo 130 .
+0.4{lr}.4{ch 'D'} 2.3{lr}.4 3.1{lr}.4{txt 'Add little finger'} 2.1{lr}.4{txt 'Little finger off'} |
+0.4{lr}.4{ch 'D'} 2.3{lr}.4 0.1{lr}.4{txt 'Lift middle'} 2.1{lr}.4{txt 'Middle back'} |
+0.4{lr}.4{ch 'D'} 3.2{lr}.4 3.1{lr}.4 2.1{lr}.4 |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |" />
 
 </Exercise>
 
-<Exercise title="A tune over D and A">
+<Exercise title="Decorate a chord">
 
-A tune in the first bar of each chord, and a long note in the second to give you time to change. Keep it going for two minutes.
+Hold D, C or Am, and pick any four of its strings, round and round. Then give your little finger something to do.
 
-<ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-</ChordRow>
-
-<TabPlayer title="D and A with a moving finger" speed={50} loop tex="\tempo 80 .
-0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 2.1{lr}.8 2.3{lr}.8 3.1{lr}.8{txt 'Add little finger'} 2.3{lr}.8 2.1{lr}.8{txt 'Little finger off'} 2.3{lr}.8 |
-0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.3{lr}.8 0.1{lr}.2{txt 'Move to A'} |
-0.5{lr}.8{txt 'Hold' ch 'A'} 2.3{lr}.8 2.2{lr}.8 2.3{lr}.8 3.2{lr}.8{txt 'Ring to fret 3'} 2.3{lr}.8 2.2{lr}.8{txt 'Ring back'} 2.3{lr}.8 |
-0.5{lr}.8{ch 'A'} 2.3{lr}.8 2.2{lr}.8 2.3{lr}.8 0.1{lr}.2{txt 'Move to D'} |" />
+1. On D, add string 1, fret 3.
+2. On C, add string 4, fret 3.
+3. On Am, add string 2, fret 3.
+4. When it turns into a tune, play it four times and finish on a strum.
 
 </Exercise>
 
 <Done>
 
-- Play "Add it while you strum" at 100% with all four strings ringing
-- Play "Reach up on Am" at 100% without losing the chord
-- Play "Move a finger to the next string" at 100%
-- Keep "A tune over D and A" going for two minutes at 100%
+- Add your little finger and take it off without losing the chord
+- Play "Love Me Tender, the whole verse" at 100%
+- Play "A jangle on D" at 100%
+- Make up a tune on one chord, using your little finger
 
 </Done>

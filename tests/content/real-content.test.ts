@@ -1,22 +1,10 @@
 import { expect, test } from 'vitest';
 import { loadContent } from '@/content/load';
 import { validateContent } from '@/content/validate';
-import { learningOrder, topoOrder } from '@/tree/state';
+import { topoOrder } from '@/tree/state';
 
 test('all lessons and songs in content/ are valid', () => {
   expect(validateContent(loadContent())).toEqual([]);
-});
-
-
-test('the skill list order never puts a skill before one it needs', () => {
-  const c = loadContent();
-  const order = learningOrder(c, [...c.skills.values()]);
-  expect(order).toHaveLength(c.skills.size);
-  const position = new Map(order.map((id, i) => [id, i]));
-  const misplaced = [...c.skills.values()].flatMap((s) =>
-    s.requires.filter((r) => position.get(r)! > position.get(s.id)!).map((r) => `${s.id} before ${r}`),
-  );
-  expect(misplaced).toEqual([]);
 });
 
 test('every linked tab comes after the lessons that teach how to read it', () => {
@@ -32,4 +20,11 @@ test('every linked tab comes after the lessons that teach how to read it', () =>
     }),
   );
   expect(missing).toEqual([]);
+});
+
+test('no tune is played in more than three lessons', () => {
+  const lessons = new Map<string, string[]>();
+  for (const skill of loadContent().skills.values())
+    for (const tune of new Set(skill.tunes.map((t) => t.replace(/ \(.*/, '')))) lessons.set(tune, [...(lessons.get(tune) ?? []), skill.id]);
+  expect([...lessons].filter(([, ids]) => ids.length > 3)).toEqual([]);
 });

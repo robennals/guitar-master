@@ -1,40 +1,39 @@
 ---
 id: progression-i-v-vi-iv
 title: "The I–V–vi–IV progression"
-level: 2
 area: theory
-summary: "The four chords behind a huge share of pop songs."
-requires: ["chords-in-a-key", "changing-chords", "open-chord-g", "open-chord-c", "open-chord-d", "easy-f-chord", "common-strum-pattern", "picking-single-strings", "capo-basics"]
+summary: "Let It Be, No Woman No Cry and Despacito are one loop. Here it is."
+requires: ["chords-in-a-key", "changing-chords", "open-chord-g", "open-chord-c", "open-chord-d", "easy-f-chord", "common-strum-pattern", "picking-single-strings", "capo-basics", "two-chords-in-a-bar"]
+tunes: ["Let It Be (the verse)", "No Woman, No Cry", "Despacito (the chords)"]
 outline: false
 videos:
   - { title: "JustinGuitar — 5 chord progressions you really should know", url: "https://www.youtube.com/watch?v=ThwuNjbJB00" }
 ---
 
-<Exercise title="Home, or nearly home">
+<Exercise title="Let It Be">
 
-The first D goes home to G. The second one goes to Em instead. How does that feel?
+The Beatles' verse, moved into G. Two bars of this order, then a way home.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="D to G, then D to Em" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'Home' ch 'G'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'Not quite' ch 'Em'} |" />
+<TabPlayer title="Let It Be in G" speed={75} loop tex="\tempo 74 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'I'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D' txt 'V'} (0.4 2.3 3.2 2.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em' txt 'vi'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'IV'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'I'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D' txt 'V'} (0.4 2.3 3.2 2.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'IV'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'I'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
 
 </Exercise>
 
 <Explain title="The near miss">
 
-V makes you expect I. Going to **vi** instead surprises you, but gently, because vi shares two notes with I. It's called a **deceptive** move.
+V tells your ear that home is coming. Then **vi** turns up instead: nearly home, because it shares two notes with I.
 
-Follow it with IV, which drifts back to I, and you have **I – V – vi – IV**. It's bright and a little sad at once, and it's behind hundreds of pop songs.
+IV leads you gently back round. That bittersweet turn is behind hundreds of hits.
 
 | Chord | Notes |
 |---|---|
@@ -43,125 +42,90 @@ Follow it with IV, which drifts back to I, and you have **I – V – vi – IV*
 
 </Explain>
 
-<Exercise title="One-minute changes: D and Em">
+<Exercise title="Let It Be, where Paul plays it">
 
-This is the near miss itself.
+The same numbers in C, the key of the record. Play along with it.
 
-<ChangeTimer from="D" to="Em" scoreKey="changes:d-em" />
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
+</ChordRow>
+
+<TabPlayer title="Let It Be in C" speed={65} loop tex="\tempo 74 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'I'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'V'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am' txt 'vi'} (0.5 2.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 1.1).4{bd ch 'F' txt 'IV'} (3.4 2.3 1.2 1.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'I'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'V'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F' txt 'IV'} (3.4 2.3 1.2 1.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'I'} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
-<Exercise title="The whole loop">
+<Exercise title="No Woman, No Cry">
 
-I – V – vi – IV in G. Say the numbers as you change.
-
-<ChordRow>
-  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
-  <ChordDiagram name="D (V)" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
-  <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="I – V – vi – IV in G" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'I' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'V' ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'vi' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'IV' ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="Start on the minor">
-
-The same four chords in the same circle, but starting on Em. What happens to the mood?
+Bob Marley uses the same four chords in the same order. New feel, new song.
 
 <ChordRow>
-  <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
-  <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
-  <ChordDiagram name="D (V)" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="vi – IV – I – V in G" speed={70} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'vi' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'IV' ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'I' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'V' ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+<TabPlayer title="No Woman, No Cry, the loop" speed={60} loop tex="\tempo 78 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'I'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'V'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am' txt 'vi'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 1.1).4{bd ch 'F' txt 'IV'} (3.4 2.3 1.2 1.1).8{bd} (2.3 1.2 1.1).8{bu} |" />
 
-</Exercise>
+<More title="What we changed">
 
-<Exercise title="The fifties order">
-
-Now put Em second and D last. V comes at the end, so it leads straight home.
-
-<ChordRow>
-  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
-  <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
-  <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D (V)" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="I – vi – IV – V in G" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'I' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'vi' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'IV' ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd txt 'V' ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
-
-</Exercise>
-
-<Explain title="Order sets the mood">
-
-You've played one set of chords three ways. When you write a progression down, write its order, not just its chords.
-
-| Order | In G | Mood |
-|---|---|---|
-| I – V – vi – IV | G D Em C | Hopeful, bittersweet |
-| vi – IV – I – V | Em C G D | Darker, driving |
-| I – vi – IV – V | G Em C D | Sweet, old-fashioned |
-
-</Explain>
-
-<Exercise title="The loop in C">
-
-Plain strums first, so you have time to reach F. When that's easy, use your usual pattern.
-
-<ChordRow>
-  <ChordDiagram name="C (I)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="G (V)" frets="320003" fingers="320004" />
-  <ChordDiagram name="Am (vi)" frets="x02210" fingers="002310" />
-  <ChordDiagram name="F (IV)" frets="xx3211" fingers="003211" barre={1} />
-</ChordRow>
-
-<TabPlayer title="I – V – vi – IV in C" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'V' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd txt 'vi' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.4 2.3 1.2 1.1).4{bd txt 'IV' ch 'F'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |" />
-
-<More title="In D or A">
-
-There the vi is a barre chord: Bm in D, F♯m in A. For now, use G shapes with a capo at fret 7 for D, or fret 2 for A.
+The record bounces more, and its second chord has a different bass note. A sheet may call it G/B. Your G is fine.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Switch without stopping">
+<Exercise title="Start in the dark">
 
-No tab this time. One bar per chord with the common strum, and no gap between the steps.
+Step onto the same circle at vi, and it's "Despacito". Nothing changed but where you start.
 
-1. G, D, Em, C, four times.
-2. Em, C, G, D, four times.
-3. G, Em, C, D, four times.
-4. Back to the start.
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="Despacito, the loop" speed={65} loop tex="\tempo 89 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em' txt 'vi'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'IV'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'I'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D' txt 'V'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+
+<More title="What we changed">
+
+The record is in another key, with a Latin rhythm. The numbers are the same, a bar each.
+
+</More>
+
+</Exercise>
+
+<Exercise title="The endless mash-up">
+
+Loop G, D, Em, C and don't stop. Change the song in your head without changing your hands.
+
+1. Hum "Let It Be" for four rounds.
+2. Hum "No Woman, No Cry" over the next four.
+3. Start from Em for "Despacito".
+4. Now hum something nobody's written yet.
 
 </Exercise>
 
 <Done>
 
-- Name I – V – vi – IV in G and in C without looking
-- Hear the near miss when V goes to vi
-- Do 30 clean D ↔ Em changes in a minute
-- Play "The whole loop" and "The loop in C" at 100%
-- Go round "Switch without stopping" once at 80 beats a minute
+- Play "Let It Be" in G and in C at 100%
+- Hear the near miss, when V goes to vi
+- Play "Start in the dark" at 80%
+- Name I, V, vi and IV in G and in C
+- Hum a tune of your own over the loop
 
 </Done>

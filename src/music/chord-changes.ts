@@ -59,6 +59,8 @@ const MOMENTS_TO_SETTLE = 16;
 export class StrumCounter {
   /** The strings that play each note of the chord, whichever octave: a string another one doubles can't be told apart from it. */
   private readonly notes: { strings: number[]; midis: number[]; heard: number }[] = [];
+  /** Open strings the chord leaves out, whose note isn't in it: if one is heard, the strum caught a string it shouldn't have. */
+  private readonly strays: { string: number; midi: number; heard: number }[];
   private quietest = 0;
   /** Moments since the strum now being judged began, or null when there isn't one. */
   private sinceStart: number | null = null;
@@ -75,13 +77,17 @@ export class StrumCounter {
         same.midis.push(midi);
       } else this.notes.push({ strings: [string], midis: [midi], heard: 0 });
     });
+    this.strays = spec.strings.flatMap((fret, string) => {
+      const midi = OPEN_STRINGS_MIDI[string];
+      return fret === 'x' && !this.notes.some((n) => n.midis[0] % 12 === midi % 12) ? [{ string, midi, heard: 0 }] : [];
+    });
   }
 
   /**
    * Takes in one moment of audio and its loudness. Once it's clear how a strum
-   * went, returns the strings (0 = low E) that weren't heard: none if it was clean.
+   * went, returns the strings (0 = low E) that weren't heard, and those that shouldn't have been: none of either if it was clean.
    */
-  hear(heard: Hearing, level: number): { missing: number[] } | null {
+  hear(heard: Hearing, level: number): { missing: number[]; stray: number[] } | null {
     if (this.sinceStart === null) {
       if (level <= this.quietest * NEW_STRUM_RISE) {
         this.quietest = Math.min(this.quietest, level);
@@ -94,19 +100,21 @@ export class StrumCounter {
       }
       this.sinceStart = 0;
       this.cleanMoments = 0;
-      for (const note of this.notes) note.heard = 0;
+      for (const note of [...this.notes, ...this.strays]) note.heard = 0;
     }
     this.sinceStart++;
     if (this.sinceStart <= MOMENTS_OF_ATTACK) return null;
     const ringing = this.notes.filter((n) => strongestOf(heard, n.midis) > DOUBTFUL_STRENGTH);
     for (const note of ringing) note.heard++;
+    for (const stray of this.strays) if (heard.strength(stray.midi) > DOUBTFUL_STRENGTH) stray.heard++;
     this.cleanMoments = ringing.length === this.notes.length ? this.cleanMoments + 1 : 0;
     const clean = this.cleanMoments >= CLEAN_MOMENTS_NEEDED;
     if (!clean && this.sinceStart < MOMENTS_TO_SETTLE) return null;
+    const listened = this.sinceStart - MOMENTS_OF_ATTACK;
     this.sinceStart = null;
     this.quietest = level;
     const leastHeard = Math.min(...this.notes.map((n) => n.heard));
-    return { missing: clean ? [] : this.notes.filter((n) => n.heard === leastHeard).flatMap((n) => n.strings) };
+    return { stray: this.strays.filter((s) => s.heard > listened / 2).map((s) => s.string), missing: clean ? [] : this.notes.filter((n) => n.heard === leastHeard).flatMap((n) => n.strings) };
   }
 }
 

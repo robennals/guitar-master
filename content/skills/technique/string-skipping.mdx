@@ -1,120 +1,75 @@
 ---
 id: string-skipping
 title: "String skipping"
-level: 5
 area: technique
-summary: "Pick cleanly across strings that aren't next to each other."
+summary: "Jump the pick over strings cleanly, and play the intro of Sweet Child o' Mine."
 requires: ["alternate-picking", "muting-unused-strings", "arpeggios-through-changes", "barre-a-shape"]
+tunes: ["Sweet Child o' Mine (the intro)"]
 outline: false
 ---
 
+<Exercise title="Jump over one">
+
+String 3, then string 1, and never touch the one between. Each pair is a piece of the riff you're about to play.
+
+<TabPlayer title="Skipping string 2" hand="fret 2" speed={60} loop tex="\tempo 90 .
+0.3.8{sd} 3.1.8{su} 0.3.8{sd} 3.1.8{su} 2.3.8{sd} 2.1.8{su} 2.3.8{sd} 2.1.8{su} |" />
+
+</Exercise>
+
 <Explain title="Hop, don't drag">
 
-To skip a string, let the pick lift slightly as it travels, then drop back in: a small hop. Dragged straight across, it catches the string in between.
+Lift the pick slightly as it travels, then drop it back in: a small hop.
 
-Which way you hop depends on your stroke. **Outside** picking is easier. **Inside** picking traps the pick between the two strings.
+Keep going down, up, down, up. Sometimes the pick goes round the outside of the two strings, and sometimes it's trapped between them. That's the harder one.
 
-| | Thicker string | Thinner string |
+| Down on | Then up on | |
 |---|---|---|
-| **Outside** | ⊓ down | V up |
-| **Inside** | V up | ⊓ down |
+| string 3 | string 1 | outside: easier |
+| string 1 | string 3 | inside: harder |
 
 </Explain>
 
-<Exercise title="Outside, then inside">
+<Exercise title="Sweet Child o' Mine, one bar">
 
-Bar 1 is outside picking and bar 2 is inside. Skip one string each time, and never play two downstrokes in a row.
+Eight notes, three strings. Your ring finger takes fret 3, and your middle finger takes fret 2.
 
-<TabPlayer title="Open-string skips, outside then inside" speed={60} loop tex="\tempo 80 .
-0.4.8{sd} 0.2.8{su} 0.4.8{sd} 0.2.8{su} 0.3.8{sd} 0.1.8{su} 0.3.8{sd} 0.1.8{su} |
-0.3.8{sd} 0.5.8{su} 0.3.8{sd} 0.5.8{su} 0.4.8{sd} 0.6.8{su} 0.4.8{sd} 0.6.8{su} |" />
-
-<More title="If a string rings in between">
-
-Hop a little higher, but only a little. Big movements make you miss.
-
-</More>
-
-<More title="If bar 2 is harder">
-
-It is for nearly everyone. Loop one pair, G and A, until the hop feels normal.
-
-</More>
+<TabPlayer title="Sweet Child o' Mine, first bar" hand="fret 1" speed={45} loop tex="\tempo 125 .
+0.4.8 3.2.8 2.3.8 0.3.8 3.1.8 2.3.8 2.1.8 2.3.8 |" />
 
 </Exercise>
 
-<Exercise title="Skip two strings">
+<Exercise title="Sweet Child o' Mine">
 
-Now jump over two strings at once. Look at the string you're aiming for, not the one you're leaving.
+Only the first note of each bar changes: D, then E, then G, then home to D. Slash plays each bar twice.
 
-<TabPlayer title="Skipping two strings" speed={50} loop tex="\tempo 80 .
-0.6.8{sd} 0.3.8{su} 0.6.8{sd} 0.3.8{su} 0.5.8{sd} 0.2.8{su} 0.5.8{sd} 0.2.8{su} |
-0.4.8{sd} 0.1.8{su} 0.4.8{sd} 0.1.8{su} 0.5.8{sd} 0.2.8{su} 0.5.8{sd} 0.2.8{su} |" />
+<TabPlayer title="Sweet Child o' Mine, the intro" hand="fret 1" speed={45} loop tex="\tempo 125 .
+0.4.8 3.2.8 2.3.8 0.3.8 3.1.8 2.3.8 2.1.8 2.3.8 |
+2.4.8 3.2.8 2.3.8 0.3.8 3.1.8 2.3.8 2.1.8 2.3.8 |
+0.3.8 3.2.8 2.3.8 0.3.8 3.1.8 2.3.8 2.1.8 2.3.8 |
+0.4.8 3.2.8 2.3.8 0.3.8 3.1.8 2.3.8 2.1.8 2.3.8 |" />
 
-</Exercise>
+<More title="Where Slash plays it">
 
-<Exercise title="Octaves">
-
-Low note, then the same note an octave higher. Use your index and ring finger, and let the underside of your index silence the string in between.
-
-<TabPlayer title="Octave skips" speed={60} loop tex="\tempo 90 .
-:8 5.6 7.4 5.6 7.4 3.6 5.4 3.6 5.4 |
-7.5 9.3 7.5 9.3 5.5 7.3 5.5 7.3 |" />
-
-<More title="If the notes overlap">
-
-Ease off each note as you play the next, so you only ever hear one.
+Twelve frets higher, so every open string becomes fret 12. His guitar is also tuned down a semitone. Try it up there once it's smooth here.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Skip through a held chord">
+<Exercise title="Disco octaves">
 
-Every other note is on the G string, always an upstroke. Hold each chord and let it all ring. On Em, start from the D string.
+A low note, then the same note an octave up. Let the underside of your index finger silence the string between.
 
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-</ChordRow>
-
-<TabPlayer title="Skip pattern over C, Am, Em, G" speed={50} loop tex="\tempo 90 .
-:8 3.5{lr}.8{ch 'C'} 0.3{lr} 0.1{lr} 0.3{lr} 1.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
-0.5{lr}.8{ch 'Am'} 2.3{lr} 0.1{lr} 2.3{lr} 1.2{lr} 2.3{lr} 0.1{lr} 2.3{lr} |
-2.4{lr}.8{ch 'Em'} 0.3{lr} 0.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 0.1{lr} 0.3{lr} |
-3.6{lr}.8{ch 'G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.2{lr} 0.3{lr} 3.1{lr} 0.3{lr} |" />
-
-<More title="Which skip is widest?">
-
-The first one on G. It goes from the low E string to the G string, over two others.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Skip through barre chords">
-
-Now there are no open strings to help. The shape changes from Bm to A, then slides down for G and back up for A.
-
-<ChordRow>
-  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
-  <ChordDiagram name="A (barre)" frets="577655" fingers="134211" barre={5} />
-  <ChordDiagram name="G (barre)" frets="355433" fingers="134211" barre={3} />
-</ChordRow>
-
-<TabPlayer title="Skip pattern on barre chords: Bm, A, G, A" speed={50} loop tex="\tempo 90 .
-:8 2.5{lr}.8{txt 'Barre at fret 2' ch 'Bm'} 4.3{lr} 2.1{lr} 4.3{lr} 3.2{lr} 4.3{lr} 2.1{lr} 4.3{lr} |
-5.6{lr}.8{txt 'Shift: barre at fret 5' ch 'A'} 6.3{lr} 5.1{lr} 6.3{lr} 5.2{lr} 6.3{lr} 5.1{lr} 6.3{lr} |
-3.6{lr}.8{txt 'Shift: barre at fret 3' ch 'G'} 4.3{lr} 3.1{lr} 4.3{lr} 3.2{lr} 4.3{lr} 3.1{lr} 4.3{lr} |
-5.6{lr}.8{txt 'Shift: barre at fret 5' ch 'A'} 6.3{lr} 5.1{lr} 6.3{lr} 5.2{lr} 6.3{lr} 5.1{lr} 6.3{lr} |" />
+<TabPlayer title="Disco octaves: A, G, F, G" hand="shape" speed={60} loop tex="\tempo 116 .
+5.6.8 7.4.8 5.6.8 7.4.8 5.6.8 7.4.8 5.6.8 7.4.8 | 3.6.8 5.4.8 3.6.8 5.4.8 3.6.8 5.4.8 3.6.8 5.4.8 |
+1.6.8 3.4.8 1.6.8 3.4.8 1.6.8 3.4.8 1.6.8 3.4.8 | 3.6.8 5.4.8 3.6.8 5.4.8 3.6.8 5.4.8 3.6.8 5.4.8 |" />
 
 </Exercise>
 
 <Exercise title="A sparkling intro">
 
-The same skips, now with only two beats on each chord. Keep it going for two minutes.
+Now skip inside chords you hold, with everything ringing.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
@@ -123,18 +78,28 @@ The same skips, now with only two beats on each chord. Keep it going for two min
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Skips with two chords a bar: Em, C, G, D" speed={50} loop tex="\tempo 110 .
-:8 0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr} 0.1{lr} 0.3{lr} 3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr} 1.2{lr} 0.3{lr} |
-3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr} 3.1{lr} 0.3{lr} 0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr} 2.1{lr} 2.3{lr} |" />
+<TabPlayer title="Skips through Em, C, G and D" hand="chord" speed={50} loop tex="\tempo 110 .
+0.6{lr}.8{ch 'Em'} 0.3{lr}.8 0.1{lr}.8 0.3{lr}.8 3.5{lr}.8{ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 3.1{lr}.8 0.3{lr}.8 0.4{lr}.8{ch 'D'} 2.3{lr}.8 2.1{lr}.8 2.3{lr}.8 |" />
+
+</Exercise>
+
+<Exercise title="Write an intro">
+
+Every good riff here has one note that keeps coming back.
+
+1. Hold any chord you like.
+2. Choose one string to return to on every other note.
+3. Skip around it: low, high, low, high.
+4. Change chord, keep the pattern, and see what it turns into.
 
 </Exercise>
 
 <Done>
 
-- Play "Outside, then inside" at 100% with no string ringing in between
-- Play "Skip two strings" at 100% without a wrong string
-- Play "Octaves" at 100% with the middle string silent
-- Play "Skip through barre chords" at 100%, with each new chord on beat 1
-- Keep "A sparkling intro" going for two minutes at 100%
+- Play "Jump over one" at 100% with string 2 silent
+- Play "Sweet Child o' Mine" at 70%, all four bars
+- Play "Disco octaves" at 100% with the middle string silent
+- Play an intro of your own four times round
 
 </Done>

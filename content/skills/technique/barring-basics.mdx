@@ -1,10 +1,10 @@
 ---
 id: barring-basics
 title: "Barring with your first finger"
-level: 3
 area: technique
-summary: "Build the strength and angle to press all six strings with one finger."
-requires: ["easy-f-chord"]
+summary: "One finger, two strings, then six: real riffs on the way to a full barre."
+requires: ["easy-f-chord", "two-string-strums", "shifting"]
+tunes: ["Smoke on the Water (as on the record)", "The Lion Sleeps Tonight"]
 newChords: ["555555/111111"]
 outline: false
 videos:
@@ -12,33 +12,65 @@ videos:
   - { title: "Andy Guitar — Still can't play barre chords? Try this", url: "https://www.youtube.com/watch?v=m1An8KqSUvY" }
 ---
 
-<Explain title="Your finger becomes the nut">
+<Exercise title="Smoke on the Water, for real">
 
-In F, one finger pressed two strings. A **full barre** presses all six. Your finger does the nut's job, so chord shapes can move to any fret.
+The record plays it on two strings at once. Lay one finger flat across strings 4 and 3, and slide it.
 
-The **5fr** beside this chart means its top row is fret 5.
+<TabPlayer title="Smoke on the Water, two strings at a time" hand="shape" speed={50} loop tex="\tempo 115 .
+(0.4 0.3).4{bd} (3.4 3.3).4{bd} (5.4 5.3).4{bd} r.4 |
+(0.4 0.3).4{bd} (3.4 3.3).4{bd} (6.4 6.3).4{bd} (5.4 5.3).4{bd} |
+r.4 (0.4 0.3).4{bd} (3.4 3.3).4{bd} (5.4 5.3).4{bd} |
+r.4 (3.4 3.3).4{bd} (0.4 0.3).2{bd} |" />
 
-Clean barres usually take two to six weeks of short daily practice. A few dead strings today are normal.
+<More title="Which finger?">
 
-<ChordDiagram name="Barre at fret 5" frets="555555" fingers="111111" barre={5} />
+Your index finger can do it all. Later, try your ring finger for frets 5 and 6.
 
-</Explain>
+</More>
+
+<More title="What we changed">
+
+Only the rhythm: some notes on the record fall between the beats.
+
+</More>
+
+</Exercise>
+
+<Exercise title="The Lion Sleeps Tonight">
+
+Add string 2, and one finger makes a whole major chord. Open is G, fret 5 is C, fret 7 is D.
+
+<TabPlayer title="The Lion Sleeps Tonight, with one finger" hand="shape" speed={60} loop tex="\tempo 120 .
+(0.4 0.3 0.2).4{bd ch 'G'} (0.4 0.3 0.2).4{bd} (0.4 0.3 0.2).4{bd} (0.4 0.3 0.2).4{bd} |
+(5.4 5.3 5.2).4{bd ch 'C'} (5.4 5.3 5.2).4{bd} (5.4 5.3 5.2).4{bd} (5.4 5.3 5.2).4{bd} |
+(0.4 0.3 0.2).4{bd ch 'G'} (0.4 0.3 0.2).4{bd} (0.4 0.3 0.2).4{bd} (0.4 0.3 0.2).4{bd} |
+(7.4 7.3 7.2).4{bd ch 'D'} (7.4 7.3 7.2).4{bd} (7.4 7.3 7.2).4{bd} (7.4 7.3 7.2).4{bd} |" />
+
+<More title="If string 2 is dead">
+
+Your finger may be bending away from it. Keep it straight, and let the tip reach past string 4.
+
+</More>
+
+</Exercise>
 
 <Explain title="Pull, don't squeeze">
 
-Put your thumb low on the back of the neck, roughly behind your index finger. Press with the **side** of your index, as you do for F.
+One finger across the strings is a **barre**. A **full barre** presses all six.
 
-Then **pull back with your arm**, as if opening a door. Squeezing with your thumb tires you out much faster.
-
-</Explain>
-
-<Exercise title="Grow the barre">
-
-Start at fret 5, where barres are easier than near the nut. Lay your finger across three strings, then four, five and all six.
+Press with the **side** of your index finger, thumb low behind the neck. Then **pull back with your arm**, as if opening a door. Squeezing tires you out.
 
 <ChordDiagram name="Barre at fret 5" frets="555555" fingers="111111" barre={5} />
 
-<TabPlayer title="Three, four, five, six strings" speed={60} loop tex="\tempo 70 .
+</Explain>
+
+<Exercise title="Three strings, four, five, six">
+
+Fret 5 is easier than fret 1. Stay there, and lay your finger across one more string each bar.
+
+<ChordDiagram name="Barre at fret 5" frets="555555" fingers="111111" barre={5} />
+
+<TabPlayer title="A growing barre" hand="strum" speed={60} loop tex="\tempo 70 .
 (5.3 5.2 5.1).4{bd txt 'Three strings'} (5.3 5.2 5.1).4{bd} (5.3 5.2 5.1).4{bd} (5.3 5.2 5.1).4{bd} |
 (5.4 5.3 5.2 5.1).4{bd txt 'Four strings'} (5.4 5.3 5.2 5.1).4{bd} (5.4 5.3 5.2 5.1).4{bd} (5.4 5.3 5.2 5.1).4{bd} |
 (5.5 5.4 5.3 5.2 5.1).4{bd txt 'Five strings'} (5.5 5.4 5.3 5.2 5.1).4{bd} (5.5 5.4 5.3 5.2 5.1).4{bd} (5.5 5.4 5.3 5.2 5.1).4{bd} |
@@ -48,115 +80,66 @@ Start at fret 5, where barres are easier than near the nut. Lay your finger acro
 
 <Exercise title="Find the dead strings">
 
-Pick each string of the full barre. When one is dead, move your finger a little and try again.
+Pick each string. When one is dead, move your finger a little and try again.
 
 <ChordDiagram name="Barre at fret 5" frets="555555" fingers="111111" barre={5} />
 
-<TabPlayer title="A full barre at fret 5, one string at a time" speed={60} loop tex="\tempo 70 .
-5.6.4 5.5.4 5.4.4 5.3.4 |
+<TabPlayer title="A full barre, one string at a time" hand="chord" speed={60} loop tex="\tempo 70 .
+5.6.4{txt 'Hold'} 5.5.4 5.4.4 5.3.4 |
 5.2.4 5.1.4 (5.6 5.5 5.4 5.3 5.2 5.1).2{bd txt 'All six'} |" />
 
 <More title="A middle string is dead">
 
-There's probably a crease of your finger on it. Slide your finger a few millimetres towards the ceiling or the floor, until no crease sits on a string.
+There's probably a crease of your finger on it. Slide your finger a few millimetres up or down, until no crease sits on a string.
 
 </More>
 
 <More title="An outside string is dead">
 
-Your fingertip should reach just past the low E string. For the high E, bring your hand closer, so the base of your finger covers it.
+Your fingertip should reach just past the low E string. For the high E, bring your hand closer to the neck.
 
 </More>
 
-<More title="If it never rings">
+<More title="How long will this take?">
 
-Strings set high above the frets make barres much harder. A guitar shop can lower them cheaply, and lighter strings help too.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Press, then let go">
-
-Strum for a bar, then relax your hand for a bar with your finger still touching the strings.
-
-<ChordDiagram name="Barre at fret 5" frets="555555" fingers="111111" barre={5} />
-
-<TabPlayer title="Barre on, barre off" speed={70} loop tex="\tempo 70 .
-(5.6 5.5 5.4 5.3 5.2 5.1).4{bd txt 'Fret 5'} (5.6 5.5 5.4 5.3 5.2 5.1).4{bd} (5.6 5.5 5.4 5.3 5.2 5.1).4{bd} (5.6 5.5 5.4 5.3 5.2 5.1).4{bd} |
-r.1{txt 'Relax'} |" />
-
-<More title="How hard is enough?">
-
-Ease off while the strings ring, until they start to buzz. The right pressure is just above that.
-
-</More>
-
-<More title="What kind of ache?">
-
-A dull ache in the hand muscles is fine. Stop if you feel sharp pain in your wrist or thumb.
+Usually two to six weeks of a few minutes a day. If it never rings, a guitar shop can lower your strings cheaply.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Walk it down to fret 1">
+<Exercise title="A groove with one finger">
 
-Slide down one fret after each strum. Every fret nearer the nut takes a bit more effort, and fret 1 is the hardest of all.
+Two strums at a fret, then relax while the open strings ring. That rest is what lets you keep going.
 
-<TabPlayer title="Walking the barre down the neck" speed={60} loop tex="\tempo 70 .
-(7.6 7.5 7.4 7.3 7.2 7.1).2{bd txt 'Fret 7'} (6.6 6.5 6.4 6.3 6.2 6.1).2{bd txt 'Fret 6'} |
-(5.6 5.5 5.4 5.3 5.2 5.1).2{bd txt 'Fret 5'} (4.6 4.5 4.4 4.3 4.2 4.1).2{bd txt 'Fret 4'} |
-(3.6 3.5 3.4 3.3 3.2 3.1).2{bd txt 'Fret 3'} (2.6 2.5 2.4 2.3 2.2 2.1).2{bd txt 'Fret 2'} |
-(1.6 1.5 1.4 1.3 1.2 1.1).1{bd txt 'Fret 1'} |" />
+<TabPlayer title="Fret 5, open, fret 3, open" hand="shape" speed={70} loop tex="\tempo 90 .
+(5.6 5.5 5.4 5.3 5.2 5.1).4{bd txt 'Fret 5'} (5.6 5.5 5.4 5.3 5.2 5.1).4{bd} (0.6 0.5 0.4 0.3 0.2 0.1).2{bd txt 'Open: relax'} |
+(3.6 3.5 3.4 3.3 3.2 3.1).4{bd txt 'Fret 3'} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} (0.6 0.5 0.4 0.3 0.2 0.1).2{bd txt 'Open: relax'} |" />
 
 </Exercise>
 
-<Exercise title="Lift and land">
+<Exercise title="One-finger songwriting">
 
-Lift right off the strings after each strum, and land the whole barre at the next fret: 5, 3, 1, 3.
+Hazy, floating chords, and you need only one finger. Go anywhere.
 
-<TabPlayer title="Lift and land: frets 5, 3, 1, 3" speed={60} loop tex="\tempo 70 .
-(5.6 5.5 5.4 5.3 5.2 5.1).4{bd txt 'Fret 5'} r.4 (3.6 3.5 3.4 3.3 3.2 3.1).4{bd txt 'Fret 3'} r.4 |
-(1.6 1.5 1.4 1.3 1.2 1.1).4{bd txt 'Fret 1'} r.4 (3.6 3.5 3.4 3.3 3.2 3.1).4{bd txt 'Fret 3'} r.4 |" />
+1. Strum all six open strings.
+2. Slide your barre to fret 3, 5, 7 or 10, and strum twice.
+3. Come back to the open strings to rest.
+4. Find an order you'd like to hear again.
 
-</Exercise>
+<More title="When to stop">
 
-<Exercise title="From open chords">
+A dull ache in your hand is fine. Stop if you feel sharp pain in your wrist or thumb.
 
-Go from C to a barre at fret 3, then from F to a barre at fret 1. You have two silent beats each time.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-</ChordRow>
-
-<TabPlayer title="C, barre 3, F, barre 1" speed={60} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} r.2 |
-(3.6 3.5 3.4 3.3 3.2 3.1).2{bd txt 'Fret 3'} r.2 |
-(3.4 2.3 1.2 1.1).2{bd ch 'F'} r.2 |
-(1.6 1.5 1.4 1.3 1.2 1.1).2{bd txt 'Fret 1'} r.2 |" />
-
-</Exercise>
-
-<Exercise title="Hold it down">
-
-Two bars at fret 3, then two at fret 1, with no rests. Pull with your arm to save your thumb.
-
-<TabPlayer title="Two bars at fret 3, two at fret 1" speed={60} loop tex="\tempo 70 .
-(3.6 3.5 3.4 3.3 3.2 3.1).4{bd txt 'Fret 3'} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} |
-(3.6 3.5 3.4 3.3 3.2 3.1).4{bd txt 'Fret 3'} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} (3.6 3.5 3.4 3.3 3.2 3.1).4{bd} |
-(1.6 1.5 1.4 1.3 1.2 1.1).4{bd txt 'Fret 1'} (1.6 1.5 1.4 1.3 1.2 1.1).4{bd} (1.6 1.5 1.4 1.3 1.2 1.1).4{bd} (1.6 1.5 1.4 1.3 1.2 1.1).4{bd} |
-(1.6 1.5 1.4 1.3 1.2 1.1).4{bd txt 'Fret 1'} (1.6 1.5 1.4 1.3 1.2 1.1).4{bd} (1.6 1.5 1.4 1.3 1.2 1.1).4{bd} (1.6 1.5 1.4 1.3 1.2 1.1).4{bd} |" />
+</More>
 
 </Exercise>
 
 <Done>
 
-- Pick all six strings at fret 5 with none dead, three times in a row
-- Get at least five strings ringing at fret 1
-- Play "Press, then let go" for a minute without cramp
-- Play "Lift and land" and "From open chords" at 100%
-- Keep "Hold it down" going for two minutes at 100%
+- Play "Smoke on the Water, for real" at 100%
+- Play "The Lion Sleeps Tonight" with one finger
+- Ring at least five strings of the barre at fret 5
+- Play "A groove with one finger" for a minute without cramp
 
 </Done>

@@ -1,4 +1,4 @@
-import { AREAS, type Area, type Arrangement, type Depth } from '@/content/types';
+import type { Arrangement, Depth } from '@/content/types';
 
 /** Just the parts of the content the tree rules need, so client pages can pass summaries. */
 export interface TreeContent {
@@ -72,19 +72,15 @@ export function topoOrder(c: TreeContent, ids: string[]): string[] {
   return order;
 }
 
-/**
- * Every skill in a sensible order to learn them: by level, then area, then
- * content order — except that each skill's prerequisites always come before it.
- */
-export function learningOrder(c: TreeContent, skills: { id: string; level: number; area: Area }[]): string[] {
-  const byPlace = [...skills].sort((a, b) => a.level - b.level || AREAS.indexOf(a.area) - AREAS.indexOf(b.area));
-  return topoOrder(c, byPlace.map((s) => s.id));
+/** Every skill in the order the course teaches them. */
+export function learningOrder(skills: { id: string; place: number }[]): string[] {
+  return [...skills].sort((a, b) => a.place - b.place).map((s) => s.id);
 }
 
 /** The lessons to do next, in the order to learn them: those written, not done, and with every prerequisite done. */
-export function nextLessons<S extends { id: string; level: number; area: Area; outline: boolean }>(c: TreeContent, skills: Map<string, S>, done: Set<string>): S[] {
+export function nextLessons<S extends { id: string; place: number; outline: boolean }>(c: TreeContent, skills: Map<string, S>, done: Set<string>): S[] {
   const states = skillStates(c, done);
-  return learningOrder(c, [...skills.values()])
+  return learningOrder([...skills.values()])
     .map((id) => skills.get(id)!)
     .filter((s) => states.get(s.id) === 'available' && !s.outline);
 }
@@ -97,7 +93,7 @@ export interface Unlocked<S> {
   songIds: string[];
 }
 
-export function unlockedBy<S extends { id: string; level: number; area: Area; outline: boolean; requires: string[] }>(c: TreeContent, skills: Map<string, S>, done: Set<string>, skillId: string): Unlocked<S> {
+export function unlockedBy<S extends { id: string; place: number; outline: boolean; requires: string[] }>(c: TreeContent, skills: Map<string, S>, done: Set<string>, skillId: string): Unlocked<S> {
   const before = new Set(done);
   before.delete(skillId);
   const canPlay = (a: Arrangement, known: Set<string>) => a.requires.every((r) => known.has(r));

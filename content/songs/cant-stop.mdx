@@ -14,7 +14,7 @@ arrangements:
       - { label: "Ultimate Guitar — chords for the whole song: Em, D, Bm and C in the verses, G, D, Bm and C in the chorus (version 1, most popular, rated 4.9)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-chords-792862" }
   - id: funk-riff
     title: "The muted funk riff"
-    requires: ["funk-rhythm-guitar", "percussive-muting", "muting-unused-strings", "hammer-ons"]
+    requires: ["funk-rhythm-guitar", "percussive-muting", "muting-unused-strings", "hammer-ons", "sixteenth-note-picking", "what-makes-a-chord-major-7"]
     tabs:
       - { label: "Ultimate Guitar — the verse riff on its own, one short clean tab (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-2251893" }
       - { label: "Ultimate Guitar — full-song tab: the hammer-on intro, the verse riff and the chorus as barre chords; leave its [Solo] for later (version 1, rated 4.7)", url: "https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/cant-stop-tabs-33385" }
@@ -55,12 +55,12 @@ workout for [funk rhythm guitar](/skills/funk-rhythm-guitar) and
 [muted scratches](/skills/percussive-muting). Then the reggae-style bridge,
 played on [small triad shapes](/skills/triads-up-the-neck) high on the
 neck. Finally, the short fuzzy solo, a few
-[bends](/skills/string-bending) in E minor pentatonic.
+[bends](/skills/string-bending) in E minor [pentatonic](/skills/minor-pentatonic-box-1).
 
 ## Key and progression
 
 - **Key:** E minor (the chorus leans towards G major, E minor's relative
-  major). Standard tuning, no capo.
+  major). Standard tuning, no [capo](/skills/capo-basics).
 - **Tempo:** about 92 beats per minute, four beats to the bar, with a
   sixteenth-note feel.
 - **Verses:** **Em – D – Bm – C**, one bar each, round and round. That's
@@ -72,6 +72,9 @@ neck. Finally, the short fuzzy solo, a few
 - **Song form:** the intro riff, then verse and chorus twice, then the
   bridge and the solo, then more verses and a chorus. The song ends
   abruptly on a single E.
+
+The [Roman numerals](/skills/chords-in-a-key) number each chord by its place in
+the key.
 
 | Chords | Em | D | Bm | C | G |
 |---|---|---|---|---|---|
@@ -90,7 +93,7 @@ neck. Finally, the short fuzzy solo, a few
   something different over each bass note, which is why tabs name the
   chords Em7, Dsus2, Bmadd4 and Cadd9. Your ear hears a full chord change,
   but your hand only moves the bass note.
-- **Rhythm first.** The riff is mostly sixteenth notes, with a few muted
+- **Rhythm first.** The riff is mostly [sixteenth notes](/skills/sixteenth-note-picking), with a few muted
   hits where a note "should" be. Those muted hits are the groove. Leave them
   out and the riff sounds flat.
 - **Space.** The verse guitar is thin and clean so the bass and vocal have
@@ -160,6 +163,7 @@ The song opens with a quick figure on the A string: pick fret 5, then
 
 <TabPlayer
   title="Hammer-ons on the A string (our own drill)"
+  hand="fret 5"
   speed={60}
   loop
   tex="\tempo 92 . 5.5{h}.16 7.5.16 5.5{h}.16 7.5.16 5.5{h}.16 7.5.16 r.8 5.5{h}.16 7.5.16 5.5{h}.16 7.5.16 x.5.8 r.8 |"
@@ -173,6 +177,7 @@ Start at 50% and only speed up when every mute is silent.
 
 <TabPlayer
   title="The verse riff over E and D (our simplified version)"
+  hand="fret 7"
   speed={50}
   loop
   tex="\tempo 92 . 7.5.8{txt 'Index at fret 7' ch 'Em'} 7.3.16 9.3.16 7.5.8 7.5.8 7.3.16 x.3.16 9.3.8 7.5.8 7.5.8 | 0.4.8{ch 'D'} 7.3.16 9.3.16 0.4.8 0.4.8 7.3.16 x.3.16 9.3.8 0.4.8 0.4.8 |"
@@ -184,6 +189,7 @@ scratches fill the gaps.
 
 <TabPlayer
   title="The verse riff over B and C (our simplified version)"
+  hand="fret 7"
   speed={50}
   loop
   tex="\tempo 92 . 7.6.8{ch 'Bm'} 7.3.16 9.3.16 7.6.8 7.6.8 7.3.16 (x.5 x.4 x.3).16 9.3.8 7.6.8 7.6.8 | 8.6.8{ch 'C'} 7.3.16 9.3.16 8.6.8 8.6.8 7.3.16 (x.5 x.4 x.3).16 9.3.8 8.6.8 8.6.8 |"
@@ -235,12 +241,12 @@ top three strings.
 
 <ChordRow>
   <ChordDiagram name="Em (triad)" frets="xxx987" fingers="000321" />
-  <ChordDiagram name="D (triad)" frets="xxx775" fingers="000231" />
+  <ChordDiagram name="D (triad)" frets="xxx775" fingers="000341" />
 </ChordRow>
 
 <ChordRow>
   <ChordDiagram name="Bm (triad)" frets="xxx432" fingers="000321" />
-  <ChordDiagram name="C (triad)" frets="xxx553" fingers="000231" />
+  <ChordDiagram name="C (triad)" frets="xxx553" fingers="000341" />
 </ChordRow>
 
 - **Em and D** sit around frets 7 to 9. Keep your hand there.
@@ -274,11 +280,12 @@ repeated with small changes. Then it drops down to the G string.
 
 <Fretboard scale="E minor pentatonic" from={12} to={15} labels="intervals" />
 
-**Our own drill:** bend the B string at fret 15 up a whole step and hold
+**Our own drill:** bend the B string at fret 15 up a [whole step](/skills/semitones) and hold
 it, then play down the box and hammer on the G string. Start at 60%.
 
 <TabPlayer
   title="Bends and hammer-ons in E minor pentatonic (our own drill)"
+  hand="fret 12"
   speed={60}
   loop
   tex="\tempo 92 . 15.2{b (0 4)}.2{txt 'E minor pentatonic, index at fret 12'} 15.2.4 12.2.4 | 12.3{h}.8 14.3.8 12.3.4 14.4{v}.2 |"

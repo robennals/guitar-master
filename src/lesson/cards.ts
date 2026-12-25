@@ -132,7 +132,7 @@ export function lessonProblems(lesson: Lesson): string[] {
     if (card.title.length > MAX_TITLE_LENGTH) problems.push(`${where} is a longer title than ${MAX_TITLE_LENGTH} characters`);
     checkWords(where, card.text, WORD_LIMITS[card.kind]);
     if (!card.text) problems.push(`${where} has no text`);
-    const played = (card.kind === 'explain' ? card.visual : card.stage).match(/<(TabPlayer|EarQuiz|ChangeTimer|CleanStrums|YouTube)\b/g) ?? [];
+    const played = (card.kind === 'explain' ? card.visual : card.stage).match(/<(TabPlayer|EarQuiz|ChangeTimer|CleanStrums|PlayAlong|Tuner|YouTube)\b/g) ?? [];
     if (card.kind === 'exercise' && /<TabPlayer\b/.test(card.stage) && !/^<TabPlayer\b[^<]*\/>$/.test(card.stage)) problems.push(`${where} has something besides chord diagrams sharing the screen with its tab`);
     if (played.length > 1) problems.push(`${where} has ${played.length} things to play; give each its own card`);
     if (card.kind === 'explain') continue;

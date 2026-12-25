@@ -1,10 +1,10 @@
 ---
 id: barre-e-shape
 title: "E-shape barre chords"
-level: 3
 area: chords
-summary: "The E and E minor shapes with a barre: F, G, Gm and friends."
-requires: ["barring-basics", "open-chord-e", "open-chord-em", "strumming-eighth-notes", "notes-on-low-strings"]
+summary: "The E shape with a barre: one chord that slides up and down the neck."
+requires: ["barring-basics", "open-chord-e", "open-chord-em", "strumming-eighth-notes", "notes-on-low-strings", "two-chords-in-a-bar", "shifting", "why-major-and-minor-sound-different"]
+tunes: ["The Dock of the Bay (the verse)", "All Along the Watchtower"]
 newChords: ["133211/134211", "133111/134111"]
 outline: false
 videos:
@@ -13,9 +13,9 @@ videos:
 
 <Explain title="An E chord you can move">
 
-Play open E with your **middle, ring and little** fingers, and your index is free to be the nut.
+Play E with your **middle, ring and little** fingers, and your index finger is free to barre.
 
-Move everything up one fret, barre fret 1, and every note is one fret higher. E has become F.
+Move it all up one fret, barre fret 1, and every note is one fret higher. E has become F.
 
 <ChordRow>
   <ChordDiagram name="E (open)" frets="022100" fingers="023100" />
@@ -30,38 +30,19 @@ Put the three shape fingers down first, then lay the barre behind them.
 
 <ChordDiagram name="A" frets="577655" fingers="134211" barre={5} />
 
-<TabPlayer title="A: string by string, then a strum" speed={60} loop tex="\tempo 70 .
-5.6.4{ch 'A'} 7.5.4 7.4.4 6.3.4 |
-5.2.4 5.1.4 (5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} |" />
+<TabPlayer title="A: string by string, then a strum" hand="chord" speed={60} loop tex="\tempo 70 .
+5.6{lr}.4{ch 'A'} 7.5{lr}.4 7.4{lr}.4 6.3{lr}.4 |
+5.2{lr}.4 5.1{lr}.4 (5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} |" />
 
 <More title="Easier than it looks">
 
-The barre only has to press three strings: the low E, the B and the high E. Your other fingers press the rest.
+The barre only has to press three strings: 6, 2 and 1. Your other fingers press the rest.
 
 </More>
 
-<More title="If it rings but sounds sour">
+<More title="If the barre isn't ready">
 
-You may be pushing strings sideways, or so hard that they bend out of tune. Ease off, and bring your fingers straight down.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Four strings, five, six">
-
-You can use this shape before the barre is ready. Start with only the tip of your index on the low E string, then flatten it to add the B, then the high E.
-
-<ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
-
-<TabPlayer title="G from four strings up to six" speed={60} loop tex="\tempo 70 .
-(3.6 5.5 5.4 4.3).4{bd ch 'G'} (3.6 5.5 5.4 4.3).4{bd} (3.6 5.5 5.4 4.3).4{bd} (3.6 5.5 5.4 4.3).4{bd} |
-(3.6 5.5 5.4 4.3 3.2).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2).4{bd} (3.6 5.5 5.4 4.3 3.2).4{bd} (3.6 5.5 5.4 4.3 3.2).4{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |" />
-
-<More title="In a song">
-
-The four-string version already sounds like the whole chord. Use it until the barre rings.
+Press string 6 with the tip of your index finger and strum only the four thickest strings. It already sounds like the whole chord.
 
 </More>
 
@@ -69,113 +50,102 @@ The four-string version already sounds like the whole chord. Use it until the ba
 
 <Explain title="The low E string names it">
 
-The note under your index on the low E string is the chord's **root**: the note it's named after.
+The note under your index finger on the low E string is the chord's **root**: the note it's named after.
 
-So the same shape is F at fret 1, G at fret 3, A at fret 5, B at fret 7 and C at fret 8.
+So one shape is F, G, A, B or C, depending on where you stop.
 
 <Fretboard notes="6:1,6:3,6:5,6:7,6:8" from={0} to={9} labels="names" />
 
 </Explain>
 
-<Exercise title="Slide from F to A">
+<Exercise title="Dock of the Bay">
 
-Same shape at frets 1, 3, 5 and 3. Loosen your grip, slide with your fingers still touching the strings, and press when you arrive. Name each chord.
-
-<ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
-
-<TabPlayer title="F – G – A – G" speed={60} loop tex="\tempo 70 .
-(1.6 3.5 3.4 2.3 1.2 1.1).2{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).2{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |" />
-
-</Exercise>
-
-<Explain title="Lift one finger for minor">
-
-Open Em is E without the finger on the G string. The barre version works the same way: lift your middle finger, and the barre plays that string.
-
-One note drops by a fret, from B to B♭, and G becomes **Gm**. The root is still under your index.
+Otis Redding's verse is that one shape: G, up to B, up to C, then down a fret at a time to A.
 
 <ChordRow>
   <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
-  <ChordDiagram name="Gm" frets="355333" fingers="134111" barre={3} />
+  <ChordDiagram name="B" frets="799877" fingers="134211" barre={7} />
+  <ChordDiagram name="C" frets="8-10-10-9-8-8" fingers="134211" barre={8} />
+  <ChordDiagram name="A" frets="577655" fingers="134211" barre={5} />
 </ChordRow>
 
-</Explain>
+<TabPlayer title="(Sittin’ On) The Dock of the Bay, the verse chords" hand="shape" speed={45} loop tex="\tempo 104 .
+(3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
+(7.6 9.5 9.4 8.3 7.2 7.1).4{bd ch 'B'} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd} |
+(8.6 10.5 10.4 9.3 8.2 8.1).4{bd ch 'C'} (8.6 10.5 10.4 9.3 8.2 8.1).4{bd} (7.6 9.5 9.4 8.3 7.2 7.1).4{bd ch 'B'} (6.6 8.5 8.4 7.3 6.2 6.1).4{bd ch 'Bb'} |
+(5.6 7.5 7.4 6.3 5.2 5.1).4{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} (5.6 7.5 7.4 6.3 5.2 5.1).4{bd} |" />
 
-<Exercise title="Major to minor">
+<More title="If the slide is messy">
 
-Keep the barre down and lift only your middle finger: G to Gm, then A to Am.
+Loosen your grip and let your fingers skim the strings. Look at the fret you are going to, and press when you arrive.
 
-<ChordRow>
-  <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
-  <ChordDiagram name="Gm" frets="355333" fingers="134111" barre={3} />
-</ChordRow>
+</More>
 
-<TabPlayer title="G – Gm – A – Am" speed={60} loop tex="\tempo 70 .
-(3.6 5.5 5.4 4.3 3.2 3.1).2{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).2{bd} |
-(3.6 5.5 5.4 3.3 3.2 3.1).2{bd ch 'Gm'} (3.6 5.5 5.4 3.3 3.2 3.1).2{bd} |
-(5.6 7.5 7.4 6.3 5.2 5.1).2{bd ch 'A'} (5.6 7.5 7.4 6.3 5.2 5.1).2{bd} |
-(5.6 7.5 7.4 5.3 5.2 5.1).2{bd ch 'Am'} (5.6 7.5 7.4 5.3 5.2 5.1).2{bd} |" />
+<More title="What we changed">
 
-<More title="If the minor chord goes dull">
-
-Check the G string. It's the note that makes the chord minor, and now only the barre is pressing it.
+The slide down from C is a little quicker on the record.
 
 </More>
 
 </Exercise>
 
-<Exercise title="C to F, one minute">
+<Explain title="Lift one finger for minor">
 
-Go from open C to the full barre F and back, as many times as you can.
-
-<ChangeTimer from="C" to="F (barre)" scoreKey="changes:c-f-barre" />
-
-</Exercise>
-
-<Exercise title="Open and barre together">
-
-C and Am are open. G and F are barres, at frets 3 and 1.
+Open Em is E without the finger on the G string. The barre version works the same way: lift your middle finger, and the barre plays that string. A becomes **Am**.
 
 <ChordRow>
+  <ChordDiagram name="A" frets="577655" fingers="134211" barre={5} />
+  <ChordDiagram name="Am" frets="577555" fingers="134111" barre={5} />
+</ChordRow>
+
+</Explain>
+
+<Exercise title="All Along the Watchtower">
+
+You know these chords. Now they are all one shape. Put your middle finger down for G and F, and lift it for Am.
+
+<ChordRow>
+  <ChordDiagram name="Am" frets="577555" fingers="134111" barre={5} />
   <ChordDiagram name="G" frets="355433" fingers="134211" barre={3} />
   <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
 </ChordRow>
 
-<TabPlayer title="C – G – Am – F, open and barre" speed={50} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} |" />
+<TabPlayer title="All Along the Watchtower, the chords" hand="shape" speed={45} loop tex="\tempo 112 .
+(5.6 7.5 7.4 5.3 5.2 5.1).4{bd ch 'Am'} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
+(5.6 7.5 7.4 5.3 5.2 5.1).8{bd ch 'Am'} (5.6 7.5 7.4 5.3 5.2 5.1).8{bd} (5.6 7.5 7.4 5.3 5.2 5.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |
+(1.6 3.5 3.4 2.3 1.2 1.1).8{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).4{bd} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd ch 'G'} (3.6 5.5 5.4 4.3 3.2 3.1).8{bd} (3.6 5.5 5.4 4.3 3.2 3.1).4{bd} |" />
+
+<More title="If Am goes dull">
+
+Check string 3. It makes the chord minor, and only the barre is pressing it.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Stay on F">
+<Exercise title="One shape, your song">
 
-Eighth-note downstrokes on F, Fm and F, so the barre stays down for three bars. Open C is your rest.
+Slide it anywhere, middle finger down or up. Moves of one, two or three frets nearly always sound good.
 
-<ChordRow>
-  <ChordDiagram name="F" frets="133211" fingers="134211" barre={1} />
-  <ChordDiagram name="Fm" frets="133111" fingers="134111" barre={1} />
-</ChordRow>
+1. Start on Am at fret 5, and strum it four times.
+2. Move to any fret you like. Major or minor?
+3. Find three or four chords that make a loop.
+4. Name each one from the low E string.
 
-<TabPlayer title="F – Fm – F – C, two minutes" speed={100} loop tex="\tempo 80 .
-(1.6 3.5 3.4 2.3 1.2 1.1).8{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} |
-(1.6 3.5 3.4 1.3 1.2 1.1).8{bd ch 'Fm'} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} (1.6 3.5 3.4 1.3 1.2 1.1).8{bd} |
-(1.6 3.5 3.4 2.3 1.2 1.1).8{bd ch 'F'} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} (1.6 3.5 3.4 2.3 1.2 1.1).8{bd} |
-(3.5 2.4 0.3 1.2 0.1).8{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} |" />
+<More title="A place to start">
+
+Try Am at fret 5, C at fret 8, G at fret 3, and F at fret 1.
+
+</More>
 
 </Exercise>
 
 <Done>
 
-- Ring all six strings of G and Gm at fret 3
-- Ring at least five strings of F
-- Play "Slide from F to A" at 100%, naming each chord
-- Make 20 clean C ↔ F changes in a minute
-- Play "Open and barre together" at 100%, with every change on beat 1
-- Keep "Stay on F" going for two minutes
+- Ring all six strings of A and Am at fret 5
+- Play "Dock of the Bay" at 80%
+- Play "All Along the Watchtower" at 80%
+- Name a major or minor barre chord from its lowest note
 
 </Done>

@@ -1,163 +1,133 @@
 ---
 id: chords-in-a-key
 title: "Roman numerals"
-level: 2
 area: theory
-summary: "Number the chords of a key I, ii, iii, IV, V, vi, so one progression works in every key."
-requires: ["chords-that-belong"]
+summary: "Give chords numbers instead of letters, and one song works in every key."
+requires: ["chords-that-belong", "four-chord-song", "open-chord-a", "open-chord-e"]
+tunes: ["Octopus's Garden (the verse chords)", "Wild Thing"]
 outline: false
 videos:
   - { title: "JustinGuitar — Understanding chords in a key", url: "https://www.youtube.com/watch?v=q_0X6b_MFGw" }
 ---
 
-<Explain title="Give each chord a number">
+<Exercise title="Octopus's Garden, by numbers">
 
-Musicians number a key's chords by their place in the scale, in **Roman numerals**. Capitals are major and small letters are minor. The little ° means diminished.
-
-So "**four**" in the key of C is F, and you write it **IV**. "**Six**" is Am, written **vi**.
-
-| I | ii | iii | IV | V | vi | vii° |
-|---|---|---|---|---|---|---|
-| C | Dm | Em | F | G | Am | Bdim |
-
-</Explain>
-
-<Exercise title="Say the numbers">
-
-Climb the key of C again. This time say each chord's number: one, two, three, five, six, one.
-
-<ChordRow>
-  <ChordDiagram name="C (I)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Dm (ii)" frets="xx0231" fingers="000231" />
-  <ChordDiagram name="Em (iii)" frets="022000" fingers="023000" />
-  <ChordDiagram name="G (V)" frets="320003" fingers="320004" />
-  <ChordDiagram name="Am (vi)" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="The chords of C by number" speed={60} loop tex="\tempo 80 .
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'I' ch 'C'} |
-(0.4 2.3 3.2 1.1).1{bd txt 'ii' ch 'Dm'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'iii' ch 'Em'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'V' ch 'G'} |
-(0.5 2.4 2.3 1.2 0.1).1{bd txt 'vi' ch 'Am'} |
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'I' ch 'C'} |" />
-
-</Exercise>
-
-<Exercise title="Out and back">
-
-Now G is I. Leave home for V, then IV, then vi. Which one pulls you back the hardest?
-
-<ChordRow>
-  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
-  <ChordDiagram name="D (V)" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
-</ChordRow>
-
-<TabPlayer title="From I to V, IV and vi" speed={70} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
-(0.4 2.3 3.2 2.1).1{bd txt 'V' ch 'D'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
-(3.5 2.4 0.3 1.2 0.1).1{bd txt 'IV' ch 'C'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd txt 'vi' ch 'Em'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd txt 'I' ch 'G'} |" />
-
-</Exercise>
-
-<Explain title="What each number does">
-
-These four do most of the work in most songs. They do the same job in every key, and that's why the numbers are useful.
-
-| Chord | What it does |
-|---|---|
-| **I** | Home |
-| **V** | Tension. It pulls hard back to I |
-| **IV** | A gentler step away |
-| **vi** | Home's sadder twin: it shares two notes with I |
-
-</Explain>
-
-<Explain title="The keys guitarists like">
-
-These keys have the most open chords. The ones ending in ♯m, and B and Bm, need a barre, which comes later.
-
-| I | ii | iii | IV | V | vi |
-|---|---|---|---|---|---|
-| **C** | Dm | Em | F | G | Am |
-| **G** | Am | Bm | C | D | Em |
-| **D** | Em | F♯m | G | A | Bm |
-| **A** | Bm | C♯m | D | E | F♯m |
-| **E** | F♯m | G♯m | A | B | C♯m |
-
-</Explain>
-
-<Exercise title="One chord, many numbers">
-
-A chord's number depends on the key. Count up the scale to find each of these.
-
-1. D in the key of G
-2. D in the key of A
-3. Am in the key of G
-4. Am in the key of C
-5. G in the key of D
-
-<More title="Check">
-
-V, IV, ii, vi, IV.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Move it to a new key">
-
-Strum each chord four times. Work out the last two from the numbers, not the table.
-
-1. Play I – IV – V – I in G: G, C, D, G.
-2. Play it in D.
-3. Play it in A.
-
-<More title="Check">
-
-In D: D, G, A, D. In A: A, D, E, A.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Change key halfway">
-
-I – vi – ii – V in G, then the same numbers in C. Say the numbers, not the names.
+Ringo's underwater song. Say the numbers above the tab as you play: one, six, four, five.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="Dm" frets="xx0231" fingers="000231" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="I – vi – ii – V in G, then in C" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'I' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'vi' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd txt 'ii' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(0.4 2.3 3.2 2.1).2{bd txt 'V' ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(3.5 2.4 0.3 1.2 0.1).2{bd txt 'I' ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd txt 'vi' ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(0.4 2.3 3.2 1.1).2{bd txt 'ii' ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'V' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
+<TabPlayer title="Octopus's Garden in G" speed={60} loop tex="\tempo 92 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'I'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em' txt 'vi'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'IV'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D' txt 'V'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Explain title="Numbers for chords">
+
+Each number is a chord's place in the key, in **Roman numerals**. Capitals are major, small letters are minor. The little ° is diminished.
+
+The letters change from key to key. The numbers don't.
+
+| | I | ii | iii | IV | V | vi | vii° |
+|---|---|---|---|---|---|---|---|
+| **G** | G | Am | Bm | C | D | Em | F♯dim |
+| **C** | C | Dm | Em | F | G | Am | Bdim |
+
+</Explain>
+
+<Exercise title="The same song in C">
+
+Same numbers, new letters. It's still the same song, just higher or lower to sing.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="F" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
+
+<TabPlayer title="Octopus's Garden in C" speed={60} loop tex="\tempo 92 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C' txt 'I'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am' txt 'vi'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
+(3.4 2.3 1.2 1.1).4{bd ch 'F' txt 'IV'} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} (3.4 2.3 1.2 1.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G' txt 'V'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |" />
+
+<More title="When you'd use this">
+
+A singer says "too low for me". You keep the numbers, change the key, and carry on.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Wild Thing in three keys">
+
+The Troggs play I – IV – V – IV in A. Play that, then work out the others and see if it's still wild.
+
+1. In A: A, D, E, D.
+2. In D: what are IV and V?
+3. In G: what are they now?
+4. Which key suits your voice?
+
+<More title="Check">
+
+In D: D, G, A, G. In G: G, C, D, C.
+
+</More>
+
+</Exercise>
+
+<Explain title="What each one does">
+
+The numbers are worth learning because each chord does the same job in every key.
+
+| Chord | Its job |
+|---|---|
+| **I** | Home |
+| **IV** | A step outside |
+| **V** | Pulls hard back to I |
+| **vi** | Home's sadder twin |
+
+</Explain>
+
+<Exercise title="Dial a song">
+
+Take four digits of a phone number, using only 1 to 6. That's your progression.
+
+<ChordRow>
+  <ChordDiagram name="G (I)" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am (ii)" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C (IV)" frets="x32010" fingers="032010" />
+  <ChordDiagram name="D (V)" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Em (vi)" frets="022000" fingers="023000" />
+</ChordRow>
+
+<More title="If you get a 3">
+
+That's Bm, which comes later. Play Em instead.
+
+</More>
+
+<More title="Then change key">
+
+Play the same number in C: C, Dm, Em, F, G, Am. Is it the same song?
+
+</More>
 
 </Exercise>
 
 <Done>
 
-- Say the pattern: I, ii, iii, IV, V, vi, and which are major
-- Write the six main chords of C, G and D from memory
-- Give a chord's number in any of those keys
-- Play "Change key halfway" at 100%, saying the numbers
-- Move I – IV – V – I into D and A without looking it up
+- Play "Octopus's Garden" in G and in C, saying the numbers
+- Play I – IV – V – IV in A, D and G
+- Say what I, IV, V and vi do
+- Turn a phone number into a loop you like
 
 </Done>

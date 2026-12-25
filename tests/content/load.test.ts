@@ -17,6 +17,17 @@ describe('loadContent', () => {
     expect(c.skills.get('b')!.requires).toEqual(['a']);
   });
 
+  test('takes each lesson\'s level and place from course.yaml', () => {
+    const c = loadContent(path.join(fixtures, 'content'));
+    expect(c.levels).toEqual(['Start', 'Later']);
+    expect(c.skills.get('a')).toMatchObject({ level: 0, place: 0 });
+    expect(c.skills.get('b')).toMatchObject({ level: 1, place: 1 });
+  });
+
+  test('rejects a lesson that course.yaml leaves out', () => {
+    expect(() => loadContent(path.join(fixtures, 'bad-course'))).toThrow(/"x".*isn't in/);
+  });
+
   test('loads songs', () => {
     const s = loadContent(path.join(fixtures, 'content')).songs.get('s')!;
     expect(s.arrangements[0].id).toBe('basic');
@@ -42,9 +53,10 @@ describe('loadContent', () => {
 test('outside production, edits to lesson files show up without a restart', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-content-'));
   fs.mkdirSync(path.join(dir, 'skills'));
+  fs.writeFileSync(path.join(dir, 'course.yaml'), '- title: Start\n  lessons: [x]\n');
   const file = path.join(dir, 'skills', 'x.mdx');
   const write = (summary: string) =>
-    fs.writeFileSync(file, `---\nid: x\ntitle: X\nlevel: 0\narea: foundations\nsummary: ${summary}\n---\nBody`);
+    fs.writeFileSync(file, `---\nid: x\ntitle: X\narea: foundations\nsummary: ${summary}\n---\nBody`);
   write('first');
   expect(loadContent(dir).skills.get('x')!.summary).toBe('first');
   write('second');

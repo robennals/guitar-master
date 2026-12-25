@@ -1,9 +1,10 @@
 'use client';
+import { createContext, useContext } from 'react';
 import { chordNotes, parseChordName, chord as namedChord } from '@/chords/theory';
 import { OPEN_STRINGS_MIDI, STRING_NAMES, chordToAlphaTex, parseChordSpec, stringToAlphaTex, type ChordSpec } from '@/music/chords';
 import { noteName } from '@/music/notes';
 import { HearButton } from './HearButton';
-import { playTex, useSharedPlayer } from './synth';
+import { playTex, useSharedPlayer, type SharedPlayer } from './synth';
 
 interface Props {
   name: string;
@@ -20,6 +21,9 @@ interface Props {
   capo?: number;
   /** The chord it sounds as, when `name` is only a shape ("G shape" with a capo), so its notes are spelled right. */
   soundsAs?: string;
+  /** Set when a widget around it does the playing: its player, to light up what sounds, and no button of its own. */
+  player?: SharedPlayer;
+  hearIt?: boolean;
 }
 
 /** The note each string plays, spelled the way the chord's name calls for (Cm has E♭, not D♯). Null for strings left out. */
@@ -35,6 +39,16 @@ export function stringNotes(name: string, spec: ChordSpec): (string | null)[] {
   });
 }
 
+const ChartNotes = createContext(true);
+
+/**
+ * Whether the charts inside show the note each string plays. Lessons from before those
+ * notes are taught leave them out; every other chart has them.
+ */
+export function ChartNotesProvider({ show, children }: { show: boolean; children: React.ReactNode }) {
+  return <ChartNotes value={show}>{children}</ChartNotes>;
+}
+
 const W = 140;
 const LEFT = 22;
 const TOP = 46;
@@ -43,27 +57,30 @@ const FRET_GAP = 26;
 const FRETS_SHOWN = 4;
 // Tall enough for the grid and the notes under it; anything more is blank space.
 const GRID_BOTTOM = TOP + FRETS_SHOWN * FRET_GAP;
-const H = GRID_BOTTOM + 24;
+const NOTES_HEIGHT = 24;
 
 /**
  * A chord box: strings run top to bottom, low E on the left, like most chord charts.
- * Under each string is the note it plays.
+ * Under each string is the note it plays, once a learner knows about those.
  * "Hear it" strums the chord; clicking a string plays just that string.
  * Strings light up while they sound.
  */
-export function ChordDiagram({ name, frets, fingers, barre, capo, soundsAs = name }: Props) {
+export function ChordDiagram({ name, frets, fingers, barre, capo, soundsAs = name, player: outer, hearIt = true }: Props) {
+  const showNotes = useContext(ChartNotes);
+  const height = GRID_BOTTOM + (showNotes ? NOTES_HEIGHT : 4);
   const spec = parseChordSpec(frets, fingers);
   const x = (i: number) => LEFT + i * STRING_GAP;
   const y = (fret: number) => TOP + (fret - spec.baseFret + 0.5) * FRET_GAP;
   const barreStrings = barre
     ? spec.strings.map((f, i) => (f === barre ? i : -1)).filter((i) => i >= 0)
     : [];
-  const player = useSharedPlayer();
+  const own = useSharedPlayer();
+  const player = outer ?? own;
   const play = (tex: string) => void playTex(tex, { owner: player.owner });
 
   return (
     <figure data-chord className="inline-flex flex-col items-center gap-1 align-top">
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name} chord diagram`}>
+      <svg width={W} height={height} viewBox={`0 0 ${W} ${height}`} role="img" aria-label={`${name} chord diagram`}>
         <text x={LEFT + 2.5 * STRING_GAP} y={14} textAnchor="middle" className="fill-stone-900 text-sm font-semibold">
           {name}
         </text>
@@ -107,7 +124,7 @@ export function ChordDiagram({ name, frets, fingers, barre, capo, soundsAs = nam
             </g>
           );
         })}
-        {stringNotes(soundsAs, spec).map((note, i) => (
+        {showNotes && stringNotes(soundsAs, spec).map((note, i) => (
           <text key={`n${i}`} x={x(i)} y={GRID_BOTTOM + 18} textAnchor="middle" className="fill-amber-800 text-[13px] font-semibold">{note}</text>
         ))}
         {/* The nut, frets and markers sit on top of the string hit areas but let clicks through to them. */}
@@ -162,7 +179,7 @@ export function ChordDiagram({ name, frets, fingers, barre, capo, soundsAs = nam
           )}
         </g>
       </svg>
-      <HearButton tex={chordToAlphaTex(spec)} player={player} />
+      {hearIt && <HearButton tex={chordToAlphaTex(spec)} player={player} />}
     </figure>
   );
 }

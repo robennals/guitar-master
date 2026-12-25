@@ -5,12 +5,15 @@ export type SkillSummary = Omit<SkillMeta, 'body' | 'filePath'>;
 export type SongSummary = Omit<SongMeta, 'body' | 'filePath'>;
 
 export interface Catalog {
+  /** What each level is called, from level 0. */
+  levels: string[];
   skills: SkillSummary[];
   songs: SongSummary[];
 }
 
 export function buildCatalog(c: Content): Catalog {
   return {
+    levels: c.levels,
     skills: [...c.skills.values()].map(({ body: _b, filePath: _f, ...s }) => s),
     songs: [...c.songs.values()].map(({ body: _b, filePath: _f, ...s }) => s),
   };

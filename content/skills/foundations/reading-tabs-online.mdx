@@ -1,17 +1,19 @@
 ---
 id: reading-tabs-online
 title: "Reading tabs online"
-level: 1
 area: foundations
-summary: "Read typed tab from a website: its layout, its repeat marks, and where to look up its symbols."
-requires: ["reading-tab", "picking-single-strings"]
+summary: "Work out a tune from typed tab, and know what every odd symbol means."
+requires: ["shifting"]
+tunes: ["The Tetris tune (Korobeiniki)", "Frère Jacques"]
 newChords: []
 outline: false
 ---
 
 <Explain title="Tab made of typing">
 
-Most tab online is typed, like this: open low E, then fret 3 on A, then fret 2 on D.
+Most tab online is typed. The letters on the left are the strings, thinnest at the top. This says: open thick string, then string 5 fret 3, then string 4 fret 2.
+
+It shows the order, but only hints at the timing. A wider gap usually means a longer note.
 
 ```
 e|-----------|
@@ -22,32 +24,37 @@ A|---3-------|
 E|-0---------|
 ```
 
-It shows the order clearly, but the timing only roughly. A wider gap usually means a longer note.
-
 </Explain>
 
-<Exercise title="Play it from the page">
+<Exercise title="Mystery tune">
 
-There's no player this time. Work this out by yourself, then check it on the next card.
+No player this time. Index finger at fret 1, one finger per fret. Keep going until you know what it is.
 
 ```
-e|-----------------|-----------------|
-B|-----------------|-----------------|
-G|-----------------|-----------------|
-D|-----------------|-----------------|
-A|---------0---2---|-3-------2---0---|
-E|-0---3-----------|-----------------|
+e|-0-------|---------|---------|-0-------|
+B|-----0-1-|-3---1-0-|-------1-|-----3-1-|
+G|---------|---------|-2---2---|---------|
+
+e|---------|-----0---|---------|---------|
+B|-0-----1-|-3-------|-1-------|---------|
+G|---------|---------|-----2---|-2-------|
 ```
+
+<More title="Only three lines?">
+
+The other strings have nothing on them here, so they're left out. Many tabs save space like this.
+
+</More>
 
 </Exercise>
 
-<Exercise title="Check your reading">
+<Exercise title="Was it this?">
 
-Is this what you played? Listen for the long note at the start of bar 2: it has the widest gap after it.
+It's "Korobeiniki", an old Russian folk song. You probably know it from Tetris. Play along, and check your timing.
 
-<TabPlayer title="The typed riff, with a player" speed={70} loop tex="\tempo 70 .
-0.6.4 3.6.4 0.5.4 2.5.4 |
-3.5.2 2.5.4 0.5.4 |" />
+<TabPlayer title="Korobeiniki, the Tetris tune" hand="fret 1" speed={50} loop tex="\tempo 260 .
+0.1.2 0.2.4 1.2.4 | 3.2.2 1.2.4 0.2.4 | 2.3.2 2.3.4 1.2.4 | 0.1.2 3.2.4 1.2.4 |
+0.2.2 r.4 1.2.4 | 3.2.2 0.1.2 | 1.2.2 2.3.2 | 2.3.1 |" />
 
 </Exercise>
 
@@ -59,7 +66,7 @@ If a line has no marks, play it once and carry on to the line below.
 
 | You see | It means |
 |---|---|
-| `x4` | play it four times in all |
+| `x2` | play it twice in all |
 | `\|:` `:\|` | play what's between them twice |
 | `1.` `2.` | a different ending each time round |
 
@@ -67,73 +74,70 @@ If a line has no marks, play it once and carry on to the line below.
 
 <Exercise title="Follow the repeats">
 
-Only the low E string is shown. Say how many bars you'll play in all, then play them.
+Another mystery, on strings 3, 4 and 5. How many bars will you play in all? Which tune is it?
 
 ```
-E|-0---0---3---0---|  x2
+G|---------|
+D|---0-2---|  x2
+A|-3-----3-|
 
-E|:-5---3---0--------:|
+G|:-----0---:|
+D|:-2-3-----:|
+A|:---------:|
 ```
 
 <More title="Answer">
 
-Four bars. Play the first one twice because of the **x2**, then the second one twice because of the **repeat marks**.
+Four bars: the first one twice, then the second one twice. It's "Frère Jacques".
 
 </More>
 
 </Exercise>
 
-<Exercise title="Check your repeats">
+<Explain title="Symbols between the numbers">
 
-The same riff written out in full. Look at the tab only if you get lost.
+Letters and lines between the numbers say **how** to play a note. You can't do these yet, and that's fine. Each has a lesson of its own later.
 
-<TabPlayer title="Four bars: each one twice" speed={70} loop tex="\tempo 70 .
-0.6.4 0.6.4 3.6.4 0.6.4 |
-0.6.4 0.6.4 3.6.4 0.6.4 |
-5.6.4 3.6.4 0.6.2 |
-5.6.4 3.6.4 0.6.2 |" />
-
-</Exercise>
-
-<Explain title="Look symbols up in the legend">
-
-Letters and marks between the numbers are playing techniques. Don't learn them now. Every site differs, so look for its **legend**, the list of symbols at the top or bottom.
-
-| You see | It usually means |
-|---|---|
-| `h` `p` | sound a note without picking it |
-| `/` `\` | slide up or down |
-| `b` `r` | bend the string, release it |
-| `~` | shake the note |
-| `x` | a click with no note |
-| `PM` | a muffled sound |
+| You see | It means | Learn it in |
+|---|---|---|
+| `5h7` | hammer-on: tap a finger down, don't pick | [Hammer-ons](/skills/hammer-ons) |
+| `7p5` | pull-off: flick a finger away, don't pick | [Pull-offs](/skills/hammer-ons-and-pull-offs) |
+| `5/7` `7\5` | slide up, slide down | [Slides](/skills/slides) |
 
 </Explain>
 
-<Exercise title="Find a tab of your own">
+<Explain title="More symbols">
 
-Search for the tab of a riff you know, and explore it before you try to play it.
+Sites vary, so look for the **legend**: a list of symbols at the top or bottom of the page. Until you've learned one, just play the plain note.
 
-1. Find its tuning, and its legend if it has one.
-2. Find the section with the riff, and any repeats.
-3. Say the string and fret of the first eight notes.
-4. Play those eight notes slowly, then check them against the recording.
+| You see | It means | Learn it in |
+|---|---|---|
+| `7b9` | bend: push the string to raise the note | [String bending](/skills/string-bending) |
+| `9r7` | release: let the bend down | [String bending](/skills/string-bending) |
+| `7~` | vibrato: shake the note | [Vibrato](/skills/vibrato) |
+| `x` | muted: a click, not a note | [Muted strums](/skills/percussive-muting) |
+| `PM` | palm mute: a soft chug | [Palm muting](/skills/palm-muting) |
+
+</Explain>
+
+<Exercise title="Find a riff you love">
+
+Search for a song's name and "tab", and get the first few notes under your fingers.
+
+1. Find the riff, and look for repeat marks.
+2. Spot any symbols. Say what each one means, then play the plain note.
+3. Play the first eight notes slowly.
+4. Put the record on. Is that it?
 
 <More title="If it's too hard">
 
-That's fine. Plenty of famous riffs are. Reading it is the exercise, so stop after step 3 and pick another.
+Plenty of famous riffs are. Pick another. There's no prize for suffering.
 
 </More>
 
 <More title="Whose part is it?">
 
-"Guitar 1" and "Guitar 2" are two players, so pick one. A tab with only four lines is for a bass.
-
-</More>
-
-<More title="Other things on the page">
-
-`(0:16)` is when a part comes in the recording. `1 + 2 +` is the count, where + is halfway between beats.
+"Guitar 1" and "Guitar 2" are two players, so pick one. A tab with only four lines is usually for a bass.
 
 </More>
 
@@ -141,9 +145,9 @@ That's fine. Plenty of famous riffs are. Reading it is the exercise, so stop aft
 
 <Done>
 
-- Play a riff from typed tab without a player
-- Say what `x4`, `|:` and `:|` tell you to do
-- Find the legend on a tab and look up a symbol you don't know
-- Name the string and fret of the first eight notes of a riff you like
+- Work out "Mystery tune" from the typing alone
+- Say what `x2`, `|:` and `:|` tell you to do
+- Say what `h`, `/`, `b` and `PM` stand for, or find them in a legend
+- Play the first eight notes of a riff you found yourself
 
 </Done>

@@ -82,7 +82,7 @@ describe('missingPrerequisites', () => {
 
 describe('nextLessons', () => {
   const c = makeContent({ first: [], second: ['first'], third: ['second'], other: [], unwritten: [] }, [], {
-    first: { level: 0 }, second: { level: 0 }, third: { level: 1 }, other: { level: 1 }, unwritten: { level: 0, outline: true },
+    unwritten: { outline: true },
   });
   const ids = (done: string[]) => nextLessons(c, c.skills, new Set(done)).map((s) => s.id);
   test('lists lessons that are ready, in learning order, leaving out done, locked and unwritten ones', () => {
@@ -92,20 +92,9 @@ describe('nextLessons', () => {
   });
 });
 
-describe('learningOrder', () => {
-  test('puts a prerequisite before a skill that needs it, even from a later area', () => {
-    // At the same level, chords come before technique, but this chord needs a technique skill.
-    const c = makeContent({ chord: ['tech'], tech: [], early: [] }, [], {
-      chord: { level: 1, area: 'chords' }, tech: { level: 1, area: 'technique' }, early: { level: 0, area: 'theory' },
-    });
-    expect(learningOrder(c, [...c.skills.values()])).toEqual(['early', 'tech', 'chord']);
-  });
-  test('without dependencies, orders by level, then area, then content order', () => {
-    const c = makeContent({ b: [], a: [], z: [] }, [], {
-      b: { level: 1, area: 'chords' }, a: { level: 1, area: 'foundations' }, z: { level: 0, area: 'theory' },
-    });
-    expect(learningOrder(c, [...c.skills.values()])).toEqual(['z', 'a', 'b']);
-  });
+test('learningOrder follows the course, whatever order the files load in', () => {
+  const c = makeContent({ b: [], a: [], z: [] }, [], { b: { place: 2 }, a: { place: 1 }, z: { place: 0 } });
+  expect(learningOrder([...c.skills.values()])).toEqual(['z', 'a', 'b']);
 });
 
 describe('unlockedBy', () => {

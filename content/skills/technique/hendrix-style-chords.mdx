@@ -1,148 +1,102 @@
 ---
 id: hendrix-style-chords
 title: "Thumb-over chords and fills"
-level: 5
 area: technique
-summary: "Hendrix-style chord playing with melodic fills, as in Under the Bridge."
+summary: "Grip a chord with your thumb, and your little finger is free to play the tune."
 requires: ["chord-embellishments", "triads-up-the-neck", "double-stops", "riffs-and-chords"]
+tunes: ["All Along the Watchtower (the chords)"]
 newChords: ["3x5433/003211", "5x7555/003111"]
 outline: false
 ---
 
 <Explain title="Thumb over the top">
 
-This is an E-shape chord without the full barre. Wrap your **thumb** over the neck to press the low E string at fret 3, and let it lean on the A string to mute that.
+Jimi Hendrix hooked his **thumb** over the neck to hold the thickest string. Yours can too. Let it lean on string 5, so that stays quiet.
 
-Your index lies across the top three strings. Your little finger is free, and it's going to play the melodies.
+Your index finger lies across the thin strings, and your little finger is free.
 
 <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
 
 </Explain>
 
-<Exercise title="The grip, string by string">
+<Exercise title="All Along the Watchtower">
 
-G at fret 3, then F at fret 1. The low note is your thumb. Listen for the A string staying silent.
+You know these chords. With your thumb over the top, it's one grip nearly all the way.
 
 <ChordRow>
+  <ChordDiagram name="Am (thumb over)" frets="5x7555" fingers="003111" />
   <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
   <ChordDiagram name="F (thumb over)" frets="1x3211" fingers="003211" />
 </ChordRow>
 
-<TabPlayer title="G and F thumb-over grips, string by string" speed={60} loop tex="\tempo 70 .
-3.6.8 5.4.8 4.3.8 3.2.8 3.1.8 r.8 (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} |
-1.6.8 3.4.8 2.3.8 1.2.8 1.1.8 r.8 (1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} |" />
-
-<More title="If your thumb won't press">
-
-Let your palm come right up to the neck, as if holding a bat loosely. Press with the side of your thumb's tip.
-
-</More>
+<TabPlayer title="All Along the Watchtower, the chords" speed={60} loop tex="\tempo 112 .
+(5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} (5.6 7.4 5.3 5.2 5.1).4{bd} (5.6 7.4 5.3 5.2 5.1).8{bd} (5.6 7.4 5.3 5.2 5.1).8{bu} (5.6 7.4 5.3 5.2 5.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.4 4.3 3.2 3.1).4{bd} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} (3.6 5.4 4.3 3.2 3.1).4{bd} | (1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.4 2.3 1.2 1.1).4{bd} (1.6 3.4 2.3 1.2 1.1).8{bd} (1.6 3.4 2.3 1.2 1.1).8{bu} (1.6 3.4 2.3 1.2 1.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.4 4.3 3.2 3.1).4{bd} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} (3.6 5.4 4.3 3.2 3.1).4{bd} |" />
 
 <More title="If your thumb won't reach">
 
-Leave out the low E, and mute it with the tip of your ring finger. You lose some bass, but every fill still works.
+Leave out the thickest string, and mute it with the tip of your ring finger. Everything else still works.
+
+</More>
+
+<More title="What we changed">
+
+Hendrix changes chord twice as often, in a higher key. A bar each leaves you room to decorate.
 
 </More>
 
 </Exercise>
 
-<Explain title="The fills are around the grip">
+<Exercise title="Decorate the G">
 
-Fills come from notes of the chord's own major scale, close to your hand.
-
-Your index covers fret 3, and your little finger reaches fret 5. That gives you the 2nd (the add9) on the high E string, the 6th on the B string and the 4th on the G string.
-
-<Fretboard scale="G major" from={2} to={5} labels="intervals" />
-
-</Explain>
-
-<Exercise title="The 3rd, then the add9">
-
-Bar 1: lift your middle finger and hammer it back on, so a minor 3rd rises to the major 3rd. Bar 2: your little finger adds the 9th on the high E, then pulls off.
+Lift your middle finger and hammer it back. Then your little finger adds a high note and pulls off.
 
 <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
 
-<TabPlayer title="The 3rd, then the add9" speed={60} loop tex="\tempo 70 .
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.3{h}.8 4.3.8 (3.6 5.4 4.3 3.2 3.1).4{bd} 3.3{h}.8 4.3.8 |
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.1{h}.8 5.1{h}.8 3.1.4 (3.6 5.4 4.3 3.2 3.1).4{bd} |" />
+<TabPlayer title="Two fills on G" hand="chord" speed={60} loop tex="\tempo 80 .
+(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.3{h}.8{txt 'Middle on'} 4.3.8 3.1{h}.8{txt 'Little on'} 5.1.8 (3.6 5.4 4.3 3.2 3.1).4{bd} |
+(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 5.1{h}.8{txt 'Little off'} 3.1.8 5.2{h}.8 3.2.8 (3.6 5.4 4.3 3.2 3.1).4{bd} |" />
 
 <More title="Keep the chord ringing">
 
-Hold the rest of the grip through each fill. Only one finger moves. The chord is the main thing, and the fill is decoration.
+Hold the rest of the grip. Only one finger moves.
 
 </More>
 
 </Exercise>
 
-<Exercise title="The sus4, then the 6th">
+<Explain title="The tune is around your hand">
 
-Your little finger does both. Bar 1: fret 5 on the G string and back, a sus4. Bar 2: fret 5 on the B string and back, the 6th.
+Those notes all come from G major, within two frets of the grip. Your index finger covers fret 3, and your little finger reaches fret 5.
 
-<ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
+<Fretboard scale="G major" from={2} to={5} labels="names" />
 
-<TabPlayer title="Sus4 and 6th fills on G" speed={60} loop tex="\tempo 70 .
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 4.3{h}.8 5.3{h}.8 4.3.4 (3.6 5.4 4.3 3.2 3.1).4{bd} |
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.2{h}.8 5.2{h}.8 3.2.4 (3.6 5.4 4.3 3.2 3.1).4{bd} |" />
+</Explain>
 
-</Exercise>
+<Exercise title="Watchtower with fills">
 
-<Exercise title="Fill every chord">
-
-F, G, Am, G. In each bar you strum, fill for two beats, then strum again. The Am fills pull off from fret 8 to the index at fret 5.
+Strum, fill, strum. On Am, your little finger pulls off from fret 8.
 
 <ChordRow>
-  <ChordDiagram name="F (thumb over)" frets="1x3211" fingers="003211" />
-  <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
   <ChordDiagram name="Am (thumb over)" frets="5x7555" fingers="003111" />
+  <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
+  <ChordDiagram name="F (thumb over)" frets="1x3211" fingers="003211" />
 </ChordRow>
 
-<TabPlayer title="F – G – Am – G with fills" speed={60} loop tex="\tempo 70 .
-(1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} 1.3{h}.8 2.3.8 1.1{h}.8 3.1.8 (1.6 3.4 2.3 1.2 1.1).4{bd} |
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.3{h}.8 4.3.8 3.1{h}.8 5.1.8 (3.6 5.4 4.3 3.2 3.1).4{bd} |
-(5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} 8.1{h}.8 5.1.8 8.2{h}.8 5.2.8 (5.6 7.4 5.3 5.2 5.1).4{bd} |
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 5.1{h}.8 3.1.8 5.2{h}.8 3.2.8 (3.6 5.4 4.3 3.2 3.1).4{bd} |" />
+<TabPlayer title="All Along the Watchtower, with fills" hand="chord" speed={60} loop tex="\tempo 80 .
+(5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} 8.1{h}.8 5.1.8 8.2{h}.8 5.2.8 (5.6 7.4 5.3 5.2 5.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.3{h}.8 4.3.8 3.1{h}.8 5.1.8 (3.6 5.4 4.3 3.2 3.1).4{bd} |
+(1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} 1.3{h}.8 2.3.8 1.1{h}.8 3.1.8 (1.6 3.4 2.3 1.2 1.1).4{bd} | (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 5.1{h}.8 3.1.8 5.2{h}.8 3.2.8 (3.6 5.4 4.3 3.2 3.1).4{bd} |" />
 
-<More title="Why strum again?">
+<More title="Whose fills are these?">
 
-A strum on beat 1 says what the chord is. One after the fill reminds people, just before it changes.
+Ours, in Hendrix's manner. He played them differently every time, and that's the point.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Walk down in thirds">
+<Exercise title="Two notes at a time">
 
-Three thirds on the G and B strings lead from G down to F. On F, hammer the G string from fret 1 to 2 while the B string keeps ringing.
-
-<ChordRow>
-  <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
-  <ChordDiagram name="F (thumb over)" frets="1x3211" fingers="003211" />
-</ChordRow>
-
-<TabPlayer title="G to F with a walking double stop" speed={50} loop tex="\tempo 70 .
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} (5.3 5.2).8 (4.3 3.2).8 (2.3 1.2).4 |
-(1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.4 2.3 1.2 1.1).8{bd} (1.6 3.4 2.3 1.2 1.1).8{bu} (1.3{h} 1.2).8 (2.3 -.2).8 (1.6 3.4 2.3 1.2 1.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="Slide in sixths">
-
-Play the G and high E strings together, with the B string silent. Slide a sixth from fret 7 to 5 on Am. The last two sixths of each bar lead into the next chord.
-
-<ChordRow>
-  <ChordDiagram name="Am (thumb over)" frets="5x7555" fingers="003111" />
-  <ChordDiagram name="G (thumb over)" frets="3x5433" fingers="003211" />
-</ChordRow>
-
-<TabPlayer title="Am to G with sixths" speed={50} loop tex="\tempo 70 .
-(5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} (7.3{sl} 7.1{sl}).8 (5.3 5.1).8 (5.6 7.4 5.3 5.2 5.1).4{bd} (5.3 5.1).8 (4.3 3.1).8 |
-(3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} 3.3{h}.8 4.3.8 (3.6 5.4 4.3 3.2 3.1).4{bd} (4.3 3.1).8 (5.3 5.1).8 |" />
-
-</Exercise>
-
-<Exercise title="Put it together">
-
-Sixths on Am, thirds on G, the hammered third on F, then sixths back to Am. Strum the new chord on every beat 1.
+A sliding sixth on Am, thirds walking down from G, and a hammered third on F.
 
 <ChordRow>
   <ChordDiagram name="Am (thumb over)" frets="5x7555" fingers="003111" />
@@ -150,7 +104,7 @@ Sixths on Am, thirds on G, the hammered third on F, then sixths back to Am. Stru
   <ChordDiagram name="F (thumb over)" frets="1x3211" fingers="003211" />
 </ChordRow>
 
-<TabPlayer title="Am – G – F – G with double-stop fills" speed={50} loop tex="\tempo 70 .
+<TabPlayer title="Watchtower with two-note fills" hand="chord" speed={50} loop tex="\tempo 80 .
 (5.6 7.4 5.3 5.2 5.1).4{bd ch 'Am'} (7.3{sl} 7.1{sl}).8 (5.3 5.1).8 (5.6 7.4 5.3 5.2 5.1).4{bd} (5.3 5.1).8 (4.3 3.1).8 |
 (3.6 5.4 4.3 3.2 3.1).4{bd ch 'G'} (3.6 5.4 4.3 3.2 3.1).8{bd} (3.6 5.4 4.3 3.2 3.1).8{bu} (5.3 5.2).8 (4.3 3.2).8 (2.3 1.2).4 |
 (1.6 3.4 2.3 1.2 1.1).4{bd ch 'F'} (1.6 3.4 2.3 1.2 1.1).8{bd} (1.6 3.4 2.3 1.2 1.1).8{bu} (1.3{h} 1.2).8 (2.3 -.2).8 (1.6 3.4 2.3 1.2 1.1).4{bd} |
@@ -158,24 +112,22 @@ Sixths on Am, thirds on G, the hammered third on F, then sixths back to Am. Stru
 
 </Exercise>
 
-<Exercise title="Make your own">
+<Exercise title="Your own watchtower">
 
-Loop F, G, Am, G slowly, a bar each, and make up the fills.
+Loop the four chords slowly and make up the fills.
 
 1. Strum on beat 1.
-2. Hum a short answer to it.
-3. Find those notes within two frets of the grip.
-4. Give each chord a different fill.
+2. Hum a short answer.
+3. Find it within two frets of the grip.
+4. Leave some bars plain, so the next fill surprises people.
 
 </Exercise>
 
 <Done>
 
-- Play the G, F and Am grips with the A string silent
-- Say what each G fill adds: the 3rd, the sus4, the 6th or the add9
-- Play "Fill every chord" at 100% without the beat stopping for a fill
-- Play both notes of every double stop clearly in "Walk down in thirds" and "Slide in sixths"
-- Keep "Put it together" going for two minutes at 100%
-- Improvise a different fill on each chord
+- Play the G, F and Am grips with string 5 silent
+- Play "All Along the Watchtower" at 100%
+- Play "Watchtower with fills" at 80% without the beat stopping
+- Make up a different fill for each chord
 
 </Done>

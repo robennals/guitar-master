@@ -1,35 +1,16 @@
 ---
 id: your-own-arrangement
 title: "Making your own arrangement"
-level: 6
 area: creativity
 summary: "Rework a song with your own voicings, rhythm and fills."
 requires: ["chord-embellishments", "transcribing-a-song", "riffs-and-chords", "three-beats-in-a-bar"]
+tunes: ["Knockin' on Heaven's Door (two new ways)", "A song you choose"]
 outline: false
 ---
 
-<Exercise title="The plain version">
+<Exercise title="Heaven's Door, dressed up">
 
-This is your raw material. Everything after this uses the same chords in the same order.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="Plain: G and D, Am, G and D, C" speed={100} loop tex="\tempo 70 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
-
-</Exercise>
-
-<Exercise title="New shapes and two fills">
-
-Your ring finger stays on the B string, fret 3, from G to D. There's a hammer-on in bar 2 and a bass walk in bar 4.
+A song you know, in richer shapes, with a hammer-on in bar 2 and a bass walk in bar 4.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320033" fingers="210034" />
@@ -38,7 +19,7 @@ Your ring finger stays on the B string, fret 3, from G to D. There's a hammer-on
   <ChordDiagram name="Cadd9" frets="x32033" fingers="021034" />
 </ChordRow>
 
-<TabPlayer title="Ringing shapes, a hammer-on and a bass walk" speed={60} loop tex="\tempo 70 .
+<TabPlayer title="Ringing shapes and two fills" hand="chord" speed={60} loop tex="\tempo 70 .
 (3.6 2.5 0.4 0.3 3.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |
 (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} 0.3{h}.8 2.3.8 (0.5 2.4 2.3 1.2 0.1).4{bd} |
 (3.6 2.5 0.4 0.3 3.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 3.2 3.1).4{bd} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} |
@@ -46,13 +27,7 @@ Your ring finger stays on the B string, fret 3, from G to D. There's a hammer-on
 
 <More title="The hammer-on">
 
-After two strums of Am, lift your ring finger, pick the open G string and hammer the finger back onto fret 2.
-
-</More>
-
-<More title="The bass walk">
-
-Stop strumming and play C, B, A on the A string: frets 3, 2, open. The next note down is the G you're going to.
+Lift your ring finger, pick the open G string, and hammer the finger back onto fret 2.
 
 </More>
 
@@ -64,9 +39,9 @@ Loop the fill alone, then put it back. The beat matters more than the fill.
 
 </Exercise>
 
-<Exercise title="The same chords as a waltz">
+<Exercise title="Heaven's Door as a waltz">
 
-Three beats a bar: bass, strum, strum. Am and C last two bars each.
+The same chords again, but now they sway. Bass, strum, strum.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
@@ -75,7 +50,7 @@ Three beats a bar: bass, strum, strum. Am and C last two bars each.
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="Waltz: bass and strums" speed={70} loop tex="\tempo 100 \ts 3 4 .
+<TabPlayer title="Waltz: bass and strums" hand="chord" speed={70} loop tex="\tempo 100 \ts 3 4 .
 3.6.4{ch 'G'} (0.3 0.2 3.1).4{bd} (0.3 0.2 3.1).4{bd} |
 0.4.4{ch 'D'} (2.3 3.2 2.1).4{bd} (2.3 3.2 2.1).4{bd} |
 0.5.4{ch 'Am'} (2.3 1.2 0.1).4{bd} (2.3 1.2 0.1).4{bd} |
@@ -89,55 +64,42 @@ Three beats a bar: bass, strum, strum. Am and C last two bars each.
 
 <Explain title="The arranger's menu">
 
-The first version chimes and the second sways, but you only changed a couple of things. Any one of these can turn a song into something new.
+Same song, two moods, and you only changed a couple of things each time.
 
 | Change | For example |
 |---|---|
-| **Shapes** | sus, add9, 7ths, higher up the neck |
-| **Feel** | tempo, picking, 3/4, [swing](/skills/swing) |
-| **Fills** | hammer-on, quick sus4, bass walk |
+| **Shapes** | sus, add9, 7ths, up the neck |
+| **Feel** | tempo, picking, a waltz |
+| **Fills** | hammer-on, sus4, bass walk |
 | **Loudness** | quiet verse, loud chorus |
-| **Form** | new intro, repeated last line |
 | **Key** | a capo to suit your voice |
 
 </Explain>
 
 <Exercise title="Invent a third version">
 
-Use the plain chords again.
+"Knockin' on Heaven's Door" once more.
 
-1. Roll a die, or point with your eyes closed, to pick a row of the menu.
-2. Change only that. Loop it for two minutes.
-3. Pick a second row and add it.
-4. Record what you've got.
+1. Shut your eyes and point at a row of the menu.
+2. Change only that, and loop it for a minute.
+3. Point again, and add the second change.
+4. Record it. Which of the three would you play to a friend?
 
 </Exercise>
 
-<Exercise title="Pick a song and a mood">
+<Exercise title="Now a song you love">
 
-Choose a song whose chords and shape you know, or work one out. *Amazing Grace* and *Scarborough Fair* are good ones.
+Choose one you can already play. Say the mood you want in one word: gentle, driving, sad, bouncy.
 
-1. Say its mood in one word: gentle, driving, sad, bouncy.
-2. Play the verse plain, and sing it.
-3. Play it again at a tempo that fits your word.
+1. Play a verse at a tempo that fits your word.
+2. Add one change from the menu, then another.
+3. Drop anything that doesn't suit the word.
 
 <More title="Go further than feels natural">
 
-If your version still sounds like the record, change something bigger: the time signature, a third off the tempo, or picking instead of strumming.
+If it still sounds like the record, change something bigger: a third off the tempo, or picking instead of strumming.
 
 </More>
-
-</Exercise>
-
-<Exercise title="Try three changes on the verse">
-
-One change from each of three rows of the menu. Add them one at a time, and keep singing.
-
-1. New shapes for two of the chords.
-2. A new feel.
-3. A change in loudness, form or key.
-
-Drop anything that doesn't suit your mood word.
 
 <More title="If a new shape clashes">
 
@@ -147,64 +109,47 @@ A sus4 fights a tune that's singing the chord's 3rd. Play the plain chord there,
 
 </Exercise>
 
-<Exercise title="Add one fill, maybe two">
+<Exercise title="Make the chorus arrive">
 
-Fills go in the gaps, never on top of the tune.
+Play verse and chorus back to back. Someone in the next room should hear where the chorus starts.
 
-1. Find where the singer breathes.
-2. Try a hammer-on there, then a bass walk, then a quick sus4.
-3. Keep the one that leads best into the next chord.
+1. Pick one and strum the other, or go quiet, then loud.
+2. Put one fill in the gap just before the chorus.
 
-<More title="If it sounds cluttered">
+<More title="Where fills go">
 
-There's a fill on top of the singing, or too many of them. One at the end of a section is often enough.
+Where the singer breathes, never on top of the tune. One at the end of a section is often enough.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Make every section different">
-
-Play verse and chorus back to back. Give each one difference you could hear from the next room.
-
-1. Pick one and strum the other.
-2. Or play one quietly on just a few strings.
-3. Add a four-bar intro made from your verse.
-
-</Exercise>
-
 <Explain title="Write it on one page">
 
-A chart is a line for each section: bars, chords, and what you changed. It's enough to play from next month.
+So you can still play it next month.
 
-**Gentle. Key of G, capo 2. 3/4, about 100 bpm.**
+**Gentle. Key of G, capo 2. A slow waltz.**
 
 | Section | Bars | What to play |
 |---|---|---|
 | Intro | 4 | single notes, quiet |
-| Verse | 8 | picked waltz |
+| Verse | 8 | picked |
 | Chorus | 8 | strummed, louder, walk C B A into G |
 | Outro | 4 | last line again, hold Cadd9 |
 
 </Explain>
 
-<Exercise title="Chart it, record it, fix one thing">
+<Exercise title="Play it to someone">
 
-A recording tells you things you can't hear while you play.
-
-1. Write your own chart.
-2. Record the whole song from it, without stopping.
-3. Listen the next day.
-4. Change the one thing you like least, and record it again.
+Write your page, then record the whole song from it without stopping. Listen the next day, and change the one thing you like least. Then play it to someone, and see how soon they recognise it.
 
 </Exercise>
 
 <Done>
 
-- Play all three versions of the progression at 100%
-- Say what changed in each one
-- Write a chart for your own arrangement, with three rows of the menu and at least one fill
-- Record it all the way through
-- Have someone recognise the song
+- Play "Heaven's Door, dressed up" and "Heaven's Door as a waltz" at 100%
+- Make a third version of your own
+- Arrange a song you love, with at least two changes and a fill
+- Record it, and play it to someone who recognises it
 
 </Done>

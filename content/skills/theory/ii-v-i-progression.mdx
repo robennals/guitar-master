@@ -1,10 +1,10 @@
 ---
 id: ii-v-i-progression
 title: "The ii–V–i in a minor key"
-level: 7
 area: theory
-summary: "The same journey home with a darker ending, and the one new chord it needs."
+summary: "The same journey home with a darker ending, and two jazz standards that take it."
 requires: ["major-ii-v-i"]
+tunes: ["Fly Me to the Moon (the opening)", "Autumn Leaves (the opening)"]
 newChords: ["x2323x/013240"]
 outline: false
 ---
@@ -13,11 +13,11 @@ outline: false
 
 This is **Bm7♭5**, a minor 7th chord with its 5th lowered a fret. On its own it sounds sour. That's how it should be.
 
-<CleanStrums name="Bm7♭5" frets="x2323x" fingers="013240" count={10} />
+<CleanStrums name="Bm7♭5" frets="x2323x" fingers="013240" count={8} />
 
 <More title="If the other strings ring">
 
-Touch the low E with the tip of your index finger, and let the underside of the same finger rest on the high e.
+Touch the low E with the tip of your index finger, and let the underside of the same finger rest on the high E.
 
 </More>
 
@@ -25,7 +25,7 @@ Touch the low E with the tip of your index finger, and let the underside of the 
 
 <Exercise title="It makes sense when you get home">
 
-Bm7♭5, E7, Am7. Keep going past the sour chord and listen to where it was heading.
+Keep going past the sour chord and listen to where it was heading.
 
 <ChordRow>
   <ChordDiagram name="Bm7♭5" frets="x2323x" fingers="013240" />
@@ -33,16 +33,22 @@ Bm7♭5, E7, Am7. Keep going past the sour chord and listen to where it was head
   <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
 </ChordRow>
 
-<TabPlayer title="Bm7♭5, E7, Am7" speed={60} loop tex="\tempo 80 .
-(2.5 3.4 2.3 3.2).2{bd txt 'ii' ch 'Bm7♭5'} (2.5 3.4 2.3 3.2).2{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).2{bd txt 'V' ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd txt 'i' ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |" />
+<TabPlayer title="Bm7♭5, E7, Am7" speed={60} loop tex="\tempo 90 .
+(2.5 3.4 2.3 3.2).4{bd ch 'Bm7♭5'} (2.5 3.4 2.3 3.2).4{bd} (2.5 3.4 2.3 3.2).4{bd} (2.5 3.4 2.3 3.2).4{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |" />
+
+<More title="If Bm7♭5 to E7 is slow">
+
+Send your index finger first, from fret 2 on the A string to fret 1 on the G string. Your middle finger then takes the fret it left.
+
+</More>
 
 </Exercise>
 
 <Explain title="What minor changes">
 
-A minor has F, not F♯. That lowers ii's 5th, so Bm7 becomes **Bm7♭5**. It's also called **half-diminished**, written iiø7.
+A minor has F, not F♯. That lowers ii's 5th, so Bm7 becomes **Bm7♭5**, also called **half-diminished**.
 
-V stays **E7**, though A minor has G. Its G♯ is one fret below home, and that's the pull. Em7 has none.
+V stays **E7**. Its G♯ is one fret below home, and that's the pull.
 
 | | ii | V | I |
 |---|---|---|---|
@@ -51,32 +57,48 @@ V stays **E7**, though A minor has G. Its G♯ is one fret below home, and that'
 
 </Explain>
 
-<Exercise title="One-minute changes: Bm7♭5 and E7">
+<Exercise title="Fly Me to the Moon">
 
-This is the hardest change of the three. Look for the shortest path for your index finger.
+Sinatra's song goes home twice: to C in bar 4, then to A minor in bar 8.
 
-<ChangeTimer from="Bm7♭5" to="E7" scoreKey="changes:bm7b5-e7" />
+<ChordRow>
+  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" />
+  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
+  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
+  <ChordDiagram name="Bm7♭5" frets="x2323x" fingers="013240" />
+</ChordRow>
+
+<TabPlayer title="Fly Me to the Moon, the first eight bars" speed={60} loop tex="\tempo 120 .
+(0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.4 2.3 1.2 1.1).4{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).4{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).4{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} | (3.5 2.4 0.3 0.2 0.1).4{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).4{bd} (3.5 2.4 0.3 0.2 0.1).4{bd} (3.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.4 2.3 1.2 0.1).4{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} | (2.5 3.4 2.3 3.2).4{bd ch 'Bm7♭5'} (2.5 3.4 2.3 3.2).4{bd} (2.5 3.4 2.3 3.2).4{bd} (2.5 3.4 2.3 3.2).4{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} |" />
+
+<More title="What's in it">
+
+Dm7 – G7 – Cmaj7 is a ii – V – I in C. Bm7♭5 – E7 – Am7 is the minor one. Fmaj7 joins them up.
+
+</More>
 
 </Exercise>
 
-<Exercise title="ii and V in one bar">
+<Exercise title="Autumn Leaves">
 
-Two beats each, then a whole bar of home.
+Now leave out the first chord and start on Dm7. The same seven chords have become a different standard. Play it slower, and sadder.
 
-<ChordRow>
-  <ChordDiagram name="Bm7♭5" frets="x2323x" fingers="013240" />
-  <ChordDiagram name="E7" frets="020100" fingers="020100" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-</ChordRow>
+<TabPlayer title="Autumn Leaves, the first eight bars" speed={60} loop tex="\tempo 100 .
+(0.4 2.3 1.2 1.1).2{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).4{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} | (3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).4{bd} (3.5 2.4 0.3 0.2 0.1).4{bd} | (3.4 2.3 1.2 0.1).2{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).4{bd} |
+(2.5 3.4 2.3 3.2).2{bd ch 'Bm7♭5'} (2.5 3.4 2.3 3.2).4{bd} (2.5 3.4 2.3 3.2).4{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |" />
 
-<TabPlayer title="Bm7♭5 and E7, Am7" speed={50} loop tex="\tempo 80 .
-(2.5 3.4 2.3 3.2).2{bd ch 'Bm7♭5'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} | (0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} |" />
+<More title="What we changed">
+
+It's usually played in E minor or G minor. In A minor the shapes are ones you know, and the journey is the same.
+
+</More>
 
 </Exercise>
 
 <Exercise title="The same move into C minor">
 
-Slide the new shape up three frets to make Dm7♭5. You know the other two chords. Leave Dm7♭5 early: G7 is a long way down the neck.
+Slide the new shape up three frets to make Dm7♭5. Leave it early: G7 is a long way down the neck.
 
 <ChordRow>
   <ChordDiagram name="Dm7♭5" frets="x5656x" fingers="013240" />
@@ -89,47 +111,18 @@ Slide the new shape up three frets to make Dm7♭5. You know the other two chord
 
 </Exercise>
 
-<Exercise title="Major and minor in one loop">
+<Exercise title="Sunshine or rain?">
 
-Listen for home twice: C in bar 4, and Am in bar 8.
+G7 can lead to either home. You choose, as late as you dare.
 
-<ChordRow>
-  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" />
-  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-  <ChordDiagram name="Bm7♭5" frets="x2323x" fingers="013240" />
-</ChordRow>
+1. Dm7, G7, then Cmaj7: sunshine.
+2. Dm7♭5, G7, then Cm9: rain.
+3. Mix them up: promise rain with Dm7♭5, then land on Cmaj7.
+4. Go round for a few minutes, and tell a story with the endings.
 
-<TabPlayer title="Am7, Dm7, G7, Cmaj7, Fmaj7, Bm7♭5, E7, Am7" speed={60} loop tex="\tempo 90 .
-(0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} | (0.4 2.3 1.2 1.1).2{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} | (3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).2{bd} |
-(3.4 2.3 1.2 0.1).2{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).2{bd} | (2.5 3.4 2.3 3.2).2{bd ch 'Bm7♭5'} (2.5 3.4 2.3 3.2).2{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).2{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} |" />
+<More title="Reading it on a chord sheet">
 
-<More title="What's in it">
-
-Dm7 – G7 – Cmaj7 is a ii – V – I in C. Bm7♭5 – E7 – Am7 is a minor one in A. Jazz standards use this loop again and again.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Major or minor home?">
-
-You can tell from the ii, before you arrive. Name the home chord each pair is heading for.
-
-1. Dm7 – G7
-2. Dm7♭5 – G7
-3. Em7♭5 – A7
-4. Am7 – D7
-
-<More title="Check">
-
-C major, C minor, D minor, G major. The ♭5 means a minor home is on its way.
-
-</More>
-
-<More title="Can you trust it?">
-
-Mostly. Now and then a songwriter sets up a minor home and lands on a major one, as a surprise.
+Mostly you can tell from the ii. Plain m7 means a major home is coming, and m7♭5 means a minor one. Songwriters break that on purpose, as you just did.
 
 </More>
 
@@ -137,9 +130,10 @@ Mostly. Now and then a songwriter sets up a minor home and lands on a major one,
 
 <Done>
 
-- Make 20 clean Bm7♭5 ↔ E7 changes in a minute
+- Go from Bm7♭5 to E7 without a gap
 - Say what a minor key does to ii, and why V stays a 7 chord
-- Play "The same move into C minor" at 100%
-- Play "Major and minor in one loop" from memory
+- Play "Fly Me to the Moon" at 100%
+- Play "Autumn Leaves" from memory
+- Choose sunshine or rain on the last beat of G7
 
 </Done>

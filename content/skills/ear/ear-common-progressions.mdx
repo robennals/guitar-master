@@ -1,28 +1,32 @@
 ---
 id: ear-common-progressions
 title: "Recognising common progressions"
-level: 5
 area: ear
-summary: "Hear I–V–vi–IV, I–IV–V and the minor iv in songs you know."
-requires: ["ear-i-iv-v", "ear-minor-iv", "ear-finding-root-notes", "progression-i-v-vi-iv"]
+summary: "Hear a whole chord loop at once: Zombie, Pachelbel's Canon and three more."
+requires: ["ear-i-iv-v", "ear-minor-iv", "ear-finding-root-notes", "progression-i-v-vi-iv", "one-finger-per-fret"]
+tunes: ["Zombie (the chords)", "Pachelbel's Canon"]
 outline: false
 ---
 
-<Explain title="Three loops to know">
+<Exercise title="Zombie">
 
-The same few chord loops turn up in thousands of songs. Learn to recognise the whole loop and you get all its chords at once, in any key.
+You know The Cranberries' four chords. This time, play until you can hear each one coming before it arrives.
 
-| Loop | Numerals | In G |
-|---|---|---|
-| The pop loop, *With or Without You* | I – V – vi – IV | G D Em C |
-| Pop loop from the minor, *Zombie* | vi – IV – I – V | Em C G D |
-| Doo-wop, *Stand by Me* | I – vi – IV – V | G Em C D |
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
 
-</Explain>
+<TabPlayer title="Zombie, the chords" speed={70} loop tex="\tempo 84 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} |" />
 
-<Exercise title="Same chords, two homes">
+</Exercise>
 
-The pop loop twice, then the same four chords starting on Em, twice. Notice how the mood changes, though the chords don't.
+<Exercise title="Start it somewhere else">
+
+The same four chords, starting on G. Now it's the loop of *With or Without You*, and the gloom has gone.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
@@ -31,39 +35,20 @@ The pop loop twice, then the same four chords starting on Em, twice. Notice how 
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="G D Em C, then Em C G D" speed={80} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd txt 'From I' ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd txt 'From vi' ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} |" />
-
-</Exercise>
-
-<Exercise title="Four chords from home">
-
-You'll hear I, then ii, IV, V or vi. Two are minor and two are major, so settle that first.
-
-<EarQuiz kind="chord-change" options={["ii", "IV", "V", "vi"]} rounds={15} scoreKey="ear:ii-iv-v-vi" />
-
-<More title="ii or vi?">
-
-Both are minor. Use the bass: ii is one step above home, and vi is a much bigger jump. In G, that's A or E.
-
-</More>
+<TabPlayer title="The same chords, starting on G" speed={70} loop tex="\tempo 84 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).4{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (0.6 2.5 2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} |" />
 
 </Exercise>
 
 <Explain title="Where's the first minor?">
 
-You don't have to name every chord. Find home, then listen for where the first minor chord comes, and how the loop ends.
+You don't have to name every chord. Find home, then listen for where the first minor chord comes.
 
-Ending on IV drifts gently home, like the "amen" after a hymn. Ending on V sounds like a question.
-
-| First minor chord | Ends on | It's probably |
+| Loop | In G | First minor |
 |---|---|---|
-| third | IV | the pop loop |
-| first | V | pop loop from the minor |
-| second | V | doo-wop |
+| Pop, I V vi IV | G D Em C | third |
+| Pop from the minor, vi IV I V | Em C G D | first |
+| Doo-wop, I vi IV V | G Em C D | second |
 
 </Explain>
 
@@ -76,7 +61,7 @@ Press play and shut your eyes. Name the loop. Then find home and name the key.
 
 <More title="Check your answer">
 
-Doo-wop in C: C, Am, F, G. The minor chord comes second, straight after home.
+Doo-wop in C: C, Am, F, G. The minor chord comes second. "Stand By Me" goes the same way.
 
 </More>
 
@@ -91,7 +76,7 @@ Where's the first minor chord this time?
 
 <More title="Check your answer">
 
-The pop loop in D: D, A, Bm, G. The minor chord comes third. It arrives where you expected the V to go home.
+The pop loop in D: D, A, Bm, G. The minor chord comes third.
 
 </More>
 
@@ -99,92 +84,61 @@ The pop loop in D: D, A, Bm, G. The minor chord comes third. It arrives where yo
 
 <Exercise title="Mystery loop 3">
 
-Careful: the first chord may not be home.
+Is every chord in the key? Listen for one that turns dark while the bass stays put.
 
 <TabPlayer title="Mystery loop 3" listenOnly tex="\tempo 80 .
-(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (3.4 2.3 1.2 1.1).2{bd ch 'F'} (3.4 2.3 1.2 1.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
-
-<More title="Check your answer">
-
-The pop loop from the minor, in C: Am, F, C, G. That's vi, IV, I, V.
-
-</More>
-
-</Exercise>
-
-<Explain title="Three more shapes">
-
-Some progressions give themselves away at once. One has no minor chords, one has a chord from outside the key, and one is eight chords long.
-
-| Progression | Numerals | In G |
-|---|---|---|
-| Three-chord rock, *La Bamba* | I – IV – V | G C D |
-| The sigh, *In My Life* | I – IV – iv – I | G C Cm G |
-| Pachelbel's *Canon* | I – V – vi – iii – IV – I – IV – V | G D Em Bm C G C D |
-
-</Explain>
-
-<Exercise title="Mystery loop 4">
-
-Is every chord in the key? Listen for a chord that turns dark while the bass stays where it is.
-
-<TabPlayer title="Mystery loop 4" listenOnly tex="\tempo 80 .
 (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (3.5 5.4 5.3 4.2 3.1).2{bd ch 'Cm'} (3.5 5.4 5.3 4.2 3.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} |" />
 
 <More title="Check your answer">
 
-The sigh, in G: G, C, Cm, G. The two middle chords share a bass note, and Cm is the minor iv.
+I, IV, iv, I in G: G, C, Cm, G. The dark one is the minor iv.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Mystery loop 5">
+<Exercise title="Pachelbel's Canon">
 
-Count the chords before it repeats. Then try to name them all.
+Eight chords, and people have borrowed them for 300 years: I, V, vi, iii, IV, I, IV, V.
 
-<TabPlayer title="Mystery loop 5" listenOnly tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).1{bd ch 'D'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} | (2.5 4.4 4.3 3.2 2.1).1{bd ch 'Bm'} | (2.6 4.5 4.4 2.3 2.2 2.1).1{bd ch 'F#m'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} | (0.4 2.3 3.2 2.1).1{bd ch 'D'} | (3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} | (0.5 2.4 2.3 2.2 0.1).1{bd ch 'A'} |" />
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="Bm" frets="x24432" fingers="013421" barre={2} />
+  <ChordDiagram name="F#m" frets="244222" fingers="134111" barre={2} />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+</ChordRow>
 
-<More title="Check your answer">
-
-The *Canon*, in D: D, A, Bm, F♯m, G, D, G, A. Eight chords, falling slowly.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Add the rarest chord">
-
-The iii joins in. It's easy to mix up with V, because they share two notes, but iii is minor.
-
-<EarQuiz kind="chord-change" options={["ii", "iii", "IV", "V", "vi"]} rounds={15} scoreKey="ear:ii-to-vi" />
+<TabPlayer title="Pachelbel's Canon, the chords" speed={60} loop tex="\tempo 72 .
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} | (2.5 4.4 4.3 3.2 2.1).2{bd ch 'Bm'} (2.6 4.5 4.4 2.3 2.2 2.1).2{bd ch 'F#m'} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} |" />
 
 </Exercise>
 
-<Exercise title="Name five songs' loops">
+<Exercise title="The Canon's tune">
 
-Put on songs you know well.
+The first violin just walks down and turns round. Hear a chord change under every note.
 
-1. Find home.
-2. Count the chords before the loop repeats.
-3. Find the first minor chord, and the last chord.
-4. Name the loop. Do the verse and chorus separately, as they often differ.
+<TabPlayer title="Pachelbel's Canon, the first tune" hand="fret 2" speed={70} loop tex="\tempo 72 .
+2.1.2{ch 'D'} 0.1.2{ch 'A'} | 3.2.2{ch 'Bm'} 2.2.2{ch 'F#m'} | 0.2.2{ch 'G'} 2.3.2{ch 'D'} | 0.2.2{ch 'G'} 2.2.2{ch 'A'} |" />
 
-<More title="If it nearly fits">
+</Exercise>
 
-Songs swap a chord, add one, or start the loop somewhere else. "The pop loop with a twist" is a good answer.
+<Exercise title="Catch one in the wild">
 
-</More>
+Put on a song you love.
+
+1. Find home on your thickest strings.
+2. Find the first minor chord, and count the chords in the loop.
+3. Name the loop, then play along.
+4. Now sing a different song over the same loop. It often fits.
 
 </Exercise>
 
 <Done>
 
-- Score 13 out of 15 on "Four chords from home"
-- Score 11 out of 15 on "Add the rarest chord"
-- Name all five mystery loops and their keys before you look
-- Name the progression in five real songs by listening
+- Play "Zombie" at 100%, then start it on G without stopping
+- Name all three mystery loops before you look
+- Play "Pachelbel's Canon" at 80%
+- Name the loop of two real songs by listening
 
 </Done>

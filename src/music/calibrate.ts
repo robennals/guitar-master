@@ -1,5 +1,5 @@
 import { noteName, OPEN_STRINGS } from './notes';
-import { SILENCE_RMS } from './pitch';
+import { detectPitch, SILENCE_RMS } from './pitch';
 
 /**
  * Sound check: fitting listening to the learner's room, microphone and guitar.
@@ -34,6 +34,24 @@ export function noiseLevel(noiseRms: number): 'quiet' | 'some' | 'noisy' {
 export function tunerReading(midi: number): { name: string; midi: number; cents: number } {
   const nearest = Math.round(midi);
   return { name: noteName(nearest), midi: nearest, cents: Math.round((midi - nearest) * 100) };
+}
+
+/** How clearly a tuner must hear one pitch. Low E is the least clear string: a phone's microphone barely picks up its lowest frequencies. */
+const TUNER_CLARITY = 0.8;
+
+/**
+ * The pitch (MIDI, with a fraction) of a string being tuned, or null if none is clear. Listens to all of
+ * `samples` rather than just the latest, and to quieter sound than grading does, because low strings need both.
+ */
+export function tunerPitch(samples: Float32Array, sampleRate: number, silence: number): number | null {
+  const pitch = detectPitch(samples, sampleRate, silence / 2);
+  return pitch && pitch.clarity >= TUNER_CLARITY ? pitch.midi : null;
+}
+
+/** The open string (alphaTex number, 1 = high E) nearest a pitch, however far out of tune it is, and by how many cents. */
+export function nearestString(midi: number): { string: number; cents: number } {
+  const [string, open] = Object.entries(OPEN_STRINGS).reduce((best, next) => (Math.abs(midi - next[1]) < Math.abs(midi - best[1]) ? next : best));
+  return { string: Number(string), cents: Math.round((midi - open) * 100) };
 }
 
 /** The open string (alphaTex number, 1 = high E) a heard pitch is closest to, if within half a semitone of one. */

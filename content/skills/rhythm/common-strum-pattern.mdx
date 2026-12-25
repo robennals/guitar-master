@@ -1,10 +1,10 @@
 ---
 id: common-strum-pattern
 title: "The strum pattern that fits everything"
-level: 2
 area: rhythm
 summary: "D-DU-UDU: the pattern behind countless pop and rock songs."
-requires: ["missing-strums", "open-chord-g", "open-chord-c", "open-chord-d"]
+requires: ["missing-strums"]
+tunes: ["Zombie (the chords)", "Wagon Wheel (the chords)"]
 outline: false
 videos:
   - { title: "JustinGuitar — The most common strumming pattern of all time", url: "https://www.youtube.com/watch?v=6LmQCdt_ZhQ" }
@@ -12,30 +12,21 @@ videos:
 
 <Explain title="Down, down-up, up-down-up">
 
-This one pattern fits a huge number of pop, rock and folk songs. It's down-up strumming with two misses: the "and" after 1, and **beat 3**.
+This pattern fits a huge number of pop, rock and folk songs. It's down-up strumming with two misses: the "and" after 1, and **beat 3**.
 
-Missing beat 3 puts two upstrokes in a row, and that gives the pattern its skip.
+Missing beat 3 puts two upstrokes in a row, and that gives it its skip.
 
 <StrumPattern pattern="D-DU-UDU" frets="022000" tempo={70} />
 
 </Explain>
 
-<Exercise title="Miss beat 3">
+<Exercise title="The pattern on Em">
 
-Start with only that miss. Your hand still swings down on 3, just clear of the strings. Say "three" as it passes.
-
-<StrumPattern pattern="DUDU-UDU" frets="022000" tempo={60} />
-
-</Exercise>
-
-<Exercise title="The whole pattern">
-
-Now miss the "and" after 1 too. Say "one, two-and, and-four-and".
+Say "one, two-and, and-four-and". On beat 3 your hand still swings down, just clear of the strings.
 
 <ChordDiagram name="Em" frets="022000" fingers="023000" />
 
-<TabPlayer title="The whole pattern on Em" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+<TabPlayer title="The whole pattern on Em" speed={60} loop tex="\tempo 84 .
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
 
 <More title="If the second half comes early">
@@ -52,50 +43,59 @@ Play a bar of plain down-ups, then drop the two misses back in.
 
 </Exercise>
 
-<Exercise title="Skeleton, then the full pattern">
+<Exercise title="Zombie, only the downs">
 
-Bar 1 is only the downstrokes, on 1, 2 and 4: the pattern's **skeleton**. In bar 2, fit the upstrokes around it.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Skeleton bar, full bar" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Skeleton' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd txt 'Full pattern' ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |" />
-
-<More title="When to use the skeleton">
-
-It's a pattern in its own right. Use it when a song is too fast for the full one, or when a verse wants to be calmer.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Two bars, then change">
-
-Two bars give you time to settle into the pattern before each change.
+The Cranberries' four chords, a bar each. Play only the pattern's downstrokes: 1, 2 and 4.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="The pattern on Em and C, two bars each" speed={60} loop tex="\tempo 70 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+<TabPlayer title="Zombie, downstrokes only" speed={70} loop tex="\tempo 84 .
+(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Zombie, the full pattern">
+
+Now fit the upstrokes around them. The chord changes on beat 1 every time.
+
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
+
+<TabPlayer title="Zombie, the chords" speed={55} loop tex="\tempo 84 .
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
 (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
-<More title="If the change breaks the pattern">
+<More title="If a change breaks the pattern">
 
-Play only the skeleton in the bar after the change. Bring the upstrokes back in the bar after that.
+Play only the downs in that bar, and bring the upstrokes back in the next one.
+
+</More>
+
+<More title="What we changed">
+
+The record's own strum is a little different. The chords are the same all the way through the song.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Four chords, a bar each">
+<Exercise title="Wagon Wheel">
 
-Change on beat 1 every time, keeping the skip in the middle of each bar.
+Faster, sunnier, and the same strum. C lasts for two bars at the end.
 
 <ChordRow>
   <ChordDiagram name="G" frets="320003" fingers="320004" />
@@ -104,55 +104,34 @@ Change on beat 1 every time, keeping the skip in the middle of each bar.
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
 </ChordRow>
 
-<TabPlayer title="The pattern through G, D, Em, C" speed={60} loop tex="\tempo 80 .
+<TabPlayer title="Wagon Wheel, the chords" speed={45} loop tex="\tempo 140 .
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
 (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
 (0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).4{bu} (2.4 0.3 0.2 0.1).8{bu} (0.6 2.5 2.4 0.3 0.2 0.1).8{bd} (2.4 0.3 0.2 0.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
 (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |" />
 
 </Exercise>
 
-<Exercise title="Skeleton verse, full chorus">
+<Exercise title="Quiet verse, big chorus">
 
-Two calm bars, then two full ones. The beat stays put when the upstrokes come in.
+Take any chords you like from "Zombie" or "Wagon Wheel", and make them into a song.
 
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="Skeleton verse, full-pattern chorus" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Verse: G' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd txt 'Chorus: G' ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
-
-</Exercise>
-
-<Exercise title="A song-length loop">
-
-The same pattern at the speed of a real song. Keep going for two minutes, and let a bad change go by without stopping.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-</ChordRow>
-
-<TabPlayer title="G, C, G, D with the pattern" speed={60} loop tex="\tempo 90 .
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+1. Verse: four bars of only the downs, played softly.
+2. Chorus: four bars of the full pattern, played loud.
+3. Go back to the verse without stopping your hand.
+4. Hum anything that fits on top.
 
 </Exercise>
 
 <Done>
 
-- Say the pattern while you play it: "one, two-and, and-four-and"
-- Play "The whole pattern" at 100% for a minute with your hand never stopping
-- Play "Four chords, a bar each" at 100%, four times round
-- Keep "A song-length loop" going for two minutes at 80% or faster
+- Say the pattern while you play it
+- Play "Zombie, the full pattern" at 100%, four times round
+- Play "Wagon Wheel" at 70%
+- Go from a quiet verse to a big chorus without stopping
 
 </Done>

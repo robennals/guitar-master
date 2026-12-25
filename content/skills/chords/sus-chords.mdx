@@ -1,10 +1,10 @@
 ---
 id: sus-chords
 title: "Sus chords"
-level: 5
 area: chords
-summary: "Swap a chord's 3rd for its 4th or 2nd, for a sound that's neither major nor minor."
-requires: ["why-major-and-minor-sound-different", "riffs-that-add-a-finger", "common-strum-pattern"]
+summary: "Move one finger of D or A for the sound of Free Fallin'."
+requires: ["why-major-and-minor-sound-different", "riffs-that-add-a-finger", "common-strum-pattern", "six-eight-time"]
+tunes: ["Free Fallin' (the chords)", "You've Got to Hide Your Love Away (the chorus)"]
 newChords: ["xx0233/000134", "x02230/001240", "022200/023400", "xx0230/000130", "x02200/001200"]
 outline: false
 ---
@@ -18,17 +18,37 @@ Strum D, then add your little finger for **Dsus4**. Hear it tense up, then relax
   <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
 </ChordRow>
 
-<TabPlayer title="D – Dsus4 – D" speed={70} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 3.1).2{bd ch 'Dsus4'} |
-(0.4 2.3 3.2 2.1).1{bd ch 'D'} |" />
+<TabPlayer title="D, Dsus4, D" speed={70} loop tex="\tempo 80 .
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 3.1).4{bd} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Free Fallin'">
+
+Tom Petty wrote a whole song on that one finger. **Asus4** works the same way: A, plus your little finger.
+
+<ChordRow>
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
+  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
+</ChordRow>
+
+<TabPlayer title="Free Fallin', the chords" speed={60} loop tex="\tempo 84 .
+(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.4 2.3 3.2 3.1).2{bd ch 'Dsus4'} (0.4 2.3 3.2 3.1).2{bd} | (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} | (0.5 2.4 2.3 3.2 0.1).2{bd ch 'Asus4'} (0.5 2.4 2.3 3.2 0.1).2{bd} |" />
+
+<More title="What we changed">
+
+The rhythm on the record is livelier. It also sounds three frets higher: with a [capo](/skills/capo-basics), a clamp across the strings, at fret 3, you'd match it.
+
+</More>
 
 </Exercise>
 
 <Explain title="The 4th takes the 3rd's place">
 
-D major is the root, +4 and +7 semitones. The +4 is its **3rd**, F♯.
+D's 3rd is F♯, four semitones above the root. A **sus4** chord swaps it for the **4th**, one semitone higher.
 
-A **sus4** chord swaps that for +5, the **4th**. Here it's G. "Sus" is short for suspended: the chord hangs there, waiting for its 3rd to come back.
+"Sus" is short for suspended: the chord hangs there, waiting for its 3rd to come back.
 
 <ChordRow>
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
@@ -37,116 +57,87 @@ A **sus4** chord swaps that for +5, the **4th**. Here it's G. "Sus" is short for
 
 </Explain>
 
-<Exercise title="Sus4 on A and E">
+<Exercise title="Big rock stabs">
 
-A's 3rd is on the B string, and E's is on the G string. Leave the finger that plays it down, and add your little finger one fret higher.
+E has one too. Hit the sus4 hard, then let it fall into the plain chord.
 
 <ChordRow>
-  <ChordDiagram name="A" frets="x02220" fingers="001230" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
   <ChordDiagram name="E" frets="022100" fingers="023100" />
   <ChordDiagram name="Esus4" frets="022200" fingers="023400" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
 </ChordRow>
 
-<TabPlayer title="A – Asus4 – A, E – Esus4 – E" speed={60} loop tex="\tempo 80 .
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 3.2 0.1).4{bd ch 'Asus4'} (0.5 2.4 2.3 3.2 0.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} (0.6 2.5 2.4 2.3 0.2 0.1).4{bd ch 'Esus4'} (0.6 2.5 2.4 2.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd} |" />
+<TabPlayer title="Sus4 stabs on E and A" speed={60} loop tex="\tempo 100 .
+(0.6 2.5 2.4 2.3 0.2 0.1).4{bd ch 'Esus4'} (0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} r.4 (0.6 2.5 2.4 1.3 0.2 0.1).4{bd} | (0.6 2.5 2.4 2.3 0.2 0.1).4{bd ch 'Esus4'} (0.6 2.5 2.4 1.3 0.2 0.1).2{bd ch 'E'} r.4 |
+(0.5 2.4 2.3 3.2 0.1).4{bd ch 'Asus4'} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} r.4 (0.5 2.4 2.3 2.2 0.1).4{bd} | (0.5 2.4 2.3 3.2 0.1).4{bd ch 'Asus4'} (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} r.4 |" />
 
 </Exercise>
 
 <Explain title="Or the 2nd does">
 
-A **sus2** chord swaps the 3rd for +2, the **2nd**. It's open and airy, and happy to stay where it is.
+A **sus2** swaps the 3rd for the **2nd**, two semitones above the root. It's open and airy.
 
 With no 3rd, a sus chord is neither major nor minor.
 
-| Chord | Semitones | Notes |
-|---|---|---|
-| **D** | root, +4, +7 | D F♯ A |
-| **Dm** | root, +3, +7 | D F A |
-| **Dsus4** | root, +5, +7 | D G A |
-| **Dsus2** | root, +2, +7 | D E A |
+| Chord | Notes |
+|---|---|
+| **D** | D F♯ A |
+| **Dsus4** | D G A |
+| **Dsus2** | D E A |
 
 </Explain>
 
-<Exercise title="Lift a finger for sus2">
+<Exercise title="You've Got to Hide Your Love Away">
 
-The 2nd is the open string this time, so take a finger off to hear it.
+The Beatles' chorus. G, C, then your fingers walk down the thin string: sus4, D, sus2, D.
 
 <ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-  <ChordDiagram name="Asus2" frets="x02200" fingers="001200" />
 </ChordRow>
 
-<TabPlayer title="D – Dsus2 – D, A – Asus2 – A" speed={60} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).4{bd} (0.4 2.3 3.2 0.1).4{bd ch 'Dsus2'} (0.4 2.3 3.2 0.1).4{bd} |
-(0.4 2.3 3.2 2.1).2{bd ch 'D'} (0.4 2.3 3.2 2.1).2{bd} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).4{bd} (0.5 2.4 2.3 0.2 0.1).4{bd ch 'Asus2'} (0.5 2.4 2.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).2{bd} |" />
+<TabPlayer title="You've Got to Hide Your Love Away" speed={60} loop tex="\tempo 90 \ts 6 8 .
+(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} |
+(0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} | (0.4 2.3 3.2 0.1).4{bd ch 'Dsus2'} (0.4 2.3 3.2 0.1).8{bd} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} |" />
 
 </Exercise>
 
-<Exercise title="Up to the 4th, down to the 2nd">
+<Exercise title="Make it jangle">
 
-Now one strum each: plain, sus4, plain, sus2. The rest of your hand stays still.
+Pick instead of strumming, and the moving finger becomes a tune. On **Asus2**, lift your ring finger.
 
 <ChordRow>
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="Asus2" frets="x02200" fingers="001200" />
 </ChordRow>
 
-<TabPlayer title="Sus4 and sus2 on D and A" speed={60} loop tex="\tempo 80 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 0.1).4{bd ch 'Dsus2'} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 3.1).4{bd ch 'Dsus4'} (0.4 2.3 3.2 2.1).2{bd ch 'D'} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 3.2 0.1).4{bd ch 'Asus4'} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 0.2 0.1).4{bd ch 'Asus2'} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 3.2 0.1).4{bd ch 'Asus4'} (0.5 2.4 2.3 2.2 0.1).2{bd ch 'A'} |" />
+<TabPlayer title="Sus notes, picked on D and A" hand="chord" speed={60} loop tex="\tempo 100 .
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 3.1{lr}.8{txt 'Little on'} 2.1{lr}.8 3.2{lr}.8 0.1{lr}.8{txt 'Middle off'} 3.2{lr}.8 |
+0.5{lr}.8{ch 'A'} 2.4{lr}.8 2.3{lr}.8 3.2{lr}.8{txt 'Little on'} 2.2{lr}.8 2.3{lr}.8 0.2{lr}.8{txt 'Ring off'} 2.3{lr}.8 |" />
 
 </Exercise>
 
-<Exercise title="Sus4 on an upstroke">
+<Exercise title="Fidget on a chord">
 
-The sus4 comes on the "and" of beat 2 and lasts one strum. The sus2 is on beat 4.
+Strum D for as long as you like, and let your fingers wander.
 
-<ChordRow>
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
-  <ChordDiagram name="Asus2" frets="x02200" fingers="001200" />
-</ChordRow>
-
-<TabPlayer title="D – A with sus chords" speed={60} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 3.1).8{bu ch 'Dsus4'} (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 0.1).4{bd ch 'Dsus2'} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 3.2 0.1).8{bu ch 'Asus4'} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 0.2 0.1).4{bd ch 'Asus2'} |" />
-
-</Exercise>
-
-<Exercise title="Sus chords in the pattern">
-
-The common strum pattern, with Dsus4 in bar 1, Asus4 in bar 3 and Dsus2 in bar 4. Each arrives after the missed beat 3 and lasts two strums.
-
-<ChordRow>
-  <ChordDiagram name="Dsus4" frets="xx0233" fingers="000134" />
-  <ChordDiagram name="Asus4" frets="x02230" fingers="001240" />
-  <ChordDiagram name="Dsus2" frets="xx0230" fingers="000130" />
-</ChordRow>
-
-<TabPlayer title="D – G – A – D with sus chords" speed={50} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 3.1).8{bu ch 'Dsus4'} (0.4 2.3 3.2 3.1).8{bd} (0.4 2.3 3.2 2.1).8{bu ch 'D'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} r.8 (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bu} |
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu} r.8 (0.5 2.4 2.3 3.2 0.1).8{bu ch 'Asus4'} (0.5 2.4 2.3 3.2 0.1).8{bd} (0.5 2.4 2.3 2.2 0.1).8{bu ch 'A'} |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (0.4 2.3 3.2 2.1).8{bu} r.8 (0.4 2.3 3.2 0.1).8{bu ch 'Dsus2'} (0.4 2.3 3.2 0.1).8{bd} (0.4 2.3 3.2 2.1).8{bu ch 'D'} |" />
+1. Add the little finger, take it off, lift the middle finger, put it back.
+2. Do the same on A.
+3. Find an order you like, and repeat it.
+4. Always come home to the plain chord.
 
 </Exercise>
 
 <Done>
 
-- Say what sus4 and sus2 do to a chord's 3rd, in semitones from the root
-- Play sus4 on D, A and E, and sus2 on D and A, without looking at a chart
-- Play "Up to the 4th, down to the 2nd" at 100%
-- Keep "Sus chords in the pattern" going for two minutes
+- Say what sus4 and sus2 do to a chord's 3rd
+- Play "Free Fallin'" at 100%
+- Play "You've Got to Hide Your Love Away" at 80%
+- Play sus4 on D, A and E without looking at a chart
 
 </Done>

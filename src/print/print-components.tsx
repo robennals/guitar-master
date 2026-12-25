@@ -1,13 +1,20 @@
 import type { ComponentProps } from 'react';
+import { handText, obviousHand } from '@/music/hand';
 import { mdxComponents } from '@/widgets/mdx-components';
 import type { TabPlayer } from '@/widgets/TabPlayer';
-import { AppOnlyNote, PrintChangeTimer, PrintCleanStrums, PrintEarQuiz, PrintYouTube } from './AppOnlyNote';
+import { AppOnlyNote, PrintChangeTimer, PrintCleanStrums, PrintEarQuiz, PrintTuner, PrintYouTube } from './AppOnlyNote';
 import { PrintTab } from './PrintTab';
 
 /** A tab exercise on paper: drawn, unless it's a listening exercise whose tab would give the answer away. */
-export function PaperTab({ listenOnly, tex, title, notation }: ComponentProps<typeof TabPlayer>) {
+export function PaperTab({ listenOnly, tex, title, hand, notation }: ComponentProps<typeof TabPlayer>) {
   if (listenOnly) return <AppOnlyNote>{`listen to ${title ?? 'this one'}`}</AppOnlyNote>;
-  return <PrintTab tex={tex} notation={notation} />;
+  const howToHold = handText(hand ?? obviousHand(tex) ?? '');
+  return (
+    <>
+      {howToHold && <p className="text-sm font-medium text-stone-700">{howToHold}</p>}
+      <PrintTab tex={tex} notation={notation} />
+    </>
+  );
 }
 
 /**
@@ -21,5 +28,6 @@ export const printComponents = {
   CleanStrums: PrintCleanStrums,
   EarQuiz: PrintEarQuiz,
   ChangeTimer: PrintChangeTimer,
+  Tuner: PrintTuner,
   YouTube: PrintYouTube,
 } satisfies typeof mdxComponents;

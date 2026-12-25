@@ -36,7 +36,7 @@ export function SkillTreeView() {
     const t = parseTarget(targetParam);
     return t ? pathToTarget(tree, done, t.songId, t.part) : null;
   }, [tree, done, targetParam]);
-  const order = useMemo(() => learningOrder(tree, [...skills.values()]), [tree, skills]);
+  const order = useMemo(() => learningOrder([...skills.values()]), [skills]);
   const shown = order
     .map((id) => skills.get(id)!)
     .filter((s) => (!area || s.area === area) && matchesSearch(query, [s.title, s.summary, AREA_LABELS[s.area]]));
@@ -99,6 +99,7 @@ export function SkillTreeView() {
 
 /** Skills under a heading per level, already in learning order. */
 function SkillList({ skills, states }: { skills: SkillSummary[]; states: Map<string, SkillState> }) {
+  const { levels: titles } = useCatalog();
   const levels = [...new Set(skills.map((s) => s.level))];
   return (
     <div className="space-y-10">
@@ -108,8 +109,11 @@ function SkillList({ skills, states }: { skills: SkillSummary[]; states: Map<str
         return (
         <section key={level}>
           <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="font-display text-2xl font-semibold tracking-tight">Level {level}</h2>
-            <span className="text-sm tabular-nums text-stone-500">{doneInLevel} of {inLevel.length} done</span>
+            <h2 className="font-display text-2xl font-semibold tracking-tight">Level {level}: {titles[level]}</h2>
+            <span className="flex items-baseline gap-4 text-sm">
+              {doneInLevel < inLevel.length && <Link href={`/levels/${level}/test`} className="font-medium whitespace-nowrap text-stone-700 underline decoration-stone-300 underline-offset-2 hover:decoration-stone-500">Skip this level</Link>}
+              <span className="tabular-nums text-stone-500">{doneInLevel} of {inLevel.length} done</span>
+            </span>
           </div>
           <ul className="divide-y divide-stone-100 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
             {inLevel.map((s) => (

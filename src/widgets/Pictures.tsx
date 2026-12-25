@@ -80,16 +80,15 @@ const PICTURES: Record<PictureName, { alt: string; width: number; height: number
     ),
   },
   'chord-chart': {
-    alt: 'How to read a chord chart: strings run down the page, frets run across, a dot is where to press and its number is the finger, a circle is an open string, a cross is a string not to play, and the letters underneath are the notes the strings play',
+    alt: 'How to read a chord chart: strings run down the page, frets run across, a dot is where to press and its number is the finger, a circle is an open string, and a cross is a string not to play',
     width: 490,
-    height: 250,
+    height: 236,
     drawing: (
       <>
         <text x="250" y="22" textAnchor="middle" className={HEADING}>Am</text>
         {STRINGS.map((i) => <line key={i} x1={175 + i * 30} x2={175 + i * 30} y1="62" y2="222" className="stroke-stone-500" strokeWidth={2.6 - i * 0.3} />)}
         {[0, 1, 2, 3, 4].map((i) => <line key={i} x1="175" x2="325" y1={62 + i * 40} y2={62 + i * 40} className={i ? 'stroke-stone-400' : 'stroke-stone-900'} strokeWidth={i ? 1.5 : 6} />)}
         <text x="175" y="51" textAnchor="middle" className="fill-stone-800 text-[20px]">×</text>
-        {['A', 'E', 'A', 'C', 'E'].map((note, i) => <text key={i} x={205 + i * 30} y="244" textAnchor="middle" className="fill-amber-800 text-[17px] font-semibold">{note}</text>)}
         {[205, 325].map((x) => <circle key={x} cx={x} cy="44" r="6.5" className="fill-none stroke-stone-800 stroke-[1.5]" />)}
         {([[235, 122, 2], [265, 122, 3], [295, 82, 1]] as const).map(([x, y, finger]) => (
           <g key={x}>
@@ -104,7 +103,6 @@ const PICTURES: Record<PictureName, { alt: string; width: number; height: number
           ['Open: play it', 'unpressed', 430, 34, 380, 336, 44],
           ['Press here with', 'finger 1', 430, 92, 372, 311, 84],
           ['Thinnest', 'string', 430, 150, 392, 328, 154],
-          ['The note', 'it plays', 430, 210, 392, 336, 238],
         ] as const).map(([first, second, x, y, fromX, toX, toY]) => (
           <g key={first}>
             <text x={x} y={y} textAnchor="middle" className="fill-stone-700 text-[14px]">

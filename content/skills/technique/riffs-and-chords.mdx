@@ -1,113 +1,130 @@
 ---
 id: riffs-and-chords
 title: "Fills between chords"
-level: 4
 area: technique
 summary: "Short phrases at the end of a bar that lead into the next chord."
-requires: ["bass-walks", "riffs-that-add-a-finger", "hammer-ons-and-pull-offs", "slides", "strumming-through-changes", "power-chords", "double-stops"]
+requires: ["bass-walks", "riffs-that-add-a-finger", "hammer-ons-and-pull-offs", "slides", "strumming-through-changes", "power-chords", "double-stops", "two-chords-in-a-bar"]
+tunes: ["Hey Joe (the chords, with your fills)"]
 outline: false
 ---
 
-<Explain title="Fills go before the change">
+<Exercise title="Hey Joe, with a hole in it">
 
-A **fill** is a short extra phrase where nothing else is happening. That's usually beat 4, just before a new chord.
+Bar 4 is empty. Feel how much room that is.
 
-Two rules: keep the fill in time, and never let it make the next chord late. If it does, play fewer notes.
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="Hey Joe, the chords" speed={65} loop tex="\tempo 84 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).4{bu} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} | r.1{txt 'Room for a fill'} |" />
+
+<More title="Where it comes from">
+
+Lots of people have recorded it. Jimi Hendrix's version is the famous one, and it's full of fills.
+
+</More>
+
+</Exercise>
+
+<Explain title="Fills go in the gaps">
+
+A **fill** is a short extra phrase where nothing else is happening, usually just before a new chord.
+
+One rule: never let it make the next chord late. If it does, play fewer notes.
 
 <Beats label="Chord for three beats, fill on beat 4" pattern="1 1 1 >0.5 >0.5" />
 
 </Explain>
 
-<Exercise title="Hammer-on fills">
+<Exercise title="Fill the hole">
 
-On beat 4, lift one finger of the chord, pick that open string, and hammer the finger back on.
+A climb with two hammer-ons, straight from E and back in time for C.
 
 <ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
+</ChordRow>
+
+<TabPlayer title="Hey Joe, with a fill" hand="chord, then fret 1" speed={60} loop tex="\tempo 84 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).4{bu} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} | 0.6.8{txt 'Fill'} 3.6.8 0.5{h}.8 2.5.8 0.4{h}.8 2.4.8 r.4 |" />
+
+</Exercise>
+
+<Exercise title="Fill without letting go">
+
+On beat 4, one finger lifts off the chord and hammers back on. It's the smallest fill there is, and it works in any song.
+
+<ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Hammer-on fills: Am, C, G, D" speed={50} loop tex="\tempo 90 .
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.4 2.3 1.2 0.1).4{bu} (2.4 2.3 1.2 0.1).8{bu} 0.3{h}.8{txt 'Ring off, on'} 2.3.8 |
+<TabPlayer title="Hammer-on fills" hand="chord" speed={55} loop tex="\tempo 90 .
 (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8{txt 'Middle off, on'} 2.4.8 |
 (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} 0.5{h}.8{txt 'Middle off, on'} 2.5.8 |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.3{h}.8{txt 'Index off, on'} 2.3.8 |" />
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.1{h}.8{txt 'Middle off, on'} 2.1.8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
 
 </Exercise>
 
 <Exercise title="Slide to the next chord">
 
-On beat 4 of A, slide your index finger up the D string while the others lift. On beat 4 of D, slide back down.
+On beat 4 of A, slide your index finger up string 4 while the others lift. On beat 4 of D, slide back down.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Slide fills: A and D" speed={50} loop tex="\tempo 90 .
+<TabPlayer title="Slide fills: A and D" hand="chord" speed={50} loop tex="\tempo 90 .
 (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} 2.4{sl}.8{txt 'Index slides up'} 4.4.8 |
 (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 4.4{sl}.8{txt 'Index slides down'} 2.4.8 |" />
-
-<More title="If D is late">
-
-Lift the other two fingers as the slide begins, so they're already on their way to D's shape.
-
-</More>
 
 </Exercise>
 
 <Exercise title="Two-note fills">
 
-Use thirds on the G and B strings to climb from A to D, then come back down.
+Thirds on strings 3 and 2 climb from A to D, then come back down.
 
 <ChordRow>
   <ChordDiagram name="A" frets="x02220" fingers="001230" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
 </ChordRow>
 
-<TabPlayer title="Double-stop fills: A and D" speed={50} loop tex="\tempo 90 .
-(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (2.3 2.2).8{txt 'Thirds on G and B'} (4.3 3.2).8 |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (4.3 3.2).8{txt 'Thirds on G and B'} (2.3 2.2).8 |" />
+<TabPlayer title="Thirds between A and D" hand="chord" speed={50} loop tex="\tempo 90 .
+(0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).4{bu} (2.4 2.3 2.2 0.1).8{bu} (2.3 2.2).8{txt 'Thirds'} (4.3 3.2).8 |
+(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (4.3 3.2).8{txt 'Thirds'} (2.3 2.2).8 |" />
 
 </Exercise>
 
-<Exercise title="A longer fill">
+<Exercise title="Hey Joe, your way">
 
-Now the fill takes half the bar. Strum twice, then answer on the low strings. Silence the chord as the fill starts.
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="Em answered by a low riff" speed={60} loop tex="\tempo 90 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 0.6.8{txt 'Fill'} 3.6.8 0.5.8 2.5.8 |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} 3.6.8{txt 'Fill'} 2.6.8 0.6.4 |" />
-
-<More title="If the chord rings on">
-
-Relax your fretting fingers so they still touch the strings, and rest the side of your picking hand on the open ones.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Fills, a walk and a rest">
-
-A hammer-on in D, another in C, then G walks up into D. Leave the last bar empty of fills. Keep it going for two minutes.
+Go round the chords and fill the hole however you like: a climb, a slide, or two notes at once. Some rounds, leave it empty.
 
 <ChordRow>
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
+  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="Open chords with fills: D, C, G, D" speed={50} loop tex="\tempo 90 .
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} 0.1{h}.8{txt 'Middle off, on'} 2.1.8 |
-(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).4{bu} (2.4 0.3 1.2 0.1).8{bu} 0.4{h}.8{txt 'Middle off, on'} 2.4.8 |
-(3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).4{bu} (0.4 0.3 0.2 3.1).8{bu} 2.5.8{txt 'Walk up'} 4.5.8 |
-(0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).4{bu} (2.3 3.2 2.1).8{bu} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} |" />
+<TabPlayer title="Hey Joe, over to you" speed={70} loop tex="\tempo 84 .
+(3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (2.4 0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.4 0.3 0.2 3.1).8{bu} | (0.4 2.3 3.2 2.1).4{bd ch 'D'} (0.4 2.3 3.2 2.1).8{bd} (2.3 3.2 2.1).8{bu} (0.5 2.4 2.3 2.2 0.1).4{bd ch 'A'} (0.5 2.4 2.3 2.2 0.1).8{bd} (2.4 2.3 2.2 0.1).8{bu} |
+(0.6 2.5 2.4 1.3 0.2 0.1).4{bd ch 'E'} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).4{bu} (2.4 1.3 0.2 0.1).8{bu} (0.6 2.5 2.4 1.3 0.2 0.1).8{bd} (2.4 1.3 0.2 0.1).8{bu} | r.1{txt 'You'} |" />
 
-<More title="Why leave a bar empty?">
+<More title="Why leave it empty?">
 
 A fill stands out because the bars around it are plain. If every bar has one, nobody notices any of them.
 
@@ -115,22 +132,11 @@ A fill stands out because the bars around it are plain. If every bar has one, no
 
 </Exercise>
 
-<Exercise title="Fill a song you know">
-
-Add too many fills first, then keep the good ones.
-
-1. Pick a song you strum and play it through plainly.
-2. Add one fill or walk before each new chord.
-3. Take out every fill that makes a chord late.
-4. Take out the ones the song doesn't need.
-
-</Exercise>
-
 <Done>
 
-- Play "Hammer-on fills" at 100% with each chord on beat 1
-- Play "Slide to the next chord" and "Two-note fills" at 100%
-- Keep "Fills, a walk and a rest" going for two minutes at 100%
-- Play a song you know with at least two fills in it
+- Play "Fill the hole" at 80%, with C right on beat 1
+- Play "Fill without letting go" at 100%
+- Play "Hey Joe, your way" with three different fills
+- Put one fill into another song you strum
 
 </Done>

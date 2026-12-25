@@ -1,10 +1,10 @@
 ---
 id: playing-with-a-metronome
 title: "Playing with a metronome"
-level: 1
 area: rhythm
-summary: "Lock in with a click, and use it to build up speed."
-requires: ["strumming-quarter-notes"]
+summary: "Lock in with a click, and climb up to the tempo of Billie Jean."
+requires: ["long-and-short-notes", "one-finger-per-fret"]
+tunes: ["Billie Jean (the bass line)"]
 outline: false
 videos:
   - { title: "JustinGuitar — How and Why to Use a Metronome", url: "https://www.youtube.com/watch?v=sNa44EmrsDc" }
@@ -12,37 +12,28 @@ videos:
 
 <Explain title="How fast?">
 
-**Tempo** is how fast the beats go, in **beats per minute**, or **BPM**. A **metronome** clicks at whatever tempo you choose. There's one in every player here, under Options.
+**Tempo** is how fast the beats go, in beats per minute, or **BPM**. A **metronome** clicks at the tempo you choose. Every player here has one, under Options.
 
-The player's speed is a percentage. If an exercise is 80 BPM, 100% is 80 and 75% is 60.
+The player's speed is a percentage: if a tune is 100 BPM, 75% is 75.
 
 | Tempo | Feels like |
 |---|---|
-| 60 BPM | a clock ticking |
-| 90 BPM | an easy walk |
-| 120 BPM | a brisk walk |
+| 60 | a clock ticking |
+| 100 | walking somewhere |
+| 117 | "Billie Jean" |
 
 </Explain>
 
-<Exercise title="Hide the click">
+<Exercise title="Billie Jean">
 
-Turn on the player's metronome and listen for four clicks. Then strum on every click, aiming to cover it so completely that it disappears.
+Michael Jackson's bass line never stops walking. Turn on the metronome, and put one note on every click.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<TabPlayer title="Billie Jean, the bass line" hand="fret 2" speed={60} loop tex="\tempo 117 .
+2.6.4 4.5.4 2.4.4 4.4.4 | 2.4.4 4.5.4 2.5.4 4.5.4 |" />
 
-<TabPlayer title="Em with the click" speed={60} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |" />
+<More title="What we changed">
 
-<More title="If you can't hear the click">
-
-Turn it up, or strum a little softer. With your own metronome, pick a sharp sound such as a woodblock.
-
-</More>
-
-<More title="If you rush">
-
-It's usually tension. Breathe out and let your strumming arm go loose.
+At 100% the click is as fast as the record's. The record fits two of these notes into each click.
 
 </More>
 
@@ -50,110 +41,78 @@ It's usually tension. Breathe out and let your strumming arm go loose.
 
 <Explain title="Early or late?">
 
-A **metronome** never bends, so it shows you things you can't feel. Most people rush the easy parts and slow down when the chord changes.
+A click never bends, so it shows you things you can't feel. Most people rush the easy parts and slow down for the hard ones.
 
 Listen for which sound comes first.
 
 | You hear | You are |
 |---|---|
-| Your strum, then the click | early |
-| The click, then your strum | late |
-| Only your strum | in time |
+| Your note, then the click | early |
+| The click, then your note | late |
+| Only your note | in time |
 
 </Explain>
 
-<Exercise title="Two clicks to a strum">
+<Exercise title="Make the click disappear">
 
-Strum on 1 and 3 only. With more empty space, it's easier to drift.
+One strum a bar on four chords you know, then three clicks on their own. Land so exactly on 1 that your strum hides the click.
 
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
+<ChordRow>
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+</ChordRow>
 
-<TabPlayer title="Strum on 1 and 3" speed={75} loop tex="\tempo 80 . (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} | (0.6 2.5 2.4 0.3 0.2 0.1).2{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).2{bd} |" />
-
-</Exercise>
-
-<Exercise title="Four clicks to a strum">
-
-One strum a bar. Can you still make the click on beat 1 disappear?
-
-<ChordDiagram name="Em" frets="022000" fingers="023000" />
-
-<TabPlayer title="One strum a bar" speed={75} loop tex="\tempo 80 .
+<TabPlayer title="Em, C, G, D, one strum a bar" speed={90} loop tex="\tempo 84 .
 (0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |
-(0.6 2.5 2.4 0.3 0.2 0.1).1{bd ch 'Em'} |" />
+(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
+(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |
+(0.4 2.3 3.2 2.1).1{bd ch 'D'} |" />
 
-</Exercise>
+<More title="If you rush">
 
-<Explain title="Slow is the fast way">
-
-Your hands learn whatever you repeat, mistakes included. So speed up in small steps:
-
-1. Find a speed where you can play it perfectly four times in a row.
-2. Go up by about 5 BPM.
-3. If it falls apart, go back down for a while.
-
-Write down your top speed, and start just below it tomorrow.
-
-| Speed | Four times through |
-|---|---|
-| 60 BPM | perfect, so go up |
-| 65 BPM | perfect, so go up |
-| 70 BPM | falls apart, so go back |
-| 65 BPM | perfect: stop here today |
-
-</Explain>
-
-<Exercise title="Climb the speed ladder">
-
-On this player, 60% speed is 60 BPM. Add 5% after every four perfect rounds, and note the fastest speed you can play cleanly.
-
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
-
-<TabPlayer title="Speed ladder: Em and Am" speed={60} loop tex="\tempo 100 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} (0.5 2.4 2.3 1.2 0.1).4{bd} |" />
-
-<More title="How fast is fast?">
-
-Slow ballads sit around 60 to 80 BPM. Most pop and rock is between 90 and 130.
-
-</More>
-
-<More title="If you're late on the change">
-
-Keep strumming, and let the chord catch up. The click is what counts here.
+Count all four beats out loud. It's usually tension, so breathe out and let your arm go loose.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Everything changes but the click">
+<Exercise title="Climb to the record">
 
-Four strums on Em, two on Am, four on Em, then one held Am. If you slip, keep going and find the click again.
+Start at 50%. After four clean rounds, add 5%. If it falls apart, drop back 5% and stay there for today.
 
-<ChordRow>
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-</ChordRow>
+<TabPlayer title="Billie Jean, speeding up" hand="fret 2" speed={50} loop tex="\tempo 117 .
+2.6.4 4.5.4 2.4.4 4.4.4 | 2.4.4 4.5.4 2.5.4 4.5.4 |" />
 
-<TabPlayer title="Changing chords and note lengths" speed={75} loop tex="\tempo 80 .
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} |
-(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} (0.6 2.5 2.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |" />
+<More title="Why not just play it fast?">
+
+Your hands learn whatever you repeat, mistakes included. Small steps get you there sooner.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Answer the bass">
+
+Two bars of the riff, then two empty bars with only the click. Fill them with the same notes, in any order you like.
+
+<TabPlayer title="Billie Jean asks, you answer" hand="fret 2" speed={60} loop tex="\tempo 117 .
+2.6.4 4.5.4 2.4.4 4.4.4 | 2.4.4 4.5.4 2.5.4 4.5.4 | r.1{txt 'Your turn'} | r.1 |" />
+
+<More title="Ideas">
+
+Play fewer notes. Repeat one. End on string 6, fret 2: that's home.
+
+</More>
 
 </Exercise>
 
 <Done>
 
-- Play "Hide the click" at 75%, 100% and 125% for a minute each, with the click disappearing under your strum
-- Play "Four clicks to a strum" at 100% and land exactly on every beat 1
-- Write down your fastest clean speed for Em and Am from the speed ladder
-- Keep "Everything changes but the click" going for two minutes at 100%
+- Turn on the metronome, and say what BPM means
+- Make the click disappear on beat 1 of every bar
+- Play "Billie Jean" at 80% with the click
+- Answer the riff without losing the beat
 
 </Done>

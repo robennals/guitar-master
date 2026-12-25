@@ -1,16 +1,16 @@
 ---
 id: seventh-chords-theory
 title: "Seventh chords in a key"
-level: 5
 area: theory
-summary: "Which chords of a key take a major 7th, a minor 7th or a dominant 7th."
+summary: "Which seventh goes on which chord: the secret of Blue Moon and I Will Survive."
 requires: ["what-makes-a-chord-minor-7"]
+tunes: ["Blue Moon (the chords)", "I Will Survive (the chords)"]
 outline: false
 ---
 
-<Exercise title="Same chords, smoother">
+<Exercise title="Blue Moon">
 
-I – vi – ii – V – I in C, first plain, then with sevenths. Listen for how much gentler the second half is.
+C, Am, Dm, G, first plain, then with sevenths. Same song, better suit.
 
 <ChordRow>
   <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
@@ -19,123 +19,62 @@ I – vi – ii – V – I in C, first plain, then with sevenths. Listen for ho
   <ChordDiagram name="G7" frets="320001" fingers="320001" />
 </ChordRow>
 
-<TabPlayer title="C, Am, Dm, G, C, then with sevenths" speed={70} loop tex="\tempo 70 .
-(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
-(0.5 2.4 2.3 1.2 0.1).1{bd ch 'Am'} |
-(0.4 2.3 3.2 1.1).1{bd ch 'Dm'} |
-(3.6 2.5 0.4 0.3 0.2 3.1).1{bd ch 'G'} |
-(3.5 2.4 0.3 1.2 0.1).1{bd ch 'C'} |
-(3.5 2.4 0.3 0.2 0.1).1{bd ch 'Cmaj7'} |
-(0.5 2.4 0.3 1.2 0.1).1{bd ch 'Am7'} |
-(0.4 2.3 1.2 1.1).1{bd ch 'Dm7'} |
-(3.6 2.5 0.4 0.3 0.2 1.1).1{bd ch 'G7'} |
-(3.5 2.4 0.3 0.2 0.1).1{bd ch 'Cmaj7'} |" />
+<TabPlayer title="Blue Moon, plain then with sevenths" speed={60} loop tex="\tempo 100 .
+(3.5 2.4 0.3 1.2 0.1).2{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).2{bd} | (0.5 2.4 2.3 1.2 0.1).2{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).2{bd} | (0.4 2.3 3.2 1.1).2{bd ch 'Dm'} (0.4 2.3 3.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 3.1).2{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).2{bd} | (3.5 2.4 0.3 0.2 0.1).2{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).2{bd} | (0.5 2.4 0.3 1.2 0.1).2{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).2{bd} | (0.4 2.3 1.2 1.1).2{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).2{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).2{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).2{bd} |" />
 
 </Exercise>
 
 <Explain title="Take one more note">
 
-You build a key's chords by taking every other note of its scale. Stop after three for a plain chord. Take a fourth and you have a seventh chord.
+To build a key's chords, take every other note of its scale. Stop at three for a plain chord. Take a fourth, and it's a seventh.
 
-As before, the scale picks the type for you. Count semitones from the root to see which it is.
+The scale decides which kind you get.
 
-| C scale | Notes | Semitones | Type |
-|---|---|---|---|
-| **From C** | C E G B | 0, 4, 7, 11 | Cmaj7 |
-| **From D** | D F A C | 0, 3, 7, 10 | Dm7 |
+| C scale | Notes | It's a |
+|---|---|---|
+| **From C** | C E G B | Cmaj7 |
+| **From D** | D F A C | Dm7 |
+| **From G** | G B D F | G7 |
 
 </Explain>
 
-<Exercise title="Build three more">
+<Exercise title="I Will Survive">
 
-Write out the C scale twice in a row: C D E F G A B C D E F G A B.
+Gloria Gaynor's chords walk through nearly every seventh in the key of C. Then E7 pulls you back to the top.
 
-1. Start on F and take every other note until you have four.
-2. Count the semitones from the root to the 3rd and the 7th. Which type is it?
-3. Do the same from G, then from A.
+<ChordRow>
+  <ChordDiagram name="G7" frets="320001" fingers="320001" />
+  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
+  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
+  <ChordDiagram name="E7" frets="020100" fingers="020100" />
+</ChordRow>
 
-<More title="Check">
+<TabPlayer title="I Will Survive, the chords" speed={60} loop tex="\tempo 116 .
+(0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).8{bd} (0.5 2.4 0.3 1.2 0.1).8{bu} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.4 2.3 1.2 1.1).4{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).8{bd} (0.4 2.3 1.2 1.1).8{bu} (0.4 2.3 1.2 1.1).4{bd} | (3.6 2.5 0.4 0.3 0.2 1.1).4{bd ch 'G7'} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} (3.6 2.5 0.4 0.3 0.2 1.1).8{bd} (3.6 2.5 0.4 0.3 0.2 1.1).8{bu} (3.6 2.5 0.4 0.3 0.2 1.1).4{bd} | (3.5 2.4 0.3 0.2 0.1).4{bd ch 'Cmaj7'} (3.5 2.4 0.3 0.2 0.1).4{bd} (3.5 2.4 0.3 0.2 0.1).8{bd} (3.5 2.4 0.3 0.2 0.1).8{bu} (3.5 2.4 0.3 0.2 0.1).4{bd} | (3.4 2.3 1.2 0.1).4{bd ch 'Fmaj7'} (3.4 2.3 1.2 0.1).4{bd} (3.4 2.3 1.2 0.1).8{bd} (3.4 2.3 1.2 0.1).8{bu} (3.4 2.3 1.2 0.1).4{bd} | (0.4 2.3 1.2 1.1).4{bd ch 'Dm7'} (0.4 2.3 1.2 1.1).4{bd} (0.4 2.3 1.2 1.1).8{bd} (0.4 2.3 1.2 1.1).8{bu} (0.4 2.3 1.2 1.1).4{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} | (0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (0.6 2.5 0.4 1.3 0.2 0.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd} |" />
 
-F A C E is 0, 4, 7, 11: Fmaj7. G B D F is 0, 4, 7, 10: G7. A C E G is 0, 3, 7, 10: Am7.
+<More title="What we changed">
+
+Bar 6 is really Bm7♭5, the odd chord built on the key's seventh note. Dm7 shares three of its four notes.
 
 </More>
 
 </Exercise>
 
-<Explain title="Which chord gets which?">
-
-Every major key gives the same pattern.
+<Explain title="Every key does the same">
 
 **I and IV** get major 7ths. **ii, iii and vi** get minor 7ths. Only **V** gets a dominant 7th.
 
 | Number | In C | In G |
 |---|---|---|
-| **Imaj7** | Cmaj7 | Gmaj7 |
-| **ii7** | Dm7 | Am7 |
-| **iii7** | Em7 | Bm7 |
-| **IVmaj7** | Fmaj7 | Cmaj7 |
-| **V7** | G7 | D7 |
-| **vi7** | Am7 | Em7 |
+| **I, IV** | Cmaj7, Fmaj7 | Gmaj7, Cmaj7 |
+| **ii, iii, vi** | Dm7, Em7, Am7 | Am7, Bm7, Em7 |
+| **V** | G7 | D7 |
 
 </Explain>
 
-<Exercise title="Climb the key">
+<Exercise title="Blue Moon in G">
 
-Say each number as you strum: one, two, three, four, five, six, five, one.
-
-<ChordRow>
-  <ChordDiagram name="Cmaj7" frets="x32000" fingers="032000" />
-  <ChordDiagram name="Dm7" frets="xx0211" fingers="000211" barre={1} />
-  <ChordDiagram name="Em7" frets="020000" fingers="020000" />
-  <ChordDiagram name="Fmaj7" frets="xx3210" fingers="003210" />
-  <ChordDiagram name="G7" frets="320001" fingers="320001" />
-  <ChordDiagram name="Am7" frets="x02010" fingers="002010" />
-</ChordRow>
-
-<TabPlayer title="The seventh chords of C major" speed={60} loop tex="\tempo 70 .
-(3.5 2.4 0.3 0.2 0.1).1{bd txt 'Imaj7' ch 'Cmaj7'} |
-(0.4 2.3 1.2 1.1).1{bd txt 'ii7' ch 'Dm7'} |
-(0.6 2.5 0.4 0.3 0.2 0.1).1{bd txt 'iii7' ch 'Em7'} |
-(3.4 2.3 1.2 0.1).1{bd txt 'IVmaj7' ch 'Fmaj7'} |
-(3.6 2.5 0.4 0.3 0.2 1.1).1{bd txt 'V7' ch 'G7'} |
-(0.5 2.4 0.3 1.2 0.1).1{bd txt 'vi7' ch 'Am7'} |
-(3.6 2.5 0.4 0.3 0.2 1.1).1{bd txt 'V7' ch 'G7'} |
-(3.5 2.4 0.3 0.2 0.1).1{bd txt 'Imaj7' ch 'Cmaj7'} |" />
-
-<More title="What about vii?">
-
-It gets its own type: Bm7♭5, "half-diminished", written viiø7. It's B D F A, and it's rare in pop and rock.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Which key is it?">
-
-Only V gets a dominant 7th, so one plain 7 can give the key away. Name the major key for each set.
-
-1. Em7, A7, Dmaj7
-2. Am7, D7
-3. Cmaj7, Fmaj7
-4. Bm7, E7
-
-<More title="Check">
-
-D, G, C and A. In the third set, two major 7ths have to be I and IV.
-
-</More>
-
-<More title="The blues breaks the rule">
-
-In a blues, I, IV and V are often all dominant 7ths. No major key does that, and the clash is a big part of the sound.
-
-</More>
-
-</Exercise>
-
-<Exercise title="Work it out in G">
-
-Before you press play, name the sevenths for I, vi, ii and V in G. Then check them against the tab.
+The same song in a new key. The numbers are still I, vi, ii, V, so the kinds of seventh don't change.
 
 <ChordRow>
   <ChordDiagram name="Gmaj7" frets="320002" fingers="320001" />
@@ -144,20 +83,48 @@ Before you press play, name the sevenths for I, vi, ii and V in G. Then check th
   <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
 </ChordRow>
 
-<TabPlayer title="I, vi, ii, V in G, with sevenths" speed={60} loop tex="\tempo 80 .
-(3.6 2.5 0.4 0.3 0.2 2.1).4{bd txt 'I' ch 'Gmaj7'} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} |
-(0.6 2.5 0.4 0.3 0.2 0.1).4{bd txt 'vi' ch 'Em7'} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} |
-(0.5 2.4 0.3 1.2 0.1).4{bd txt 'ii' ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).4{bd} |
-(0.4 2.3 1.2 2.1).4{bd txt 'V' ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} |" />
+<TabPlayer title="Blue Moon in G" speed={60} loop tex="\tempo 100 .
+(3.6 2.5 0.4 0.3 0.2 2.1).4{bd ch 'Gmaj7'} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} (3.6 2.5 0.4 0.3 0.2 2.1).8{bd} (3.6 2.5 0.4 0.3 0.2 2.1).8{bu} (3.6 2.5 0.4 0.3 0.2 2.1).4{bd} | (0.6 2.5 0.4 0.3 0.2 0.1).4{bd ch 'Em7'} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} (0.6 2.5 0.4 0.3 0.2 0.1).8{bd} (0.6 2.5 0.4 0.3 0.2 0.1).8{bu} (0.6 2.5 0.4 0.3 0.2 0.1).4{bd} | (0.5 2.4 0.3 1.2 0.1).4{bd ch 'Am7'} (0.5 2.4 0.3 1.2 0.1).4{bd} (0.5 2.4 0.3 1.2 0.1).8{bd} (0.5 2.4 0.3 1.2 0.1).8{bu} (0.5 2.4 0.3 1.2 0.1).4{bd} | (0.4 2.3 1.2 2.1).4{bd ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).8{bd} (0.4 2.3 1.2 2.1).8{bu} (0.4 2.3 1.2 2.1).4{bd} |" />
+
+</Exercise>
+
+<Exercise title="Which key is it?">
+
+Only V gets a plain 7, so one of those gives the key away. Name the major key, then play the chords and see if it sounds like home.
+
+1. Am7, D7
+2. Em7, A7, Dmaj7
+3. Cmaj7, Fmaj7
+
+<More title="Check">
+
+G, D and C. In the third, two major 7ths have to be I and IV.
+
+</More>
+
+<More title="The blues breaks the rule">
+
+In a blues, I, IV and V are often all dominant 7ths. That clash is a big part of its sound.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Dress up a song">
+
+Take a song you know in C or G.
+
+1. Give every chord its seventh, using the table.
+2. Play it through. Where does it sound better?
+3. Put the plain chord back wherever it doesn't.
 
 </Exercise>
 
 <Done>
 
 - Say which numbers get a major 7th, a minor 7th and a dominant 7th
-- Write the seventh chords of C and G from memory
-- Name a key from its one dominant 7th
-- Play "Climb the key" at 100%, saying the numbers
-- Play "Work it out in G" at 100% without stopping
+- Play "I Will Survive" at 80% without stopping
+- Play "Blue Moon in G" at 100%
+- Find one song that sounds better with sevenths
 
 </Done>

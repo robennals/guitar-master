@@ -1,25 +1,35 @@
 ---
 id: arpeggios-through-changes
 title: "Keeping a picked pattern through changes"
-level: 3
 area: technique
 summary: "Keep a picked pattern flowing while the chords change."
-requires: ["arpeggio-picking", "lifting-off-early", "easy-f-chord", "two-chords-in-a-bar"]
+requires: ["arpeggio-picking", "lifting-off-early", "easy-f-chord", "two-chords-in-a-bar", "open-chord-a"]
+tunes: ["Mad World (the verse)", "Pachelbel's Canon"]
 outline: false
 ---
 
-<Exercise title="One beat to move">
+<Exercise title="Mad World, with time to move">
 
-Every bar ends on the open high E, and it rings for a whole beat. Change chord while it does.
+Every bar ends on a note that rings for a whole beat. Change chord while it does.
 
 <ChordRow>
   <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
-<TabPlayer title="Em and Am, with a long last note" speed={50} loop tex="\tempo 80 .
-0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.1{lr}.4{txt 'Move'} |
-0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 0.1{lr}.4{txt 'Move'} |" />
+<TabPlayer title="Mad World, with a long last note" hand="chord" speed={60} loop tex="\tempo 90 .
+0.6{lr}.8{ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.1{lr}.4 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 3.1{lr}.4 |
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 2.1{lr}.4 |
+0.5{lr}.8{ch 'A'} 2.3{lr}.8 2.2{lr}.8 0.1{lr}.8 2.2{lr}.8 2.3{lr}.8 0.1{lr}.4 |" />
+
+<More title="Which Mad World?">
+
+The slow one, sung by Gary Jules. These are its verse chords, with a picking pattern of ours.
+
+</More>
 
 </Exercise>
 
@@ -27,132 +37,114 @@ Every bar ends on the open high E, and it rings for a whole beat. Change chord w
 
 Picking hides nothing. If you wait for beat 1 to move, everyone hears the gap.
 
-With no long note at the end, move on the bar's **last note**. If it's an open string, it rings while your fingers travel. If it isn't, you can pick an open string there instead.
+So go on the bar's **last note**, and land the **bass note's finger first**. The others can follow.
 
-<Beats label="Lift as you pick the last note" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 >0.5" />
+<Beats label="Leave as you pick the last note" pattern="0.5 0.5 0.5 0.5 0.5 0.5 0.5 >0.5" />
 
 </Explain>
 
-<Exercise title="Find the root">
+<Exercise title="Mad World, without a gap">
 
-Only the first string of each bar changes: A, low E, D, low E. The rest is the same every time.
+Eight notes in every bar now, and nowhere to hide.
 
 <ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="A" frets="x02220" fingers="001230" />
 </ChordRow>
 
-<TabPlayer title="C, G, D, Em: same pattern, new root" speed={50} loop tex="\tempo 80 .
-3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 |
-3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
-0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 3.2{lr}.8 2.3{lr}.8 |
-0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |" />
+<TabPlayer title="Mad World, picked" hand="chord" speed={50} loop tex="\tempo 90 .
+0.6{lr}.8{ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+0.4{lr}.8{ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 3.2{lr}.8 2.3{lr}.8 3.2{lr}.8 2.3{lr}.8 |
+0.5{lr}.8{ch 'A'} 2.3{lr}.8 2.2{lr}.8 0.1{lr}.8 2.2{lr}.8 2.3{lr}.8 2.2{lr}.8 2.3{lr}.8 |" />
 
-<More title="If you hit the wrong string">
+<More title="If you hit the wrong bass string">
 
-Say the root's string out loud just before each bar.
+Say its number just before each bar: 6, 6, 4, 5.
 
 </More>
 
 </Exercise>
 
-<Exercise title="Lift on the last note">
+<Exercise title="Pachelbel's Canon">
 
-Every bar ends on the open high E. On F and G you have to lift a finger to play it. That's your signal to go.
+You know this one from every wedding. Eight chords, a bar each, over the same pattern.
 
 <ChordRow>
   <ChordDiagram name="C" frets="x32010" fingers="032010" />
-  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
   <ChordDiagram name="Am" frets="x02210" fingers="002310" />
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-</ChordRow>
-
-<TabPlayer title="C, easy F, Am, G: open last note" speed={50} loop tex="\tempo 80 .
-3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
-3.4{lr}.8{txt 'Hold' ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
-0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
-3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 |" />
-
-</Exercise>
-
-<Explain title="Root finger first">
-
-You don't need the whole chord on beat 1, only its root. Land that finger first. The others can follow, as long as they beat the pick to their strings.
-
-For both C and the easy F, it's your ring finger. D, A, Am, E and Em have an open root, so you can pick it before any finger lands.
-
-<ChordRow>
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
 </ChordRow>
 
-</Explain>
+<TabPlayer title="Pachelbel's Canon, a bar each" hand="chord" speed={50} loop tex="\tempo 110 .
+3.5{lr}.8{ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+0.5{lr}.8{ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+0.6{lr}.8{ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
+3.4{lr}.8{ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+3.5{lr}.8{ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 1.2{lr}.8 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 |
+3.4{lr}.8{ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 1.2{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
+3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.2{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |" />
 
-<Exercise title="Two chords a bar">
+<More title="What we changed">
 
-Each chord gets four notes, so a new root comes on beat 3 as well. D is easy, because its root is an open string. For C, get your ring finger down first.
-
-<ChordRow>
-  <ChordDiagram name="G" frets="320003" fingers="320004" />
-  <ChordDiagram name="D" frets="xx0232" fingers="000132" />
-  <ChordDiagram name="Em" frets="022000" fingers="023000" />
-  <ChordDiagram name="C" frets="x32010" fingers="032010" />
-</ChordRow>
-
-<TabPlayer title="G D | Em C, changing mid-bar" speed={50} loop tex="\tempo 80 .
-3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 0.4{lr}.8{txt 'Hold' ch 'D'} 2.3{lr}.8 3.2{lr}.8 2.1{lr}.8 |
-0.6{lr}.8{txt 'Hold' ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 3.5{lr}.8{txt 'Hold' ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |" />
-
-<More title="If the middle rushes">
-
-Count "1 and 2 and **3**", and put the new root exactly on 3.
+Pachelbel wrote it in D, for three violins and a bass. Here it's in C, where the chords are easy.
 
 </More>
 
 </Exercise>
 
-<Exercise title="One-minute changes: D and F">
+<Exercise title="The Canon at full pace">
 
-Every finger moves. Pick the root before you strum each chord, so the root finger learns to land first.
-
-<ChangeTimer from="D" to="F (easy)" scoreKey="changes:picked-d-f-easy" />
-
-</Exercise>
-
-<Exercise title="One-minute changes: Am and E">
-
-The whole shape moves over by one string. Keep it together as it goes.
-
-<ChangeTimer from="Am" to="E" scoreKey="changes:picked-am-e" />
-
-</Exercise>
-
-<Exercise title="A walk down">
-
-Am, G, F, E. Only G ends on an open string, so the rest depend on your fingers being quick. Keep going for two minutes.
+Now each chord gets four notes, so a new bass note comes on beat 3 as well.
 
 <ChordRow>
-  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
   <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
   <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
-  <ChordDiagram name="E" frets="022100" fingers="023100" />
 </ChordRow>
 
-<TabPlayer title="Am, G, F, E, picked" speed={60} loop tex="\tempo 90 .
-0.5{lr}.8{txt 'Hold' ch 'Am'} 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 0.1{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-3.6{lr}.8{txt 'Hold' ch 'G'} 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 3.1{lr}.8 0.3{lr}.8 0.2{lr}.8 0.3{lr}.8 |
-3.4{lr}.8{txt 'Hold' ch 'F'} 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 1.1{lr}.8 2.3{lr}.8 1.2{lr}.8 2.3{lr}.8 |
-0.6{lr}.8{txt 'Hold' ch 'E'} 1.3{lr}.8 0.2{lr}.8 1.3{lr}.8 0.1{lr}.8 1.3{lr}.8 0.2{lr}.8 1.3{lr}.8 |" />
+<TabPlayer title="Pachelbel's Canon, two chords a bar" hand="chord" speed={45} loop tex="\tempo 80 .
+3.5{lr}.8{ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 |
+0.5{lr}.8{ch 'Am'} 2.3{lr}.8 1.2{lr}.8 0.1{lr}.8 0.6{lr}.8{ch 'Em'} 0.3{lr}.8 0.2{lr}.8 0.1{lr}.8 |
+3.4{lr}.8{ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 3.5{lr}.8{ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.1{lr}.8 |
+3.4{lr}.8{ch 'F'} 2.3{lr}.8 1.2{lr}.8 1.1{lr}.8 3.6{lr}.8{ch 'G'} 0.3{lr}.8 0.2{lr}.8 3.1{lr}.8 |" />
+
+<More title="If the middle of the bar rushes">
+
+Count "1 and 2 and **3**", and put the new bass note exactly on 3.
+
+</More>
+
+</Exercise>
+
+<Exercise title="Weave your own">
+
+Hold the bass note, then pick strings 1, 2 and 3 in any order you like. Every order works.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+  <ChordDiagram name="F (easy)" frets="xx3211" fingers="003211" barre={1} />
+</ChordRow>
+
+1. Find an order you like on C, and play it until it runs by itself.
+2. Take it through C, G, Am, F.
+3. Then try the chords in a new order.
 
 </Exercise>
 
 <Done>
 
-- Play "Find the root" at 100% without looking at your picking hand
-- Play "Two chords a bar" at 100% with each new root exactly on beat 3
-- Do 25 D ↔ F and 30 Am ↔ E changes in a minute
-- Keep "A walk down" going for two minutes at 100%
+- Play "Mad World, without a gap" at 100%
+- Play "The Canon at full pace" at 80%, with each bass note on time
+- Take a pattern of your own through four chords
 
 </Done>
