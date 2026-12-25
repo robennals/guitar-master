@@ -2,7 +2,7 @@
 import { expectedNotes, Grader, STRICTNESS, type Grade } from '@/music/listen';
 import { hear, type Hearing } from '@/music/pitch';
 import type { AlphaTabApi } from './alphatab';
-import { countMicrophone, reportAudioFault } from './audio-faults';
+import { noteMicrophone, reportAudioFault } from './audio-faults';
 import { countInTicks, endTick } from './count-in';
 import { getListenSettings, silenceLevel } from './listen-settings';
 import { allowMicrophone } from './phone-audio';
@@ -41,7 +41,7 @@ export async function openMicrophone(): Promise<Microphone> {
     throw new Error('this browser can’t use the microphone here (it needs a secure https page)');
   }
   const microphoneClosed = allowMicrophone();
-  countMicrophone();
+  noteMicrophone();
   // Made and started before the permission prompt, while the click still counts as the user starting audio.
   let context = new AudioContext();
   void context.resume().catch(() => {});

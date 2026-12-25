@@ -117,7 +117,7 @@ test('audio that freezes while claiming to run is noticed, reported, and replace
   expect(a.context.state).toBe('running');
   expect(a.player.playerState).toBe(0);
   expect(a.options.onStuck).toHaveBeenCalledExactlyOnceWith(false);
-  expect(track).toHaveBeenLastCalledWith('audio_fault', expect.objectContaining({ what: 'stalled', where: 'tab', context: 'running', detail: 'clock-stopped' }));
+  expect(track).toHaveBeenLastCalledWith('error', expect.objectContaining({ area: 'audio', code: 'stalled', where: 'tab', state: 'running none no-mic', detail: 'clock-stopped' }));
 
   // Play makes new audio, and carries on from the same place.
   await playPause(a.api, guitar, a.options);
@@ -132,7 +132,7 @@ test('audio that freezes while claiming to run is noticed, reported, and replace
   a.reach(1500);
   a.reach(1600);
   vi.advanceTimersByTime(600);
-  expect(track).toHaveBeenLastCalledWith('audio_fault', expect.objectContaining({ what: 'recovered' }));
+  expect(track).toHaveBeenLastCalledWith('error', expect.objectContaining({ code: 'recovered' }));
   releaseAudio(a.api);
 });
 
@@ -158,7 +158,7 @@ test('a player whose audio never becomes ready can be tried again', async () => 
   await vi.advanceTimersByTimeAsync(10_000);
   await playing;
   expect(a.options.onStuck).toHaveBeenCalledTimes(1);
-  expect(track).toHaveBeenLastCalledWith('audio_fault', expect.objectContaining({ what: 'not-ready' }));
+  expect(track).toHaveBeenLastCalledWith('error', expect.objectContaining({ code: 'not-ready' }));
 
   a.player.playerReady.on = ready;
   await playPause(a.api, guitar, a.options);

@@ -1,18 +1,27 @@
 'use client';
 
-type Props = Record<string, string | number>;
+/** The props of our analytics' built-in `error` event. */
+interface ErrorProps {
+  /** The part of the app, such as `audio`. */
+  area: string;
+  code: string;
+  where?: string;
+  detail?: string;
+  state?: string;
+  count?: number;
+}
 
 declare global {
   interface Window {
     /** The analytics script from the root layout. Missing until it loads, or if it's blocked. */
-    ennals?: { track(name: string, props?: Props): void };
+    ennals?: { track(name: 'error', props: ErrorProps): void };
   }
 }
 
 /**
- * Counts something that happened. Our analytics drops any event or prop not declared for this
- * site in its config (docs/audio-faults.md). Send short codes only: never what someone typed, or who they are.
+ * Records that something went wrong, in any part of the app. Send short codes only: never an
+ * error's message, what someone typed, or who they are.
  */
-export function track(name: string, props: Props): void {
-  window.ennals?.track(name, props);
+export function trackError(error: ErrorProps): void {
+  window.ennals?.track('error', error);
 }
