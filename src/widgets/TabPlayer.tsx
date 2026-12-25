@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { Maximize2, Mic, Minimize2, RotateCw, SlidersHorizontal } from 'lucide-react';
 import { handText, obviousHand } from '@/music/hand';
 import { checkTex } from '@/music/tex';
@@ -275,7 +275,8 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
       const mic = await openMicrophone();
       // The player was torn down (new tab, or the page left) while the browser asked for the microphone.
       if (api.current !== a) return mic.close();
-      session.current = new ListenSession(a, mic, setResults);
+      // Drawn at once, so going back to the start never shows the last run's marks there.
+      session.current = new ListenSession(a, mic, (latest) => flushSync(() => setResults(latest)));
     } catch (e) {
       setListenError(microphoneProblem(e));
       return;
