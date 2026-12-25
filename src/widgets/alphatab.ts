@@ -73,7 +73,8 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       layoutMode: playable && opts.showTab ? 'Horizontal' : 'Page',
       staveProfile: opts.notation ? 'ScoreTab' : 'Tab',
       scale: opts.scale ?? INLINE_SCALE,
-      padding: playable ? [35, 35] : [10, 4],
+      // Left, top, right, bottom. On a phone held sideways every bit of height counts; the top leaves room for "Back to the start".
+      padding: playable ? [35, 20, 35, 8] : [10, 4],
       // A note twice as long is drawn twice as wide, to go with `spaceByTime`. Paper keeps alphaTab's tighter default.
       spacingRatio: playable ? 2 : Math.SQRT2,
       // Room between a chord name and the strings.

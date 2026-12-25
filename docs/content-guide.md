@@ -156,6 +156,8 @@ Nearly everyone does. Counting out loud fixes it.
   `ChordRow`, or a short list of steps for something done away from the app.
 - **Chords beside tab:** put the shapes an exercise uses in it, as a
   `ChordDiagram` or a `ChordRow`, and they show small beside the instruction.
+  Where a phone hasn't the height for them and the tab, they move behind More,
+  as does any instruction past three lines, so put what matters most first.
   Nothing else can share a card with a `TabPlayer`.
 - **`<More title>`** is a note behind the exercise's More button, for help only
   some people need or a short why. At most **3 notes of 45 words**. Most

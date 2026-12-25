@@ -1,7 +1,7 @@
 'use client';
 import { ChevronDown, X } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useCatalog } from '@/components/CatalogProvider';
 import { MarkDoneButton, SkillLinks } from '@/components/SkillBits';
 import type { Video } from '@/content/types';
@@ -198,7 +198,7 @@ function LockedNote({ skillId }: { skillId: string }) {
   const missing = done.has(skillId) ? [] : missingPrerequisites(tree, done, skillId);
   if (!missing.length) return null;
   return (
-    <p className="mx-4 shrink-0 rounded-xl bg-stone-200/60 px-4 py-2 text-sm text-stone-700 max-sm:py-1 sm:mx-6 short:hidden">
+    <p className="mx-4 shrink-0 rounded-xl bg-stone-200/60 px-4 py-2 text-sm text-stone-700 max-sm:py-1 sm:mx-6 short:hidden max-sm:portrait:[@media(max-height:600px)]:hidden">
       This lesson uses things taught in: <SkillLinks ids={missing} />
     </p>
   );
@@ -221,21 +221,72 @@ function Explanation({ card }: { card: Extract<DeckCard, { kind: 'explain' }> })
   );
 }
 
+/**
+ * What an exercise card leaves out above the exercise when height is short, in the order to try them:
+ * nothing, its chord charts, or those and any text past three lines. More shows what's left out.
+ */
+const PACKINGS = ['all', 'no-chords', 'short-text'] as const;
+type Packing = (typeof PACKINGS)[number];
+
+/** The height tab needs, with its chord names and how to hold it, at the size it's drawn on a phone. */
+const TAB_HEIGHT = 215;
+
+function stageFits(stage: HTMLElement): boolean {
+  // Tab is drawn later, so it can't be measured yet.
+  return stage.querySelector('[data-tab]') ? stage.clientHeight >= TAB_HEIGHT : stage.scrollHeight <= stage.clientHeight;
+}
+
+/** Leaves out only as much above the exercise as it takes for the exercise to fit, whenever the card changes size. */
+function usePacking() {
+  const section = useRef<HTMLElement>(null);
+  const text = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [packing, setPacking] = useState<Packing>('all');
+  const [textCut, setTextCut] = useState(false);
+
+  useLayoutEffect(() => {
+    const [card, words, exercise] = [section.current, text.current, stage.current];
+    if (!card || !words || !exercise) return;
+    const pack = () => {
+      for (const next of PACKINGS) {
+        // Set directly, to measure each before anything is drawn.
+        card.dataset.packing = next;
+        setPacking(next);
+        if (stageFits(exercise)) break;
+      }
+      setTextCut(words.scrollHeight > words.clientHeight + 1);
+    };
+    pack();
+    const observer = new ResizeObserver(pack);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
+  return { section, text, stage, packing, textCut };
+}
+
 function Exercise({ card }: { card: Extract<DeckCard, { kind: 'exercise' }> }) {
   const [notesOpen, setNotesOpen] = useState(false);
+  const { section, text, stage, packing, textCut } = usePacking();
+  const chordsLeftOut = card.chords !== null && packing !== 'all';
+  const hasMore = card.notes.length > 0 || chordsLeftOut || textCut;
   return (
-    <section aria-label={card.title} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 sm:px-6">
-      <div className="relative z-20 flex min-h-20 shrink-0 items-center gap-x-5 gap-y-1 max-sm:portrait:flex-wrap max-sm:portrait:py-2 short:min-h-12">
-        <h2 className={`${TITLE} text-2xl max-sm:portrait:w-full landscape:max-w-[40%] short:text-lg`}>{card.title}</h2>
-        <div className="card-text min-w-0 flex-1 short:text-sm">{card.text}</div>
-        {card.notes.length > 0 && (
-          <button type="button" aria-expanded={notesOpen} className="min-h-11 shrink-0 rounded-full bg-white px-4 text-sm font-medium ring-1 ring-stone-300 hover:bg-stone-100 short:min-h-9" onClick={() => setNotesOpen(!notesOpen)}>
+    <section ref={section} data-packing={packing} aria-label={card.title} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 sm:px-6">
+      <div className="relative z-20 flex min-h-20 shrink-0 items-center gap-x-5 gap-y-1 max-sm:portrait:min-h-0 max-sm:portrait:flex-wrap max-sm:portrait:py-2 short:min-h-12">
+        <h2 className={`${TITLE} text-2xl max-sm:portrait:min-w-0 max-sm:portrait:flex-1 landscape:max-w-[40%] short:text-lg`}>{card.title}</h2>
+        <div className="min-w-0 flex-1 max-sm:portrait:order-1 max-sm:portrait:basis-full short:text-sm">
+          <div ref={text} className="card-text in-data-[packing=short-text]:line-clamp-3">{card.text}</div>
+        </div>
+        {hasMore && (
+          <button type="button" aria-expanded={notesOpen} className="min-h-11 shrink-0 rounded-full bg-white px-4 text-sm font-medium ring-1 ring-stone-300 hover:bg-stone-100 max-sm:portrait:-my-1 short:min-h-9" onClick={() => setNotesOpen(!notesOpen)}>
             {notesOpen ? 'Close' : 'More'}
           </button>
         )}
-        {card.chords && <div className="card-chords flex shrink-0 gap-1 max-sm:portrait:w-full max-sm:portrait:shrink short:hidden">{card.chords}</div>}
-        {notesOpen && (
-          <div className="absolute inset-x-0 top-full flex gap-8 rounded-2xl border border-stone-200 bg-white p-5 shadow-xl portrait:flex-col portrait:gap-4 short:gap-5 short:p-3">
+        {card.chords && <div className="card-chords flex shrink-0 gap-1 in-data-[packing=no-chords]:hidden in-data-[packing=short-text]:hidden max-sm:portrait:order-2 max-sm:portrait:w-full max-sm:portrait:shrink">{card.chords}</div>}
+        {hasMore && notesOpen && (
+          <div data-notes className="absolute inset-x-0 top-full flex gap-8 rounded-2xl border border-stone-200 bg-white p-5 shadow-xl portrait:flex-col portrait:gap-4 short:gap-5 short:p-3">
+            {textCut && <div className="card-text min-w-0 flex-1 text-[0.95rem] leading-normal short:text-sm">{card.text}</div>}
+            {chordsLeftOut && <div className="card-chords flex min-w-0 flex-wrap gap-1">{card.chords}</div>}
             {card.notes.map((n) => (
               <div key={n.title} className="card-text min-w-0 flex-1 text-[0.95rem] leading-normal short:text-sm">
                 <h3 className="mb-1 font-semibold">{n.title}</h3>
@@ -246,7 +297,7 @@ function Exercise({ card }: { card: Extract<DeckCard, { kind: 'exercise' }> }) {
         )}
       </div>
       {/* Playing something means the notes have been read. */}
-      <div className="card-stage flex min-h-36 flex-1 flex-col overflow-auto rounded-2xl border border-stone-200 bg-white" onPointerDown={() => setNotesOpen(false)}>
+      <div ref={stage} className="card-stage flex min-h-36 flex-1 flex-col overflow-auto rounded-2xl border border-stone-200 bg-white" onPointerDown={() => setNotesOpen(false)}>
         {card.stage}
       </div>
     </section>

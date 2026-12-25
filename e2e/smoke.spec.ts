@@ -252,6 +252,28 @@ for (const [held, width, height] of [['upright', 393, 659], ['sideways', 740, 34
   });
 }
 
+test('on a phone, chords and long text make way for the tab, and More shows them', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 548 });
+  await page.goto('/skills/a-that-shares-a-finger');
+  await page.getByRole('button', { name: 'Exercise: Stir It Up' }).click();
+  const chart = page.getByRole('img', { name: 'D chord diagram' });
+  const more = page.getByRole('button', { name: 'More', exact: true });
+  await expect(chart).toBeHidden();
+  // The words above the tab take three lines at most.
+  const lines = await page.locator('.card-text').first().evaluate((el) => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight));
+  expect(lines).toBeLessThanOrEqual(3.1);
+  const tab = page.locator('.card-stage [data-tab]');
+  await expect(tab.locator('.at-surface svg').first()).toBeAttached({ timeout: 30_000 });
+  expect(await tab.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  await more.click();
+  await expect(chart).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+
+  // With height to spare, they're shown from the start.
+  await page.setViewportSize({ width: 393, height: 800 });
+  await expect(chart).toBeVisible();
+});
+
 test('on a phone, tab shows the start of the exercise until it is played, then counts in', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 659 });
   await page.goto(TAB_LESSON);
