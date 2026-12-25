@@ -17,6 +17,9 @@ which others go with them.
 
 Tab plays on a choice of recorded [guitar sounds](docs/guitar-sounds.md).
 
+When sound stops working on someone's device, [audio faults](docs/audio-faults.md) says
+what's recorded and how to look it up.
+
 ## Running locally
 
 1. **Install:** `pnpm install` (also copies alphaTab's music font into `public/alphatab`).

@@ -68,6 +68,8 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
   /** The latest guitar to finish downloading; the player gets it when it next plays. */
   const [guitar, setGuitar] = useState<Guitar | null>(null);
   const [soundError, setSoundError] = useState<string | null>(null);
+  /** Set when the sound stopped working: 'again' if it already had, and new audio didn't fix it. */
+  const [stuck, setStuck] = useState<'once' | 'again' | null>(null);
   const ready = tabReady && guitar !== null;
   const [playing, setPlaying] = useState(false);
   const [pct, setPct] = useState(speed);
@@ -215,6 +217,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
 
   function togglePlaying() {
     if (!api.current || !guitar) return;
+    setStuck(null);
     void playPause(api.current, guitar, {
       // While listening, the learner makes the notes, so the tab is silent.
       muted: session.current !== null,
@@ -223,6 +226,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
         setPlaying(false);
         stopListening();
       },
+      onStuck: (again) => setStuck(again ? 'again' : 'once'),
     });
   }
 
@@ -298,6 +302,11 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
       {soundError && (
         <p role="alert" className="mb-2 text-sm text-red-800">
           Couldn&apos;t load this guitar: {soundError}
+        </p>
+      )}
+      {stuck && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          {stuck === 'once' ? 'The sound stopped working. Press Play to start it again.' : 'The sound still isn’t working. Reload the page to fix it.'}
         </p>
       )}
       {listenError && (

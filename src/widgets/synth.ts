@@ -1,8 +1,10 @@
 'use client';
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { createApi, loadAlphaTab, type AlphaTabApi } from './alphatab';
+import { countPlay, reportAudioFault } from './audio-faults';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
-import { playInSilentMode, whenMicrophoneChanges } from './phone-audio';
+import { playInSilentMode, resetAudioSession, takeAudio, whenMicrophoneChanges } from './phone-audio';
+import { watchForStall } from './stall-watch';
 
 let shared: Promise<AlphaTabApi> | undefined;
 let audio: AudioContext | undefined;
@@ -13,6 +15,7 @@ let audio: AudioContext | undefined;
  * as alphaTab's own would be on the first tap, once it had downloaded.
  */
 function startAudio(): AudioContext {
+  takeAudio(letGo);
   playInSilentMode();
   if (audio?.state === 'closed') audio = undefined;
   audio ??= new AudioContext();
@@ -20,12 +23,15 @@ function startAudio(): AudioContext {
   return audio;
 }
 
-whenMicrophoneChanges(() => {
+/** Stops, and closes the audio. The next snippet makes its own. */
+function letGo(): void {
   if (!audio) return;
   void stopAll();
   void audio.close().catch(() => {});
   audio = undefined;
-});
+}
+
+whenMicrophoneChanges(letGo);
 
 /** Has a player use audio we started, in place of its own. */
 function replaceAudio(api: AlphaTabApi, context: AudioContext): void {
@@ -49,6 +55,15 @@ function sharedApi(): Promise<AlphaTabApi> {
     api.playerStateChanged.on((e) => {
       if (e.state !== synth.PlayerState.Playing) update(owner, null);
     });
+    watchForStall(api, {
+      wake: () => void audio?.resume().catch(() => {}),
+      onMoving: () => {},
+      onStall: (clockMoved) => {
+        reportAudioFault('stalled', 'snippet', { context: audio, detail: clockMoved ? 'clock-moving' : 'clock-stopped' });
+        letGo();
+        resetAudioSession();
+      },
+    });
     // Choosing another guitar changes what's playing now; otherwise the next snippet picks it up.
     guitarSound.subscribe(async () => {
       const sound = guitarSound.get();
@@ -61,14 +76,19 @@ function sharedApi(): Promise<AlphaTabApi> {
   return shared;
 }
 
-/** Resolves the next time an alphaTab event fires. */
-export function nextEvent(emitter: { on(fn: () => void): () => void }): Promise<void> {
-  return new Promise((resolve) => {
+/** Resolves the next time an alphaTab event fires. Rejects if that takes longer than `timeoutMs`. */
+export function nextEvent(emitter: { on(fn: () => void): () => void }, timeoutMs?: number): Promise<void> {
+  return new Promise((resolve, reject) => {
     // alphaTab fires some events (like playerReady) immediately if they already happened.
     let fired = false;
     let unsubscribe: (() => void) | undefined;
+    const timer = timeoutMs === undefined ? undefined : setTimeout(() => {
+      unsubscribe?.();
+      reject(new Error(`the player wasn’t ready after ${timeoutMs / 1000} seconds`));
+    }, timeoutMs);
     unsubscribe = emitter.on(() => {
       fired = true;
+      clearTimeout(timer);
       unsubscribe?.();
       resolve();
     });
@@ -122,10 +142,6 @@ function update(nextOwner: object | null, nextSounding: SoundingBeat | null): vo
   for (const listener of listeners) listener();
 }
 
-export function currentOwner(): object | null {
-  return owner;
-}
-
 /** Calls `listener` whenever the shared player changes hands, starts or stops, or moves to another beat. Returns an unsubscribe function. */
 export function onPlaybackChange(listener: () => void): () => void {
   listeners.add(listener);
@@ -144,10 +160,14 @@ export interface SharedPlayer {
  * Lets a widget play through the shared player and see what it is playing.
  * Pass `owner` to `playTex`; `owns` is true from then until something else plays
  * or it stops, and `sounding` is the beat playing right now (null between sounds).
+ * Stops when the widget goes, so leaving a card or page never leaves its sound playing.
  */
 export function useSharedPlayer(): SharedPlayer {
   const [me] = useState(() => ({}));
   const owns = useSyncExternalStore(onPlaybackChange, () => owner === me, () => false);
+  useEffect(() => () => {
+    if (owner === me) void stopAll();
+  }, [me]);
   const mine = useSyncExternalStore(onPlaybackChange, () => (owner === me ? sounding : null), () => null);
   return { owner: me, owns, sounding: mine };
 }
@@ -158,6 +178,7 @@ export function useSharedPlayer(): SharedPlayer {
  * Pass `owner` (from `useSharedPlayer`) to see when this playback is replaced or stopped, and what it is playing.
  */
 export async function playTex(tex: string, opts: { loop?: boolean; owner?: object } = {}): Promise<void> {
+  countPlay();
   const context = startAudio();
   const me = opts.owner ?? {};
   update(me, null);
@@ -178,6 +199,7 @@ export async function playTex(tex: string, opts: { loop?: boolean; owner?: objec
     api.isLooping = opts.loop ?? false;
     api.play();
   } catch (e) {
+    reportAudioFault('failed', 'snippet', { context, error: e });
     if (owner === me) update(null, null);
     throw e;
   }

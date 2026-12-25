@@ -1,11 +1,13 @@
-import { beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { AlphaTabApi } from '@/widgets/alphatab';
+import { takeAudio } from '@/widgets/phone-audio';
 import { playPause, releaseAudio } from '@/widgets/playback';
 
 const guitar = { sound: 'steel' as const, recordings: new Uint8Array() };
 
 class FakeAudioContext {
   state: AudioContextState = 'running';
+  currentTime = 0;
 }
 
 /** Just enough of an alphaTab player: it records what it's told, and `emit` sends its events. */
@@ -27,7 +29,10 @@ function fakePlayer() {
     updateSettings: vi.fn(),
     loadSoundFont: vi.fn(),
     changeTrackMute: vi.fn(),
-    play: vi.fn(() => setState(1)),
+    play: vi.fn(() => {
+      setState(1);
+      return true;
+    }),
     pause: vi.fn(() => setState(0)),
     stop: vi.fn(() => {
       for (const fn of listeners.position) fn({ currentTick: 0, isSeek: true });
@@ -40,7 +45,7 @@ function fakePlayer() {
     player,
     context,
     modes,
-    options: { muted: false, moveTo: vi.fn(), onTaken: vi.fn() },
+    options: { muted: false, moveTo: vi.fn(), onTaken: vi.fn(), onStuck: vi.fn() },
     api: player as unknown as AlphaTabApi,
     reach: (currentTick: number) => {
       for (const fn of listeners.position) fn({ currentTick, isSeek: false });
@@ -48,7 +53,17 @@ function fakePlayer() {
   };
 }
 
-beforeEach(() => vi.stubGlobal('AudioContext', FakeAudioContext));
+const track = vi.fn();
+
+beforeEach(() => {
+  vi.stubGlobal('AudioContext', FakeAudioContext);
+  vi.stubGlobal('document', { visibilityState: 'visible' });
+  vi.stubGlobal('window', { ennals: { track } });
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  track.mockClear();
+});
+
+afterEach(() => vi.useRealTimers());
 
 test('only one player has audio at a time', async () => {
   const a = fakePlayer();
@@ -86,5 +101,81 @@ test('a player whose audio the browser has halted gets new audio, its guitar bac
   expect(a.player.loadSoundFont).toHaveBeenCalledTimes(2);
   expect(a.options.moveTo).toHaveBeenLastCalledWith(1000);
   expect(a.player.changeTrackMute).toHaveBeenLastCalledWith(['guitar'], true);
+  releaseAudio(a.api);
+});
+
+test('audio that freezes while claiming to run is noticed, reported, and replaced at the next Play', async () => {
+  vi.useFakeTimers();
+  const a = fakePlayer();
+  await playPause(a.api, guitar, a.options);
+  a.reach(500);
+  a.reach(1000);
+  vi.advanceTimersByTime(600);
+  expect(a.options.onStuck).not.toHaveBeenCalled();
+
+  vi.advanceTimersByTime(2500);
+  expect(a.context.state).toBe('running');
+  expect(a.player.playerState).toBe(0);
+  expect(a.options.onStuck).toHaveBeenCalledExactlyOnceWith(false);
+  expect(track).toHaveBeenLastCalledWith('audio_fault', expect.objectContaining({ what: 'stalled', where: 'tab', context: 'running', detail: 'clock-stopped' }));
+
+  // Play makes new audio, and carries on from the same place.
+  await playPause(a.api, guitar, a.options);
+  expect(a.modes).toEqual(['EnabledSynthesizer', 'Disabled', 'EnabledSynthesizer']);
+  expect(a.options.moveTo).toHaveBeenLastCalledWith(1000);
+
+  // Still nothing: say it's more serious this time.
+  vi.advanceTimersByTime(2500);
+  expect(a.options.onStuck).toHaveBeenLastCalledWith(true);
+
+  await playPause(a.api, guitar, a.options);
+  a.reach(1500);
+  a.reach(1600);
+  vi.advanceTimersByTime(600);
+  expect(track).toHaveBeenLastCalledWith('audio_fault', expect.objectContaining({ what: 'recovered' }));
+  releaseAudio(a.api);
+});
+
+test('a paused player, or one on a hidden page, is not called stuck', async () => {
+  vi.useFakeTimers();
+  const a = fakePlayer();
+  await playPause(a.api, guitar, a.options);
+  await playPause(a.api, guitar, a.options);
+  vi.advanceTimersByTime(10_000);
+  await playPause(a.api, guitar, a.options);
+  vi.stubGlobal('document', { visibilityState: 'hidden' });
+  vi.advanceTimersByTime(10_000);
+  expect(a.options.onStuck).not.toHaveBeenCalled();
+  releaseAudio(a.api);
+});
+
+test('a player whose audio never becomes ready can be tried again', async () => {
+  vi.useFakeTimers();
+  const a = fakePlayer();
+  const ready = a.player.playerReady.on;
+  a.player.playerReady.on = () => () => {};
+  const playing = playPause(a.api, guitar, a.options);
+  await vi.advanceTimersByTimeAsync(10_000);
+  await playing;
+  expect(a.options.onStuck).toHaveBeenCalledTimes(1);
+  expect(track).toHaveBeenLastCalledWith('audio_fault', expect.objectContaining({ what: 'not-ready' }));
+
+  a.player.playerReady.on = ready;
+  await playPause(a.api, guitar, a.options);
+  expect(a.player.playerState).toBe(1);
+  releaseAudio(a.api);
+});
+
+test('playing a chord or snippet pauses the tab, which keeps its place', async () => {
+  const a = fakePlayer();
+  await playPause(a.api, guitar, a.options);
+  a.reach(1000);
+  const snippet = vi.fn();
+  takeAudio(snippet);
+  expect(a.player.playerState).toBe(0);
+  expect(a.options.onTaken).not.toHaveBeenCalled();
+  await playPause(a.api, guitar, a.options);
+  expect(snippet).toHaveBeenCalledTimes(1);
+  expect(a.options.moveTo).toHaveBeenLastCalledWith(1000);
   releaseAudio(a.api);
 });
