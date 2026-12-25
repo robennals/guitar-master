@@ -4,7 +4,7 @@ import { Mic } from 'lucide-react';
 import { nearestString, tunerPitch } from '@/music/calibrate';
 import { stringToAlphaTex, parseChordSpec, STRING_NAMES } from '@/music/chords';
 import { getListenSettings, silenceLevel } from './listen-settings';
-import { DeadMicrophone } from './SoundCheck';
+import { DeadMicrophone } from './MicSetup';
 import { playTex } from './synth';
 import { useHearing } from './use-hearing';
 

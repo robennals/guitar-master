@@ -18,7 +18,7 @@ interface Props {
   listening: boolean;
   /** Missing when there's nothing to grade. */
   onListen?: () => void;
-  onSoundCheck: () => void;
+  onMicSetup: () => void;
   toggles: { label: string; on: boolean; set: (on: boolean) => void }[];
 }
 
@@ -27,7 +27,7 @@ const ON = 'bg-amber-50 text-amber-900 ring-amber-600';
 const OFF = 'bg-white text-stone-700 ring-stone-300 hover:bg-stone-100';
 
 /** A tab player's controls on a lesson card. What's changed most is in the bar; the rest is under Options. */
-export function CardTabControls({ ready, playing, onPlayPause, onRestart, speed, onSpeed, listening, onListen, onSoundCheck, toggles }: Props) {
+export function CardTabControls({ ready, playing, onPlayPause, onRestart, speed, onSpeed, listening, onListen, onMicSetup, toggles }: Props) {
   const zoom = tabZoom.use();
   return (
     <>
@@ -57,8 +57,8 @@ export function CardTabControls({ ready, playing, onPlayPause, onRestart, speed,
           Back to the start
         </button>
         {listening && (
-          <button type="button" className={`${BUTTON} ${OFF}`} onClick={onSoundCheck}>
-            Sound check
+          <button type="button" className={`${BUTTON} ${OFF}`} onClick={onMicSetup}>
+            Mic sensitivity
           </button>
         )}
         <GuitarSoundSelect className={`${BUTTON} ${OFF}`} />

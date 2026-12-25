@@ -4,7 +4,7 @@ import { silenceFor } from '@/music/calibrate';
 import { savedSetting } from './saved-setting';
 
 /**
- * What a sound check learned, and how strict the learner wants grading,
+ * What setting up the microphone learned, and how strict the learner wants grading,
  * shared by every tab player and kept in this browser. It's kept per
  * browser rather than per account, because the microphone and the room
  * belong to the device.
@@ -17,7 +17,7 @@ const SettingsSchema = z.object({
   noiseRms: z.number().nullable(),
   /** How much quieter playing to pick up than usual, in decibels. Settings saved before this existed don't have it. */
   sensitivityDb: z.number().default(0),
-  /** Whether a sound check has been done (or skipped), so it isn't offered again on every Listen. */
+  /** Whether the microphone has been set up (or that was skipped), so it isn't offered again on every Listen. */
   checked: z.boolean(),
 });
 export type ListenSettings = z.infer<typeof SettingsSchema>;

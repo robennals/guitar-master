@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import { handText, obviousHand } from '@/music/hand';
 import { mdxComponents } from '@/widgets/mdx-components';
 import type { TabPlayer } from '@/widgets/TabPlayer';
-import { AppOnlyNote, PrintChangeTimer, PrintCleanStrums, PrintEarQuiz, PrintTuner, PrintYouTube } from './AppOnlyNote';
+import { AppOnlyNote, PrintChangeTimer, PrintCleanStrums, PrintEarQuiz, PrintMicSetup, PrintTuner, PrintYouTube } from './AppOnlyNote';
 import { PrintTab } from './PrintTab';
 
 /** A tab exercise on paper: drawn, unless it's a listening exercise whose tab would give the answer away. */
@@ -28,6 +28,7 @@ export const printComponents = {
   CleanStrums: PrintCleanStrums,
   EarQuiz: PrintEarQuiz,
   ChangeTimer: PrintChangeTimer,
+  MicSetup: PrintMicSetup,
   Tuner: PrintTuner,
   YouTube: PrintYouTube,
 } satisfies typeof mdxComponents;

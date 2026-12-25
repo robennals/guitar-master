@@ -13,10 +13,12 @@ import { CountInPanel } from './CountInPanel';
 import { downloadSound, giveSound, guitarSound } from './guitar-sounds';
 import { GuitarSoundSelect } from './GuitarSoundSelect';
 import { useFullScreen } from './full-screen';
-import { ListenSession, openMicrophone, type ListenResults } from './listen-session';
+import { ListenSession, microphoneProblem, openMicrophone, type ListenResults } from './listen-session';
 import { getListenSettings } from './listen-settings';
+import { LoopPanel } from './LoopPanel';
+import { MicSetupPanel } from './MicSetup';
 import { playPause, releaseAudio, type Guitar } from './playback';
-import { SoundCheck } from './SoundCheck';
+import { useScreenAwake } from './screen-awake';
 import { cursorPath, runCursor, type CursorPath, type RunningCursor } from './steady-cursor';
 import { tabZoom } from './tab-zoom';
 
@@ -45,8 +47,8 @@ interface Props {
  *
  * Listen mode mutes the player and listens through the microphone instead:
  * the learner plays along with the cursor and each note lights up green
- * (got it), blue (nearly, or not clearly heard) or red (missed). A sound
- * check, offered the first time, fits listening to the room and guitar.
+ * (got it), blue (nearly, or not clearly heard) or red (missed). Setting the
+ * microphone's sensitivity, offered the first time, fits it to the room and guitar.
  *
  * On a lesson card the tab has the screen to itself, sized to fit, and its
  * controls go in the bar at the bottom.
@@ -68,6 +70,8 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
   /** The latest guitar to finish downloading; the player gets it when it next plays. */
   const [guitar, setGuitar] = useState<Guitar | null>(null);
   const [soundError, setSoundError] = useState<string | null>(null);
+  /** Set when the sound stopped working: 'again' if it already had, and new audio didn't fix it. */
+  const [stuck, setStuck] = useState<'once' | 'again' | null>(null);
   const ready = tabReady && guitar !== null;
   const [playing, setPlaying] = useState(false);
   const [pct, setPct] = useState(speed);
@@ -91,7 +95,8 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
   const [listenError, setListenError] = useState<string | null>(null);
   const [results, setResults] = useState<ListenResults | null>(null);
   const [boxes, setBoxes] = useState<NoteBox[]>([]);
-  const [soundCheck, setSoundCheck] = useState(false);
+  const [micSetup, setMicSetup] = useState(false);
+  useScreenAwake(playing || listening || fullScreen);
   const cardSlot = useCardSlot();
   const onCard = cardSlot !== undefined;
   const cardZoom = tabZoom.use();
@@ -119,8 +124,8 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
       a.error.on((e) => setLoadError(e.message));
       a.playerStateChanged.on((e) => {
         setPlaying(e.state === 1);
-        // Playing the tab is the end of a sound check.
-        if (e.state === 1) setSoundCheck(false);
+        // Playing the tab is the end of setting up the microphone.
+        if (e.state === 1) setMicSetup(false);
       });
       a.postRenderFinished.on(() => {
         setBoxes(noteBoxes(a));
@@ -215,6 +220,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
 
   function togglePlaying() {
     if (!api.current || !guitar) return;
+    setStuck(null);
     void playPause(api.current, guitar, {
       // While listening, the learner makes the notes, so the tab is silent.
       muted: session.current !== null,
@@ -223,6 +229,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
         setPlaying(false);
         stopListening();
       },
+      onStuck: (again) => setStuck(again ? 'again' : 'once'),
     });
   }
 
@@ -244,14 +251,14 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
     session.current = null;
     closing?.close();
     setListening(false);
-    setSoundCheck(false);
+    setMicSetup(false);
     setResults(null);
   }
 
-  function openSoundCheck() {
-    // The sound check listens for single notes, so the tab mustn't be running.
+  function openMicSetup() {
+    // It listens for single notes, so the tab mustn't be running.
     api.current?.stop();
-    setSoundCheck(true);
+    setMicSetup(true);
   }
 
   async function toggleListening() {
@@ -270,14 +277,13 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
       if (api.current !== a) return mic.close();
       session.current = new ListenSession(a, mic, setResults);
     } catch (e) {
-      const denied = e instanceof DOMException && e.name === 'NotAllowedError';
-      setListenError(denied ? 'the microphone is blocked — allow it in your browser’s site settings' : e instanceof Error ? e.message : String(e));
+      setListenError(microphoneProblem(e));
       return;
     }
     // With the notes silent, the click is what keeps you in time.
     setMetronome(true);
     setListening(true);
-    if (!getListenSettings().checked) openSoundCheck();
+    if (!getListenSettings().checked) openMicSetup();
   }
 
   function openFullScreen() {
@@ -300,13 +306,18 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
           Couldn&apos;t load this guitar: {soundError}
         </p>
       )}
+      {stuck && (
+        <p role="alert" className="mb-2 text-sm text-red-800">
+          {stuck === 'once' ? 'The sound stopped working. Press Play to start it again.' : 'The sound still isn’t working. Reload the page to fix it.'}
+        </p>
+      )}
       {listenError && (
         <p role="alert" className="mb-2 text-sm text-red-800">
           Couldn&apos;t listen: {listenError}
         </p>
       )}
-      {soundCheck && session.current && <SoundCheck mic={session.current.mic} onClose={() => setSoundCheck(false)} />}
-      {listening && !soundCheck && <ListenStatus results={results} />}
+      {micSetup && session.current && <MicSetupPanel mic={session.current.mic} onClose={() => setMicSetup(false)} />}
+      {listening && !micSetup && <ListenStatus results={results} />}
     </>
   );
   const score = api.current?.score;
@@ -326,6 +337,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
         <div className="relative">
           <div ref={host} />
           {path && score && <CountInPanel path={path} beats={countInBeats(score)} current={countInBeat} on={countIn} />}
+          {path && <LoopPanel path={path} looping={looping} />}
           <div ref={cursor} data-cursor aria-hidden className="pointer-events-none absolute left-0 z-20 w-[3px] bg-amber-600/85" style={path ? { top: path.y, height: path.h } : undefined} />
           {results && <GradeMarks boxes={boxes} results={results} />}
         </div>
@@ -349,7 +361,7 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
               onSpeed={setPct}
               listening={listening}
               onListen={canListen ? () => void toggleListening() : undefined}
-              onSoundCheck={openSoundCheck}
+              onMicSetup={openMicSetup}
               toggles={[
                 { label: 'Loop', on: looping, set: setLooping },
                 { label: 'Metronome', on: metronome, set: setMetronome },
@@ -429,10 +441,10 @@ export function TabPlayer({ tex, title, hand, speed = 100, loop = false, listenO
               Listen
             </button>
           )}
-          {listening && !soundCheck && (
-            <button type="button" className={`${toggle} ${off} flex items-center gap-1.5`} onClick={openSoundCheck}>
+          {listening && !micSetup && (
+            <button type="button" className={`${toggle} ${off} flex items-center gap-1.5`} onClick={openMicSetup}>
               <SlidersHorizontal className="size-4" aria-hidden />
-              Sound check
+              Mic sensitivity
             </button>
           )}
           {fullScreen ? (
@@ -473,20 +485,19 @@ const GRADE_STYLE: Record<Grade, string> = {
   miss: 'border-red-600 bg-red-500/35',
 };
 
-/** Coloured rings over each graded note, drawn on top of alphaTab's drawing. Last run's grades show faded. */
+/** Coloured rings over each note graded so far this run, drawn on top of alphaTab's drawing. */
 function GradeMarks({ boxes, results }: { boxes: NoteBox[]; results: ListenResults }) {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden>
       {boxes.map((b, i) => {
-        const current = results.grades.get(b.id);
-        const grade = current ?? results.previous.get(b.id);
+        const grade = results.grades.get(b.id);
         if (!grade) return null;
         const pad = 3;
         return (
           <div
             key={`${b.id}-${i}`}
-            data-grade={current}
-            className={`absolute rounded-md border-2 ${GRADE_STYLE[grade]} ${current ? '' : 'opacity-35'}`}
+            data-grade={grade}
+            className={`absolute rounded-md border-2 ${GRADE_STYLE[grade]}`}
             style={{ left: b.x - pad, top: b.y - pad, width: b.w + 2 * pad, height: b.h + 2 * pad }}
           />
         );
@@ -495,21 +506,31 @@ function GradeMarks({ boxes, results }: { boxes: NoteBox[]; results: ListenResul
   );
 }
 
+/** How to use Listen, until there are notes to count; then how many were right so far, and the last time through. */
 function ListenStatus({ results }: { results: ListenResults | null }) {
   const last = results?.lastRun;
+  const right = results?.soFar.hit ?? 0;
+  const graded = results ? results.grades.size : 0;
   return (
-    <p className="mb-2 text-sm text-stone-700" aria-live="polite">
-      Listening — press Play and play along with the cursor.{' '}
-      <span className="whitespace-nowrap">
-        <span className="font-medium text-green-700">Green</span>: got it,{' '}
-        <span className="font-medium text-blue-700">blue</span>: nearly,{' '}
-        <span className="font-medium text-red-700">red</span>: missed.
-      </span>
-      {last && (
-        <span className="ml-1 font-medium">
-          Last time: {last.hit} right, {last.close} nearly, {last.miss} missed.
-        </span>
+    <div className="mb-2 flex flex-wrap items-baseline gap-x-4 text-sm text-stone-700">
+      {graded > 0 || last ? (
+        <p data-running-count>
+          <span className="text-2xl font-semibold text-green-700 tabular-nums short:text-lg">{right}</span> {graded > 0 ? `of ${graded} right` : 'right so far'}
+        </p>
+      ) : (
+        <p>
+          Listening — press Play and play along with the cursor.{' '}
+          <span className="whitespace-nowrap">
+            <span className="font-medium text-green-700">Green</span>: got it,{' '}
+            <span className="font-medium text-blue-700">blue</span>: nearly,{' '}
+            <span className="font-medium text-red-700">red</span>: missed.
+          </span>
+        </p>
       )}
-    </p>
+      {/* Only this is read out: the running count changes with every note. */}
+      <p aria-live="polite" className="font-medium">
+        {last && `Last time: ${last.hit} right, ${last.close} nearly, ${last.miss} missed.`}
+      </p>
+    </div>
   );
 }

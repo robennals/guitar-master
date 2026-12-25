@@ -56,7 +56,7 @@ test('tunes every string through a phone microphone in a noisy room, low E inclu
       const heard = tunerPitch(guitar([midi], { seed, cents: -30, bassCut: 300, noise: 0.008, volume: 0.7 }), RATE, SILENCE_RMS);
       expect(heard, `string ${string}, seed ${seed}`).not.toBeNull();
       expect(nearestString(heard ?? 0).string).toBe(string);
-      // Closer than the ear, or the sound check, would call out of tune.
+      // Closer than the ear, or the tuning check, would call out of tune.
       expect(Math.abs(nearestString(heard ?? 0).cents + 30)).toBeLessThan(OUT_OF_TUNE_CENTS);
     }
 });

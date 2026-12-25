@@ -38,7 +38,7 @@ test('if the sound stalls, the cursor goes back to it', () => {
 
 test('a phone shows the start of the exercise before it is played, and a wide screen the count-in too', () => {
   // A count-in bar 300px long, after a clef.
-  const path = { x0: 100, pxPerTick: 0.075, musicX: 400, y: 0, h: 50 };
+  const path = { x0: 100, pxPerTick: 0.075, musicX: 400, endX: 2000, previewWidth: 300, y: 0, h: 50 };
   expect(restingScroll(path, 0, 360)).toBeGreaterThan(350);
   expect(restingScroll(path, 0, 1200)).toBeLessThanOrEqual(0);
   // Paused in the middle, the cursor stays in view on both.

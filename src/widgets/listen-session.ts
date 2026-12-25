@@ -2,7 +2,8 @@
 import { expectedNotes, Grader, STRICTNESS, type Grade } from '@/music/listen';
 import { hear, type Hearing } from '@/music/pitch';
 import type { AlphaTabApi } from './alphatab';
-import { countInTicks } from './count-in';
+import { countMicrophone, reportAudioFault } from './audio-faults';
+import { countInTicks, endTick } from './count-in';
 import { getListenSettings, silenceLevel } from './listen-settings';
 import { allowMicrophone } from './phone-audio';
 
@@ -40,6 +41,7 @@ export async function openMicrophone(): Promise<Microphone> {
     throw new Error('this browser can’t use the microphone here (it needs a secure https page)');
   }
   const microphoneClosed = allowMicrophone();
+  countMicrophone();
   // Made and started before the permission prompt, while the click still counts as the user starting audio.
   let context = new AudioContext();
   void context.resume().catch(() => {});
@@ -52,6 +54,8 @@ export async function openMicrophone(): Promise<Microphone> {
     /** When a real microphone last sent anything: even a quiet room is never exactly zero. */
     let lastSound = performance.now();
     let rebuilds = 0;
+    let reportedDead = false;
+    const dead = () => performance.now() - lastSound > SILENT_MS * (MAX_REBUILDS + 1);
 
     /** iOS can start the microphone at a different sample rate from audio made before it, which then only ever hears silence. */
     function rebuild() {
@@ -76,9 +80,12 @@ export async function openMicrophone(): Promise<Microphone> {
         } else if (rebuilds < MAX_REBUILDS && now - lastSound > SILENT_MS * (rebuilds + 1)) {
           rebuilds++;
           rebuild();
+        } else if (dead() && !reportedDead) {
+          reportedDead = true;
+          reportAudioFault('mic-silent', 'microphone', { context });
         }
       },
-      dead: () => performance.now() - lastSound > SILENT_MS * (MAX_REBUILDS + 1),
+      dead,
       close: () => {
         stopWaking();
         for (const track of stream.getTracks()) track.stop();
@@ -89,8 +96,20 @@ export async function openMicrophone(): Promise<Microphone> {
   } catch (e) {
     void context.close();
     microphoneClosed();
+    if (!isRefusal(e)) reportAudioFault('mic-failed', 'microphone', { error: e });
     throw e;
   }
+}
+
+/** Whether opening the microphone failed because someone, or their browser settings, said no. */
+function isRefusal(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'NotAllowedError';
+}
+
+/** Why the microphone didn't open, to show after "Couldn't listen:". */
+export function microphoneProblem(error: unknown): string {
+  if (isRefusal(error)) return 'the microphone is blocked — allow it in your browser’s site settings';
+  return error instanceof Error ? error.message : String(error);
 }
 
 /** How long exact silence from the microphone means something's wrong, and how often to try new audio before saying so. */
@@ -124,7 +143,7 @@ function keepAwake(context: AudioContext): () => void {
   };
 }
 
-/** Analyses what the microphone hears right now, allowing for the room and guitar the sound check measured. */
+/** Analyses what the microphone hears right now, allowing for the room and guitar measured in the microphone's settings. */
 export function hearNow(mic: Microphone, frame: Float32Array<ArrayBuffer>): Hearing {
   const settings = getListenSettings();
   mic.read(frame);
@@ -138,8 +157,8 @@ export function newFrame(): Float32Array<ArrayBuffer> {
 
 export interface ListenResults {
   grades: ReadonlyMap<number, Grade>;
-  /** Grades from the run before, for notes this run hasn't reached yet, so looping keeps showing how each note went. */
-  previous: ReadonlyMap<number, Grade>;
+  /** How many notes got each grade so far this run. */
+  soFar: Record<Grade, number>;
   /** The tally of the last finished run through the tab, if any. */
   lastRun: Record<Grade, number> | null;
 }
@@ -150,15 +169,14 @@ export interface ListenResults {
  *
  * A run starts when playback starts from the top, each time a loop goes
  * round, or when the learner goes back to an earlier note. Carrying on after a
- * pause goes back a bar to get ready, but that's the same run. Each run is
- * graded fresh; the last run's grades stay on show until this run reaches them.
+ * pause goes back a bar to get ready, but that's the same run. Each run starts
+ * with nothing graded.
  */
 export class ListenSession {
   private readonly grader: Grader;
   private readonly frame = newFrame();
   private readonly unsubscribe: (() => void)[] = [];
   private lastRun: Record<Grade, number> | null = null;
-  private previous = new Map<number, Grade>();
   /** Where the cursor was at alphaTab's last report, and when (performance.now()). */
   private lastTick = 0;
   private lastAt = 0;
@@ -180,7 +198,9 @@ export class ListenSession {
     private readonly onChange: (results: ListenResults) => void,
   ) {
     this.musicStart = api.score ? countInTicks(api.score) : 0;
-    this.grader = new Grader(api.score ? expectedNotes(api.score) : []);
+    const { score } = api;
+    // The first bar is drawn again after the end, but isn't played there.
+    this.grader = new Grader(score ? expectedNotes(score).filter((note) => note.startTick < endTick(score)) : []);
     this.unsubscribe.push(
       api.playerPositionChanged.on((e) => this.onPosition(e.currentTick, e.isSeek, e.modifiedTempo)),
       api.playerStateChanged.on((e) => this.onState(e.state === 1)),
@@ -197,7 +217,7 @@ export class ListenSession {
   }
 
   private emit(): void {
-    this.onChange({ grades: new Map(this.grader.grades), previous: this.previous, lastRun: this.lastRun });
+    this.onChange({ grades: new Map(this.grader.grades), soFar: this.grader.tally(), lastRun: this.lastRun });
   }
 
   private onState(playing: boolean): void {
@@ -225,7 +245,6 @@ export class ListenSession {
   }
 
   private startRun(): void {
-    this.previous = new Map(this.grader.grades);
     this.grader.reset();
     this.furthest = -1;
     this.runOver = false;

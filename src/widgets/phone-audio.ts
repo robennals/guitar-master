@@ -32,6 +32,22 @@ export function whenMicrophoneChanges(letGo: () => void): () => void {
   };
 }
 
+let letGoOfAudio: (() => void) | null = null;
+
+/**
+ * Call when about to play, with how to give the audio up again. Whatever had it before is told to
+ * let go, so sounds don't pile up: phones allow only so much audio at once, and stop it without saying so.
+ */
+export function takeAudio(letGo: () => void): void {
+  if (letGoOfAudio !== letGo) letGoOfAudio?.();
+  letGoOfAudio = letGo;
+}
+
+/** Makes the next `playInSilentMode` ask iOS for the sound hardware afresh, after it got stuck. */
+export function resetAudioSession(): void {
+  if (navigator.audioSession && openMicrophones === 0) navigator.audioSession.type = 'auto';
+}
+
 /** Call before asking for the microphone. Returns a function to call once it's closed. */
 export function allowMicrophone(): () => void {
   if (openMicrophones === 0) for (const letGo of onMicrophone) letGo();

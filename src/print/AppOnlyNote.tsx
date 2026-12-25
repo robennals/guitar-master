@@ -37,6 +37,10 @@ export function PrintCleanStrums({ name, frets, fingers, barre, count = 10 }: Co
   );
 }
 
+export function PrintMicSetup() {
+  return <AppOnlyNote>set how sensitive the microphone is</AppOnlyNote>;
+}
+
 export function PrintTuner() {
   return <AppOnlyNote>use the tuner</AppOnlyNote>;
 }

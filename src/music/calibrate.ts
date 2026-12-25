@@ -2,7 +2,7 @@ import { noteName, OPEN_STRINGS } from './notes';
 import { detectPitch, SILENCE_RMS } from './pitch';
 
 /**
- * Sound check: fitting listening to the learner's room, microphone and guitar.
+ * Fitting listening to the learner's room, microphone and guitar.
  */
 
 /** However quiet the room, audio below this loudness counts as silence: it's the microphone's own hiss. */

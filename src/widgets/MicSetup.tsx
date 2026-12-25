@@ -1,13 +1,17 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Mic } from 'lucide-react';
 import { checkTuning, noiseLevel, openStringNear, SENSITIVITY_RANGE, tunerPitch, tunerReading } from '@/music/calibrate';
 import { judge, STRICTNESS, type ExpectedNote, type Match, type Strictness } from '@/music/listen';
 import { rms } from '@/music/pitch';
 import { getListenSettings, silenceLevel, updateListenSettings, useListenSettings } from './listen-settings';
 import { hearNow, newFrame, type Microphone } from './listen-session';
+import { useMicrophone } from './use-hearing';
 
-/** How often the sound check updates what it shows. */
+/** How often the panel updates what it shows. */
 const UPDATE_MS = 50;
+/** How long a sound stays "heard" or graded after it stops, so the words don't flicker. */
+const HOLD_MS = 600;
 /** How long to measure background noise for. */
 const NOISE_MS = 2000;
 /** Tuner readings kept per string; their middle is the string's tuning. */
@@ -32,6 +36,8 @@ const TRY_NOTES: { label: string; midi: number }[] = [
 /** Live readings, refreshed every UPDATE_MS. */
 interface Live {
   level: number;
+  /** Something was loud enough to count as playing, just now. */
+  loudEnough: boolean;
   /** What the tuner hears, as a MIDI number. */
   pitch: number | null;
   /** The browser says the microphone is on, but nothing is arriving. */
@@ -45,18 +51,19 @@ interface Props {
 }
 
 /**
- * Fits listening to the learner's room, microphone and guitar:
- * - **Background noise:** measures it, so hum and chatter don't count as notes.
- * - **Sensitivity:** how quiet a note can be and still be heard, for playing softly.
- * - **Tuning:** a tuner, and a check of each open string. A guitar a little
- *   flat or sharp overall is allowed for; a string out of tune with the
- *   others is pointed out to fix.
+ * Sets how sensitive listening is, which is what most needs fitting to a
+ * room, a microphone and a guitar: measure the room while it's quiet, then
+ * check that a softly played note is heard, and slide if it isn't.
+ *
+ * Folded away, for those who need them:
+ * - **Test it:** grades a single note live.
+ * - **Tuning:** a check of each open string. A guitar a little flat or sharp
+ *   overall is allowed for; a string out of tune with the others is pointed out to fix.
  * - **Strictness:** how close counts as right.
- * - **Try it:** grades a single note live, to check all of the above.
  */
-export function SoundCheck({ mic, onClose }: Props) {
+export function MicSetupPanel({ mic, onClose }: Props) {
   const settings = useListenSettings();
-  const [live, setLive] = useState<Live>({ level: 0, pitch: null, dead: false, tryMatch: 'silent' });
+  const [live, setLive] = useState<Live>({ level: 0, loudEnough: false, pitch: null, dead: false, tryMatch: 'silent' });
   const [strings, setStrings] = useState<ReadonlyMap<number, number>>(new Map());
   const [measuringNoise, setMeasuringNoise] = useState(false);
   const [tryIndex, setTryIndex] = useState(0);
@@ -70,11 +77,13 @@ export function SoundCheck({ mic, onClose }: Props) {
     const readings = new Map<number, number[]>();
     /** The best match for the try-it note over the last moment, so a flicker of silence doesn't hide it. */
     let held: { match: Match; until: number } = { match: null, until: 0 };
+    let loudUntil = 0;
     const timer = setInterval(() => {
       const now = performance.now();
       const heard = hearNow(mic, frame);
       const level = rms(frame);
       noiseReadings.current?.push(level);
+      if (level >= silenceLevel(getListenSettings())) loudUntil = now + HOLD_MS;
       // The tuner shows concert pitch, not pitch relative to the guitar's tuning, so it reads the raw pitch.
       const pitch = tunerPitch(frame, mic.sampleRate, silenceLevel(getListenSettings()));
       const open = pitch === null ? null : openStringNear(pitch);
@@ -88,8 +97,8 @@ export function SoundCheck({ mic, onClose }: Props) {
       const match = judge(note, heard, STRICTNESS[getListenSettings().strictness]);
       const rank = (m: Match) => (m === 'exact' ? 2 : m === 'near' ? 1 : 0);
       const silent = !heard.pitch && heard.strength(note.midi) === 0;
-      if (!silent && (rank(match) >= rank(held.match) || now > held.until)) held = { match, until: now + 600 };
-      setLive({ level, pitch, dead: mic.dead(), tryMatch: silent && now > held.until ? 'silent' : held.match });
+      if (!silent && (rank(match) >= rank(held.match) || now > held.until)) held = { match, until: now + HOLD_MS };
+      setLive({ level, loudEnough: now < loudUntil, pitch, dead: mic.dead(), tryMatch: silent && now > held.until ? 'silent' : held.match });
     }, UPDATE_MS);
     return () => clearInterval(timer);
   }, [mic]);
@@ -112,9 +121,12 @@ export function SoundCheck({ mic, onClose }: Props) {
   const button = 'rounded-md border border-stone-300 px-3 py-2 text-sm min-h-11 disabled:opacity-50';
 
   return (
-    <section aria-label="Sound check" className="not-prose mb-3 space-y-4 rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-800">
-      <div className="flex items-center gap-2">
-        <h3 className="flex-1 font-semibold">Sound check</h3>
+    <section aria-label="Microphone sensitivity" className="not-prose mb-3 w-full space-y-4 rounded-xl border border-stone-200 bg-stone-50 p-4 text-sm text-stone-800">
+      <div className="flex items-start gap-2">
+        <div className="flex-1">
+          <h3 className="text-base font-semibold">Microphone sensitivity</h3>
+          <p className="text-stone-600">Set it so the app hears your softest notes, but not the room.</p>
+        </div>
         <button
           type="button"
           className={`${button} bg-amber-500 font-semibold text-stone-950 border-amber-500`}
@@ -127,36 +139,54 @@ export function SoundCheck({ mic, onClose }: Props) {
         </button>
       </div>
 
-      <div>
-        <h4 className="mb-1 font-medium">1. Microphone and background noise</h4>
-        <p className="mb-2 text-stone-600">
-          Stay quiet and measure the background noise. Then pluck a string as quietly as you mean to play: the bar should
-          jump past the line and turn green. If it doesn&apos;t, turn up the sensitivity.
-        </p>
+      {live.dead && <DeadMicrophone />}
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h4 className="font-medium">1. Stay quiet, and measure the room.</h4>
+        <button type="button" className={`${button} bg-white`} disabled={measuringNoise} onClick={measureNoise}>
+          {measuringNoise ? 'Measuring… stay quiet' : 'Measure the room'}
+        </button>
+        <span aria-live="polite" className="text-stone-600">
+          {settings.noiseRms !== null && NOISE_VERDICT[noiseLevel(settings.noiseRms)]}
+        </span>
+      </div>
+
+      <div className="max-w-md">
+        <h4 className="mb-2 font-medium">2. Pluck a string as softly as you ever would.</h4>
         <LevelMeter level={live.level} silence={silence} />
-        {live.dead && <DeadMicrophone />}
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <button type="button" className={button} disabled={measuringNoise} onClick={measureNoise}>
-            {measuringNoise ? 'Measuring… stay quiet' : 'Measure background noise'}
-          </button>
-          <span aria-live="polite">
-            {settings.noiseRms === null ? 'Not measured yet.' : NOISE_VERDICT[noiseLevel(settings.noiseRms)]}
-          </span>
-        </div>
-        <label className="mt-2 flex flex-wrap items-center gap-2">
-          Sensitivity
+        <p data-heard={live.loudEnough} className={`mt-1 font-medium ${live.loudEnough ? 'text-green-700' : 'text-stone-600'}`}>
+          {live.loudEnough ? 'I can hear that' : 'Nothing loud enough to hear'}
+        </p>
+      </div>
+
+      <div className="max-w-md">
+        <h4 className="font-medium">3. Slide until only your playing turns the bar green.</h4>
+        <label className="mt-1 flex items-center gap-2 text-stone-600">
+          <span className="w-20 shrink-0">Hears less</span>
           <input
             type="range"
+            aria-label="Sensitivity"
+            className="min-h-11 min-w-0 flex-1"
             {...SENSITIVITY_RANGE}
             value={settings.sensitivityDb}
             onChange={(e) => updateListenSettings({ sensitivityDb: Number(e.target.value) })}
           />
-          <span className="text-stone-600">Higher hears quieter playing, but also more of the room.</span>
+          <span className="w-20 shrink-0 text-right">Hears more</span>
         </label>
+        <p className="text-stone-600">Soft notes not heard? Slide right. Green while you’re quiet? Slide left.</p>
       </div>
 
-      <div>
-        <h4 className="mb-1 font-medium">2. Tuning</h4>
+      <div className="divide-y divide-stone-200 border-t border-stone-200">
+        <More title="Test it on one note">
+        <p className="mb-2 flex flex-wrap items-center gap-2">
+          Play {target.label}, then a wrong note, and check it can tell.
+          <button type="button" className={button} onClick={() => setTryIndex((i) => (i + 1) % TRY_NOTES.length)}>
+            Another note
+          </button>
+        </p>
+        <TryResult match={live.tryMatch} />
+        </More>
+        <More title="Check your guitar is in tune">
         <p className="mb-2 text-stone-600">Pluck each open string in turn and let it ring.</p>
         <div className="flex flex-wrap items-center gap-3">
           <div className="w-28 text-center" aria-live="polite">
@@ -196,10 +226,8 @@ export function SoundCheck({ mic, onClose }: Props) {
             </button>
           </p>
         )}
-      </div>
-
-      <div>
-        <h4 className="mb-1 font-medium">3. How strict</h4>
+        </More>
+        <More title={`How strict to be: ${settings.strictness}`}>
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="How strict">
           {(['relaxed', 'normal', 'strict'] as const).map((level) => (
             <button
@@ -215,19 +243,36 @@ export function SoundCheck({ mic, onClose }: Props) {
           ))}
         </div>
         <p className="mt-1 text-stone-600">{STRICTNESS_HELP[settings.strictness]}</p>
-      </div>
-
-      <div>
-        <h4 className="mb-1 font-medium">4. Try it</h4>
-        <p className="mb-2 flex flex-wrap items-center gap-2">
-          Play {target.label}, then a wrong note, and check it can tell.
-          <button type="button" className={button} onClick={() => setTryIndex((i) => (i + 1) % TRY_NOTES.length)}>
-            Another note
-          </button>
-        </p>
-        <TryResult match={live.tryMatch} />
+        </More>
       </div>
     </section>
+  );
+}
+
+/** Settings that most people can leave alone, folded away. */
+function More({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details>
+      <summary className="flex min-h-11 cursor-pointer items-center font-medium">▸ {title}</summary>
+      <div className="pb-3">{children}</div>
+    </details>
+  );
+}
+
+/** Setting up the microphone on a lesson card, before Listen is first used. */
+export function MicSetup() {
+  const { mic, error, start, stop } = useMicrophone();
+  const { checked } = useListenSettings();
+  if (mic) return <MicSetupPanel mic={mic} onClose={stop} />;
+  return (
+    <div className="m-auto flex max-w-md flex-col items-center gap-3 p-4 text-center">
+      <p className="text-lg">{checked ? 'Your microphone is set. Listen uses this everywhere.' : 'Have your guitar ready.'}</p>
+      <button type="button" className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-amber-500 px-5 font-semibold text-stone-950 hover:bg-amber-400" onClick={() => void start()}>
+        <Mic className="size-4" aria-hidden />
+        {checked ? 'Set it again' : 'Turn on the microphone'}
+      </button>
+      {error && <p role="alert" className="text-sm text-red-800">Couldn’t listen: {error}</p>}
+    </div>
   );
 }
 
@@ -241,8 +286,8 @@ export function DeadMicrophone() {
 }
 
 const NOISE_VERDICT: Record<ReturnType<typeof noiseLevel>, string> = {
-  quiet: 'Quiet room — good.',
-  some: 'Some background noise. If quiet notes aren’t heard, turn up the sensitivity.',
+  quiet: 'A quiet room: good.',
+  some: 'Some background noise. If quiet notes aren’t heard, slide towards “Hears more”.',
   noisy: 'A noisy room. Listening will miss quiet notes; get closer to the microphone or turn other sound off.',
 };
 

@@ -196,8 +196,8 @@ test('passing a level’s test marks its lessons done', async ({ page }) => {
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
     await page.getByRole('button', { name: 'Listen' }).click();
-    // The sound check is only offered the first time.
-    if (i === 0) await page.getByRole('region', { name: 'Sound check' }).getByRole('button', { name: 'Done' }).click();
+    // Setting up the microphone is only offered the first time.
+    if (i === 0) await page.getByRole('region', { name: 'Microphone sensitivity' }).getByRole('button', { name: 'Done' }).click();
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.getByText(/^Passed: \d+% of the notes/)).toBeVisible({ timeout: 40_000 });
     await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -249,6 +249,8 @@ test('on a phone, tab shows the start of the exercise until it is played, then c
   await expect(play).toBeEnabled({ timeout: 30_000 });
   const countIn = page.locator('[data-count-in]');
   await expect.poll(() => countIn.evaluate((el) => el.getBoundingClientRect().right)).toBeLessThan(80);
+  // The first bar shown again for looping is off the right of the screen, and still covered.
+  expect((await page.locator('[data-loop-preview]').boundingBox())!.width).toBeGreaterThan(100);
   await play.click();
   await expect(countIn).toBeInViewport({ ratio: 0.5 });
   await expect(page.locator('[data-counting]')).toHaveText('1');
@@ -329,6 +331,55 @@ test('playing widgets highlight what they are playing', async ({ page }) => {
   await em.getByRole('button', { name: 'Play the G string' }).click();
   await expect(em.getByRole('button', { name: 'Play the G string' })).toHaveAttribute('data-sounding', 'true', { timeout: 30_000 });
   await expect(em.locator('[data-sounding]')).toHaveCount(1);
+});
+
+test('when the browser’s audio freezes, the player says so and works again at the next Play', async ({ page }) => {
+  // Audio that claims to be running but never asks for any sound, as iPhones can do, until told otherwise.
+  await page.addInitScript(() => {
+    Object.assign(window, { frozen: true });
+    const create = AudioContext.prototype.createScriptProcessor;
+    AudioContext.prototype.createScriptProcessor = function (...args) {
+      const node = create.apply(this, args);
+      if ((window as unknown as { frozen: boolean }).frozen) Object.defineProperty(node, 'onaudioprocess', { set() {} });
+      return node;
+    };
+  });
+  await page.goto('/dev/widgets');
+  const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  const play = player.getByRole('button', { name: 'Play', exact: true });
+  await play.click({ timeout: 30_000 });
+  await expect(player.getByText('The sound stopped working. Press Play to start it again.')).toBeVisible({ timeout: 10_000 });
+  await page.evaluate(() => Object.assign(window, { frozen: false }));
+  const place = () => player.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x);
+  const start = await place();
+  await play.click();
+  await expect(player.getByRole('alert')).toHaveCount(0);
+  await expect.poll(place, { timeout: 10_000 }).toBeGreaterThan(start + 50);
+});
+
+test('leaving a card stops what it was looping', async ({ page }) => {
+  // Counts the audio outputs making sound.
+  await page.addInitScript(() => {
+    const sounding = new Set<AudioNode>();
+    Object.assign(window, { sounding });
+    const { createScriptProcessor } = AudioContext.prototype;
+    AudioContext.prototype.createScriptProcessor = function (...args) {
+      const node = createScriptProcessor.apply(this, args);
+      sounding.add(node);
+      const disconnect = node.disconnect.bind(node) as (output: number) => void;
+      node.disconnect = ((output: number) => {
+        sounding.delete(node);
+        disconnect(output);
+      }) as typeof node.disconnect;
+      return node;
+    };
+  });
+  await page.goto('/skills/picking-single-strings');
+  const sounding = () => page.evaluate(() => (window as unknown as { sounding: Set<AudioNode> }).sounding.size);
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect.poll(sounding, { timeout: 30_000 }).toBe(1);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect.poll(sounding).toBe(0);
 });
 
 test('pausing during the count-in does not stop the tab playing again', async ({ page }) => {
@@ -496,7 +547,7 @@ async function listenAndPlay(page: Page, title: string) {
   await player.getByRole('button', { name: 'Count-in' }).click();
   await player.getByRole('button', { name: 'Listen' }).click();
   await expect(player.getByRole('button', { name: 'Listen' })).toHaveAttribute('aria-pressed', 'true');
-  // The first time, a sound check is offered; these tests skip it.
+  // The first time, setting up the microphone is offered; these tests skip it.
   await player.getByRole('button', { name: 'Done' }).click();
   await expect(player.getByText(/Listening — press Play/)).toBeVisible();
   await player.getByRole('button', { name: 'Play' }).click();
@@ -514,6 +565,24 @@ test.describe('listen mode', () => {
     await expect(player.getByText('Last time: 4 right, 0 nearly, 4 missed.')).toBeVisible({ timeout: 30_000 });
     await expect(player.locator('[data-grade="hit"]')).toHaveCount(4);
     await expect(player.locator('[data-grade="miss"]')).toHaveCount(4);
+    await expect(player.locator('[data-running-count]')).toHaveText('4 of 8 right');
+  });
+
+  test('going round a loop starts with nothing marked, and shows the first bar after the last', async ({ page }) => {
+    await page.addInitScript(fakeMic, [110]);
+    await page.goto('/dev/widgets');
+    const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
+    await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
+    await expect(player.locator('[data-loop-preview]')).toHaveAttribute('data-loop-preview', 'shown');
+    await player.getByRole('button', { name: 'Listen' }).click();
+    await player.getByRole('button', { name: 'Done' }).click();
+    await player.getByRole('button', { name: 'Play' }).click();
+    await expect(player.getByText('Last time: 4 right, 0 nearly, 4 missed.')).toBeVisible({ timeout: 40_000 });
+    // The As at the end were right the first time round.
+    await expect(player.locator('[data-grade="hit"]')).toHaveCount(0);
+    await expect(player.locator('[data-running-count]')).toHaveText(/^0 /);
+    await player.getByRole('button', { name: 'Loop' }).click();
+    await expect(player.locator('[data-loop-preview]')).toHaveAttribute('data-loop-preview', 'hidden');
   });
 
   test('hears the notes of a chord', async ({ page }) => {
@@ -533,15 +602,18 @@ test.describe('listen mode', () => {
     await expect(marks.nth(4)).toHaveAttribute('data-grade', 'hit');
   });
 
-  test('a sound check tunes, sets strictness, and measures background noise', async ({ page }) => {
+  test('setting up the microphone shows what is heard, tunes, sets strictness, and measures the room', async ({ page }) => {
     // An open A string 40 cents flat.
     await page.addInitScript(fakeMic, [110 * 2 ** (-40 / 1200)]);
     await page.goto('/dev/widgets');
     const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
     await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
     await player.getByRole('button', { name: 'Listen' }).click();
-    const check = player.getByRole('region', { name: 'Sound check' });
+    const check = player.getByRole('region', { name: 'Microphone sensitivity' });
     await expect(check).toBeVisible();
+    await expect(check.getByText('I can hear that')).toBeVisible();
+    // The rest is folded away.
+    for (const more of ['Test it on one note', 'Check your guitar is in tune', 'How strict to be']) await check.getByText(more).click();
 
     // The tuner reads the A string as flat, and the try-it note is the open A.
     await expect(check.getByText('-40 cents', { exact: true })).toBeVisible();
@@ -556,18 +628,20 @@ test.describe('listen mode', () => {
     await expect(result).toHaveText('Got it');
 
     // Measured as background noise, the steady tone stops counting as a note.
-    await check.getByRole('button', { name: 'Measure background noise' }).click();
-    await expect(check.getByRole('button', { name: 'Measure background noise' })).toBeEnabled({ timeout: 5000 });
+    await check.getByRole('button', { name: 'Measure the room' }).click();
+    await expect(check.getByRole('button', { name: 'Measure the room' })).toBeEnabled({ timeout: 5000 });
     await expect(result).toHaveText('Waiting for a note…');
+    await expect(check.getByText('Nothing loud enough to hear')).toBeVisible();
 
-    // The settings last, and the sound check isn't offered again.
+    // The settings last, and it isn't offered again.
     await check.getByRole('button', { name: 'Done' }).click();
     await page.reload();
     await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
     await player.getByRole('button', { name: 'Listen' }).click();
     await expect(player.getByText(/Listening — press Play/)).toBeVisible();
-    await player.getByRole('button', { name: 'Sound check' }).click();
-    await expect(page.getByRole('region', { name: 'Sound check' }).getByRole('radio', { name: 'strict' })).toHaveAttribute('aria-checked', 'true');
+    await player.getByRole('button', { name: 'Mic sensitivity' }).click();
+    await check.getByText('How strict to be: strict').click();
+    await expect(check.getByRole('radio', { name: 'strict' })).toHaveAttribute('aria-checked', 'true');
   });
 });
 

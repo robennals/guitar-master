@@ -79,13 +79,13 @@ html {
   max-width: 100%;
   flex-shrink: 0;
 }
-.card-stage > figure,
 /* Tables link to the lessons that explain what's in them. */
 :is(.card-visual, .card-stage) td a {
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.card-stage > figure,
 .card-visual > figure {
   border: 0;
   box-shadow: none;

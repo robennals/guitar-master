@@ -1,5 +1,6 @@
 import type * as AlphaTabModule from '@coderline/alphatab';
 import type { AlphaTab } from './alphatab';
+import { barsStart } from './loop-preview';
 
 /** The channel alphaTab plays percussion on, whatever guitar is chosen, and the sound it uses for the metronome. */
 const PERCUSSION_CHANNEL = 9;
@@ -13,9 +14,7 @@ const CLICK_KEY = 33;
  * for a moment between it and the tab.
  */
 export function withCountInBar(tex: string): string {
-  // A lone dot ends the settings for the whole piece; the bars come after it.
-  const bars = /(?:^|\s)\.\s/.exec(tex);
-  const at = bars ? bars.index + bars[0].length : 0;
+  const at = barsStart(tex);
   return `${tex.slice(0, at)}| ${tex.slice(at)}`;
 }
 
@@ -41,10 +40,9 @@ export function countInTicks(score: AlphaTabModule.model.Score): number {
   return score.masterBars[1].start;
 }
 
-/** Where the exercise ends, in ticks. */
+/** Where the exercise ends, in ticks: at the start of the last bar, which only shows what a loop goes back to (`withLoopPreview`). */
 export function endTick(score: AlphaTabModule.model.Score): number {
-  const last = score.masterBars[score.masterBars.length - 1];
-  return last.start + last.calculateDuration();
+  return score.masterBars[score.masterBars.length - 1].start;
 }
 
 /** When each beat of the count-in bar falls, in ticks. */

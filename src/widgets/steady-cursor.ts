@@ -60,19 +60,25 @@ export interface CursorPath {
   pxPerTick: number;
   /** Where the count-in bar ends and the first bar of the exercise begins. */
   musicX: number;
+  /** Where the exercise ends, and the first bar is shown again for looping. */
+  endX: number;
+  /** How wide that repeat of the first bar is. */
+  previewWidth: number;
   /** The top and height of the staves the cursor crosses. */
   y: number;
   h: number;
 }
 
 export function cursorPath(api: AlphaTabApi): CursorPath | null {
-  const first = api.renderer.boundsLookup?.staffSystems[0]?.bars[1];
-  if (!first || !api.score) return null;
+  const bars = api.renderer.boundsLookup?.staffSystems.at(0)?.bars;
+  const first = bars?.at(1);
+  const preview = bars?.at(-1);
+  if (!first || !preview || !api.score) return null;
   const { scale } = api.settings.display;
   const { perTick, afterBarline } = timeSpacing(api.score);
   const pxPerTick = perTick * scale;
   const { x, y, h } = first.visualBounds;
-  return { x0: x + afterBarline * scale - countInTicks(api.score) * pxPerTick, pxPerTick, musicX: x, y, h };
+  return { x0: x + afterBarline * scale - countInTicks(api.score) * pxPerTick, pxPerTick, musicX: x, endX: preview.visualBounds.x, previewWidth: preview.visualBounds.w, y, h };
 }
 
 /** How much of the bar before is left in view when showing where the exercise starts. */

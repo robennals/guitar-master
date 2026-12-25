@@ -180,7 +180,7 @@ forgotten. In particular:
 |---|---|
 | [open-chord-em](../content/skills/chords/open-chord-em.mdx) | Reading chord charts, pressing close behind the fret, dead or buzzing strings, sore fingers |
 | [first-strum](../content/skills/rhythm/first-strum.mdx) | Holding the pick, counting beats and bars |
-| [reading-tab](../content/skills/foundations/reading-tab.mdx) | Tab's lines and numbers, stacks, which way its arrows point, Listen |
+| [reading-tab](../content/skills/foundations/reading-tab.mdx) | Tab's lines and numbers, stacks, which way its arrows point, the player's controls, Listen, setting the microphone's sensitivity |
 | [riffs-that-lift-a-finger](../content/skills/technique/riffs-that-lift-a-finger.mdx) | What a riff is |
 | [one-finger-per-fret](../content/skills/technique/one-finger-per-fret.mdx), [higher up](../content/skills/technique/higher-positions.mdx) | Which finger plays which fret, and what "index finger at fret 5" means |
 | [same-note-different-string](../content/skills/theory/same-note-different-string.mdx) | The fret 5 rule |
@@ -331,9 +331,10 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." hand="fret 5" speed={70} loop />` | `tex` (alphaTex, required), `title`, `hand` (how the fretting hand plays it, see [below](#saying-how-to-play-it)), `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays. |
+| `<TabPlayer tex="..." title="..." hand="fret 5" speed={70} loop />` | `tex` (alphaTex, required), `title`, `hand` (how the fretting hand plays it, see [below](#saying-how-to-play-it)), `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays and counts the notes they get right. With loop on, the first bar shows again, faded, after the last; don't write it out yourself. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name` (also spells the notes written under the strings), `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<PlayAlong name="Em" frets="022000" fingers="023000" pattern="6 3 2 1 2 3" tempo={140} count={4} />` | `name`, `frets`, `fingers` as `ChordDiagram`; `pattern`: what to hit on each beat, as string numbers (`6` is the thickest, `321` strums three, `-` is silent); `tempo`; `count` (beats in a bar, to number them) | Picking and strumming before the learner can read tab. After reading-tab, use a `TabPlayer` unless it's for noodling. |
+| `<MicSetup />` | — | Turns on the microphone and sets how sensitive Listen is. Only [reading-tab](../content/skills/foundations/reading-tab.mdx) needs it: every player offers the same thing the first time Listen is used, and under Options after that. |
 | `<Tuner />` | — | Hears any string and shows how far to turn it. |
 | `<ChordRow>…</ChordRow>` | — | Puts several `ChordDiagram`s side by side. |
 | `<CleanStrums name="Em" frets="022000" fingers="023000" count={10} />` | as `ChordDiagram`, and `count` (default 10) | "Strum it cleanly ten times". Listens and counts the strums where the whole chord rang, naming the string it didn't hear, or a string marked × that rang and clashes; or the learner counts. Good early in a new chord's lesson. |
@@ -390,7 +391,7 @@ silently breaks `\tempo` (the tests reject it).
   pushed changes (the chord arrives on the "and" before the beat) and for
   missed strums in swung patterns, which the player only swings when the
   eighths are written out.
-- **Chord names:** `ch 'Em'` writes the chord's name large above the tab. Put it on
+- **Chord names:** `ch 'Em'` writes the chord's name in bold above the tab, the same size as the fret numbers. Put it on
   the first note of every bar that has a chord, and wherever the chord changes:
   `(0.6 2.5 2.4 0.3 0.2 0.1).4{bd ch 'Em'}`. Use the plain name ("G", not "G (four
   fingers)"). The tests check strummed bars. A picked chord gets one too.

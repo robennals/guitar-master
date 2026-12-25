@@ -8,6 +8,7 @@ import type { Video } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import { missingPrerequisites } from '@/tree/state';
 import { ChartNotesProvider } from '@/widgets/ChordDiagram';
+import { useRecentlyTouched, useScreenAwake } from '@/widgets/screen-awake';
 import { CardSlotProvider } from './card-slot';
 import { lastCards } from './last-card';
 import { LessonChecklist, NextUp } from './LessonEnding';
@@ -30,6 +31,9 @@ interface Props {
   chartNotes: boolean;
 }
 
+/** How long the screen stays on with nobody touching it or playing anything. */
+const KEEP_AWAKE_MS = 15 * 60_000;
+
 const PILL = 'min-h-11 rounded-full px-5 font-semibold whitespace-nowrap transition';
 
 /** Whether a key press belongs to the control it was made on (a slider, a menu, a text box) rather than to the deck. */
@@ -48,6 +52,7 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about, ch
   const card = cards.at(at);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   const [listOpen, setListOpen] = useState(false);
+  useScreenAwake(useRecentlyTouched(KEEP_AWAKE_MS));
 
   function go(to: number) {
     if (to < 0 || to > lastAt) return;
