@@ -60,8 +60,40 @@ export interface Arrangement {
   id: string;
   title: string;
   requires: string[];
-  /** Full tabs for this way of playing, needing only the skills in `requires`. At least one. */
+  /** Full tabs elsewhere for this way of playing, needing only the skills in `requires`. At least one, unless there's a `fullTab`. */
   tabs: Link[];
+  /** The whole song, to play here. Only for songs in the public domain. */
+  fullTab?: FullTab;
+}
+
+/** Tab for a whole song, in named parts that can also be practised one at a time. */
+export interface FullTab {
+  /** alphaTex settings for the whole song, such as its tempo and time signature. */
+  setup: string;
+  /** How the fretting hand plays it (src/music/hand.ts). A part can say something different. */
+  hand?: string;
+  /** Percentage of the written tempo to start at. */
+  speed?: number;
+  /** In the order they're played. */
+  parts: { id: string; title: string; hand?: string; tex: string }[];
+}
+
+/** The kinds of song nobody owns, in the order they're listed. */
+export const COLLECTIONS = ['carols', 'classical', 'traditional', 'popular'] as const;
+export type Collection = (typeof COLLECTIONS)[number];
+
+export const COLLECTION_LABELS: Record<Collection, string> = {
+  carols: 'Christmas carols',
+  classical: 'Classical',
+  traditional: 'Traditional songs',
+  popular: 'Old favourites',
+};
+
+/** Why nobody owns a song, so its full tab can be here. */
+export interface PublicDomain {
+  collection: Collection;
+  /** Who wrote it and when it came out. */
+  origin: string;
 }
 
 export interface SongMeta {
@@ -75,6 +107,8 @@ export interface SongMeta {
   arrangements: Arrangement[];
   depths: Record<Depth, string[]>;
   links: { recording?: Link };
+  /** Set when nobody owns the song. Each of its arrangements then has a `fullTab`. */
+  publicDomain?: PublicDomain;
   outline: boolean;
   filePath: string;
   body: string;

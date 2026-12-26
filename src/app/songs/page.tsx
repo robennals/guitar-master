@@ -10,7 +10,7 @@ export default function SongsPage() {
         Famous songs chosen to practise what you&apos;ve just learned. Each has easier and harder ways to play it, and
         ways to go deeper: understand it, improvise over it, write like it, and work it out by ear.
       </p>
-      <SongListView />
+      <SongListView section="famous" />
     </main>
   );
 }

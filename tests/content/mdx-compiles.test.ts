@@ -3,10 +3,10 @@ import remarkGfm from 'remark-gfm';
 import { expect, test } from 'vitest';
 import { loadContent } from '@/content/load';
 import { LESSON_TAGS } from '@/lesson/cards';
-import { WIDGET_NAMES } from '@/widgets/names';
+import { SONG_TAB_NAMES, WIDGET_NAMES } from '@/widgets/names';
 
 const content = loadContent();
-const items = [...[...content.skills.values()].map((s) => ({ ...s, tags: LESSON_TAGS })), ...[...content.songs.values()].map((s) => ({ ...s, tags: [] }))].filter((i) => i.body);
+const items = [...[...content.skills.values()].map((s) => ({ ...s, tags: LESSON_TAGS })), ...[...content.songs.values()].map((s) => ({ ...s, tags: s.publicDomain ? SONG_TAB_NAMES : [] }))].filter((i) => i.body);
 
 test.each(items.map((i) => [i.filePath.split('/content/')[1], i] as const))('%s compiles and uses only known widgets', async (_, item) => {
   await expect(compile(item.body, { remarkPlugins: [remarkGfm] })).resolves.toBeTruthy();

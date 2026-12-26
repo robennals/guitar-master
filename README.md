@@ -33,7 +33,8 @@ printed in the terminal running `pnpm dev`.
 
 ## Writing lessons
 
-Lessons and songs are MDX files under `content/`. See
+Lessons and songs are MDX files under `content/`. Songs that nobody owns have
+their full tab on the page; the rest link to one. See
 [docs/content-guide.md](docs/content-guide.md).
 
 ## Tests

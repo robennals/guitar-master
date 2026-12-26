@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AREAS } from './types';
+import { AREAS, COLLECTIONS } from './types';
 
 const ids = z.array(z.string()).default([]);
 const link = z.object({ label: z.string(), url: z.string().url() });
@@ -21,6 +21,15 @@ export const courseSchema = z.object({
   levels: z.array(z.object({ title: z.string().min(1), lessons: z.array(z.string()).min(1) })),
 });
 
+const id = z.string().regex(/^[a-z0-9-]+$/);
+
+const fullTab = z.object({
+  setup: z.string().min(1),
+  hand: z.string().optional(),
+  speed: z.number().int().min(40).max(200).optional(),
+  parts: z.array(z.object({ id, title: z.string().min(1), hand: z.string().optional(), tex: z.string().min(1) })).min(1),
+});
+
 export const songFrontmatter = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -31,16 +40,14 @@ export const songFrontmatter = z.object({
   outline: z.boolean().default(false),
   arrangements: z
     .array(
-      z.object({
-        id: z.string().regex(/^[a-z0-9-]+$/),
-        title: z.string(),
-        requires: ids,
-        tabs: z.array(link).min(1),
-      }),
+      z
+        .object({ id, title: z.string(), requires: ids, tabs: z.array(link).default([]), fullTab: fullTab.optional() })
+        .refine((a) => a.tabs.length > 0 || a.fullTab, 'needs at least one tab, or a fullTab'),
     )
     .min(1),
   depths: z
     .object({ understand: ids, improvise: ids, write: ids, byEar: ids })
     .default({ understand: [], improvise: [], write: [], byEar: [] }),
   links: z.object({ recording: link.optional() }).default({}),
+  publicDomain: z.object({ collection: z.enum(COLLECTIONS), origin: z.string().min(1) }).optional(),
 });

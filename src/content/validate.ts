@@ -1,6 +1,7 @@
 import { lessonProblems, readLesson } from '@/lesson/cards';
-import { checkTex } from '@/music/tex';
+import { checkTex, unevenBar } from '@/music/tex';
 import { findCycle } from '@/tree/state';
+import { fullTabErrors, fullTabTex } from './full-tab';
 import { DEPTHS, type Content } from './types';
 
 const TEX_ATTRIBUTE = /tex=(?:"([^"]*)"|\{`([\s\S]*?)`\}|\{"([^"]*)"\})/g;
@@ -43,6 +44,14 @@ export function validateContent(c: Content): string[] {
   for (const song of c.songs.values()) {
     const where = `(${song.filePath})`;
     for (const id of song.unlocksAfter) if (!c.songs.has(id)) errors.push(`Song "${song.id}" unlocksAfter unknown song "${id}" ${where}`);
+    const tabProblems = fullTabErrors(song);
+    errors.push(...tabProblems.map((e) => `Song "${song.id}": ${e} ${where}`));
+    for (const a of song.arrangements) {
+      if (!a.fullTab || tabProblems.length) continue;
+      const tex = fullTabTex(a.fullTab);
+      const problem = checkTex(tex) ?? unevenBar(tex);
+      if (problem) errors.push(`Song "${song.id}" full tab "${a.id}": ${problem} ${where}`);
+    }
     for (const a of song.arrangements)
       for (const r of a.requires) if (!hasSkill(r)) errors.push(`Song "${song.id}" arrangement "${a.id}" requires unknown skill "${r}" ${where}`);
     for (const d of DEPTHS)
