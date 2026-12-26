@@ -1,0 +1,183 @@
+---
+id: ode-to-joy
+title: "Ode to Joy"
+artist: "Ludwig van Beethoven"
+key: C major
+level: 1
+publicDomain:
+  collection: classical
+  origin: "Beethoven wrote it for his Ninth Symphony, from 1824"
+arrangements:
+  - id: tune
+    title: "The tune, one note at a time"
+    requires: ["one-finger-per-fret", "long-and-short-notes", "strumming-eighth-notes"]
+    fullTab:
+      setup: '\tempo 120'
+      hand: fret 1
+      speed: 70
+      parts:
+        - id: a1
+          title: "First line"
+          tex: |-
+            0.1.4{ch 'C'} 0.1.4 1.1.4 3.1.4 | 3.1.4{ch 'G'} 1.1.4 0.1.4 3.2.4 | 1.2.4{ch 'C'} 1.2.4 3.2.4 0.1.4 | 0.1.4{d ch 'C'} 3.2.8 3.2.2{ch 'G'} |
+        - id: a2
+          title: "The answer"
+          tex: |-
+            0.1.4{ch 'C'} 0.1.4 1.1.4 3.1.4 | 3.1.4{ch 'G'} 1.1.4 0.1.4 3.2.4 | 1.2.4{ch 'C'} 1.2.4 3.2.4 0.1.4 | 3.2.4{d ch 'G'} 1.2.8 1.2.2{ch 'C'} |
+        - id: bridge
+          title: "Middle"
+          tex: |-
+            3.2.4{ch 'G'} 3.2.4 0.1.4{ch 'C'} 1.2.4 | 3.2.4{ch 'G'} 0.1.8 1.1.8 0.1.4{ch 'C'} 1.2.4 | 3.2.4{ch 'G'} 0.1.8 1.1.8 0.1.4{ch 'E7'} 3.2.4 | 1.2.4{ch 'Am'} 3.2.4 0.3.2{ch 'G'} |
+        - id: a3
+          title: "Back again"
+          tex: |-
+            0.1.4{ch 'C'} 0.1.4 1.1.4 3.1.4 | 3.1.4{ch 'G'} 1.1.4 0.1.4 3.2.4 | 1.2.4{ch 'C'} 1.2.4 3.2.4 0.1.4 | 3.2.4{d ch 'G'} 1.2.8 1.2.2{ch 'C'} |
+  - id: strum
+    title: "Strummed, to sing along with"
+    requires: ["strumming-eighth-notes", "open-chord-c", "open-chord-g", "first-seventh-chords", "open-chord-am", "two-chords-in-a-bar"]
+    fullTab:
+      setup: '\tempo 120'
+      speed: 70
+      parts:
+        - id: a1
+          title: "First line"
+          tex: |-
+            (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+        - id: a2
+          title: "The answer"
+          tex: |-
+            (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} |
+        - id: bridge
+          title: "Middle"
+          tex: |-
+            (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (0.6 2.5 0.4 1.3 0.2 0.1).4{bd ch 'E7'} (0.6 2.5 0.4 1.3 0.2 0.1).8{bd} (1.3 0.2 0.1).8{bu} | (0.5 2.4 2.3 1.2 0.1).4{bd ch 'Am'} (0.5 2.4 2.3 1.2 0.1).8{bd} (2.3 1.2 0.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} |
+        - id: a3
+          title: "Back again"
+          tex: |-
+            (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.6 2.5 0.4 0.3 0.2 3.1).8{bd} (0.3 0.2 3.1).8{bu} | (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} (3.5 2.4 0.3 1.2 0.1).4{bd} (3.5 2.4 0.3 1.2 0.1).8{bd} (0.3 1.2 0.1).8{bu} | (3.6 2.5 0.4 0.3 0.2 3.1).4{bd ch 'G'} (3.6 2.5 0.4 0.3 0.2 3.1).4{bd} (3.5 2.4 0.3 1.2 0.1).4{bd ch 'C'} (3.5 2.4 0.3 1.2 0.1).4{bd} |
+  - id: solo
+    title: "Solo guitar: tune, bass and chords together"
+    requires: ["fingerpicking-patterns", "open-chord-c", "open-chord-g", "first-seventh-chords", "open-chord-am"]
+    fullTab:
+      setup: '\tempo 120'
+      hand: chord
+      speed: 60
+      parts:
+        - id: a1
+          title: "First line"
+          tex: |-
+            (3.5{lr} 0.1{lr}).4{ch 'C'} 0.1{lr}.4 (3.5{lr} 1.1{lr}).4 3.1{lr}.4 | (3.6{lr} 3.1{lr}).4{ch 'G'} 1.1{lr}.4 (3.6{lr} 0.1{lr}).4 3.2{lr}.4 | (3.5{lr} 1.2{lr}).4{ch 'C'} 1.2{lr}.4 (3.5{lr} 3.2{lr}).4 0.1{lr}.4 | (3.5{lr} 0.1{lr}).4{ch 'C'} (0.3{lr} 1.2{lr}).8 3.2{lr}.8 (3.6{lr} 3.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).4 |
+        - id: a2
+          title: "The answer"
+          tex: |-
+            (3.5{lr} 0.1{lr}).4{ch 'C'} 0.1{lr}.4 (3.5{lr} 1.1{lr}).4 3.1{lr}.4 | (3.6{lr} 3.1{lr}).4{ch 'G'} 1.1{lr}.4 (3.6{lr} 0.1{lr}).4 3.2{lr}.4 | (3.5{lr} 1.2{lr}).4{ch 'C'} 1.2{lr}.4 (3.5{lr} 3.2{lr}).4 0.1{lr}.4 | (3.6{lr} 3.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).8 1.2{lr}.8 (3.5{lr} 1.2{lr}).4{ch 'C'} (2.4{lr} 0.3{lr}).4 |
+        - id: bridge
+          title: "Middle"
+          tex: |-
+            (3.6{lr} 3.2{lr}).4{ch 'G'} 3.2{lr}.4 (3.5{lr} 0.1{lr}).4{ch 'C'} 1.2{lr}.4 | (3.6{lr} 3.2{lr}).4{ch 'G'} 0.1{lr}.8 1.1{lr}.8 (3.5{lr} 0.1{lr}).4{ch 'C'} 1.2{lr}.4 | (3.6{lr} 3.2{lr}).4{ch 'G'} 0.1{lr}.8 1.1{lr}.8 (0.6{lr} 0.1{lr}).4{ch 'E7'} 3.2{lr}.4 | (0.5{lr} 1.2{lr}).4{ch 'Am'} 3.2{lr}.4 (3.6{lr} 0.3{lr}).4{ch 'G'} (2.5{lr} 0.4{lr}).4 |
+        - id: a3
+          title: "Back again"
+          tex: |-
+            (3.5{lr} 0.1{lr}).4{ch 'C'} 0.1{lr}.4 (3.5{lr} 1.1{lr}).4 3.1{lr}.4 | (3.6{lr} 3.1{lr}).4{ch 'G'} 1.1{lr}.4 (3.6{lr} 0.1{lr}).4 3.2{lr}.4 | (3.5{lr} 1.2{lr}).4{ch 'C'} 1.2{lr}.4 (3.5{lr} 3.2{lr}).4 0.1{lr}.4 | (3.6{lr} 3.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).8 1.2{lr}.8 (3.5{lr} 1.2{lr}).4{ch 'C'} (2.4{lr} 0.3{lr}).4 |
+depths:
+  understand: ["song-structure"]
+  improvise: ["major-pentatonic"]
+  write: ["writing-melodies"]
+---
+
+## Overview
+
+The tune from the last movement of Beethoven's Ninth. He filled notebooks getting it this simple: five notes in a row, plus one low one. This is the complete tune, moved from D to C so it lies under your fingers. Beethoven brings the last line in a beat early, and we've kept that plain.
+
+## How it works
+
+The shape is **A A′ B A′**. The dash means "the same, with a different ending".
+
+| Line | Chords | In C |
+|---|---|---|
+| A | C – G – C – C G | I – V – I – I V |
+| A′ | C – G – C – G C | I – V – I – V I |
+| B | G C – G C – G E7 – Am G | V I – V I – V III7 – vi V |
+
+- **It moves by step.** In the whole A section there isn't a single jump. That's why a crowd can sing it.
+- **Question and answer.** The first line stops on D, over G. The second is the same until the very end, where it lands on C. One note is the difference between "and then?" and "the end".
+- **The B section jumps about.** It's livelier, with quick notes and leaps, and it ends on the lowest note of the tune.
+- **E7 is the surprise.** It's a [secondary dominant](/skills/secondary-dominants) that pulls to Am, for one dark moment before the sun comes out again.
+
+## Playing it: the tune, one note at a time
+
+Strings 1 and 2 nearly all the way, with one open string 3 at the end of the middle.
+
+<FullTab arrangement="tune" />
+
+### Practise the ending rhythm
+
+Long, short, long. The dot makes the first note last a beat and a half.
+
+<PracticeTab title="Practise the ending rhythm" arrangement="tune" part="a1" bars="3-4" speed={60} />
+
+### Practise the middle
+
+Two quick notes, then steps. Finish on open string 3.
+
+<PracticeTab title="Practise the middle" arrangement="tune" part="bridge" speed={50} />
+
+## Playing it: strummed, to sing along with
+
+Mostly one chord a bar. The middle has two.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="E7" frets="020100" fingers="020100" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<FullTab arrangement="strum" />
+
+### Practise the middle's chords
+
+G and C take turns, then E7 leads to Am.
+
+<PracticeTab title="Practise the middle's chords" arrangement="strum" part="bridge" speed={50} />
+
+## Playing it: solo guitar: tune, bass and chords together
+
+The bass plays on beats 1 and 3 with the tune on top. Hold each chord while the tune moves.
+
+<ChordRow>
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="E7" frets="020100" fingers="020100" />
+  <ChordDiagram name="Am" frets="x02210" fingers="002310" />
+</ChordRow>
+
+<FullTab arrangement="solo" />
+
+### Practise the first line with bass
+
+C and G share a trick: your ring finger moves from string 5 to string 6.
+
+<PracticeTab title="Practise the first line with bass" arrangement="solo" part="a1" speed={50} />
+
+### Practise the middle with bass
+
+Give yourself time for E7.
+
+<PracticeTab title="Practise the middle with bass" arrangement="solo" part="bridge" speed={40} />
+
+## Improvise on it
+
+Beethoven himself follows this tune with variations, so you're in good company.
+
+1. **Change the rhythm.** Keep the notes and swing them, or play each one twice.
+2. **Fill the steps.** Between two notes, add the one above.
+3. **Leave the tune.** Use the C [major pentatonic](/skills/major-pentatonic), and finish each four bars on D, then on C, as the tune does.
+
+<Fretboard scale="C major pentatonic" from={0} to={3} labels="intervals" />
+
+<PracticeTab title="Backing to improvise over" arrangement="strum" part="a1" speed={80} backing />
+
+## Write like it
+
+Use only five notes: C D E F G. Write four bars that move by step and stop on D. Play them again, but stop on C. You've written a question and an answer.

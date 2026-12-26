@@ -1,0 +1,186 @@
+---
+id: amazing-grace
+title: "Amazing Grace"
+artist: "Traditional (New Britain)"
+key: G major
+level: 2
+publicDomain:
+  collection: traditional
+  origin: "The tune was in print by 1829, and John Newton wrote the words in 1772"
+arrangements:
+  - id: tune
+    title: "The tune, one note at a time"
+    requires: ["one-finger-per-fret", "long-and-short-notes", "three-beats-in-a-bar", "strumming-eighth-notes"]
+    fullTab:
+      setup: '\tempo 90 \ts 3 4'
+      hand: fret 1
+      speed: 70
+      parts:
+        - id: line-1
+          title: "First line"
+          tex: |-
+            r.2 0.4.4 | 0.3.2{ch 'G'} 0.2.8 0.3.8 | 0.2.2 2.3.4 | 0.3.2{ch 'C'} 2.4.4 |
+            0.4.2{ch 'G'} 0.4.4 |
+        - id: line-2
+          title: "Second line"
+          tex: |-
+            0.3.2{ch 'G'} 0.2.8 0.3.8 | 0.2.2{ch 'Em'} 2.3.4 | 3.2.2{d ch 'D7'} | -.2.2 0.2.4 |
+        - id: line-3
+          title: "Third line"
+          tex: |-
+            3.2.2{ch 'G'} 0.2.8 0.3.8 | 0.2.2 2.3.4 | 0.3.2{ch 'C'} 2.4.4 | 0.4.2{ch 'G'} 0.4.4 |
+        - id: line-4
+          title: "Last line"
+          tex: |-
+            0.3.2{ch 'Em'} 0.2.8 0.3.8 | 0.2.2{ch 'D7'} 2.3.4 | 0.3.2{d ch 'G'} | -.3.2{d} |
+  - id: strum
+    title: "Strummed, to sing along with"
+    requires: ["three-beats-in-a-bar", "open-chord-g", "open-chord-c", "open-chord-em", "first-seventh-chords"]
+    fullTab:
+      setup: '\tempo 90 \ts 3 4'
+      hand: chord
+      speed: 70
+      parts:
+        - id: line-1
+          title: "First line"
+          tex: |-
+            r.4 r.4 r.4 | 3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} | 3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} | 3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} |
+            3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} |
+        - id: line-2
+          title: "Second line"
+          tex: |-
+            3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} | 0.6.4{ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} | 0.4.4{ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} | 0.4.4{ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} |
+        - id: line-3
+          title: "Third line"
+          tex: |-
+            3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} | 3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} | 3.5.4{ch 'C'} (2.4 0.3 1.2 0.1).4{bd} (2.4 0.3 1.2 0.1).4{bd} | 3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} |
+        - id: line-4
+          title: "Last line"
+          tex: |-
+            0.6.4{ch 'Em'} (2.5 2.4 0.3 0.2 0.1).4{bd} (2.5 2.4 0.3 0.2 0.1).4{bd} | 0.4.4{ch 'D7'} (0.4 2.3 1.2 2.1).4{bd} (0.4 2.3 1.2 2.1).4{bd} | 3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} | 3.6.4{ch 'G'} (2.5 0.4 0.3 0.2 3.1).4{bd} (2.5 0.4 0.3 0.2 3.1).4{bd} |
+  - id: solo
+    title: "Solo guitar: tune, bass and chords together"
+    requires: ["fingerpicking-patterns", "three-beats-in-a-bar", "open-chord-g", "open-chord-c", "open-chord-em", "first-seventh-chords"]
+    fullTab:
+      setup: '\tempo 90 \ts 3 4'
+      hand: chord
+      speed: 60
+      parts:
+        - id: line-1
+          title: "First line"
+          tex: |-
+            r.2 0.4{lr}.4 | (3.6{lr} 0.3{lr}).4{ch 'G'} (2.5{lr} 0.4{lr}).4 0.2{lr}.8 0.3{lr}.8 | (3.6{lr} 0.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).4 2.3{lr}.4 | (3.5{lr} 0.3{lr}).4{ch 'C'} 2.4{lr}.4 2.4{lr}.4 |
+            (3.6{lr} 0.4{lr}).4{ch 'G'} 2.5{lr}.4 0.4{lr}.4 |
+        - id: line-2
+          title: "Second line"
+          tex: |-
+            (3.6{lr} 0.3{lr}).4{ch 'G'} (2.5{lr} 0.4{lr}).4 0.2{lr}.8 0.3{lr}.8 | (0.6{lr} 0.2{lr}).4{ch 'Em'} (2.4{lr} 0.3{lr}).4 2.3{lr}.4 | (0.4{lr} 3.2{lr}).4{ch 'D7'} 2.3{lr}.4 2.3{lr}.4 | 0.4{lr}.4{ch 'D7'} 2.3{lr}.4 0.2{lr}.4 |
+        - id: line-3
+          title: "Third line"
+          tex: |-
+            (3.6{lr} 3.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).4 0.2{lr}.8 0.3{lr}.8 | (3.6{lr} 0.2{lr}).4{ch 'G'} (0.4{lr} 0.3{lr}).4 2.3{lr}.4 | (3.5{lr} 0.3{lr}).4{ch 'C'} 2.4{lr}.4 2.4{lr}.4 | (3.6{lr} 0.4{lr}).4{ch 'G'} 2.5{lr}.4 0.4{lr}.4 |
+        - id: line-4
+          title: "Last line"
+          tex: |-
+            (0.6{lr} 0.3{lr}).4{ch 'Em'} (2.5{lr} 2.4{lr}).4 0.2{lr}.8 0.3{lr}.8 | (0.4{lr} 0.2{lr}).4{ch 'D7'} 2.3{lr}.4 2.3{lr}.4 | (3.6{lr} 0.3{lr}).4{ch 'G'} (2.5{lr} 0.4{lr}).4 (2.5{lr} 0.4{lr}).4 | 3.6{lr}.4{ch 'G'} (2.5{lr} 0.4{lr}).4 (2.5{lr} 0.4{lr}).4 |
+depths:
+  understand: ["major-pentatonic"]
+  improvise: ["major-pentatonic"]
+  byEar: ["ear-melody-by-ear"]
+---
+
+## Overview
+
+Two and a half centuries old, and it still works at a church, a funeral or a football match. The whole tune uses five notes, and they're the ones every guitarist improvises with.
+
+## How it works
+
+| Line | Chords (one per bar) | In G |
+|---|---|---|
+| 1 | G – G – C – G | I – I – IV – I |
+| 2 | G – Em – D7 – D7 | I – vi – V7 – V7 |
+| 3 | G – G – C – G | I – I – IV – I |
+| 4 | Em – D7 – G – G | vi – V7 – I – I |
+
+- **Five notes.** G A B D E is the G [major pentatonic](/skills/major-pentatonic). It has no half steps, so nothing clashes. That's why it's so easy to sing, and to decorate.
+- **It rises like an arch.** Line 1 stays low. Line 2 climbs to the high D and holds it. Line 3 starts from up there and falls. Line 4 comes to rest.
+- **It leaves gaps.** Each line has a long note at the end. Singers fill those with little runs of their own, and so can you.
+- **The first note isn't on beat 1.** It leads in from beat 3, a *pickup*. So does every line after it.
+
+## Playing it: the tune, one note at a time
+
+It starts on beat 3. The quick pairs are a slide of the voice, so make them smooth.
+
+<FullTab arrangement="tune" />
+
+### Practise the turn
+
+A long G, a quick B and G, then a long B. This turn is the sound of the song.
+
+<PracticeTab title="Practise the turn" arrangement="tune" part="line-1" bars="2-3" speed={70} />
+
+### Practise the climb
+
+Up to the D, and hold it for five beats.
+
+<PracticeTab title="Practise the climb" arrangement="tune" part="line-2" speed={60} />
+
+## Playing it: strummed, to sing along with
+
+Bass note, strum, strum. Leave room for the singer.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+</ChordRow>
+
+<FullTab arrangement="strum" />
+
+### Practise the second line
+
+Em to D7 is the only new change.
+
+<PracticeTab title="Practise the second line" arrangement="strum" part="line-2" speed={60} />
+
+## Playing it: solo guitar: tune, bass and chords together
+
+The tune is in the middle of the guitar, so the bass is close underneath. Bring the tune out.
+
+<ChordRow>
+  <ChordDiagram name="G" frets="320003" fingers="320004" />
+  <ChordDiagram name="C" frets="x32010" fingers="032010" />
+  <ChordDiagram name="Em" frets="022000" fingers="023000" />
+  <ChordDiagram name="D7" frets="xx0212" fingers="000213" />
+</ChordRow>
+
+<FullTab arrangement="solo" />
+
+### Practise the first line with bass
+
+When the tune moves to string 4, your thumb takes string 5 or 6.
+
+<PracticeTab title="Practise the first line with bass" arrangement="solo" part="line-1" speed={50} />
+
+### Practise the long note
+
+The D rings while soft notes pulse beneath it.
+
+<PracticeTab title="Practise the long note" arrangement="solo" part="line-2" bars="2-4" speed={50} />
+
+## Improvise on it
+
+You already have every note you need: the scale *is* the tune.
+
+1. Play the tune, and fill each long note with two or three scale notes that lead to the next line.
+2. Slide into the first note of a line from two frets below.
+3. Now play only fills, and hear the tune in your head. That's how gospel and blues players start a solo.
+
+<Fretboard scale="G major pentatonic" from={0} to={4} labels="intervals" />
+
+<PracticeTab title="Backing to improvise over" arrangement="strum" part="line-1" bars="2-5" speed={80} backing />
+
+## By ear
+
+There are only five notes to choose from, so work this out in another key. Start on open string 5 for the pickup, and the first long note is D: string 4, open.
