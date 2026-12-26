@@ -1,0 +1,147 @@
+---
+id: fur-elise
+title: "Für Elise (the main theme)"
+artist: "Ludwig van Beethoven"
+key: A minor
+level: 2
+publicDomain:
+  collection: classical
+  origin: "Beethoven wrote it in 1810, and it was published in 1867"
+arrangements:
+  - id: tune
+    title: "The tune, one note at a time"
+    requires: ["one-finger-per-fret", "long-and-short-notes", "three-beats-in-a-bar", "strumming-eighth-notes"]
+    fullTab:
+      setup: '\tempo 140 \ts 3 4'
+      hand: fret 1
+      speed: 70
+      parts:
+        - id: theme-1
+          title: "The theme"
+          tex: |-
+            r.4 r.4 0.1.8 4.2.8 | 0.1.8{ch 'Am'} 4.2.8 0.1.8 0.2.8 3.2.8 1.2.8 | 2.3.4{ch 'Am'} r.8 3.5.8 2.4.8 2.3.8 | 0.2.4{ch 'E'} r.8 2.4.8 1.3.8 0.2.8 |
+            1.2.4{ch 'Am'} r.8 2.4.8 0.1.8 4.2.8 | 0.1.8{ch 'Am'} 4.2.8 0.1.8 0.2.8 3.2.8 1.2.8 | 2.3.4{ch 'Am'} r.8 3.5.8 2.4.8 2.3.8 | 0.2.4{ch 'E'} r.8 2.4.8 1.2.8 0.2.8 |
+            2.3.4{ch 'Am'} r.4 0.1.8 4.2.8 |
+        - id: theme-2
+          title: "The theme again"
+          tex: |-
+            0.1.8{ch 'Am'} 4.2.8 0.1.8 0.2.8 3.2.8 1.2.8 | 2.3.4{ch 'Am'} r.8 3.5.8 2.4.8 2.3.8 | 0.2.4{ch 'E'} r.8 2.4.8 1.3.8 0.2.8 | 1.2.4{ch 'Am'} r.8 2.4.8 0.1.8 4.2.8 |
+            0.1.8{ch 'Am'} 4.2.8 0.1.8 0.2.8 3.2.8 1.2.8 | 2.3.4{ch 'Am'} r.8 3.5.8 2.4.8 2.3.8 | 0.2.4{ch 'E'} r.8 2.4.8 1.2.8 0.2.8 | 2.3.4{ch 'Am'} r.8 0.2.8 1.2.8 3.2.8 |
+        - id: middle
+          title: "Middle"
+          tex: |-
+            0.1.4{d ch 'C'} 0.3.8 1.1.8 0.1.8 | 3.2.4{d ch 'G'} 3.4.8 0.1.8 3.2.8 | 1.2.4{d ch 'Am'} 2.4.8 3.2.8 1.2.8 | 0.2.4{ch 'E'} r.8 2.4.8 0.1.4 |
+            0.1.8{ch 'E'} 0.1.4 4.2.8 0.1.8 4.2.8 | 0.1.8{ch 'E'} 4.2.8 0.1.8 4.2.8 0.1.8 4.2.8 |
+        - id: theme-3
+          title: "Back to the theme"
+          tex: |-
+            0.1.8{ch 'Am'} 4.2.8 0.1.8 0.2.8 3.2.8 1.2.8 | 2.3.4{ch 'Am'} r.8 3.5.8 2.4.8 2.3.8 | 0.2.4{ch 'E'} r.8 2.4.8 1.3.8 0.2.8 | 1.2.4{ch 'Am'} r.8 2.4.8 0.1.8 4.2.8 |
+            0.1.8{ch 'Am'} 4.2.8 0.1.8 0.2.8 3.2.8 1.2.8 | 2.3.4{ch 'Am'} r.8 3.5.8 2.4.8 2.3.8 | 0.2.4{ch 'E'} r.8 2.4.8 1.2.8 0.2.8 | 2.3.2{d ch 'Am'} |
+  - id: two-voices
+    title: "With the left hand's part added"
+    requires: ["fingerpicking-patterns", "three-beats-in-a-bar"]
+    fullTab:
+      setup: '\tempo 140 \ts 3 4'
+      hand: fret 1
+      speed: 60
+      parts:
+        - id: theme-1
+          title: "The theme"
+          tex: |-
+            r.4 r.4 0.1{lr}.8 4.2{lr}.8 | 0.1{lr}.8{ch 'Am'} 4.2{lr}.8 0.1{lr}.8 0.2{lr}.8 3.2{lr}.8 1.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 3.5{lr}.8 2.4{lr}.8 2.3{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 1.3{lr}.8 2.4{lr}.8 1.3{lr}.8 0.2{lr}.8 |
+            (1.2{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 2.4{lr}.8 0.1{lr}.8 4.2{lr}.8 | 0.1{lr}.8{ch 'Am'} 4.2{lr}.8 0.1{lr}.8 0.2{lr}.8 3.2{lr}.8 1.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 3.5{lr}.8 2.4{lr}.8 2.3{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 1.3{lr}.8 2.4{lr}.8 1.2{lr}.8 0.2{lr}.8 |
+            (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 r.8 0.1{lr}.8 4.2{lr}.8 |
+        - id: theme-2
+          title: "The theme again"
+          tex: |-
+            0.1{lr}.8{ch 'Am'} 4.2{lr}.8 0.1{lr}.8 0.2{lr}.8 3.2{lr}.8 1.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 3.5{lr}.8 2.4{lr}.8 2.3{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 1.3{lr}.8 2.4{lr}.8 1.3{lr}.8 0.2{lr}.8 | (1.2{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 2.4{lr}.8 0.1{lr}.8 4.2{lr}.8 |
+            0.1{lr}.8{ch 'Am'} 4.2{lr}.8 0.1{lr}.8 0.2{lr}.8 3.2{lr}.8 1.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 3.5{lr}.8 2.4{lr}.8 2.3{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 1.3{lr}.8 2.4{lr}.8 1.2{lr}.8 0.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 0.2{lr}.8 1.2{lr}.8 3.2{lr}.8 |
+        - id: middle
+          title: "Middle"
+          tex: |-
+            (0.1{lr} 3.5{lr}).8{ch 'C'} 0.3{lr}.8 1.2{lr}.8 0.3{lr}.8 1.1{lr}.8 0.1{lr}.8 | (3.2{lr} 3.6{lr}).8{ch 'G'} 0.4{lr}.8 0.3{lr}.8 3.4{lr}.8 0.1{lr}.8 3.2{lr}.8 | (1.2{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 2.4{lr}.8 3.2{lr}.8 1.2{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 r.8 2.4{lr}.8 0.1{lr}.4 |
+            0.1{lr}.8{ch 'E'} 0.1{lr}.4 4.2{lr}.8 0.1{lr}.8 4.2{lr}.8 | 0.1{lr}.8{ch 'E'} 4.2{lr}.8 0.1{lr}.8 4.2{lr}.8 0.1{lr}.8 4.2{lr}.8 |
+        - id: theme-3
+          title: "Back to the theme"
+          tex: |-
+            0.1{lr}.8{ch 'Am'} 4.2{lr}.8 0.1{lr}.8 0.2{lr}.8 3.2{lr}.8 1.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 3.5{lr}.8 2.4{lr}.8 2.3{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 1.3{lr}.8 2.4{lr}.8 1.3{lr}.8 0.2{lr}.8 | (1.2{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 2.4{lr}.8 0.1{lr}.8 4.2{lr}.8 |
+            0.1{lr}.8{ch 'Am'} 4.2{lr}.8 0.1{lr}.8 0.2{lr}.8 3.2{lr}.8 1.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.8 3.5{lr}.8 2.4{lr}.8 2.3{lr}.8 | (0.2{lr} 0.6{lr}).8{ch 'E'} 2.4{lr}.8 1.3{lr}.8 2.4{lr}.8 1.2{lr}.8 0.2{lr}.8 | (2.3{lr} 0.5{lr}).8{ch 'Am'} 2.4{lr}.8 2.3{lr}.2 |
+depths:
+  understand: ["why-major-and-minor-sound-different"]
+  improvise: ["minor-pentatonic-box-1"]
+  byEar: ["ear-major-vs-minor"]
+---
+
+## Overview
+
+The most famous piano piece in the world, and most of it falls neatly onto open strings. This is the complete main theme, the part everyone knows. The piano piece also has two faster episodes between the themes, and we've left those out.
+
+We've written it in 3/4 with eighth notes. Piano music shows it in 3/8 with sixteenths, which sounds the same.
+
+## How it works
+
+| Section | Harmony (one per bar) | In A minor |
+|---|---|---|
+| Theme | Am – Am – E – Am – Am – Am – E – Am | i – i – V – i – i – i – V – i |
+| Middle | C – G – Am – E – E – E | III – VII – i – V – V – V |
+
+- **It starts by dithering.** E and D♯ are one fret apart, and they go back and forth without choosing. You don't know the key until A minor arrives.
+- **Two chords do everything.** Am and E, each spread out one note at a time from the bottom up. That's an [arpeggio](/skills/arpeggio-picking).
+- **D♯ isn't in the key.** Neither is the G♯ in the E chord. Both are one fret below an important note, and lean up into it: D♯ to E, G♯ to A.
+- **The middle opens a window.** C and G are major, so for two bars the sun is out. Then it sinks to E and gets stuck on the dithering notes for longer than you expect. That wait is what makes the return so good.
+
+## Playing it: the tune, one note at a time
+
+One position, open strings wherever possible. D♯ is string 2, fret 4, with your little finger.
+
+<FullTab arrangement="tune" />
+
+### Practise the famous bit
+
+Alternate strings 1 and 2, and let the open string ring.
+
+<PracticeTab title="Practise the famous bit" arrangement="tune" part="theme-1" bars="1-3" speed={60} />
+
+### Practise the middle
+
+Each bar has a long high note, then three quick ones. The low note steps down each time.
+
+<PracticeTab title="Practise the middle" arrangement="tune" part="middle" bars="1-3" speed={50} />
+
+## Playing it: with the left hand's part added
+
+On the piano the left hand answers the tune with a rolling chord. Here your thumb does it, in the gaps.
+
+<FullTab arrangement="two-voices" />
+
+### Practise the A minor bar
+
+Bass and tune together, then roll up through the chord. Let it all ring.
+
+<PracticeTab title="Practise the A minor bar" arrangement="two-voices" part="theme-1" bars="2-3" speed={50} />
+
+### Practise the E bar
+
+The same roll, from open string 6. Your index finger is on G♯.
+
+<PracticeTab title="Practise the E bar" arrangement="two-voices" part="theme-1" bars="4-5" speed={50} />
+
+### Practise the middle with bass
+
+A new bass note for each bar: C, G, A, E.
+
+<PracticeTab title="Practise the middle with bass" arrangement="two-voices" part="middle" bars="1-4" speed={40} />
+
+## Improvise on it
+
+Steal the two ideas: the dither and the roll.
+
+1. **Dither** on any note of the A [minor pentatonic](/skills/minor-pentatonic-box-1): go down one fret and back, a few times, then move on.
+2. **Roll** up a chord: Am is A C E, and E is E G♯ B. Hold the shape and pick it from low to high.
+3. Alternate them: two bars of dithering, one bar of roll. Make the listener wait.
+
+<Fretboard scale="A minor pentatonic" from={5} to={8} labels="intervals" />
+
+## By ear
+
+Sing the first note and the second. They're a half step apart, the smallest distance there is. Now listen for where the middle turns major, and where it turns back.

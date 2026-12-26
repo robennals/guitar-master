@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'vitest';
+import { fullTabTex, practiceTab } from '@/content/full-tab';
+import type { FullTab, SongMeta } from '@/content/types';
 import { validateContent } from '@/content/validate';
 import { checkTex } from '@/music/tex';
 import { LESSON, makeContent } from '../helpers/content';
@@ -100,5 +102,48 @@ describe('checkTex', () => {
   });
   test('accepts text labels after the duration, even when a word in them looks like a note effect', () => {
     expect(checkTex("\\tempo 80 . 0.4.8{txt 'Hold D, then b string'} 3.2.8 2.1.4 r.2 |")).toBeNull();
+  });
+});
+
+describe('full tabs', () => {
+  const fullTab = {
+    setup: '\\tempo 90 \\ts 3 4',
+    hand: 'fret 1',
+    parts: [{ id: 'verse', title: 'Verse', tex: '0.1.2{d} | 1.1.2{d} |' }, { id: 'chorus', title: 'Chorus', hand: 'fret 3', tex: '3.1.2{d} |' }],
+  };
+  const page = '<FullTab arrangement="tune" />';
+  const publicDomain = { collection: 'carols' as const, origin: 'Printed in 1700' };
+  const song = (tab: Partial<FullTab> = {}, extra: Partial<SongMeta> = {}) =>
+    makeContent({}, [{ id: 's', body: page, publicDomain, arrangements: [{ id: 'tune', title: 'T', requires: [], tabs: [], fullTab: { ...fullTab, ...tab } }], ...extra }]);
+
+  test('the whole song names each part, and a part or a few bars can be cut from it', () => {
+    const s = song().songs.get('s')!;
+    expect(fullTabTex(fullTab)).toBe('\\tempo 90 \\ts 3 4 . \\section "Verse" 0.1.2{d} | 1.1.2{d} | \\section "Chorus" 3.1.2{d} |');
+    expect(practiceTab(s, { arrangement: 'tune', part: 'verse', bars: '2' })).toEqual({ tex: '\\tempo 90 \\ts 3 4 . 1.1.2{d} |', hand: 'fret 1' });
+    expect(practiceTab(s, { arrangement: 'tune', part: 'chorus' }).hand).toBe('fret 3');
+    expect(validateContent(song())).toEqual([]);
+  });
+
+  test('only songs nobody owns can have one, and they must', () => {
+    expect(validateContent(song({}, { publicDomain: undefined }))).toEqual([expect.stringContaining('only a song with publicDomain')]);
+    const without = song({}, { body: 'x', arrangements: [{ id: 'tune', title: 'T', requires: [], tabs: [] }] });
+    expect(validateContent(without)).toEqual([expect.stringContaining('needs a fullTab')]);
+  });
+
+  test('the page has to show it, and can only practise bars it has', () => {
+    expect(validateContent(song({}, { body: 'x' }))).toEqual([expect.stringContaining('never shows')]);
+    const practising = (props: string) => validateContent(song({}, { body: `${page}\n\n<PracticeTab title="t" ${props} />` }));
+    expect(practising('arrangement="tune" part="verse" bars="1-2"')).toEqual([]);
+    expect(practising('arrangement="tune" part="verse" bars="2-3"')).toEqual([expect.stringContaining('Bars "2-3"')]);
+    expect(practising('arrangement="tune" part="verse" bars="last"')).toEqual([expect.stringContaining('Bars "last"')]);
+    expect(practising('arrangement="tune" part="solo"')).toEqual([expect.stringContaining('no part "solo"')]);
+    expect(practising('arrangement="strum" part="verse"')).toEqual([expect.stringContaining('no arrangement "strum"')]);
+  });
+
+  test('every bar has to add up, and settings belong in setup', () => {
+    const verse = (tex: string) => validateContent(song({ parts: [{ id: 'verse', title: 'Verse', tex }] }));
+    expect(verse('0.1.2{d} | 1.1.2 |')).toEqual([expect.stringContaining('bar 2 lasts 2 quarter notes, not 3')]);
+    expect(verse('0.1.2{d} | \\ts 2 4 1.1.2 |')).toEqual([expect.stringContaining('changes a setting')]);
+    expect(verse('0.1.2{d} | 9.9.2{d} |')).toEqual([expect.stringContaining('full tab "tune"')]);
   });
 });

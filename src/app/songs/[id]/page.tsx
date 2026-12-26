@@ -6,6 +6,7 @@ import { SongCover } from '@/components/SongCover';
 import { renderMdx } from '@/lib/mdx';
 import { numeralsText, progressionsForSong } from '@/progressions/book';
 import { SongParts } from './SongParts';
+import { songComponents } from './song-tabs';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const song = loadContent().songs.get((await params).id);
@@ -26,6 +27,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
           <p className="text-sm font-semibold tracking-wide text-stone-500 uppercase">Level {song.level} · Key of {song.key}</p>
           <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight sm:text-5xl">{song.title}</h1>
           <p className="mt-1 text-xl text-stone-600">{song.artist}</p>
+          {song.publicDomain && <p className="mt-1 text-sm text-stone-500">{song.publicDomain.origin}. Nobody owns it now, so the full tab is here.</p>}
         </div>
       </div>
       <div className="mb-10 flex flex-wrap gap-2 text-sm">
@@ -55,7 +57,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
       {song.outline ? (
         <p className="mt-8 rounded-2xl border border-dashed border-stone-300 p-6 text-stone-600">Write-up coming soon.</p>
       ) : (
-        <div className="prose prose-stone prose-lg prose-code:before:content-none prose-code:after:content-none mt-10 max-w-none">{await renderMdx(song.body)}</div>
+        <div className="prose prose-stone prose-lg prose-code:before:content-none prose-code:after:content-none mt-10 max-w-none">{await renderMdx(song.body, songComponents(song))}</div>
       )}
     </main>
   );

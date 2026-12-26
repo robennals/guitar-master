@@ -87,6 +87,35 @@ test('song pages show arrangements and links', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Songs' })).toBeVisible();
 });
 
+test('a song nobody owns plays from start to finish, and in parts', async ({ page }) => {
+  await page.goto('/songs');
+  await expect(page.getByRole('link', { name: /^Silent Night/ })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Full tabs' }).click();
+  await expect(page.getByRole('heading', { name: 'Christmas carols' })).toBeVisible();
+  // A search finds songs in the other section too.
+  await page.getByLabel('Search songs or artists').fill('radiohead');
+  await expect(page.getByRole('link', { name: /^Creep/ })).toBeVisible();
+  await page.getByLabel('Search songs or artists').fill('silent');
+  await page.getByRole('link', { name: /^Silent Night/ }).click();
+  await page.getByRole('link', { name: 'Play the full tab ↓' }).first().click();
+
+  const whole = page.locator('#full-tab-tune');
+  await expect(whole).toBeInViewport();
+  await whole.getByRole('button', { name: 'Play', exact: true }).click({ timeout: 30_000 });
+  const tab = whole.locator('.overflow-x-auto', { has: page.locator('.at-surface') });
+  await expect.poll(() => tab.evaluate((el) => el.scrollLeft), { timeout: 20_000 }).toBeGreaterThan(50);
+  await whole.getByRole('button', { name: 'Pause' }).click();
+  // Bars are only drawn as they come into view, so go to where the last part starts. Pausing scrolls back to the cursor, so keep trying.
+  await expect(async () => {
+    await tab.evaluate((el) => el.scrollTo({ left: el.scrollWidth * 0.6 }));
+    await expect(whole.getByText('Sleep in heavenly peace')).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+
+  const part = page.locator('figure').filter({ hasText: 'Practise the rocking bar' });
+  await expect(part.locator('.at-surface')).toBeAttached();
+  await expect(part.getByText('Sleep in heavenly peace')).toHaveCount(0);
+});
+
 test('searching narrows the song and skill lists', async ({ page }) => {
   await page.goto('/songs');
   await expect(page.getByRole('link', { name: /^Blackbird/ })).toBeVisible();

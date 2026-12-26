@@ -5,7 +5,7 @@ frontmatter that places it in the tree, then a body of Markdown plus
 interactive widgets. A lesson teaches one skill as a run of **cards** that each
 fill the screen: mostly exercises, with short explanations between them. Song
 pages analyse a song and teach its core ideas, but never reproduce its full tab
-or lyrics. Run
+or lyrics, unless [nobody owns it](#songs-with-full-tabs). Run
 `heavy run -- pnpm test` after every change: it checks every link between
 files and parses every tab snippet.
 
@@ -295,6 +295,50 @@ tab of that part, so the song isn't listed as chords only.
 Skills are **general**, never song-specific: a song points at shared skills
 ("borrowed chords"), and what's special about the song goes in its body.
 
+### Songs with full tabs
+
+A song **nobody owns** has its full tab on the page, and is listed under
+[Full tabs](/songs/full-tabs) instead of with the famous songs. Set
+`publicDomain`, and give every arrangement a `fullTab` in place of `tabs`:
+
+```yaml
+publicDomain:
+  collection: carols           # carols, classical, traditional or popular
+  origin: "Franz Gruber wrote the tune in 1818"   # shown on the page, so no full stop
+arrangements:
+  - id: tune
+    title: "The tune, one note at a time"
+    requires: ["one-finger-per-fret", "long-and-short-notes"]
+    fullTab:
+      setup: '\tempo 90 \ts 3 4'  # settings for the whole song; none can change partway
+      hand: fret 1             # as on a TabPlayer; a part can have its own
+      speed: 70                # optional, % of tempo to start at
+      parts:                   # in the order they're played; a repeat is written out
+        - id: opening
+          title: "Silent night"
+          tex: |-
+            0.3.4{d ch 'C'} 2.3.8 0.3.4 | 2.4.2{d} |
+```
+
+Its body can use two more widgets:
+
+| Widget | Props | Use for |
+|---|---|---|
+| `<FullTab arrangement="tune" />` | `arrangement` | The whole song, with its parts named above the tab. Every arrangement's "Playing it" section needs one. |
+| `<PracticeTab title="Practise the climb" arrangement="tune" part="ending" bars="1-4" speed={60} />` | `title`, `arrangement`, `part`; `bars` within the part (default all of it); `speed` (default 60); `backing` (chords to improvise over) | Practising a hard bit, on a loop. It's cut from the full tab, so the two always match. Say what's hard about it above. |
+
+- **Be sure nobody owns it.** The tune has to be out of copyright both in the US
+  (published over 95 years ago) and where copyright lasts 70 years after the writer's
+  death. A traditional tune can still be owned if someone collected or arranged it
+  recently: the *Scarborough Fair* everyone knows was first written down in 1947, so
+  it's left out. Make our own arrangement, never a copy of a modern one.
+- **Check the notes against a published score**, such as
+  [Mutopia](https://www.mutopiaproject.org), and say on the page what we changed or left out.
+- **Fill every bar.** Start a pickup bar with rests. The tests check that each bar adds up.
+- **The page shape is the same,** with "How it works" for the key, the chords and why it
+  sounds like that, and "Improvise on it" with ideas taken from the song itself and a
+  `backing` loop.
+
 ### Song page shape
 
 1. **Overview** — what the song is and what it teaches.
@@ -311,6 +355,8 @@ Skills are **general**, never song-specific: a song points at shared skills
    the sources disagreed on.
 
 ### Copyright rules (strict)
+
+These are for songs somebody owns, which is any without `publicDomain`.
 
 - **Allowed:** the song's chord progression and strumming rhythm; our own
   simplified version of the song's core riff (a bar or two); our analysis.

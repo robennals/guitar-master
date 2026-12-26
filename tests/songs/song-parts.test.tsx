@@ -3,6 +3,8 @@ import { expect, test, vi } from 'vitest';
 import { CatalogProvider } from '@/components/CatalogProvider';
 import { buildCatalog } from '@/content/catalog';
 import { ProgressProvider } from '@/progress/ProgressProvider';
+import { SongListView, type SongSection } from '@/app/songs/SongListView';
+import { songComponents } from '@/app/songs/[id]/song-tabs';
 import { SongParts } from '@/app/songs/[id]/SongParts';
 import { makeContent } from '../helpers/content';
 
@@ -33,4 +35,58 @@ test("each way to play a song links only to its own tabs; depths link to none", 
   // Chords no lesson teaches are named on the way to play that needs them.
   expect(cards[0]).toContain('D6/9');
   expect(cards[1]).not.toContain('New chords');
+});
+
+const tune = {
+  id: 'tune', title: 'The tune', requires: ['a'], tabs: [],
+  fullTab: {
+    setup: '\\tempo 90 \\ts 3 4', hand: 'fret 1', speed: 70,
+    parts: [{ id: 'verse', title: 'Verse', tex: '0.1.2{d} | 1.1.2{d} |' }, { id: 'chorus', title: 'Chorus', tex: '3.1.2{d} |' }],
+  },
+};
+const origin = 'Printed in 1700';
+
+test('a song nobody owns leads to its full tab on the page, and its tab stays out of the catalog', () => {
+  const content = makeContent({ a: [] }, [{ id: 's', arrangements: [tune], publicDomain: { collection: 'traditional', origin } }]);
+  const catalog = buildCatalog(content);
+  expect(JSON.stringify(catalog)).not.toContain('tempo');
+  const html = renderToStaticMarkup(
+    <CatalogProvider catalog={catalog}>
+      <ProgressProvider account={null}><SongParts songId="s" newChords={{ tune: [] }} /></ProgressProvider>
+    </CatalogProvider>,
+  );
+  expect(html).toContain('href="#full-tab-tune"');
+  expect(html).not.toContain('↗');
+});
+
+test('a song page can play the whole song, a part of it, or a backing to improvise over', () => {
+  const song = makeContent({ a: [] }, [{ id: 's', title: 'Old Tune', arrangements: [tune], publicDomain: { collection: 'traditional', origin } }]).songs.get('s')!;
+  const { FullTab, PracticeTab } = songComponents(song);
+  const whole = renderToStaticMarkup(<FullTab arrangement="tune" />);
+  expect(whole).toContain('id="full-tab-tune"');
+  expect(whole).toContain('Old Tune: the whole thing');
+  expect(whole).toContain('70%');
+  const part = renderToStaticMarkup(<PracticeTab title="Just the chorus" arrangement="tune" part="chorus" />);
+  expect(part).toContain('Just the chorus');
+  expect(part).toContain('60%');
+  expect(part).toContain('Listen');
+  expect(renderToStaticMarkup(<PracticeTab title="Backing" arrangement="tune" part="verse" backing />)).not.toContain('Listen');
+});
+
+test('the song list keeps songs with full tabs in their own section, under the kind of song they are', () => {
+  const content = makeContent({ a: [] }, [
+    { id: 'famous', title: 'Famous Song' },
+    { id: 'old', title: 'Old Tune', arrangements: [tune], publicDomain: { collection: 'carols', origin } },
+  ]);
+  const list = (section: SongSection) =>
+    renderToStaticMarkup(
+      <CatalogProvider catalog={buildCatalog(content)}>
+        <ProgressProvider account={null}><SongListView section={section} /></ProgressProvider>
+      </CatalogProvider>,
+    );
+  expect(list('famous')).toContain('Famous Song');
+  expect(list('famous')).not.toContain('Old Tune');
+  expect(list('full-tabs')).toContain('Christmas carols');
+  expect(list('full-tabs')).toContain('Old Tune');
+  expect(list('full-tabs')).not.toContain('Famous Song');
 });

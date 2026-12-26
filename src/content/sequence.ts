@@ -1,5 +1,6 @@
 import { handProblem, pickedFrets } from '@/music/hand';
 import { topoOrder } from '@/tree/state';
+import { fullTabTex } from './full-tab';
 import type { TestPart } from './level-test';
 import type { Content, SkillMeta, SongMeta } from './types';
 import { extractTex } from './validate';
@@ -35,7 +36,8 @@ export function songErrors(c: Content): string[] {
       return [`${song.id}: Has ${sections.length} "## Playing it" sections for ${song.arrangements.length} arrangements`];
     return song.arrangements.flatMap((a, i) => {
       const known = topoOrder(c, a.requires).flatMap((id) => c.skills.get(id) ?? []);
-      return [...techniqueErrors(sections[i], known), ...labelErrors(sections[i]), ...handErrors(sections[i])].map((e) => `${song.id}/${a.id}: ${e}`);
+      const source = a.fullTab ? `${sections[i]}\n\n${tabSource(a.title, a.fullTab.hand, fullTabTex(a.fullTab))}` : sections[i];
+      return [...techniqueErrors(source, known), ...labelErrors(source), ...handErrors(source)].map((e) => `${song.id}/${a.id}: ${e}`);
     });
   });
 }
@@ -55,8 +57,13 @@ export function levelTestErrors(c: Content, tests: TestPart[][]): string[] {
 function testSource(part: TestPart): string {
   const shown = [part.title, part.proves];
   if (part.kind === 'questions') shown.push(...part.questions.flatMap((q) => [q.ask, ...q.answers]));
-  if (part.kind === 'tab') shown.push(`<TabPlayer title="${part.title}"${part.hand ? ` hand="${part.hand}"` : ''} tex="${part.tex}" />`);
+  if (part.kind === 'tab') shown.push(tabSource(part.title, part.hand, part.tex));
   return shown.join('\n\n');
+}
+
+function tabSource(title: string, hand: string | undefined, tex: string): string {
+  // A section's name is in double quotes, which would end the attribute.
+  return `<TabPlayer title="${title}"${hand ? ` hand="${hand}"` : ''} tex="${tex.replace(/\\section "[^"]*"/g, '')}" />`;
 }
 
 function playingSections(song: SongMeta): string[] {

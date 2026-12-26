@@ -1,8 +1,9 @@
-import type { Content, SkillMeta, SongMeta } from './types';
+import type { Arrangement, Content, SkillMeta, SongMeta } from './types';
 
-/** What client pages need about a skill or song: everything except the lesson text and file path. */
+/** What client pages need about a skill or song: everything except the lesson text, full tabs and file path. */
 export type SkillSummary = Omit<SkillMeta, 'body' | 'filePath'>;
-export type SongSummary = Omit<SongMeta, 'body' | 'filePath'>;
+export type ArrangementSummary = Omit<Arrangement, 'fullTab'>;
+export type SongSummary = Omit<SongMeta, 'body' | 'filePath' | 'arrangements'> & { arrangements: ArrangementSummary[] };
 
 export interface Catalog {
   /** What each level is called, from level 0. */
@@ -15,6 +16,9 @@ export function buildCatalog(c: Content): Catalog {
   return {
     levels: c.levels,
     skills: [...c.skills.values()].map(({ body: _b, filePath: _f, ...s }) => s),
-    songs: [...c.songs.values()].map(({ body: _b, filePath: _f, ...s }) => s),
+    songs: [...c.songs.values()].map(({ body: _b, filePath: _f, arrangements, ...s }) => ({
+      ...s,
+      arrangements: arrangements.map(({ fullTab: _t, ...a }) => a),
+    })),
   };
 }

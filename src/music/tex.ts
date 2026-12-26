@@ -38,3 +38,17 @@ export function checkTex(tex: string): string | null {
       .join('; ');
   }
 }
+
+/** Finds a bar whose notes don't add up to its time signature, which alphaTab plays without complaint. */
+export function unevenBar(tex: string): string | null {
+  const importer = new alphaTab.importer.AlphaTexImporter();
+  importer.initFromString(tex, new alphaTab.Settings());
+  for (const { bars } of importer.readScore().tracks.flatMap((t) => t.staves)) {
+    for (const { index, masterBar, voices } of bars) {
+      const length = voices[0].beats.reduce((sum, beat) => sum + beat.playbackDuration, 0);
+      const full = masterBar.calculateDuration();
+      if (length !== full) return `bar ${index + 1} lasts ${length / 960} quarter notes, not ${full / 960}`;
+    }
+  }
+  return null;
+}

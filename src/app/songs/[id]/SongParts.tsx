@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useCatalog } from '@/components/CatalogProvider';
+import { fullTabAnchor } from '@/content/full-tab';
 import { DEPTHS, DEPTH_LABELS, type Link as TabLink } from '@/content/types';
 import { useProgress } from '@/progress/ProgressProvider';
 import { songPartProgress } from '@/tree/state';
 
 /**
  * The ways to play a song (easiest first) and the ways to go deeper, each with its skills and a "done" toggle.
- * Each way to play it links to full tabs that need only its listed skills, and names the chords (`newChords`, by
+ * Each way to play it links to full tabs, here or elsewhere, that need only its listed skills, and names the chords (`newChords`, by
  * arrangement) that no lesson teaches first, so it never looks playable without them.
  */
 export function SongParts({ songId, newChords }: { songId: string; newChords: Record<string, string[]> }) {
@@ -16,7 +17,7 @@ export function SongParts({ songId, newChords }: { songId: string; newChords: Re
   const song = songs.get(songId)!;
   const isTarget = (part: string) => snapshot.targets.some((t) => t.songId === songId && t.part === part);
 
-  const Part = ({ part, title, requires, tabs = [], doneLabel }: { part: string; title: string; requires: string[]; tabs?: TabLink[]; doneLabel: string }) => {
+  const Part = ({ part, title, requires, tabs = [], fullTabHref, doneLabel }: { part: string; title: string; requires: string[]; tabs?: TabLink[]; fullTabHref?: string; doneLabel: string }) => {
     const p = songPartProgress(done, requires);
     const partDone = songDone.has(`${songId}:${part}`);
     return (
@@ -50,6 +51,11 @@ export function SongParts({ songId, newChords }: { songId: string; newChords: Re
             ))}
           </ul>
         )}
+        {fullTabHref && (
+          <a className="mt-3 inline-block rounded-full bg-amber-500 px-4 py-2 text-sm font-semibold text-stone-950 transition hover:bg-amber-400" href={fullTabHref}>
+            Play the full tab ↓
+          </a>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
@@ -82,7 +88,7 @@ export function SongParts({ songId, newChords }: { songId: string; newChords: Re
         <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight">Ways to play it</h2>
         <ol className="space-y-3">
           {song.arrangements.map((a) => (
-            <Part key={a.id} part={a.id} title={a.title} requires={a.requires} tabs={a.tabs} doneLabel="I can play this" />
+            <Part key={a.id} part={a.id} title={a.title} requires={a.requires} tabs={a.tabs} fullTabHref={song.publicDomain && `#${fullTabAnchor(a.id)}`} doneLabel="I can play this" />
           ))}
         </ol>
       </section>

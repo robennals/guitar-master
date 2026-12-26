@@ -1,9 +1,10 @@
-import type { Arrangement, Depth } from '@/content/types';
+import type { ArrangementSummary } from '@/content/catalog';
+import type { Depth } from '@/content/types';
 
 /** Just the parts of the content the tree rules need, so client pages can pass summaries. */
 export interface TreeContent {
   skills: Map<string, { id: string; requires: string[] }>;
-  songs: Map<string, { id: string; unlocksAfter: string[]; arrangements: Arrangement[]; depths: Record<Depth, string[]> }>;
+  songs: Map<string, { id: string; unlocksAfter: string[]; arrangements: ArrangementSummary[]; depths: Record<Depth, string[]> }>;
 }
 
 export type SkillState = 'done' | 'available' | 'locked';
@@ -96,7 +97,7 @@ export interface Unlocked<S> {
 export function unlockedBy<S extends { id: string; place: number; outline: boolean; requires: string[] }>(c: TreeContent, skills: Map<string, S>, done: Set<string>, skillId: string): Unlocked<S> {
   const before = new Set(done);
   before.delete(skillId);
-  const canPlay = (a: Arrangement, known: Set<string>) => a.requires.every((r) => known.has(r));
+  const canPlay = (a: ArrangementSummary, known: Set<string>) => a.requires.every((r) => known.has(r));
   return {
     lessons: nextLessons(c, skills, done).filter((s) => s.requires.includes(skillId)),
     songIds: [...c.songs.values()]
