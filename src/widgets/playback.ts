@@ -11,7 +11,7 @@ import { nextEvent } from './synth';
  *
  * A lesson has many players. Phones ration audio, and Safari may refuse to
  * start audio that wasn't made during a tap. So a player gets its audio when
- * Play is tapped, and gives it up when another player needs it.
+ * Play is tapped, and gives it up when another player, or a chord, needs it.
  *
  * Browsers can also stop a player's audio without saying so. The cursor follows
  * the audio, so the player looks frozen. When that happens it's paused, the
@@ -47,9 +47,26 @@ whenMicrophoneChanges(() => {
   onTaken();
 });
 
-/** A chord or snippet is about to sound. The player keeps its place, and carries on at the next Play. */
+/** Where players that made way for a chord had got to. */
+const places = new WeakMap<AlphaTabApi, number>();
+
+/**
+ * A chord or snippet is about to sound. The player keeps its place, and carries on at the next Play,
+ * but its audio is closed and not just paused: with a tab's audio still open, an iPhone can keep the chord silent.
+ */
 function makeWay(): void {
-  if (live?.api.playerState === 1) live.api.pause();
+  if (!live) return;
+  const { api, onTaken } = live;
+  if (api.playerState === 1) api.pause();
+  places.set(api, live.tick);
+  releaseAudio(api);
+  onTaken();
+}
+
+/** Stops a player, back at the start. */
+export function rewind(api: AlphaTabApi): void {
+  api.stop();
+  places.delete(api);
 }
 
 export interface Guitar {
@@ -62,7 +79,7 @@ interface PlayOptions {
   muted: boolean;
   /** Moves the player to where it should start, given where it had got to. Called once it has audio. */
   moveTo(tick: number): void;
-  /** Called if another player takes over, which stops this one. */
+  /** Called if another player, or a chord, takes over, which stops this one. */
   onTaken(): void;
   /** Called if the sound stops working, once the player is paused. `again` if new audio didn't fix it. */
   onStuck(again: boolean): void;
@@ -79,7 +96,8 @@ export async function playPause(api: AlphaTabApi, guitar: Guitar, opts: PlayOpti
   countPlay();
   takeAudio(makeWay);
   playInSilentMode();
-  const tick = live?.api === api ? live.tick : 0;
+  const tick = live?.api === api ? live.tick : (places.get(api) ?? 0);
+  places.delete(api);
   const fresh = live?.api !== api || live.broken || !audioRunning(api);
   let fault: AudioFault = 'failed';
   let player: LivePlayer | null = null;
