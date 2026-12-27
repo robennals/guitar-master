@@ -12,13 +12,13 @@ test('tab that plays is one scrolling line, while printed tab is broken into lin
   expect(playerSettings(alphaTab, { showTab: false, playable: false }).display.layoutMode).toBe('Page');
 });
 
-test('full-screen tab grows with the screen, within limits', () => {
-  expect(fullScreenScale(390, 844)).toBe(1.2); // phone, upright
-  expect(fullScreenScale(844, 390)).toBe(1.5); // phone, sideways
-  expect(fullScreenScale(844, 330)).toBe(1.4); // phone, sideways, with the browser's bars showing
-  expect(fullScreenScale(1024, 768)).toBe(1.9); // iPad, landscape
-  expect(fullScreenScale(1440, 900)).toBe(2.6); // laptop
-  expect(fullScreenScale(3000, 2000)).toBe(2.6);
+test('full-screen tab grows with the screen, but never too tall to see all of', () => {
+  const tabHeight = 150;
+  expect(fullScreenScale(370, 700, tabHeight)).toBe(1.2); // phone, upright
+  expect(fullScreenScale(780, 380, tabHeight)).toBeCloseTo(1.42); // phone, sideways
+  expect(fullScreenScale(780, 180, tabHeight)).toBe(1.2); // phone, sideways, with the browser's bars and tabs showing
+  expect(fullScreenScale(1000, 680, tabHeight)).toBeCloseTo(1.82); // iPad, landscape
+  expect(fullScreenScale(3000, 2000, tabHeight)).toBe(2.6);
 });
 
 test('tab on a lesson card fits the space it has, without getting huge', () => {

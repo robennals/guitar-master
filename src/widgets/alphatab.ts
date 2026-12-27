@@ -32,16 +32,23 @@ export interface PlayerOptions {
 const CHORD_NAME_SIZE = 14;
 const PHONE_SCALE = 1.25;
 
-/** How big tab is drawn inline in a lesson. */
-export const INLINE_SCALE = 0.95;
+/** How big tab is drawn before the space for it has been measured. */
+export const FIRST_SCALE = 1;
+
+/** How big tab is drawn on a page, among other things: enough to read while playing. */
+export function inlineScale(width: number): number {
+  if (width < 500) return PHONE_SCALE;
+  return Math.min(1.4, Math.max(1, width / 550));
+}
 
 /**
- * How big full-screen tab starts out: as large as the screen allows while
- * keeping a couple of bars in view and leaving room for the controls, so it
- * reads from across a room.
+ * How big full-screen tab is: as large as the space for it allows while keeping
+ * a couple of bars in view, so it reads from across a room, but never too tall
+ * to see all at once. `tabHeight` is its height before scaling, once that's known.
  */
-export function fullScreenScale(screenWidth: number, screenHeight: number): number {
-  return Math.round(Math.min(2.6, Math.max(1.2, Math.min(screenWidth / 550, screenHeight / 240))) * 10) / 10;
+export function fullScreenScale(width: number, height: number, tabHeight: number | null): number {
+  const widest = Math.min(2.6, Math.max(1.2, width / 550));
+  return tabHeight === null ? widest : Math.max(0.6, Math.min(widest, height / tabHeight));
 }
 
 /**
@@ -72,7 +79,7 @@ export function playerSettings(at: AlphaTab, opts: PlayerOptions) {
       // Tab that plays is one long line that scrolls past the cursor, so the next notes are always in view. Paper needs lines.
       layoutMode: playable && opts.showTab ? 'Horizontal' : 'Page',
       staveProfile: opts.notation ? 'ScoreTab' : 'Tab',
-      scale: opts.scale ?? INLINE_SCALE,
+      scale: opts.scale ?? FIRST_SCALE,
       // Left, top, right, bottom. On a phone held sideways every bit of height counts; the top leaves room for "Back to the start".
       padding: playable ? [35, 20, 35, 8] : [10, 4],
       // A note twice as long is drawn twice as wide, to go with `spaceByTime`. Paper keeps alphaTab's tighter default.

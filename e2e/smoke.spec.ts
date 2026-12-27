@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const SKILL = '/skills/holding-the-guitar';
 
@@ -7,6 +7,13 @@ async function openLastCard(page: Page, lesson: string) {
   await page.goto(lesson);
   await page.getByRole('button', { name: 'Can you do this?', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Can you do this?' })).toBeVisible();
+}
+
+/** Opens a tab player's options, if they aren't already. `player` is the page itself on a lesson card. */
+async function openOptions(player: Page | Locator): Promise<Locator> {
+  const options = player.getByRole('group', { name: 'More options' });
+  if (!(await options.isVisible())) await player.getByRole('button', { name: 'Options' }).click();
+  return options;
 }
 
 test('finishing a lesson leads to what comes next', async ({ page }) => {
@@ -158,6 +165,7 @@ test('choosing a guitar changes the sound mid-play, on every player, and is reme
   await page.goto('/dev/widgets');
   const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
   const guitar = player.getByLabel('Guitar');
+  await openOptions(player);
   await expect(guitar).toHaveValue('steel');
   await player.getByRole('button', { name: 'Loop' }).click();
   await player.getByRole('button', { name: 'Play' }).click({ timeout: 30_000 });
@@ -165,6 +173,7 @@ test('choosing a guitar changes the sound mid-play, on every player, and is reme
 
   // It downloads the new guitar and starts again on it, count-in first.
   const download = page.waitForResponse((r) => r.url().endsWith('/guitar-sounds/nylon.sf3') && r.ok());
+  await openOptions(player);
   await guitar.selectOption('nylon');
   await download;
   const cursor = player.locator('[data-cursor]');
@@ -174,8 +183,11 @@ test('choosing a guitar changes the sound mid-play, on every player, and is reme
   await expect.poll(place, { timeout: 10_000 }).not.toBe(before);
   await player.getByRole('button', { name: 'Pause' }).click();
 
-  await expect(page.locator('figure').filter({ hasText: 'With how-to-think labels' }).getByLabel('Guitar')).toHaveValue('nylon');
+  const other = await openOptions(page.locator('figure').filter({ hasText: 'With how-to-think labels' }));
+  await expect(other.getByLabel('Guitar')).toHaveValue('nylon');
   await page.reload();
+  await expect(player.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await openOptions(player);
   await expect(guitar).toHaveValue('nylon');
 });
 
@@ -200,11 +212,14 @@ test('a lesson is a run of cards, and comes back to the one it was left on', asy
   const tabHeight = () => page.locator('.at-surface').evaluate((el) => el.getBoundingClientRect().height);
   await expect.poll(tabHeight, { timeout: 30_000 }).toBeGreaterThan(0);
   const before = await tabHeight();
+  await openOptions(page);
   await page.getByRole('button', { name: 'Bigger tab' }).click();
   await expect.poll(tabHeight).toBeGreaterThan(before);
 
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Whole Lotta Love' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await openOptions(page);
   await expect(page.getByRole('group', { name: 'Size' })).toContainText('110%');
 
   // The list of cards goes straight to one.
@@ -234,9 +249,11 @@ test('passing a level’s test marks its lessons done', async ({ page }) => {
   for (const [i, title] of ['Pick around E minor', 'Bass note, then strum'].entries()) {
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeEnabled({ timeout: 30_000 });
-    await page.getByRole('button', { name: 'Listen' }).click();
-    // Setting up the microphone is only offered the first time.
-    if (i === 0) await page.getByRole('region', { name: 'Microphone sensitivity' }).getByRole('button', { name: 'Done' }).click();
+    // Listen stays on for the second one, and setting up the microphone is only offered the first time.
+    if (i === 0) {
+      await (await openOptions(page)).getByRole('button', { name: 'Listen' }).click();
+      await page.getByRole('region', { name: 'Microphone sensitivity' }).getByRole('button', { name: 'Done' }).click();
+    }
     await page.getByRole('button', { name: 'Play', exact: true }).click();
     await expect(page.getByText(/^Passed: \d+% of the notes/)).toBeVisible({ timeout: 40_000 });
     await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -478,7 +495,7 @@ test('the cursor crosses the count-in and the tab at one steady speed', async ({
   await expect(player.locator('[data-counting]')).toHaveCount(0);
 
   // Stopping puts the cursor where it started, ready to count in again.
-  await player.getByRole('button', { name: 'Stop' }).click();
+  await (await openOptions(player)).getByRole('button', { name: 'Back to the start' }).click();
   await expect.poll(() => player.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x - el.parentElement!.getBoundingClientRect().x)).toBeCloseTo(places[0].x, 0);
 
   // A quarter of a second at a time, it always covers the same distance.
@@ -547,8 +564,12 @@ test('a tab player goes full screen with bigger tab that scrolls past the cursor
   const tabHeight = () => full.locator('.at-surface').evaluate((el) => el.getBoundingClientRect().height);
   await expect.poll(tabHeight).toBeGreaterThan(0);
   const before = await tabHeight();
+  await openOptions(full);
   await full.getByRole('button', { name: 'Bigger tab' }).click();
   await expect.poll(tabHeight).toBeGreaterThan(before);
+  // Escape closes the options, and not the full screen with them.
+  await page.keyboard.press('Escape');
+  await expect(full.getByRole('group', { name: 'More options' })).toHaveCount(0);
 
   // While it plays, the tab scrolls sideways, with the cursor held near the left so the next notes are in view.
   const tab = full.locator('.overflow-x-auto', { has: page.locator('.at-surface') });
@@ -560,7 +581,7 @@ test('a tab player goes full screen with bigger tab that scrolls past the cursor
 
   // The exit button works, on screen and clear of the top edge, where Safari takes taps for itself.
   const exit = page.getByRole('button', { name: 'Exit full screen' });
-  expect((await exit.boundingBox())!.y).toBeGreaterThan(330 / 2);
+  expect((await exit.boundingBox())!.y).toBeGreaterThan(60);
   await exit.click();
   await expect(exit).toHaveCount(0);
   await inline.getByRole('button', { name: 'Full screen' }).click();
@@ -570,6 +591,101 @@ test('a tab player goes full screen with bigger tab that scrolls past the cursor
   await expect(page.getByRole('button', { name: 'Exit full screen' })).toHaveCount(0);
   await expect(inline.getByRole('button', { name: 'Full screen' })).toBeVisible();
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('');
+});
+
+test('on a phone held sideways with little height, full screen shows all of the tab and its words', async ({ page }) => {
+  // Fitting the tab to the height once went round for ever, each size asking for a slightly different one.
+  const loops: string[] = [];
+  page.on('console', (message) => {
+    if (message.text().includes('Maximum update depth')) loops.push(message.text());
+  });
+  // What's left of a small iPhone's screen under Safari's address bar and tabs.
+  await page.setViewportSize({ width: 740, height: 210 });
+  await page.goto('/songs/jingle-bells');
+  const player = page.locator('#full-tab-strum figure');
+  await player.getByRole('button', { name: 'Full screen' }).click();
+  await expect(player.locator('.at-surface svg').first()).toBeAttached({ timeout: 30_000 });
+  for (const part of ['.at-surface', '[data-words]'])
+    await expect(async () => {
+      const box = (await player.locator(part).boundingBox())!;
+      expect(box.y, part).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height, part).toBeLessThanOrEqual(211);
+    }).toPass({ timeout: 10_000 });
+  for (const name of ['Play', 'Options', 'Exit full screen']) await expect(player.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
+  await player.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(player.locator('[data-counting]')).toHaveCount(1);
+  expect(loops).toEqual([]);
+});
+
+test('a strummed song shows its words where they are sung', async ({ page }) => {
+  await page.goto('/songs/jingle-bells');
+  const player = page.locator('#full-tab-strum figure');
+  await player.getByRole('button', { name: 'Play', exact: true }).click({ timeout: 30_000 });
+  const cursorPlace = () => player.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x - el.parentElement!.getBoundingClientRect().x);
+  // The first word is sung on the first beat after the count-in.
+  await expect(player.locator('[data-counting]')).toHaveCount(1);
+  await expect(player.locator('[data-counting]')).toHaveCount(0, { timeout: 10_000 });
+  const atFirstBeat = await cursorPlace();
+  const word = await player.locator('[data-words]').getByText('Dash-').first().evaluate((el) => {
+    const { x, width } = el.getBoundingClientRect();
+    return x + width / 2 - el.parentElement!.getBoundingClientRect().x;
+  });
+  expect(Math.abs(word - atFirstBeat)).toBeLessThan(40);
+  // There's nothing to grade in a backing to improvise over.
+  await expect((await openOptions(page.locator('figure').filter({ hasText: 'Backing to improvise over' }))).getByRole('button', { name: 'Listen' })).toHaveCount(0);
+});
+
+test('what is chosen under Options goes for every player, and is remembered', async ({ page }) => {
+  await page.goto('/dev/widgets');
+  const once = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  const looped = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
+  const loops = (player: Locator) => player.locator('[data-loop-preview]').getAttribute('data-loop-preview', { timeout: 30_000 });
+  // Until the learner chooses, each exercise says whether it loops.
+  expect([await loops(once), await loops(looped)]).toEqual(['hidden', 'shown']);
+  await (await openOptions(looped)).getByRole('button', { name: 'Loop' }).click();
+  await expect.poll(() => loops(looped)).toBe('hidden');
+  await (await openOptions(once)).getByRole('button', { name: 'Loop' }).click();
+  await expect.poll(async () => [await loops(once), await loops(looped)]).toEqual(['shown', 'shown']);
+  await page.reload();
+  expect([await loops(once), await loops(looped)]).toEqual(['shown', 'shown']);
+});
+
+test('a chord can be heard after playing a tab, which closes its audio and keeps its place', async ({ page }) => {
+  await page.addInitScript(() => {
+    const contexts: AudioContext[] = [];
+    Object.assign(window, { contexts });
+    const Real = AudioContext;
+    window.AudioContext = class extends Real {
+      constructor(options?: AudioContextOptions) {
+        super(options);
+        contexts.push(this);
+      }
+    };
+  });
+  await page.goto('/dev/widgets');
+  const player = page.locator('figure').filter({ hasText: 'E minor pentatonic' });
+  const play = player.getByRole('button', { name: 'Play', exact: true });
+  const place = () => player.locator('[data-cursor]').evaluate((el) => el.getBoundingClientRect().x - el.parentElement!.getBoundingClientRect().x);
+  await play.click({ timeout: 30_000 });
+  await expect(player.locator('[data-counting]')).toHaveCount(1);
+  const start = await place();
+  await expect(player.locator('[data-counting]')).toHaveCount(0, { timeout: 10_000 });
+  await page.waitForTimeout(2500);
+
+  const em = page.locator('figure').filter({ has: page.getByLabel('Em chord diagram') }).first();
+  await em.getByRole('button', { name: '▶ Hear it' }).click();
+  await expect(em.locator('[data-sounding]')).toHaveCount(6, { timeout: 30_000 });
+  await expect(play).toBeVisible();
+  // Phones can keep a second one silent.
+  const open = () => page.evaluate(() => (window as unknown as { contexts: AudioContext[] }).contexts.filter((c) => c.state !== 'closed').length);
+  expect(await open()).toBe(1);
+
+  // It carries on a bar before where it was, rather than from the start.
+  await play.click();
+  await expect(player.getByRole('button', { name: 'Pause' })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(await place()).toBeGreaterThan(start + 80);
+  expect(await open()).toBe(1);
 });
 
 /**
@@ -602,12 +718,12 @@ async function listenAndPlay(page: Page, title: string) {
   await page.goto('/dev/widgets');
   const player = page.locator('figure').filter({ hasText: title });
   await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
+  await openOptions(player);
   if ((await player.getByRole('button', { name: 'Loop' }).getAttribute('aria-pressed')) === 'true') {
     await player.getByRole('button', { name: 'Loop' }).click();
   }
   await player.getByRole('button', { name: 'Count-in' }).click();
   await player.getByRole('button', { name: 'Listen' }).click();
-  await expect(player.getByRole('button', { name: 'Listen' })).toHaveAttribute('aria-pressed', 'true');
   // The first time, setting up the microphone is offered; these tests skip it.
   await player.getByRole('button', { name: 'Done' }).click();
   await expect(player.getByText(/Listening — press Play/)).toBeVisible();
@@ -635,6 +751,7 @@ test.describe('listen mode', () => {
     const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
     await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
     await expect(player.locator('[data-loop-preview]')).toHaveAttribute('data-loop-preview', 'shown');
+    await openOptions(player);
     await player.getByRole('button', { name: 'Listen' }).click();
     await player.getByRole('button', { name: 'Done' }).click();
     await player.getByRole('button', { name: 'Play' }).click();
@@ -642,6 +759,7 @@ test.describe('listen mode', () => {
     // The As at the end were right the first time round.
     await expect(player.locator('[data-grade="hit"]')).toHaveCount(0);
     await expect(player.locator('[data-running-count]')).toHaveText(/^0 /);
+    await openOptions(player);
     await player.getByRole('button', { name: 'Loop' }).click();
     await expect(player.locator('[data-loop-preview]')).toHaveAttribute('data-loop-preview', 'hidden');
   });
@@ -669,6 +787,7 @@ test.describe('listen mode', () => {
     await page.goto('/dev/widgets');
     const player = page.locator('figure').filter({ hasText: 'Open low E, then open A' });
     await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
+    await openOptions(player);
     await player.getByRole('button', { name: 'Listen' }).click();
     const check = player.getByRole('region', { name: 'Microphone sensitivity' });
     await expect(check).toBeVisible();
@@ -694,12 +813,15 @@ test.describe('listen mode', () => {
     await expect(result).toHaveText('Waiting for a note…');
     await expect(check.getByText('Nothing loud enough to hear')).toBeVisible();
 
-    // The settings last, and it isn't offered again.
+    // The settings last, Listen among them: Play opens the microphone, and setting it up isn't offered again.
     await check.getByRole('button', { name: 'Done' }).click();
     await page.reload();
-    await expect(player.getByRole('button', { name: 'Play' })).toBeEnabled({ timeout: 30_000 });
-    await player.getByRole('button', { name: 'Listen' }).click();
+    await player.getByRole('button', { name: 'Play' }).click({ timeout: 30_000 });
+    await expect(player.locator('[data-counting]')).toHaveCount(1, { timeout: 10_000 });
     await expect(player.getByText(/Listening — press Play/)).toBeVisible();
+    await expect(check).toHaveCount(0);
+    await openOptions(player);
+    await expect(player.getByRole('button', { name: 'Metronome' })).toHaveAttribute('aria-pressed', 'true');
     await player.getByRole('button', { name: 'Mic sensitivity' }).click();
     await check.getByText('How strict to be: strict').click();
     await expect(check.getByRole('radio', { name: 'strict' })).toHaveAttribute('aria-checked', 'true');

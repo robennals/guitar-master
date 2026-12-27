@@ -121,7 +121,7 @@ export function LessonDeck({ skillId, title, cards, checklist, videos, about, ch
           <Exercise card={card} />
         )}
         <footer className="flex shrink-0 items-center gap-2 px-4 py-3 sm:px-6 max-sm:portrait:flex-wrap short:py-1.5">
-          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 empty:max-sm:portrait:hidden max-sm:portrait:basis-full" />
+          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 max-sm:portrait:flex-none empty:max-sm:portrait:hidden" />
           {at === checklistAt && <MarkDoneButton skillId={skillId} onDone={() => openCard(checklistAt + 1)} />}
           {at > 0 && (
             <button type="button" className={`${PILL} text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100`} onClick={() => go(at - 1)}>
