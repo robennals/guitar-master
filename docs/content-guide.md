@@ -298,7 +298,7 @@ Skills are **general**, never song-specific: a song points at shared skills
 ### Songs with full tabs
 
 A song **nobody owns** has its full tab on the page, and is listed under
-[Full tabs](/songs/full-tabs) instead of with the famous songs. Set
+[Full tabs](/songs/full-tabs) instead of with the modern songs. Set
 `publicDomain`, and give every arrangement a `fullTab` in place of `tabs`:
 
 ```yaml
