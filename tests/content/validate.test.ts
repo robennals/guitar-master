@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { fullTabTex, practiceTab } from '@/content/full-tab';
+import { fullTabWords, practiceTabWords } from '@/content/song-words';
 import type { FullTab, SongMeta } from '@/content/types';
 import { validateContent } from '@/content/validate';
 import { checkTex } from '@/music/tex';
@@ -145,5 +146,40 @@ describe('full tabs', () => {
     expect(verse('0.1.2{d} | 1.1.2 |')).toEqual([expect.stringContaining('bar 2 lasts 2 quarter notes, not 3')]);
     expect(verse('0.1.2{d} | \\ts 2 4 1.1.2 |')).toEqual([expect.stringContaining('changes a setting')]);
     expect(verse('0.1.2{d} | 9.9.2{d} |')).toEqual([expect.stringContaining('full tab "tune"')]);
+  });
+
+  describe('words', () => {
+    // Two parts of two bars, with a tie, a rest and a note that carries on a syllable.
+    const tune = {
+      ...fullTab,
+      parts: [
+        { id: 'verse', title: 'Verse', tex: '0.1.4 1.1.4 3.1.4 | -.1.2 0.1.4 |', words: 'Oh, may- _ be' },
+        { id: 'chorus', title: 'Chorus', tex: 'r.4 0.1.2 | 1.1.2{d} |', words: 'so long' },
+      ],
+    };
+    const strum = { ...fullTab, parts: tune.parts.map(({ id, title }) => ({ id, title, tex: '(0.1 0.2).2{d} | (0.1 0.2).2{d} |' })) };
+    const sung = (strummed = strum) =>
+      makeContent({}, [{
+        id: 's',
+        body: '<FullTab arrangement="tune" />\n\n<FullTab arrangement="strum" />',
+        publicDomain,
+        arrangements: [{ id: 'tune', title: 'T', requires: [], tabs: [], fullTab: tune }, { id: 'strum', title: 'S', requires: [], tabs: [], fullTab: strummed }],
+      }]);
+
+    test('go with the notes they are written for, in every arrangement', () => {
+      const song = sung().songs.get('s')!;
+      const all = [{ tick: 0, text: 'Oh,' }, { tick: 960, text: 'may-' }, { tick: 4800, text: 'be' }, { tick: 6720, text: 'so' }, { tick: 8640, text: 'long' }];
+      expect(fullTabWords(song, 'tune')).toEqual(all);
+      expect(fullTabWords(song, 'strum')).toEqual(all);
+      expect(practiceTabWords(song, { arrangement: 'strum', part: 'chorus' })).toEqual([{ tick: 960, text: 'so' }, { tick: 2880, text: 'long' }]);
+      expect(practiceTabWords(song, { arrangement: 'strum', part: 'verse', bars: '2' })).toEqual([{ tick: 1920, text: 'be' }]);
+      expect(validateContent(sung())).toEqual([]);
+    });
+
+    test('need a syllable for each note, and the same bars in each arrangement', () => {
+      expect(validateContent(song({ parts: [{ ...tune.parts[1], words: 'so' }] }))).toEqual([expect.stringContaining('1 syllables for 2 notes')]);
+      const shorter = { ...strum, parts: [{ ...strum.parts[0], tex: '(0.1 0.2).2{d} |' }, strum.parts[1]] };
+      expect(validateContent(sung(shorter))).toEqual([expect.stringContaining('different bars')]);
+    });
   });
 });

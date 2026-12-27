@@ -1,4 +1,4 @@
-import type { FullTab, SongMeta } from './types';
+import type { FullTab, SongMeta, TabPart } from './types';
 
 /** A part of a song's full tab to practise by itself, as a song page's `<PracticeTab>` asks for it. */
 export interface TabSlice {
@@ -12,7 +12,7 @@ function barsOf(tex: string): string[] {
   return tex.split('|').map((bar) => bar.trim()).filter(Boolean);
 }
 
-function partOf(tab: FullTab, id: string): FullTab['parts'][number] {
+export function partOf(tab: FullTab, id: string): TabPart {
   const part = tab.parts.find((p) => p.id === id);
   if (!part) throw new Error(`There's no part "${id}" in the full tab, only ${tab.parts.map((p) => p.id).join(', ')}`);
   return part;
@@ -39,13 +39,19 @@ export function fullTabOf(song: SongMeta, arrangement: string): FullTab {
 export function practiceTab(song: SongMeta, slice: TabSlice): { tex: string; hand?: string } {
   const tab = fullTabOf(song, slice.arrangement);
   const part = partOf(tab, slice.part);
-  const all = barsOf(part.tex);
-  const range = slice.bars ?? `1-${all.length}`;
-  const [, from, to = from] = /^(\d+)(?:-(\d+))?$/.exec(range) ?? [];
-  const bars = all.slice(Number(from) - 1, Number(to));
-  if (!bars.length || bars.length !== Number(to) - Number(from) + 1)
-    throw new Error(`Bars "${range}" aren't in part "${slice.part}", which has ${all.length}`);
+  const { from, to } = barRange(part, slice.bars);
+  const bars = barsOf(part.tex).slice(from - 1, to);
   return { tex: `${tab.setup} . ${bars.join(' | ')} |`, hand: part.hand ?? tab.hand };
+}
+
+/** The first and last bar, from 1, that `bars` asks for: "3", "3-4", or all of them if it's left out. */
+export function barRange(part: TabPart, bars?: string): { from: number; to: number } {
+  const count = barsOf(part.tex).length;
+  const range = bars ?? `1-${count}`;
+  const [, first, last = first] = /^(\d+)(?:-(\d+))?$/.exec(range) ?? [];
+  const [from, to] = [Number(first), Number(last)];
+  if (!(from >= 1 && from <= to && to <= count)) throw new Error(`Bars "${range}" aren't in part "${part.id}", which has ${count}`);
+  return { from, to };
 }
 
 /** The props of each `<tag ... />` in a song's body. */

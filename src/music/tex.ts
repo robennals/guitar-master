@@ -39,6 +39,25 @@ export function checkTex(tex: string): string | null {
   }
 }
 
+export interface NoteTiming {
+  /** When each note is played, in ticks. A chord counts once, and a note held on by a tie isn't played again. */
+  notes: number[];
+  /** Where each bar starts, and then where the last one ends. */
+  bars: number[];
+}
+
+export function noteTiming(tex: string): NoteTiming {
+  const importer = new alphaTab.importer.AlphaTexImporter();
+  importer.initFromString(tex, new alphaTab.Settings());
+  const score = importer.readScore();
+  const beats = score.tracks[0].staves[0].bars.flatMap((bar) => bar.voices[0].beats);
+  const last = score.masterBars[score.masterBars.length - 1];
+  return {
+    notes: beats.filter((beat) => beat.notes.some((note) => !note.isTieDestination)).map((beat) => beat.absolutePlaybackStart),
+    bars: [...score.masterBars.map((bar) => bar.start), last.start + last.calculateDuration()],
+  };
+}
+
 /** Finds a bar whose notes don't add up to its time signature, which alphaTab plays without complaint. */
 export function unevenBar(tex: string): string | null {
   const importer = new alphaTab.importer.AlphaTexImporter();

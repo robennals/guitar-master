@@ -75,7 +75,19 @@ export interface FullTab {
   /** Percentage of the written tempo to start at. */
   speed?: number;
   /** In the order they're played. */
-  parts: { id: string; title: string; hand?: string; tex: string }[];
+  parts: TabPart[];
+}
+
+export interface TabPart {
+  id: string;
+  title: string;
+  hand?: string;
+  tex: string;
+  /**
+   * What's sung to these notes: a syllable for each, with `_` for a note that carries on the one before.
+   * Every arrangement with a part of the same id shows them.
+   */
+  words?: string;
 }
 
 /** The kinds of song nobody owns, in the order they're listed. */
