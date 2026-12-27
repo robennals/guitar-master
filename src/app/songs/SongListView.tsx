@@ -12,11 +12,11 @@ import { matchesSearch } from '@/lib/search';
 import { useProgress } from '@/progress/ProgressProvider';
 import { songPartProgress, songStates } from '@/tree/state';
 
-/** Songs whose full tab is here, because nobody owns them, or the famous ones that link to it elsewhere. */
-export type SongSection = 'famous' | 'full-tabs';
+/** Songs whose full tab is here, because nobody owns them, or the modern ones that link to it elsewhere. */
+export type SongSection = 'modern' | 'full-tabs';
 
 const SECTIONS: { id: SongSection; href: string; label: string }[] = [
-  { id: 'famous', href: '/songs', label: 'Famous songs' },
+  { id: 'modern', href: '/songs', label: 'Modern songs' },
   { id: 'full-tabs', href: '/songs/full-tabs', label: 'Full tabs' },
 ];
 
@@ -26,11 +26,11 @@ export function SongListView({ section }: { section: SongSection }) {
   const [query, setQuery] = useState('');
   const searching = query.trim() !== '';
   const found = [...songs.values()].filter((s) => matchesSearch(query, [s.title, s.artist]));
-  const famous = found.filter((s) => !s.publicDomain);
-  const levels = [...new Set(famous.map((s) => s.level))].sort((a, b) => a - b);
+  const modern = found.filter((s) => !s.publicDomain);
+  const levels = [...new Set(modern.map((s) => s.level))].sort((a, b) => a - b);
   const groups = [
     ...COLLECTIONS.map((c) => ({ section: 'full-tabs', title: COLLECTION_LABELS[c], songs: found.filter((s) => s.publicDomain?.collection === c).sort((a, b) => a.level - b.level) })),
-    ...levels.map((level) => ({ section: 'famous', title: `Level ${level}`, songs: famous.filter((s) => s.level === level) })),
+    ...levels.map((level) => ({ section: 'modern', title: `Level ${level}`, songs: modern.filter((s) => s.level === level) })),
   ].filter((g) => g.songs.length > 0 && (searching || g.section === section));
 
   return (

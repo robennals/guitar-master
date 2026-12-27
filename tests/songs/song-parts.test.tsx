@@ -75,7 +75,7 @@ test('a song page can play the whole song, a part of it, or a backing to improvi
 
 test('the song list keeps songs with full tabs in their own section, under the kind of song they are', () => {
   const content = makeContent({ a: [] }, [
-    { id: 'famous', title: 'Famous Song' },
+    { id: 'modern', title: 'Modern Song' },
     { id: 'old', title: 'Old Tune', arrangements: [tune], publicDomain: { collection: 'carols', origin } },
   ]);
   const list = (section: SongSection) =>
@@ -84,9 +84,9 @@ test('the song list keeps songs with full tabs in their own section, under the k
         <ProgressProvider account={null}><SongListView section={section} /></ProgressProvider>
       </CatalogProvider>,
     );
-  expect(list('famous')).toContain('Famous Song');
-  expect(list('famous')).not.toContain('Old Tune');
+  expect(list('modern')).toContain('Modern Song');
+  expect(list('modern')).not.toContain('Old Tune');
   expect(list('full-tabs')).toContain('Christmas carols');
   expect(list('full-tabs')).toContain('Old Tune');
-  expect(list('full-tabs')).not.toContain('Famous Song');
+  expect(list('full-tabs')).not.toContain('Modern Song');
 });
