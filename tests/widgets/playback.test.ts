@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import type { AlphaTabApi } from '@/widgets/alphatab';
 import { takeAudio } from '@/widgets/phone-audio';
-import { playPause, releaseAudio } from '@/widgets/playback';
+import { playPause, releaseAudio, rewind } from '@/widgets/playback';
 
 const guitar = { sound: 'steel' as const, recordings: new Uint8Array() };
 
@@ -166,16 +166,28 @@ test('a player whose audio never becomes ready can be tried again', async () => 
   releaseAudio(a.api);
 });
 
-test('playing a chord or snippet pauses the tab, which keeps its place', async () => {
+test('playing a chord or snippet closes the audio of the tab, which keeps its place', async () => {
   const a = fakePlayer();
   await playPause(a.api, guitar, a.options);
   a.reach(1000);
   const snippet = vi.fn();
   takeAudio(snippet);
   expect(a.player.playerState).toBe(0);
-  expect(a.options.onTaken).not.toHaveBeenCalled();
+  expect(a.modes).toEqual(['EnabledSynthesizer', 'Disabled']);
+  expect(a.options.onTaken).toHaveBeenCalledTimes(1);
   await playPause(a.api, guitar, a.options);
   expect(snippet).toHaveBeenCalledTimes(1);
   expect(a.options.moveTo).toHaveBeenLastCalledWith(1000);
+  releaseAudio(a.api);
+});
+
+test('going back to the start after a chord forgets the place', async () => {
+  const a = fakePlayer();
+  await playPause(a.api, guitar, a.options);
+  a.reach(1000);
+  takeAudio(vi.fn());
+  rewind(a.api);
+  await playPause(a.api, guitar, a.options);
+  expect(a.options.moveTo).toHaveBeenLastCalledWith(0);
   releaseAudio(a.api);
 });

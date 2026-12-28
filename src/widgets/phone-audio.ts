@@ -36,7 +36,7 @@ let letGoOfAudio: (() => void) | null = null;
 
 /**
  * Call when about to play, with how to give the audio up again. Whatever had it before is told to
- * let go, so sounds don't pile up: phones allow only so much audio at once, and stop it without saying so.
+ * close its audio, so sounds don't pile up: phones allow only so much audio at once, and stop it without saying so.
  */
 export function takeAudio(letGo: () => void): void {
   if (letGoOfAudio !== letGo) letGoOfAudio?.();

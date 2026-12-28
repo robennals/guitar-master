@@ -59,7 +59,7 @@ test('a song nobody owns leads to its full tab on the page, and its tab stays ou
   expect(html).not.toContain('↗');
 });
 
-test('a song page can play the whole song, a part of it, or a backing to improvise over', () => {
+test('a song page can play the whole song, or a part of it', () => {
   const song = makeContent({ a: [] }, [{ id: 's', title: 'Old Tune', arrangements: [tune], publicDomain: { collection: 'traditional', origin } }]).songs.get('s')!;
   const { FullTab, PracticeTab } = songComponents(song);
   const whole = renderToStaticMarkup(<FullTab arrangement="tune" />);
@@ -69,8 +69,6 @@ test('a song page can play the whole song, a part of it, or a backing to improvi
   const part = renderToStaticMarkup(<PracticeTab title="Just the chorus" arrangement="tune" part="chorus" />);
   expect(part).toContain('Just the chorus');
   expect(part).toContain('60%');
-  expect(part).toContain('Listen');
-  expect(renderToStaticMarkup(<PracticeTab title="Backing" arrangement="tune" part="verse" backing />)).not.toContain('Listen');
 });
 
 test('the song list keeps songs with full tabs in their own section, under the kind of song they are', () => {

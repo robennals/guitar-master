@@ -2,7 +2,8 @@ import { lessonProblems, readLesson } from '@/lesson/cards';
 import { checkTex, unevenBar } from '@/music/tex';
 import { findCycle } from '@/tree/state';
 import { fullTabErrors, fullTabTex } from './full-tab';
-import { DEPTHS, type Content } from './types';
+import { fullTabWords } from './song-words';
+import { DEPTHS, type Content, type SongMeta } from './types';
 
 const TEX_ATTRIBUTE = /tex=(?:"([^"]*)"|\{`([\s\S]*?)`\}|\{"([^"]*)"\})/g;
 const TEX_FENCE = /```alphatex\n([\s\S]*?)```/g;
@@ -22,6 +23,16 @@ function cardErrors(body: string): string[] {
     return lessonProblems(readLesson(body));
   } catch (e) {
     return [e instanceof Error ? e.message : String(e)];
+  }
+}
+
+/** What's wrong with the words to a song's full tab, if anything. */
+function wordsError(song: SongMeta, arrangement: string): string | null {
+  try {
+    fullTabWords(song, arrangement);
+    return null;
+  } catch (e) {
+    return e instanceof Error ? e.message : String(e);
   }
 }
 
@@ -49,7 +60,7 @@ export function validateContent(c: Content): string[] {
     for (const a of song.arrangements) {
       if (!a.fullTab || tabProblems.length) continue;
       const tex = fullTabTex(a.fullTab);
-      const problem = checkTex(tex) ?? unevenBar(tex);
+      const problem = checkTex(tex) ?? unevenBar(tex) ?? wordsError(song, a.id);
       if (problem) errors.push(`Song "${song.id}" full tab "${a.id}": ${problem} ${where}`);
     }
     for (const a of song.arrangements)

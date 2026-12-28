@@ -111,7 +111,7 @@ export function LevelTest({ level, levelTitle, parts }: Props) {
           </section>
         )}
         <footer className="flex shrink-0 items-center gap-2 px-4 py-3 sm:px-6 max-sm:portrait:flex-wrap short:py-1.5">
-          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 empty:max-sm:portrait:hidden max-sm:portrait:basis-full" />
+          <div ref={setSlot} className="flex min-w-0 flex-1 items-center gap-2 max-sm:portrait:flex-none empty:max-sm:portrait:hidden" />
           {at >= 0 && <button type="button" className={`${PILL} text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100`} onClick={() => setAt(at - 1)}>Back</button>}
           {at < parts.length && (
             <button type="button" className={`${PILL} bg-stone-900 text-white hover:bg-stone-700 max-sm:portrait:flex-1`} onClick={() => setAt(at + 1)}>
@@ -127,7 +127,7 @@ export function LevelTest({ level, levelTitle, parts }: Props) {
 function toPass(part: TestPart): string {
   switch (part.kind) {
     case 'tab':
-      return `Turn on Listen, then play it through at 100% speed. ${part.pass}% of the notes passes.`;
+      return `Turn on Listen under Options, then play it through at 100% speed. ${part.pass}% of the notes passes.`;
     case 'changes':
       return `Make ${part.pass} clean changes in ${part.seconds} seconds, with the app counting.`;
     case 'ear':

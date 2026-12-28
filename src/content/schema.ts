@@ -27,7 +27,7 @@ const fullTab = z.object({
   setup: z.string().min(1),
   hand: z.string().optional(),
   speed: z.number().int().min(40).max(200).optional(),
-  parts: z.array(z.object({ id, title: z.string().min(1), hand: z.string().optional(), tex: z.string().min(1) })).min(1),
+  parts: z.array(z.object({ id, title: z.string().min(1), hand: z.string().optional(), tex: z.string().min(1), words: z.string().min(1).optional() })).min(1),
 });
 
 export const songFrontmatter = z.object({

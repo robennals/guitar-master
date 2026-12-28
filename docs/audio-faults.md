@@ -13,8 +13,9 @@ so faults on real devices can be worked out.
 - **Recovers.** The next Play makes new audio, from the same place in the tab. If
   that gets stuck too, the message says to reload the page.
 - **Has one thing playing at a time.** Starting a tab closes the audio used for
-  chords and play-alongs, and playing one of those pauses the tab. Widgets stop when they
-  leave the page.
+  chords and play-alongs, and playing one of those closes the tab's, along with the
+  microphone if Listen was on. The tab keeps its place for the next Play. Widgets stop when
+  they leave the page.
 
 ## What's recorded
 

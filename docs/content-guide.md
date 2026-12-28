@@ -318,6 +318,7 @@ arrangements:
           title: "Silent night"
           tex: |-
             0.3.4{d ch 'C'} 2.3.8 0.3.4 | 2.4.2{d} |
+          words: "Si- _ lent night"  # optional; see below
 ```
 
 Its body can use two more widgets:
@@ -334,6 +335,11 @@ Its body can use two more widgets:
   it's left out. Make our own arrangement, never a copy of a modern one.
 - **Check the notes against a published score**, such as
   [Mutopia](https://www.mutopiaproject.org), and say on the page what we changed or left out.
+- **Give it its words,** if it's sung, so people strumming know when to change chord. Write
+  them once, in the tune's parts: a syllable for each note, `-` after one that the next
+  carries on, and `_` for a note that holds the syllable before it. They show under the tab
+  of every arrangement that has parts with the same ids, which need the same bars. The
+  words have to be out of copyright too, by the same two rules as the tune.
 - **Fill every bar.** Start a pickup bar with rests. The tests check that each bar adds up.
 - **The page shape is the same,** with "How it works" for the key, the chords and why it
   sounds like that, and "Improvise on it" with ideas taken from the song itself and a
@@ -379,7 +385,7 @@ All props are written as JSX. Numbers and arrays go in braces: `from={5}`,
 
 | Widget | Props | Use for |
 |---|---|---|
-| `<TabPlayer tex="..." title="..." hand="fret 5" speed={70} loop />` | `tex` (alphaTex, required), `title`, `hand` (how the fretting hand plays it, see [below](#saying-how-to-play-it)), `speed` (% of tempo, default 100), `loop`, `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays and counts the notes they get right. With loop on, the first bar shows again, faded, after the last; don't write it out yourself. |
+| `<TabPlayer tex="..." title="..." hand="fret 5" speed={70} loop />` | `tex` (alphaTex, required), `title`, `hand` (how the fretting hand plays it, see [below](#saying-how-to-play-it)), `speed` (% of tempo, default 100), `loop` (whether it loops until the learner chooses for themselves, which then goes for every player), `listenOnly` (an ear-training exercise whose tab is the answer: it's covered until the learner presses "Show the tab", and printouts leave it out), `backing` (chords to improvise over: hides Listen, which would grade the learner against them), `notation` (also draw standard notation above the tab) | Any exercise to read and play along with; shows tab as one line that scrolls past a cursor, with each bar as wide as it is long in time, with a Play button and, under Options, speed, size, loop, metronome, count-in, a choice of guitar, and Listen, which grades what the learner plays and counts the notes they get right. With loop on, the first bar shows again, faded, after the last; don't write it out yourself. |
 | `<ChordDiagram name="C" frets="x32010" fingers="032010" />` | `name` (also spells the notes written under the strings), `frets` (low E first; `x` = muted; use dashes for frets ≥ 10: `x-x-10-10-10-x`), `fingers` (same form, 0 = none), `barre={1}` (fret of a barre) | Chord shapes; includes a "Hear it" button. |
 | `<PlayAlong name="Em" frets="022000" fingers="023000" pattern="6 3 2 1 2 3" tempo={140} count={4} />` | `name`, `frets`, `fingers` as `ChordDiagram`; `pattern`: what to hit on each beat, as string numbers (`6` is the thickest, `321` strums three, `-` is silent); `tempo`; `count` (beats in a bar, to number them) | Picking and strumming before the learner can read tab. After reading-tab, use a `TabPlayer` unless it's for noodling. |
 | `<MicSetup />` | — | Turns on the microphone and sets how sensitive Listen is. Only [reading-tab](../content/skills/foundations/reading-tab.mdx) needs it: every player offers the same thing the first time Listen is used, and under Options after that. |
