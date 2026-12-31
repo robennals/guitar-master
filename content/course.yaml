@@ -48,6 +48,7 @@
     - riffs-that-add-a-finger
     - chord-and-finger-per-fret
     - common-strum-pattern
+    - ear-strum-patterns
     - alternate-picking
     - low-string-riffs
     - easy-f-chord
@@ -93,15 +94,17 @@
     - muting-unused-strings
     - changing-to-barre-chords
     - moving-chord-shapes
+    - notes-on-every-string
     - pushed-chords
     - six-eight-time
     - sixteenth-note-picking
+    - reading-notes-on-the-staff
+    - reading-standard-notation
     - still-finger-chords
     - minor-iv
     - ear-minor-iv
     - borrowed-chords
     - what-makes-a-chord-dominant-7
-    - ear-strum-patterns
 - title: Lead and blues
   lessons:
     - hammer-ons
@@ -109,9 +112,11 @@
     - slides
     - minor-pentatonic-box-1
     - first-improvisation
+    - seeing-the-shape-in-tab
     - string-bending
     - vibrato
     - palm-muting
+    - drop-d-tuning
     - writing-a-riff
     - swing
     - swing-and-shuffle
@@ -130,10 +135,10 @@
   lessons:
     - pentatonic-across-the-neck
     - major-pentatonic
-    - seeing-the-shape-in-tab
     - sus-chords
     - add9-chords
     - chord-embellishments
+    - your-own-arrangement
     - caged-system
     - triads-up-the-neck
     - funk-rhythm-guitar
@@ -144,7 +149,9 @@
     - what-makes-a-chord-minor-7
     - seventh-chords-theory
     - ear-seventh-chords
+    - ear-sus-chords
     - slash-chords
+    - ear-slash-chords
     - ear-common-progressions
 - title: Your own music
   lessons:
@@ -160,28 +167,21 @@
     - modes-dorian-mixolydian
     - writing-melodies
     - writing-in-a-style
+    - solo-guitar-arrangements
     - transcribing-a-song
     - transcribing-a-solo
-    - your-own-arrangement
 - title: Going deep
   lessons:
-    - drop-d-tuning
     - open-g-tuning
     - open-d-tuning
     - alternate-tunings
     - slide-guitar
     - legato
-    - notes-on-every-string
     - tapping
-    - reading-notes-on-the-staff
-    - reading-standard-notation
     - hybrid-picking
     - ninth-chords
     - extended-chords
     - major-ii-v-i
     - ii-v-i-progression
     - arpeggios-across-the-neck
-    - ear-sus-chords
-    - ear-slash-chords
     - ear-extended-chords
-    - solo-guitar-arrangements
